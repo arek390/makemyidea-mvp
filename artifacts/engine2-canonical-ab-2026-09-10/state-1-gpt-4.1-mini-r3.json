@@ -1,0 +1,522 @@
+{
+  "id": "state-1-gpt-4.1-mini-r3",
+  "model": "gpt-4.1-mini",
+  "state": "state-1",
+  "repetition": 3,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:57:47.624Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_c1a8dcfd2a4f44818bed5656598b10d2",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMaVgamckkEWOPWTrTymkrazs0lhk\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789052268,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-017726f86f7ffc933859\\\",\\\"engine2-finding-2fff3df7be77cef754ec\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-017726f86f7ffc933859\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-2fff3df7be77cef754ec\\\",\\\"mechanism\\\":\\\"Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.\\\",\\\"reason\\\":\\\"Konflikt między wymaganiem niskiej wagi a niskimi kosztami produkcji jest powszechny w inżynierii produktu.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.\\\",\\\"missingEvidence\\\":\\\"Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"material_cost_weight_tradeoff\\\",\\\"description\\\":\\\"Czy istnieją materiały i technologie produkcji pozwalające na niską wagę produktu przy jednoczesnym zachowaniu niskich kosztów wytworzenia?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?\\\",\\\"reason\\\":\\\"Sprawdzenie, czy istnieje realna możliwość pogodzenia niskiej wagi z niskimi kosztami produkcji.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-be8275963bb3a21d3791\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-be8275963bb3a21d3791\\\",\\\"mechanism\\\":\\\"Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.\\\",\\\"reason\\\":\\\"Zachowanie kompatybilności z istniejącymi produktami często ogranicza swobodę projektową i innowacyjność.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.\\\",\\\"missingEvidence\\\":\\\"Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"compatibility_vs_innovation\\\",\\\"description\\\":\\\"Jak bardzo wymóg zastępowalności ogranicza możliwość wprowadzenia innowacyjnych rozwiązań w produkcie?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?\\\",\\\"reason\\\":\\\"Zbadanie, czy istnieje przestrzeń na innowacje przy zachowaniu kompatybilności.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"boundary\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\\"engine2-finding-d90481f29500da29745f\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-d90481f29500da29745f\\\",\\\"mechanism\\\":\\\"Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.\\\",\\\"reason\\\":\\\"Ograniczenia budżetowe często wpływają na tempo realizacji projektów i wdrożeń produkcyjnych.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.\\\",\\\"missingEvidence\\\":\\\"Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"investment_vs_time\\\",\\\"description\\\":\\\"Czy planowany budżet inwestycyjny pozwala na realizację krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?\\\",\\\"reason\\\":\\\"Ocena, czy budżet i harmonogram są realistyczne i zgodne z wymaganiami.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"boundary\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3412,\n    \"completion_tokens\": 1322,\n    \"total_tokens\": 4734,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 3200,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-2fff3df7be77cef754ec\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-017726f86f7ffc933859\",\"coreSideBFindingId\":\"engine2-finding-2fff3df7be77cef754ec\",\"mechanism\":\"Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.\",\"reason\":\"Konflikt między wymaganiem niskiej wagi a niskimi kosztami produkcji jest powszechny w inżynierii produktu.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.\",\"missingEvidence\":\"Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych.\"},\"uncertainty\":{\"key\":\"material_cost_weight_tradeoff\",\"description\":\"Czy istnieją materiały i technologie produkcji pozwalające na niską wagę produktu przy jednoczesnym zachowaniu niskich kosztów wytworzenia?\"},\"question\":{\"text\":\"Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?\",\"reason\":\"Sprawdzenie, czy istnieje realna możliwość pogodzenia niskiej wagi z niskimi kosztami produkcji.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}} ,{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-be8275963bb3a21d3791\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-efe4931c8e3bb220be66\",\"coreSideBFindingId\":\"engine2-finding-be8275963bb3a21d3791\",\"mechanism\":\"Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.\",\"reason\":\"Zachowanie kompatybilności z istniejącymi produktami często ogranicza swobodę projektową i innowacyjność.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.\",\"missingEvidence\":\"Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów.\"},\"uncertainty\":{\"key\":\"compatibility_vs_innovation\",\"description\":\"Jak bardzo wymóg zastępowalności ogranicza możliwość wprowadzenia innowacyjnych rozwiązań w produkcie?\"},\"question\":{\"text\":\"Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?\",\"reason\":\"Zbadanie, czy istnieje przestrzeń na innowacje przy zachowaniu kompatybilności.\",\"intentKind\":\"test_tension\",\"facetKind\":\"boundary\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}} ,{\"groundedInFindingIds\":[\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-d90481f29500da29745f\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-44cf22a2e1cdf5764e96\",\"coreSideBFindingId\":\"engine2-finding-d90481f29500da29745f\",\"mechanism\":\"Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.\",\"reason\":\"Ograniczenia budżetowe często wpływają na tempo realizacji projektów i wdrożeń produkcyjnych.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.\",\"missingEvidence\":\"Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu.\"},\"uncertainty\":{\"key\":\"investment_vs_time\",\"description\":\"Czy planowany budżet inwestycyjny pozwala na realizację krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?\"},\"question\":{\"text\":\"Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?\",\"reason\":\"Ocena, czy budżet i harmonogram są realistyczne i zgodne z wymaganiami.\",\"intentKind\":\"test_tension\",\"facetKind\":\"boundary\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}}]}",
+  "latencyMs": 16445.907768000005,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 3412,
+  "outputTokens": 1322,
+  "reasoningTokens": 0,
+  "cachedInputTokens": 3200,
+  "estimatedCostUsd": 0.0025200000000000005,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "reason": "Konflikt między wymaganiem niskiej wagi a niskimi kosztami produkcji jest powszechny w inżynierii produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.",
+          "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych."
+        },
+        "uncertainty": {
+          "key": "material_cost_weight_tradeoff",
+          "description": "Czy istnieją materiały i technologie produkcji pozwalające na niską wagę produktu przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+        },
+        "question": {
+          "text": "Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?",
+          "reason": "Sprawdzenie, czy istnieje realna możliwość pogodzenia niskiej wagi z niskimi kosztami produkcji.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+          "reason": "Zachowanie kompatybilności z istniejącymi produktami często ogranicza swobodę projektową i innowacyjność.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.",
+          "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów."
+        },
+        "uncertainty": {
+          "key": "compatibility_vs_innovation",
+          "description": "Jak bardzo wymóg zastępowalności ogranicza możliwość wprowadzenia innowacyjnych rozwiązań w produkcie?"
+        },
+        "question": {
+          "text": "Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?",
+          "reason": "Zbadanie, czy istnieje przestrzeń na innowacje przy zachowaniu kompatybilności.",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "coreSideBFindingId": "engine2-finding-d90481f29500da29745f",
+          "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+          "reason": "Ograniczenia budżetowe często wpływają na tempo realizacji projektów i wdrożeń produkcyjnych.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.",
+          "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu."
+        },
+        "uncertainty": {
+          "key": "investment_vs_time",
+          "description": "Czy planowany budżet inwestycyjny pozwala na realizację krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?"
+        },
+        "question": {
+          "text": "Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?",
+          "reason": "Ocena, czy budżet i harmonogram są realistyczne i zgodne z wymaganiami.",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+            "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+            "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+            "reason": "Konflikt między wymaganiem niskiej wagi a niskimi kosztami produkcji jest powszechny w inżynierii produktu.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.",
+            "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych."
+          },
+          "uncertainty": {
+            "key": "material_cost_weight_tradeoff",
+            "description": "Czy istnieją materiały i technologie produkcji pozwalające na niską wagę produktu przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+          },
+          "question": {
+            "text": "Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?",
+            "reason": "Sprawdzenie, czy istnieje realna możliwość pogodzenia niskiej wagi z niskimi kosztami produkcji.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+            "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+            "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+            "reason": "Zachowanie kompatybilności z istniejącymi produktami często ogranicza swobodę projektową i innowacyjność.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.",
+            "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów."
+          },
+          "uncertainty": {
+            "key": "compatibility_vs_innovation",
+            "description": "Jak bardzo wymóg zastępowalności ogranicza możliwość wprowadzenia innowacyjnych rozwiązań w produkcie?"
+          },
+          "question": {
+            "text": "Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?",
+            "reason": "Zbadanie, czy istnieje przestrzeń na innowacje przy zachowaniu kompatybilności.",
+            "intentKind": "test_tension",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+            "coreSideBFindingId": "engine2-finding-d90481f29500da29745f",
+            "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+            "reason": "Ograniczenia budżetowe często wpływają na tempo realizacji projektów i wdrożeń produkcyjnych.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.",
+            "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu."
+          },
+          "uncertainty": {
+            "key": "investment_vs_time",
+            "description": "Czy planowany budżet inwestycyjny pozwala na realizację krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?"
+          },
+          "question": {
+            "text": "Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?",
+            "reason": "Ocena, czy budżet i harmonogram są realistyczne i zgodne z wymaganiami.",
+            "intentKind": "test_tension",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "reason": "Konflikt między wymaganiem niskiej wagi a niskimi kosztami produkcji jest powszechny w inżynierii produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.",
+          "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych."
+        },
+        "uncertainty": {
+          "key": "material_cost_weight_tradeoff",
+          "description": "Czy istnieją materiały i technologie produkcji pozwalające na niską wagę produktu przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+        },
+        "question": {
+          "text": "Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?",
+          "reason": "Sprawdzenie, czy istnieje realna możliwość pogodzenia niskiej wagi z niskimi kosztami produkcji.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+          "reason": "Zachowanie kompatybilności z istniejącymi produktami często ogranicza swobodę projektową i innowacyjność.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.",
+          "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów."
+        },
+        "uncertainty": {
+          "key": "compatibility_vs_innovation",
+          "description": "Jak bardzo wymóg zastępowalności ogranicza możliwość wprowadzenia innowacyjnych rozwiązań w produkcie?"
+        },
+        "question": {
+          "text": "Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?",
+          "reason": "Zbadanie, czy istnieje przestrzeń na innowacje przy zachowaniu kompatybilności.",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "coreSideBFindingId": "engine2-finding-d90481f29500da29745f",
+          "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+          "reason": "Ograniczenia budżetowe często wpływają na tempo realizacji projektów i wdrożeń produkcyjnych.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.",
+          "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu."
+        },
+        "uncertainty": {
+          "key": "investment_vs_time",
+          "description": "Czy planowany budżet inwestycyjny pozwala na realizację krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?"
+        },
+        "question": {
+          "text": "Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?",
+          "reason": "Ocena, czy budżet i harmonogram są realistyczne i zgodne z wymaganiami.",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 3,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 3,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 3,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien mieć niską wagę.",
+        "sideB": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+        "sourceFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Wymaganie niskiej wagi bez zmiany istniejącego wyposażenia i niskich kosztów produkcji wskazuje na ograniczone możliwości zastosowania tańszych materiałów i procesów, co może podnosić koszty.",
+        "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych.",
+        "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+        "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-2fff3df7be77cef754ec\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_miec_niska_wage_produkt_powinien_miec_przystepna_cene_sprzedazy_co_oznacza_niskie_koszty_wytworzenia",
+        "title": "Produkt powinien mieć niską wagę. / Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "description": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+        "supportingFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-2afa90303cf840684d6967f0",
+        "status": "hypothesis",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Wymóg zastępowalności i brak zmian w linii produkcyjnej klienta wskazują na konieczność zachowania istniejących interfejsów i wymiarów, co może ograniczać innowacyjne rozwiązania.",
+        "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów.",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-be8275963bb3a21d3791\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_musi_byc_zastepowalny_z_istniejacymi_obecnie_stosowanymi_produktami_nie_jest_wymagana_zmiana_istniejacego_wypos",
+        "title": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. / Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "description": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+        "supportingFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-461243893743de4cdad5b183",
+        "status": "hypothesis",
+        "sideA": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "sideB": "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.",
+        "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+        "sourceFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Wymaganie niskich nakładów inwestycyjnych i krótkiego czasu rozwoju wskazuje na potencjalne napięcie między ograniczonym budżetem a potrzebą szybkiego wdrożenia.",
+        "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu.",
+        "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "coreSideBFindingId": "engine2-finding-d90481f29500da29745f",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-d90481f29500da29745f\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "projekt_powinien_wymagac_niskich_nak_adow_inwestycyjnych_produkt_powinien_miec_krotki_czas_rozwoju_oraz_uruchomienia_pr",
+        "title": "Projekt powinien wymagać niskich nakładów inwestycyjnych. / Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.",
+        "description": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+        "supportingFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 3,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 3,
+      "appliedCandidateCount": 3,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 3,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 3,
+      "contextQuestionCount": 0,
+      "tensionProbeQuestionCount": 3,
+      "questionCandidateCount": 3
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

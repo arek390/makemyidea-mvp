@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "engine2.state_analysis.v2",
+  "onlySubjectRefSchemaChanged": true,
+  "semanticInstructionsUnchanged": true,
+  "promptTailUnchanged": true,
+  "unchangedFiles": [
+    {
+      "path": "llm/llmRouter.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/openaiClient.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/engine2ReadinessEvaluator.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/engine2ContradictionDetector.js",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/engine2-canonical-prompt-diagnostic.mjs",
+      "unchanged": true
+    }
+  ],
+  "oldDrift": {
+    "schemaValid": true,
+    "backend": [
+      "explorationCandidates[0].question context requires a confirmed finding subjectRef with side = null",
+      "explorationCandidates[1].question context requires a confirmed finding subjectRef with side = null",
+      "explorationCandidates[2].question context requires a confirmed finding subjectRef with side = null"
+    ]
+  },
+  "newFixture": {
+    "applied": true,
+    "tensionCount": 0,
+    "panelQuestionCount": 3
+  },
+  "providerCalls": 0,
+  "tests": {
+    "command": "npm run test:unit",
+    "filesPassed": 31,
+    "testsPassed": 415,
+    "failed": 0,
+    "exitCode": 0,
+    "durationSeconds": 5.31,
+    "newTests": 29
+  },
+  "typecheck": {
+    "command": "./node_modules/.bin/tsc -b --pretty false",
+    "exitCode": 0
+  },
+  "identities": [
+    {
+      "id": "engine2-question-e224d48ceb57a27f170a",
+      "targetRef": null,
+      "subjectRef": {
+        "kind": "finding_pair",
+        "findingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ]
+      },
+      "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding_pair\",\"findingIds\":[\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]},\"boundary\"]"
+    },
+    {
+      "id": "engine2-question-01d182e7a5720ba0d2fa",
+      "targetRef": null,
+      "subjectRef": {
+        "kind": "finding_pair",
+        "findingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ]
+      },
+      "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding_pair\",\"findingIds\":[\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-2fff3df7be77cef754ec\"]},\"boundary\"]"
+    },
+    {
+      "id": "engine2-question-f4ba81f20d80541233c6",
+      "targetRef": null,
+      "subjectRef": {
+        "kind": "finding_pair",
+        "findingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ]
+      },
+      "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding_pair\",\"findingIds\":[\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]},\"boundary\"]"
+    }
+  ],
+  "changedFiles": [
+    "src/lib/server/engine2StateAnalyzer.js",
+    "src/lib/server/handlers/engine2Public.js",
+    "src/engine2/conversationGuide.ts",
+    "src/engine2/sessionState.ts",
+    "src/engine2/requestPayload.ts",
+    "tests/fixtures/engine2CanonicalFindingPair.mjs",
+    "tests/fixtures/engine2CanonicalQuestionFirst.mjs",
+    "tests/unit/engine2CanonicalFindingPair.test.ts",
+    "tests/unit/engine2StateAnalyzer.test.ts",
+    "tests/unit/engine2CanonicalAb.test.ts",
+    "tests/unit/engine2PublicFlow.test.ts"
+  ]
+}
+

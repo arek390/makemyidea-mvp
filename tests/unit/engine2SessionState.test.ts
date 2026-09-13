@@ -1,5 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest'
-import { safeParseState, storageKey } from '../../src/engine2/sessionState.js'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ENGINE2_STATE_SCHEMA_VERSION, safeParseState, storageKey } from '../../src/engine2/sessionState.js'
+import { buildEngine2StateAnalysisInput, canonicalTensionPairKey, projectCanonicalTensionForLegacyEngine2 } from '../../src/lib/server/engine2StateAnalyzer.js'
+import { runLlmTask } from '../../llm/llmRouter.mjs'
+import { mapEngine2QuestionTensionReferences } from '../../src/lib/server/engine2TensionPanelQuestionGenerator.js'
+
+vi.mock('../../llm/llmRouter.mjs', () => ({ runLlmTask: vi.fn() }))
+vi.mock('../../src/lib/server/engine2TensionPanelQuestionGenerator.js', () => ({ mapEngine2QuestionTensionReferences: vi.fn() }))
 
 const originalWindow = globalThis.window
 
@@ -31,6 +37,73 @@ afterEach(() => {
 })
 
 describe('engine2 session state helpers', () => {
+  it.each(['hypothesis', 'confirmed', 'dismissed'])('preserves canonical %s tension semantics across persistence and repeated hydration', (status) => {
+    const sessionStorage = createSessionStorage()
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: { sessionStorage } })
+    const canonical = {
+      id: 'engine2-tension-interface', status,
+      sideA: 'unchanged power-only connector', sideB: 'controller telemetry',
+      mechanism: 'The controller requires a data pin absent from the locked connector.',
+      hypothesisStrength: status === 'confirmed' ? 'strong' : 'plausible',
+      whySpecificToThisPair: 'The locked power connector lacks the pin required for telemetry.',
+      missingEvidence: status === 'confirmed' ? null : 'Whether telemetry requires a dedicated pin.',
+      sourceFindingIds: ['f-connector', 'f-telemetry', 'f-interface-evidence'],
+      coreSideAFindingId: 'f-connector',
+      coreSideBFindingId: 'f-telemetry',
+      pairKey: canonicalTensionPairKey({ trialId: 'canonical-round-trip', coreSideAFindingId: 'f-connector', coreSideBFindingId: 'f-telemetry' }),
+      identityStatus: 'resolved',
+      evidenceMessageIds: ['u-interface', 'u-controller'],
+      evidenceQuestionIds: ['q-interface-proof'],
+      createdAt: '2026-09-09T16:00:00.000Z', updatedAt: '2026-09-10T10:00:00.000Z',
+    }
+    const tension = projectCanonicalTensionForLegacyEngine2(canonical)
+    // Explicit canonical status must remain authoritative over compatibility metadata.
+    tension.lifecycleStatus = status === 'confirmed' ? 'detected' : 'active'
+    const state = {
+      schemaVersion: ENGINE2_STATE_SCHEMA_VERSION, trialId: 'canonical-round-trip', language: 'en',
+      conversation: [{ id: 'u-interface', role: 'user', content: 'The power-only connector cannot change.' }],
+      findings: [{ id: 'f-connector', status: 'confirmed', text: 'Keep the power-only connector.', sourceMessageIds: ['u-interface'] }],
+      questions: [], contradictions: [], tensions: [tension],
+      tensionEvents: [{ id: 'event-interface', entityId: tension.id, operation: 'create', messageId: 'u-interface', createdAt: canonical.createdAt }],
+    }
+    const before = buildEngine2StateAnalysisInput({ ...state, history: state.conversation })
+    expect(before.canonicalTensions).toEqual([canonical])
+    sessionStorage.setItem(storageKey('en'), JSON.stringify(state))
+
+    for (let cycle = 0; cycle < 2; cycle++) {
+      const restored = safeParseState('en')
+      expect(restored).not.toBeNull()
+      const after = buildEngine2StateAnalysisInput({ ...restored, history: restored!.conversation })
+      expect(after.canonicalTensions).toEqual(before.canonicalTensions)
+      expect(restored!.tensionEvents).toEqual(state.tensionEvents)
+      const persisted = JSON.parse(sessionStorage.getItem(storageKey('en'))!)
+      expect(persisted.tensions[0]).toMatchObject(canonical)
+    }
+    expect(runLlmTask).not.toHaveBeenCalled()
+    expect(mapEngine2QuestionTensionReferences).not.toHaveBeenCalled()
+  })
+
+  it('preserves an explicit null mechanism and empty evidence without adding unused semantic fields', () => {
+    const sessionStorage = createSessionStorage()
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: { sessionStorage } })
+    const tension = projectCanonicalTensionForLegacyEngine2({
+      id: 'engine2-tension-pending', status: 'hypothesis', sideA: 'A', sideB: 'B',
+      mechanism: null, sourceFindingIds: ['f-a', 'f-b'], evidenceMessageIds: [], evidenceQuestionIds: [],
+      createdAt: null, updatedAt: null,
+    })
+    sessionStorage.setItem(storageKey('en'), JSON.stringify({
+      schemaVersion: ENGINE2_STATE_SCHEMA_VERSION, trialId: 'canonical-null', language: 'en',
+      conversation: [], findings: [], contradictions: [], questions: [], tensions: [tension],
+    }))
+    const restored = safeParseState('en')!
+    expect(restored.tensions[0]).toMatchObject({ status: 'hypothesis', mechanism: null, evidenceMessageIds: [], evidenceQuestionIds: [] })
+    expect(buildEngine2StateAnalysisInput({ tensions: restored.tensions }).canonicalTensions)
+      .toEqual(buildEngine2StateAnalysisInput({ tensions: [tension] }).canonicalTensions)
+    expect(restored.tensions[0]).not.toHaveProperty('hypothesisStrength')
+    expect(restored.tensions[0]).not.toHaveProperty('whySpecificToThisPair')
+    expect(restored.tensions[0]).not.toHaveProperty('relevanceEvidence')
+  })
+
   it('keeps panel reply context in the transcript after hydration', () => {
     const sessionStorage = createSessionStorage()
     Object.defineProperty(globalThis, 'window', {
@@ -55,6 +128,76 @@ describe('engine2 session state helpers', () => {
       replyToQuestionText: 'W jakich scenariuszach lampa będzie używana?',
       replyTargetSource: 'explicit_composer',
     })
+  })
+
+  it('migrates v5 sessions to v6 foundations without losing conversation, findings, questions or contradictions', () => {
+    const sessionStorage = createSessionStorage()
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      value: { sessionStorage },
+    })
+    sessionStorage.setItem(storageKey('pl'), JSON.stringify({
+      schemaVersion: 'engine2.session.v5',
+      trialId: 'trial-v5',
+      language: 'pl',
+      conversation: [{ id: 'u1', role: 'user', content: 'Lampa ma być lekka, ale stabilna.' }],
+      findings: [{ id: 'f1', content: 'Lampa ma być lekka i stabilna.', status: 'confirmed' }],
+      findingEvents: [{ id: 'fe1', entityId: 'f1', operation: 'add', messageId: 'u1', createdAt: '2026-08-01T10:00:00.000Z' }],
+      contradictions: [{
+        id: 'c1',
+        semanticKey: 'weight_stability',
+        description: 'Lekka konstrukcja konkuruje ze stabilnością.',
+        sideA: 'Lekka konstrukcja',
+        sideB: 'Stabilna podstawa',
+        findingIds: ['f1'],
+        messageIds: ['u1'],
+        status: 'open',
+        reportBlocking: false,
+        firstDetectedAt: '2026-08-01T10:01:00.000Z',
+        updatedAt: '2026-08-01T10:02:00.000Z',
+      }],
+      questions: [{ id: 'q1', question: 'Co jest ważniejsze: waga czy stabilność?', status: 'open', presentation: 'panel' }],
+      questionEvents: [],
+      rejectedFingerprints: [],
+      pendingPackageId: null,
+      pendingDecisionPackageId: null,
+      pendingQuestionTransition: null,
+      remindedPackageIds: [],
+      readiness: { score: 20, reportScore: 20, criticalMissing: [], reportAvailable: false },
+      successfulTrialTurns: 1,
+      successfulTurnMessageIds: ['u1'],
+      providerCalls: 1,
+      reportAvailable: false,
+      trialEnded: false,
+      adminUsage: null,
+    }))
+
+    const parsed = safeParseState('pl')
+
+    expect(parsed?.schemaVersion).toBe(ENGINE2_STATE_SCHEMA_VERSION)
+    expect(parsed?.conversation).toHaveLength(1)
+    expect(parsed?.findings).toHaveLength(1)
+    expect(parsed?.questions).toHaveLength(1)
+    expect(parsed?.contradictions).toHaveLength(1)
+    expect(parsed?.tensions).toEqual([
+      expect.objectContaining({
+        legacyContradictionId: 'c1',
+        semanticKey: 'weight_stability',
+        evidenceStatus: 'confirmed',
+        relevanceStatus: 'unclear',
+        semanticClusterId: expect.any(String),
+      }),
+    ])
+    expect(parsed?.tensionDiagnostics).toMatchObject({
+      detectedTensions: 1,
+      evidenceConfirmedTensions: 1,
+      relevanceConfirmedTensions: 0,
+      lifecycleActive: false,
+    })
+    expect(parsed?.facilitation).toMatchObject({ lifecycleActive: false })
+    expect(parsed?.quality).toMatchObject({ materialCompletenessStatus: 'not_evaluated' })
+    expect(parsed?.actionPlanSeed).toMatchObject({ status: 'not_started' })
+    expect(parsed?.aiUsage).toMatchObject({ providerCalls: 0, cachedInputTokens: 0, providerCallLedger: [] })
   })
 
   it('adds safe defaults when an older saved session has no guide fields yet', () => {
@@ -276,7 +419,7 @@ describe('engine2 session state helpers', () => {
       }),
     )
 
-    expect(storageKey('pl')).toBe('engine2-public-trial-v5:pl')
+    expect(storageKey('pl')).toBe('engine2-public-trial-v6:pl')
     expect(safeParseState('pl')).toBeNull()
   })
 

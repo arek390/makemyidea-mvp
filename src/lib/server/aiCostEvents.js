@@ -155,7 +155,7 @@ export const recordSessionAiUsageEvent = async (
 ) => {
   const safeSessionId = String(sessionId || '').trim()
   if (!safeSessionId || !meta) return
-  const model = String(meta?.modelUsed || '').trim() || null
+  const model = String(meta?.modelUsed || meta?.attemptedModel || meta?.model || '').trim() || null
   const modality = model === 'gpt-image-1' ? 'image' : 'text'
   const tokensInput =
     toInt(meta?.input_tokens ?? meta?.tokens_input ?? meta?.tokens?.input ?? meta?.tokens?.prompt ?? 0)

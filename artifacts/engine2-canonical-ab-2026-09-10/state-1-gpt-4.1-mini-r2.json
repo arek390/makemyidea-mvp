@@ -1,0 +1,522 @@
+{
+  "id": "state-1-gpt-4.1-mini-r2",
+  "model": "gpt-4.1-mini",
+  "state": "state-1",
+  "repetition": 2,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:56:45.854Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_f8caa2dfa9dc418ab7a0c0ca2da36f86",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMaUgAJrn5aVqq8d6HAw5T6hvN9ge\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789052206,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-017726f86f7ffc933859\\\",\\\"engine2-finding-2fff3df7be77cef754ec\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-017726f86f7ffc933859\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-2fff3df7be77cef754ec\\\",\\\"mechanism\\\":\\\"Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.\\\",\\\"reason\\\":\\\"Niska waga i niska cena są często sprzecznymi wymaganiami w projektowaniu produktu.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.\\\",\\\"missingEvidence\\\":\\\"Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"cost_weight_tradeoff\\\",\\\"description\\\":\\\"Jakie są rzeczywiste koszty materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu w tym projekcie?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?\\\",\\\"reason\\\":\\\"Sprawdzenie, czy wymaganie niskiej wagi faktycznie podnosi koszty produkcji, co może kolidować z wymaganiem niskiej ceny.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"observed_result\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"both\\\",\\\"findingId\\\":null}}}  ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-be8275963bb3a21d3791\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-be8275963bb3a21d3791\\\",\\\"mechanism\\\":\\\"Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.\\\",\\\"reason\\\":\\\"Zastępowalność wymaga zgodności z istniejącym wyposażeniem, co może kolidować z wymaganiem braku zmian w tym wyposażeniu.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.\\\",\\\"missingEvidence\\\":\\\"Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"compatibility_vs_no_line_change\\\",\\\"description\\\":\\\"Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymaganiami zastępowalności produktu?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?\\\",\\\"reason\\\":\\\"Sprawdzenie, czy wymaganie zastępowalności faktycznie pozwala na brak zmian w linii produkcyjnej klienta.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"both\\\",\\\"findingId\\\":null}}}  ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\\"engine2-finding-44cf22a2e1cdf5764e96\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\\"mechanism\\\":\\\"Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.\\\",\\\"reason\\\":\\\"Innowacyjność zwykle wiąże się z wyższymi kosztami inwestycyjnymi, co może kolidować z wymaganiem niskich nakładów inwestycyjnych.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.\\\",\\\"missingEvidence\\\":\\\"Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"innovation_investment_costs\\\",\\\"description\\\":\\\"Jakie są planowane nakłady inwestycyjne związane z wdrożeniem innowacyjnych rozwiązań w projekcie?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?\\\",\\\"reason\\\":\\\"Sprawdzenie, czy wymaganie innowacyjności może kolidować z wymaganiem niskich nakładów inwestycyjnych.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"minimum_value\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"sideA\\\",\\\"findingId\\\":null}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3412,\n    \"completion_tokens\": 1413,\n    \"total_tokens\": 4825,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 3200,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-2fff3df7be77cef754ec\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-017726f86f7ffc933859\",\"coreSideBFindingId\":\"engine2-finding-2fff3df7be77cef754ec\",\"mechanism\":\"Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.\",\"reason\":\"Niska waga i niska cena są często sprzecznymi wymaganiami w projektowaniu produktu.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.\",\"missingEvidence\":\"Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu.\"},\"uncertainty\":{\"key\":\"cost_weight_tradeoff\",\"description\":\"Jakie są rzeczywiste koszty materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu w tym projekcie?\"},\"question\":{\"text\":\"Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?\",\"reason\":\"Sprawdzenie, czy wymaganie niskiej wagi faktycznie podnosi koszty produkcji, co może kolidować z wymaganiem niskiej ceny.\",\"intentKind\":\"test_tension\",\"facetKind\":\"observed_result\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null}}}  ,{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-be8275963bb3a21d3791\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-efe4931c8e3bb220be66\",\"coreSideBFindingId\":\"engine2-finding-be8275963bb3a21d3791\",\"mechanism\":\"Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.\",\"reason\":\"Zastępowalność wymaga zgodności z istniejącym wyposażeniem, co może kolidować z wymaganiem braku zmian w tym wyposażeniu.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.\",\"missingEvidence\":\"Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta.\"},\"uncertainty\":{\"key\":\"compatibility_vs_no_line_change\",\"description\":\"Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymaganiami zastępowalności produktu?\"},\"question\":{\"text\":\"Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?\",\"reason\":\"Sprawdzenie, czy wymaganie zastępowalności faktycznie pozwala na brak zmian w linii produkcyjnej klienta.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null}}}  ,{\"groundedInFindingIds\":[\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-44cf22a2e1cdf5764e96\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-0595c5bdde71ff1f0633\",\"coreSideBFindingId\":\"engine2-finding-44cf22a2e1cdf5764e96\",\"mechanism\":\"Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.\",\"reason\":\"Innowacyjność zwykle wiąże się z wyższymi kosztami inwestycyjnymi, co może kolidować z wymaganiem niskich nakładów inwestycyjnych.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.\",\"missingEvidence\":\"Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie.\"},\"uncertainty\":{\"key\":\"innovation_investment_costs\",\"description\":\"Jakie są planowane nakłady inwestycyjne związane z wdrożeniem innowacyjnych rozwiązań w projekcie?\"},\"question\":{\"text\":\"Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?\",\"reason\":\"Sprawdzenie, czy wymaganie innowacyjności może kolidować z wymaganiem niskich nakładów inwestycyjnych.\",\"intentKind\":\"test_tension\",\"facetKind\":\"minimum_value\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"sideA\",\"findingId\":null}}}]}",
+  "latencyMs": 17744.932212999993,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 3412,
+  "outputTokens": 1413,
+  "reasoningTokens": 0,
+  "cachedInputTokens": 3200,
+  "estimatedCostUsd": 0.0026656,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+          "reason": "Niska waga i niska cena są często sprzecznymi wymaganiami w projektowaniu produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.",
+          "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu."
+        },
+        "uncertainty": {
+          "key": "cost_weight_tradeoff",
+          "description": "Jakie są rzeczywiste koszty materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu w tym projekcie?"
+        },
+        "question": {
+          "text": "Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?",
+          "reason": "Sprawdzenie, czy wymaganie niskiej wagi faktycznie podnosi koszty produkcji, co może kolidować z wymaganiem niskiej ceny.",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+          "reason": "Zastępowalność wymaga zgodności z istniejącym wyposażeniem, co może kolidować z wymaganiem braku zmian w tym wyposażeniu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.",
+          "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta."
+        },
+        "uncertainty": {
+          "key": "compatibility_vs_no_line_change",
+          "description": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymaganiami zastępowalności produktu?"
+        },
+        "question": {
+          "text": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?",
+          "reason": "Sprawdzenie, czy wymaganie zastępowalności faktycznie pozwala na brak zmian w linii produkcyjnej klienta.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+          "reason": "Innowacyjność zwykle wiąże się z wyższymi kosztami inwestycyjnymi, co może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.",
+          "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie."
+        },
+        "uncertainty": {
+          "key": "innovation_investment_costs",
+          "description": "Jakie są planowane nakłady inwestycyjne związane z wdrożeniem innowacyjnych rozwiązań w projekcie?"
+        },
+        "question": {
+          "text": "Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?",
+          "reason": "Sprawdzenie, czy wymaganie innowacyjności może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+          "intentKind": "test_tension",
+          "facetKind": "minimum_value",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideA",
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+            "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+            "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+            "reason": "Niska waga i niska cena są często sprzecznymi wymaganiami w projektowaniu produktu.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.",
+            "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu."
+          },
+          "uncertainty": {
+            "key": "cost_weight_tradeoff",
+            "description": "Jakie są rzeczywiste koszty materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu w tym projekcie?"
+          },
+          "question": {
+            "text": "Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?",
+            "reason": "Sprawdzenie, czy wymaganie niskiej wagi faktycznie podnosi koszty produkcji, co może kolidować z wymaganiem niskiej ceny.",
+            "intentKind": "test_tension",
+            "facetKind": "observed_result",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "both",
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+            "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+            "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+            "reason": "Zastępowalność wymaga zgodności z istniejącym wyposażeniem, co może kolidować z wymaganiem braku zmian w tym wyposażeniu.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.",
+            "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta."
+          },
+          "uncertainty": {
+            "key": "compatibility_vs_no_line_change",
+            "description": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymaganiami zastępowalności produktu?"
+          },
+          "question": {
+            "text": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?",
+            "reason": "Sprawdzenie, czy wymaganie zastępowalności faktycznie pozwala na brak zmian w linii produkcyjnej klienta.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "both",
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+            "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+            "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+            "reason": "Innowacyjność zwykle wiąże się z wyższymi kosztami inwestycyjnymi, co może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.",
+            "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie."
+          },
+          "uncertainty": {
+            "key": "innovation_investment_costs",
+            "description": "Jakie są planowane nakłady inwestycyjne związane z wdrożeniem innowacyjnych rozwiązań w projekcie?"
+          },
+          "question": {
+            "text": "Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?",
+            "reason": "Sprawdzenie, czy wymaganie innowacyjności może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+            "intentKind": "test_tension",
+            "facetKind": "minimum_value",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "sideA",
+              "findingId": null
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+          "reason": "Niska waga i niska cena są często sprzecznymi wymaganiami w projektowaniu produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.",
+          "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu."
+        },
+        "uncertainty": {
+          "key": "cost_weight_tradeoff",
+          "description": "Jakie są rzeczywiste koszty materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu w tym projekcie?"
+        },
+        "question": {
+          "text": "Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?",
+          "reason": "Sprawdzenie, czy wymaganie niskiej wagi faktycznie podnosi koszty produkcji, co może kolidować z wymaganiem niskiej ceny.",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+          "reason": "Zastępowalność wymaga zgodności z istniejącym wyposażeniem, co może kolidować z wymaganiem braku zmian w tym wyposażeniu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.",
+          "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta."
+        },
+        "uncertainty": {
+          "key": "compatibility_vs_no_line_change",
+          "description": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymaganiami zastępowalności produktu?"
+        },
+        "question": {
+          "text": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?",
+          "reason": "Sprawdzenie, czy wymaganie zastępowalności faktycznie pozwala na brak zmian w linii produkcyjnej klienta.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+          "reason": "Innowacyjność zwykle wiąże się z wyższymi kosztami inwestycyjnymi, co może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.",
+          "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie."
+        },
+        "uncertainty": {
+          "key": "innovation_investment_costs",
+          "description": "Jakie są planowane nakłady inwestycyjne związane z wdrożeniem innowacyjnych rozwiązań w projekcie?"
+        },
+        "question": {
+          "text": "Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?",
+          "reason": "Sprawdzenie, czy wymaganie innowacyjności może kolidować z wymaganiem niskich nakładów inwestycyjnych.",
+          "intentKind": "test_tension",
+          "facetKind": "minimum_value",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideA",
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 3,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 3,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 3,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien mieć niską wagę.",
+        "sideB": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+        "sourceFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Waga produktu jest bezpośrednio związana z wyborem materiałów i technologii produkcji, które wpływają na koszty. Wymaganie niskiej ceny sprzedaży wymaga kontroli kosztów materiałów i produkcji, co może kolidować z potrzebą niskiej wagi.",
+        "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu.",
+        "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+        "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-2fff3df7be77cef754ec\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_miec_niska_wage_produkt_powinien_miec_przystepna_cene_sprzedazy_co_oznacza_niskie_koszty_wytworzenia",
+        "title": "Produkt powinien mieć niską wagę. / Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "description": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+        "supportingFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-2afa90303cf840684d6967f0",
+        "status": "hypothesis",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Zastępowalność oznacza, że nowy produkt musi pasować do istniejących systemów i procesów, co może wymagać dostosowań w linii produkcyjnej, mimo że wymaganie mówi o braku konieczności takich zmian.",
+        "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta.",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-be8275963bb3a21d3791\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_musi_byc_zastepowalny_z_istniejacymi_obecnie_stosowanymi_produktami_nie_jest_wymagana_zmiana_istniejacego_wypos",
+        "title": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. / Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "description": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+        "supportingFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-a26c05272f0880d69456b2c0",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "sideB": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+        "sourceFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Wymaganie innowacyjności wymaga zastosowania nowych rozwiązań technologicznych i procesów, które mogą wymagać większych nakładów inwestycyjnych niż standardowe rozwiązania.",
+        "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie.",
+        "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-44cf22a2e1cdf5764e96\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_wyrozniac_sie_innowacyjnoscia_i_odrozniac_sie_od_konkurencyjnych_rozwiazan_projekt_powinien_wymagac_ni",
+        "title": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. / Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "description": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+        "supportingFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 3,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 3,
+      "appliedCandidateCount": 3,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 3,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 3,
+      "contextQuestionCount": 0,
+      "tensionProbeQuestionCount": 3,
+      "questionCandidateCount": 3
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

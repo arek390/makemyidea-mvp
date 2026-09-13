@@ -43,18 +43,6 @@ const publicSitemapUrls = (siteId: 'makeMyIdea' | 'makeMyProblem', siteOrigin: s
     .filter((page) => page.siteId === siteId && page.indexable === true && !publicLandingLanguages.has(page.pathname.slice(1)))
     .map((page) => `${siteOrigin}${page.pathname}`)
 
-const makeMyIdeaExtraSitemapUrls = [
-  'https://www.makemyidea.work/login',
-  'https://www.makemyidea.work/privacy',
-  'https://www.makemyidea.work/blog',
-  'https://www.makemyidea.work/blog/you-dont-need-more-ideas-you-need-better-questions-pl',
-  'https://www.makemyidea.work/blog/you-dont-need-more-ideas-you-need-better-questions-en',
-  'https://www.makemyidea.work/blog/from-sales-pitch-to-action-plan-in-15-minutes-pl',
-  'https://www.makemyidea.work/blog/from-sales-pitch-to-action-plan-in-15-minutes-en',
-  'https://www.makemyidea.work/blog/can-ai-save-your-weekend-pl',
-  'https://www.makemyidea.work/blog/can-ai-save-your-weekend-en',
-]
-
 export const config = {
   matcher: '/:path*',
 }
@@ -103,10 +91,7 @@ Sitemap: ${site.canonicalUrl}/sitemap.xml
 
   if (url.pathname === '/sitemap.xml') {
     const indexablePublicUrls = publicSitemapUrls(site.id, site.canonicalUrl)
-    const sitemap =
-      site.id === 'makeMyIdea'
-        ? makeSitemap(site.canonicalUrl, makeMyIdeaExtraSitemapUrls.concat(indexablePublicUrls))
-        : makeSitemap(site.canonicalUrl, indexablePublicUrls)
+    const sitemap = makeSitemap(site.canonicalUrl, indexablePublicUrls)
     return new Response(sitemap, {
       headers: {
         'content-type': 'application/xml; charset=utf-8',

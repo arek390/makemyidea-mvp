@@ -196,14 +196,17 @@ export const callOpenAIChat = async ({
     }
 
     const data = await response.json()
-    const content = data?.choices?.[0]?.message?.content
+    const choice = data?.choices?.[0]
+    const content = choice?.message?.content
+    const finishReason = choice?.finish_reason || null
+    const providerFinishedAt = new Date().toISOString()
     if (!content) {
       const error = new Error('OPENAI_EMPTY_RESPONSE')
       error.code = 'OPENAI_EMPTY_RESPONSE'
       error.providerRequestId = providerRequestId || data?.id || null
       error.providerDiagnostics = {
         providerCallStartedAt,
-        providerCallResolvedAt: new Date().toISOString(),
+        providerCallResolvedAt: providerFinishedAt,
         providerCallAbortedAt: null,
         abortReason: null,
         timeoutSource: null,
@@ -211,6 +214,9 @@ export const callOpenAIChat = async ({
         model,
         responseFormatName,
         providerRequestId: error.providerRequestId,
+        finishReason,
+        outputTokenLimit: maxTokens,
+        responseTruncated: finishReason === 'length',
       }
       throw error
     }
@@ -218,11 +224,12 @@ export const callOpenAIChat = async ({
     return {
       content: content.trim(),
       usage: data?.usage,
+      finishReason,
       providerRequestId: providerRequestId || data?.id || null,
       latencyMs: Date.now() - startedAt,
       providerDiagnostics: {
         providerCallStartedAt,
-        providerCallResolvedAt: new Date().toISOString(),
+        providerCallResolvedAt: providerFinishedAt,
         providerCallAbortedAt: null,
         abortReason: null,
         timeoutSource: null,
@@ -230,6 +237,9 @@ export const callOpenAIChat = async ({
         model,
         responseFormatName,
         providerRequestId: providerRequestId || data?.id || null,
+        finishReason,
+        outputTokenLimit: maxTokens,
+        responseTruncated: finishReason === 'length',
       },
     }
   } finally {

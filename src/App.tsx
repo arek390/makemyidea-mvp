@@ -77,6 +77,7 @@ import { Engine1LegacyRoute } from './engine1/Engine1LegacyRoute'
 import { Engine2Route } from './engine2/Engine2Route'
 import { createTranslationResolver } from './content/copy'
 import { BlogPage } from './content/BlogPage'
+import { blogArticleSlugs } from './content/blogMetadata'
 import { resolveSite } from './sites/siteConfig'
 import type { BlogId, Language, Translations } from './content/copy'
 export type {
@@ -174,19 +175,6 @@ type BlogRouteInfo = {
   id: BlogId
   language: Language
   slug: string
-}
-
-const blogArticleSlugs: Record<Language, Record<BlogId, string>> = {
-  English: {
-    'blog-1': 'you-dont-need-more-ideas-you-need-better-questions-en',
-    'blog-2': 'from-sales-pitch-to-action-plan-in-15-minutes-en',
-    'blog-3': 'can-ai-save-your-weekend-en',
-  },
-  Polish: {
-    'blog-1': 'you-dont-need-more-ideas-you-need-better-questions-pl',
-    'blog-2': 'from-sales-pitch-to-action-plan-in-15-minutes-pl',
-    'blog-3': 'can-ai-save-your-weekend-pl',
-  },
 }
 
 const getBlogRouteBySlug = (slug: string): BlogRouteInfo | null => {
@@ -360,7 +348,6 @@ const postAuthDefaultPath = site.primaryAppRoute
 
 const getTranslations = createTranslationResolver({
   canonicalDisplayHost: CANONICAL_DISPLAY_HOST,
-  blogArticleSlugs,
 })
 const polishTranslations = getTranslations('Polish')
 

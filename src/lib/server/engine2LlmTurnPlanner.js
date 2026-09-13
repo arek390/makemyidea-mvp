@@ -14,12 +14,12 @@ export const ENGINE2_TURN_SCHEMA_VERSION = 'engine2.turn.v3'
 export const ENGINE2_QUESTION_MIGRATION_VERSION = 'engine2.questions.panel-candidates.v2'
 
 export const ENGINE2_TURN_LIMITS = Object.freeze({
-  maxFindingChanges: 6,
+  maxFindingChanges: 12,
   maxContradictionChanges: 6,
   maxAssistantReplyChars: 600,
-  maxFindingChars: 500,
+  maxFindingChars: 800,
   maxQuestionChars: 320,
-  maxOutputTokens: 2200,
+  maxOutputTokens: 3400,
   maxInputChars: 500_000,
 })
 
@@ -184,6 +184,11 @@ Never return a question-creating transition. The application first shows the dec
 On the first substantive message, return the findings without a new question. Do not try to fill an empty active-question state; the readiness evaluator does that after decisions.
 Do not return answerCoverage, keep, supersede, reopen, parentQuestionId, nextQuestionId, materialScore, reportScore, reportAvailable, candidate_report_ready, conversationStatus, criticalMissing or readiness.
 Use the complete conversation for interpretation. Output only strict JSON.`
+const ENGINE2_FINDING_ATOMICITY_PROMPT = `
+Finding extraction must be atomic. If one user message contains multiple independent requirements, constraints, success criteria or pain points, return multiple findingChanges in the same confirmation package.
+One findingChange should contain one independently confirmable or correctable fact whenever that fact could later support one side of a tension. Do not collapse a long requirement list into one giant "project_requirements" finding.
+Use up to 12 findingChanges for a dense substantive message. If there are more than 12 useful details, preserve the most decision-critical atomic facts and include the remaining closely related details only as complete concise grouped findings; never silently drop the end of the user's message.
+Each findingChange.text must be a complete, natural sentence or short complete statement. Do not mechanically truncate text to satisfy maxLength; summarize semantically instead. Never end a finding in the middle of a word, phrase or sentence.`
 
 const toText = (value, max = 0) => {
   const normalized = String(value ?? '').replace(/\s+/g, ' ').trim()
@@ -200,6 +205,19 @@ const assignedFindingId = ({ trialId, messageId, semanticKey }) => stableId('eng
 const assignedProposalId = ({ trialId, messageId, semanticKey }) => stableId('engine2-finding', `${trialId}:${messageId}:${semanticKey}:proposal`)
 export const assignedEngine2QuestionId = ({ trialId, sourceMessageId, semanticKey }) =>
   stableId('engine2-question', `${trialId}:${sourceMessageId}:${semanticKey}`)
+
+const normalizeForTruncationCheck = (value) => toText(value)
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+
+export const isMechanicallyTruncatedEngine2FindingText = (value) => {
+  const source = toText(value)
+  if (source.length < 480) return false
+  if (/[.!?…)]$/.test(source)) return false
+  const tail = normalizeForTruncationCheck(source.slice(-100))
+  return /\b(oraz|i|lub|albo|a|ale|bez|dla|przy|w|z|na|do|od)\s+[a-ząćęłńóśźż]{1,4}$/i.test(tail)
+}
 
 const normalizeQuestion = (question) => ({
   ...question,
@@ -231,6 +249,9 @@ export const migrateEngine2QuestionLedger = ({ questions = [], activeQuestionId 
   const migratedQuestions = ordered.map((question) => {
     const isOpen = question.status === 'open' || question.status === 'backlog'
     if (!isOpen) return { ...question, presentation: 'hidden' }
+    // Canonical panel selection may retain accepted questions while awaiting a
+    // complete panel. Rehydration must not publish those hidden ledger entries.
+    if (question.identityKey && question.presentation === 'hidden') return { ...question, status: 'open', presentation: 'hidden' }
     if (panelCount < 3) {
       panelCount += 1
       return { ...question, status: 'open', presentation: 'panel' }
@@ -249,11 +270,11 @@ const canonicalFindingChanges = (rawChanges) => (Array.isArray(rawChanges) ? raw
   if (!isObject(change)) return change
   if (change.operation === 'add') return {
     operation: 'add', clientRef: normalizeSemanticKey(change.clientRef) || `finding_${index + 1}`,
-    semanticKey: normalizeSemanticKey(change.semanticKey), text: toText(change.text, ENGINE2_TURN_LIMITS.maxFindingChars),
+    semanticKey: normalizeSemanticKey(change.semanticKey), text: toText(change.text),
     subject: change.subject, perspective: change.perspective,
   }
   if (change.operation === 'revise') return {
-    operation: 'revise', findingId: toText(change.findingId, 120), text: toText(change.text, ENGINE2_TURN_LIMITS.maxFindingChars),
+    operation: 'revise', findingId: toText(change.findingId, 120), text: toText(change.text),
     subject: change.subject ?? null, perspective: change.perspective ?? null,
   }
   if (change.operation === 'withdraw') return { operation: 'withdraw', findingId: toText(change.findingId, 120) }
@@ -382,12 +403,18 @@ export const validateEngine2TurnDelta = (delta, context = {}) => {
     if (change.operation === 'add') {
       if (!toText(change.clientRef) || clientRefs.has(change.clientRef)) errors.push(`findingChanges[${index}] clientRef must be unique`)
       if (!toText(change.semanticKey) || !toText(change.text)) errors.push(`findingChanges[${index}] requires semanticKey and text`)
+      if (toText(change.text).length > ENGINE2_TURN_LIMITS.maxFindingChars) errors.push(`findingChanges[${index}].text exceeds ${ENGINE2_TURN_LIMITS.maxFindingChars} characters; split into atomic findings or summarize semantically`)
+      if (isMechanicallyTruncatedEngine2FindingText(change.text)) errors.push(`findingChanges[${index}].text appears mechanically truncated; repair by returning complete atomic finding text`)
       validatePolishUserFacingText({ value: change.text, path: `findingChanges[${index}].text`, errors, language: context.language, allowThirdPerson: true })
       clientRefs.add(change.clientRef)
     } else {
       if (!findingById.has(change.findingId)) errors.push(`findingChanges[${index}] targets unknown finding: ${change.findingId}`)
       else if (findingById.get(change.findingId)?.status === 'rejected') errors.push(`findingChanges[${index}] targets a rejected finding`)
-      if (change.operation === 'revise') validatePolishUserFacingText({ value: change.text, path: `findingChanges[${index}].text`, errors, language: context.language, allowThirdPerson: true })
+      if (change.operation === 'revise') {
+        if (toText(change.text).length > ENGINE2_TURN_LIMITS.maxFindingChars) errors.push(`findingChanges[${index}].text exceeds ${ENGINE2_TURN_LIMITS.maxFindingChars} characters; split into atomic findings or summarize semantically`)
+        if (isMechanicallyTruncatedEngine2FindingText(change.text)) errors.push(`findingChanges[${index}].text appears mechanically truncated; repair by returning complete atomic finding text`)
+        validatePolishUserFacingText({ value: change.text, path: `findingChanges[${index}].text`, errors, language: context.language, allowThirdPerson: true })
+      }
     }
   }
   if (!Array.isArray(delta.contradictionChanges) || delta.contradictionChanges.length > ENGINE2_TURN_LIMITS.maxContradictionChanges) errors.push('contradictionChanges is invalid')
@@ -507,7 +534,7 @@ export const applyEngine2TurnDelta = ({ delta, findings = [], contradictions = [
       evidenceMap.set(change.clientRef, id)
       if (!nextFindings.some((finding) => finding.id === id)) nextFindings.push({
         id, semanticKey: change.semanticKey, category: findingCategory(change.perspective), categoryLabel: 'Ustalenie', content: change.text, text: change.text,
-        displayText: directPolishDisplayText(change.text, { language, max: ENGINE2_TURN_LIMITS.maxFindingChars }),
+        displayText: directPolishDisplayText(change.text, { language }),
         status: 'pending', subject: change.subject, perspective: change.perspective, source: 'ai_interpretation', sourceMessageIds: [messageId],
         internal: { matrixRow: change.subject, matrixCol: matrixColumn(change.perspective), matrixCell: matrixCell(change.subject, change.perspective), confidence: null },
         proposedOperation: 'add', targetFindingId: null, updatedAt: now,
@@ -523,7 +550,7 @@ export const applyEngine2TurnDelta = ({ delta, findings = [], contradictions = [
     const proposalContent = change.operation === 'revise' ? change.text : target.content
     if (!nextFindings.some((finding) => finding.id === id)) nextFindings.push({
       ...target, id, content: proposalContent, text: proposalContent,
-      displayText: directPolishDisplayText(proposalContent, { language, max: ENGINE2_TURN_LIMITS.maxFindingChars }),
+      displayText: directPolishDisplayText(proposalContent, { language }),
       status: 'pending', source: 'ai_interpretation', originalContent: target.content,
       sourceMessageIds: [...new Set([...(target.sourceMessageIds || []), messageId])], proposedOperation: change.operation, targetFindingId: target.id, updatedAt: now,
     })
@@ -609,7 +636,7 @@ const parseObject = (raw) => { try { const parsed = JSON.parse(raw); return isOb
 const buildPlannerInput = (input, repair = null) => JSON.stringify({
   action: 'analyze_message', language: input.language,
   sessionSnapshot: {
-    schemaVersion: 'engine2.session.v5', conversation: input.conversation, findings: input.findings, contradictions: input.contradictions,
+    schemaVersion: 'engine2.session.v6', conversation: input.conversation, findings: input.findings, contradictions: input.contradictions,
     questions: input.questions, activeQuestionId: input.activeQuestionId,
   },
   lastUserMessageId: input.lastUserMessageId, replyToQuestionId: input.replyToGapId,
@@ -626,8 +653,8 @@ const runAttempt = async ({ input, apiKey, aiSupportEnabled, rateLimiter, rateLi
     apiKey, aiSupportEnabled, task: repair ? 'engine2-turn-v3-structural-repair' : 'engine2-turn-v3', input: modelInput,
     language: input.language === 'pl' ? 'Polish' : 'English',
     taskInstructions: repair
-      ? 'Repair only the listed JSON, required-field, reference-ID, language/tone or structurally forbidden-operation errors. Preserve the chosen turnKind and all valid user information. For language/tone errors, translate user-facing strings to Polish direct-address form only; do not change meaning or IDs. Do not invent semantic coverage, child questions or readiness fields.'
-      : 'Classify the conversational act and return one engine2.turn.v3 object.',
+      ? `Repair only the listed JSON, required-field, reference-ID, language/tone, atomicity, finding length or truncation errors. Preserve the chosen turnKind and all valid user information. For finding length/truncation errors, split dense multi-requirement findings into complete atomic findingChanges or semantically shorten them without losing the end of the user's message. For language/tone errors, translate user-facing strings to Polish direct-address form only; do not change meaning or IDs. Do not invent semantic coverage, child questions or readiness fields.${ENGINE2_FINDING_ATOMICITY_PROMPT}`
+      : `Classify the conversational act and return one engine2.turn.v3 object.${ENGINE2_FINDING_ATOMICITY_PROMPT}`,
     parseResponse: parseObject, fallbackData: null, skipPreprocess: true, useDefaultModelWhenSkippingPreprocess: true,
     maxOutputTokens: ENGINE2_TURN_LIMITS.maxOutputTokens, maxInputChars: ENGINE2_TURN_LIMITS.maxInputChars, temperature: 0.2,
     responseFormat: ENGINE2_TURN_RESPONSE_FORMAT, systemPrompt: ENGINE2_TURN_SYSTEM_PROMPT, rateLimiter, rateLimitKey,
@@ -647,7 +674,13 @@ const mergedMeta = (attempts) => {
   return {
     ...last, attempts: attempts.length, providerCalls: attempts.filter((attempt) => attempt?.meta?.providerCalled !== false).length,
     repairRetry: attempts.length > 1, providerRequestIds: attempts.map((attempt) => attempt?.meta?.providerRequestId).filter(Boolean),
-    tokens: attempts.reduce((sum, attempt) => ({ input: sum.input + Number(attempt?.meta?.tokens?.input || 0), output: sum.output + Number(attempt?.meta?.tokens?.output || 0), total: sum.total + Number(attempt?.meta?.tokens?.total || 0) }), { input: 0, output: 0, total: 0 }),
+    providerAttemptUsage: attempts.map((attempt) => attempt?.meta || {}),
+    tokens: attempts.reduce((sum, attempt) => ({
+      input: sum.input + Number(attempt?.meta?.tokens?.input || 0),
+      cachedInput: sum.cachedInput + Number(attempt?.meta?.tokens?.cachedInput || attempt?.meta?.tokens?.cached_input || attempt?.meta?.tokens?.cached_input_tokens || 0),
+      output: sum.output + Number(attempt?.meta?.tokens?.output || 0),
+      total: sum.total + Number(attempt?.meta?.tokens?.total || 0),
+    }), { input: 0, cachedInput: 0, output: 0, total: 0 }),
   }
 }
 

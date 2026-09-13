@@ -1,0 +1,78 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "findingId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "finding"
+        },
+        "findingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "findingIds"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "finding_pair"
+        },
+        "findingIds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "side",
+        "findingId"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "tension"
+        },
+        "side": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "sideA",
+            "sideB",
+            "both",
+            null
+          ]
+        },
+        "findingId": {
+          "type": "null"
+        }
+      }
+    }
+  ]
+}
+

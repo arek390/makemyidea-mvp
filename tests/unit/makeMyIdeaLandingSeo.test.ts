@@ -8,16 +8,27 @@ import {
   termsAndConditionsPl,
 } from '../../src/legal/termsAndConditions'
 import { publicPages } from '../../src/sites/publicPages'
+import { blogArticleSeo } from '../../src/content/blogMetadata'
 
 const makeMyIdeaPages = publicPages.filter((page) => page.siteId === 'makeMyIdea')
+const makeMyIdeaLandingPages = makeMyIdeaPages.filter((page) =>
+  ['/en', '/pl', '/de'].includes(page.pathname)
+)
+const makeMyIdeaBlogPages = makeMyIdeaPages.filter((page) =>
+  page.pathname === '/blog' || page.pathname.startsWith('/blog/')
+)
+const makeMyIdeaBlogArticlePages = makeMyIdeaPages.filter((page) =>
+  page.pathname.startsWith('/blog/')
+)
 const makeMyProblemUseCasePaths = [
   '/en/use-cases/conflicting-technical-requirements',
   '/en/use-cases/technical-customer-complaint',
 ] as const
 const callMiddleware = (url: string) => middleware(new Request(url))
+const makeMyIdeaCanonical = (pathname: string) => `https://www.makemyidea.work${pathname}`
 
 const getMakeMyIdeaPage = (language: 'en' | 'pl' | 'de') => {
-  const page = makeMyIdeaPages.find((candidate) => candidate.lang === language)
+  const page = makeMyIdeaLandingPages.find((candidate) => candidate.lang === language)
 
   expect(page).toBeDefined()
 
@@ -26,9 +37,9 @@ const getMakeMyIdeaPage = (language: 'en' | 'pl' | 'de') => {
 
 describe('MakeMyIdea language landing pages', () => {
   it('defines crawlable EN, PL and DE pages with independent metadata', () => {
-    expect(makeMyIdeaPages.map((page) => page.pathname).sort()).toEqual(['/de', '/en', '/pl'])
+    expect(makeMyIdeaLandingPages.map((page) => page.pathname).sort()).toEqual(['/de', '/en', '/pl'])
 
-    for (const page of makeMyIdeaPages) {
+    for (const page of makeMyIdeaLandingPages) {
       expect(page.lang).toBe(page.pathname.slice(1))
       expect(page.alternateLinks).toEqual([
         { hreflang: 'en', href: 'https://www.makemyidea.work/en' },
@@ -38,8 +49,8 @@ describe('MakeMyIdea language landing pages', () => {
       ])
     }
 
-    expect(new Set(makeMyIdeaPages.map((page) => page.title)).size).toBe(3)
-    expect(new Set(makeMyIdeaPages.map((page) => page.description)).size).toBe(3)
+    expect(new Set(makeMyIdeaLandingPages.map((page) => page.title)).size).toBe(3)
+    expect(new Set(makeMyIdeaLandingPages.map((page) => page.description)).size).toBe(3)
   })
 
   it('keeps MakeMyIdea title, heading and metadata unchanged', () => {
@@ -64,7 +75,7 @@ describe('MakeMyIdea language landing pages', () => {
   })
 
   it('does not include new MakeMyProblem landing copy fragments', () => {
-    const makeMyIdeaContent = makeMyIdeaPages
+    const makeMyIdeaContent = makeMyIdeaLandingPages
       .map((page) => [
         page.title,
         page.description,
@@ -121,7 +132,7 @@ describe('MakeMyIdea language landing pages', () => {
   })
 
   it('keeps language switch links, Engine 1 CTA and footer link destinations stable', () => {
-    for (const page of makeMyIdeaPages) {
+    for (const page of makeMyIdeaLandingPages) {
       expect(page.cta.href).toBe('/engine')
     }
 
@@ -213,15 +224,96 @@ describe('MakeMyIdea language routing middleware', () => {
   it('serves a host-specific MakeMyIdea sitemap', async () => {
     const response = callMiddleware('https://www.makemyidea.work/sitemap.xml')
     const sitemap = await response?.text()
+    const locs = Array.from(sitemap?.matchAll(/<loc>([^<]+)<\/loc>/g) || []).map((match) => match[1])
+    const expectedUrls = [
+      'https://www.makemyidea.work/en',
+      'https://www.makemyidea.work/pl',
+      'https://www.makemyidea.work/de',
+      'https://www.makemyidea.work/blog',
+      ...blogArticleSeo.map((article) => makeMyIdeaCanonical(`/blog/${article.slug}`)),
+    ]
 
     expect(response?.status).toBe(200)
-    expect(sitemap).toContain('<loc>https://www.makemyidea.work/en</loc>')
-    expect(sitemap).toContain('<loc>https://www.makemyidea.work/pl</loc>')
-    expect(sitemap).toContain('<loc>https://www.makemyidea.work/de</loc>')
+    expect(locs.sort()).toEqual(expectedUrls.sort())
     expect(sitemap).toContain('hreflang="x-default" href="https://www.makemyidea.work/en"')
+    expect(sitemap).not.toContain('/login')
+    expect(sitemap).not.toContain('/privacy')
+    expect(sitemap).not.toContain('/engine')
+    expect(locs.every((loc) => loc.startsWith('https://www.makemyidea.work'))).toBe(true)
     expect(sitemap).not.toContain('/en/use-cases/conflicting-technical-requirements')
     expect(sitemap).not.toContain('/en/use-cases/technical-customer-complaint')
     expect(sitemap).not.toContain('makemyproblem.work')
+  })
+})
+
+describe('MakeMyIdea blog SEO pages', () => {
+  it('defines crawlable blog index and article pages with unique metadata', () => {
+    expect(makeMyIdeaBlogPages.map((page) => page.pathname).sort()).toEqual(
+      ['/blog', ...blogArticleSeo.map((article) => `/blog/${article.slug}`)].sort()
+    )
+
+    for (const page of makeMyIdeaBlogPages) {
+      expect(page.indexable).not.toBe(false)
+      expect(page.title).not.toEqual('')
+      expect(page.description).not.toEqual('')
+    }
+
+    expect(new Set(makeMyIdeaBlogPages.map((page) => page.title)).size).toBe(makeMyIdeaBlogPages.length)
+    expect(new Set(makeMyIdeaBlogPages.map((page) => page.description)).size).toBe(
+      makeMyIdeaBlogPages.length
+    )
+  })
+
+  it('derives self-referencing canonicals for the blog index and articles', () => {
+    const canonicalByPath = new Map(
+      makeMyIdeaBlogPages.map((page) => [page.pathname, makeMyIdeaCanonical(page.pathname)])
+    )
+
+    expect(canonicalByPath.get('/blog')).toBe('https://www.makemyidea.work/blog')
+
+    for (const article of blogArticleSeo) {
+      const pathname = `/blog/${article.slug}`
+      expect(canonicalByPath.get(pathname)).toBe(makeMyIdeaCanonical(pathname))
+      expect(canonicalByPath.get(pathname)).not.toBe('https://www.makemyidea.work/')
+      expect(canonicalByPath.get(pathname)).not.toBe('https://www.makemyidea.work/en')
+    }
+  })
+
+  it('adds hreflang only between genuine EN and PL article variants', () => {
+    for (const page of makeMyIdeaBlogArticlePages) {
+      const article = blogArticleSeo.find((candidate) => `/blog/${candidate.slug}` === page.pathname)
+      expect(article).toBeDefined()
+      expect(page.alternateLinks).toEqual([
+        {
+          hreflang: 'en',
+          href: makeMyIdeaCanonical(
+            `/blog/${blogArticleSeo.find((candidate) => candidate.id === article?.id && candidate.lang === 'en')?.slug}`
+          ),
+        },
+        {
+          hreflang: 'pl',
+          href: makeMyIdeaCanonical(
+            `/blog/${blogArticleSeo.find((candidate) => candidate.id === article?.id && candidate.lang === 'pl')?.slug}`
+          ),
+        },
+      ])
+      expect(page.alternateLinks).not.toEqual(
+        expect.arrayContaining([expect.objectContaining({ hreflang: 'de' })])
+      )
+    }
+  })
+
+  it('rewrites direct blog URLs to generated MakeMyIdea HTML without noindex or redirects', () => {
+    for (const pathname of makeMyIdeaBlogPages.map((page) => page.pathname)) {
+      const response = callMiddleware(makeMyIdeaCanonical(pathname))
+
+      expect(response?.status).not.toBe(308)
+      expect(response?.headers.get('location')).toBeNull()
+      expect(response?.headers.get('X-Robots-Tag')).toBeNull()
+      expect(response?.headers.get('x-middleware-rewrite')).toBe(
+        `https://www.makemyidea.work/_sites/makemyidea${pathname}/index.html`
+      )
+    }
   })
 })
 

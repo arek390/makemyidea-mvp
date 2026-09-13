@@ -1,0 +1,128 @@
+{
+  "id": "state-2-gpt-5-mini-r1",
+  "model": "gpt-5-mini",
+  "state": "state-2",
+  "repetition": 1,
+  "semanticRequestHash": "1e441ffef5434a28f7e9958ee96824c510f706efe7e1911834bd65f6041b2ea3",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:55:35.837Z",
+  "transportError": {
+    "name": "AbortError",
+    "code": 20,
+    "message": "This operation was aborted"
+  },
+  "latencyMs": 35001.778044,
+  "finishReason": null,
+  "responseTruncated": null,
+  "providerModel": null,
+  "inputTokens": null,
+  "outputTokens": null,
+  "reasoningTokens": null,
+  "cachedInputTokens": null,
+  "estimatedCostUsd": null,
+  "parsedProviderOutput": null,
+  "validation": {
+    "ok": false,
+    "errors": [
+      "schemaVersion must equal engine2.state_analysis.v2",
+      "explorationCandidates must be an array",
+      "tensionChanges must be an array",
+      "stateAnalysis must be an object",
+      "panel generation requires exactly 3 candidates with question != null"
+    ],
+    "output": {
+      "schemaVersion": "",
+      "tensionChanges": [],
+      "explorationCandidates": []
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "",
+    "tensionChanges": [],
+    "explorationCandidates": []
+  },
+  "explorationCandidateCount": 0,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 0,
+  "panelQuestionCount": 0,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": false,
+    "tensions": [
+      {
+        "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+        "whySpecificToThisPair": "Hipoteza dotyczy granicy dopuszczalnych zmian produktu zastępującego obecnie stosowany produkt.",
+        "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      },
+      {
+        "id": "engine2-tension-47ee0a329bac728e1c440e23",
+        "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "coreSideBFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "sideB": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+        "whySpecificToThisPair": "Hipoteza wiąże nakłady projektu z docelową wydajnością tego produktu, bez wskazywania technologii.",
+        "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+        "sourceFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      }
+    ],
+    "tensionDiagnostics": {
+      "canonicalAnalyzer": true,
+      "duplicateCreateWithinDeltaCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": []
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

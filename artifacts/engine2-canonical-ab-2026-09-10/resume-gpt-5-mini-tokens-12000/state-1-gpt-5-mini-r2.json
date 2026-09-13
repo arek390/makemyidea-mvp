@@ -1,0 +1,1387 @@
+{
+  "id": "state-1-gpt-5-mini-r2",
+  "model": "gpt-5-mini",
+  "state": "state-1",
+  "repetition": 2,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "requestBodyHash": "ce8b61fec7fd19b05cf5e48d7131e1e55abfc231c4e58912c582f4346da9d890",
+  "frozenRequestBodyHash": "d0373a72cfbcf2473f33d556f524f9f6cf1ac634b6db89d1e359a2bbb28c49d6",
+  "requestBody": {
+    "model": "gpt-5-mini",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Engine 2's canonical semantic state analyzer.\nReturn strict JSON with schemaVersion, lifecycle-only tensionChanges, and explorationCandidates.\nDo not evaluate report readiness. Do not generate findings. Do not use semantic keys, fingerprints or clusters for identity.\n\nYou are the only semantic owner for this canonical path:\n- choose whether existing tensions need lifecycle-only update or dismiss;\n- refine existing tensions before creating new ones;\n- confirm tensions only when user-confirmed project-specific evidence explains how/why the two sides constrain each other;\n- extract or refine the mechanism;\n- decide which uncertainty remains;\n- select exactly 3 next questions after tension analysis when a panel is requested.\n\nInternal sequence:\n1. Determine everything currently known.\n2. Incorporate the latest accepted findings.\n3. Update existing tensions first.\n4. Analyze all materially plausible, non-generic constraint relationships independently of the question panel. There is no minimum, target count or three-tension quota. Refine existing tensions rather than duplicate them.\n5. Determine unresolved uncertainties.\n6. Mark answered uncertainties as resolved.\n7. Only after tension analysis, choose the 3 highest-value questions when a panel is requested. explorationCandidates has variable length: exactly 3 candidates have question != null for a panel; other tensions have question=null. Without a panel request, question may be null for every tension.\n\nTension admission contract:\n- A tension hypothesis exists only when tightening one confirmed requirement creates a credible and specific mechanism that materially makes another confirmed requirement harder to satisfy, without assuming an implementation choice not provided by the user.\n- Explain the direction: tightening sideA -> specific causal mechanism -> material difficulty satisfying sideB. Mere association is not a tension.\n- Reject generic mechanisms such as \"may cost more\", \"may require more testing\" or \"may extend development\", and mechanisms dependent on invented implementation choices. Low weight does not imply expensive materials. Unchanged customer equipment does not itself imply extra testing or longer development.\n- Before emitting a tension, apply the substitution test: if replacing one side with several unrelated confirmed requirements leaves essentially the same mechanism valid, reject the tension as generic. Do not emit rejected pairings as tensions.\n- hypothesisStrength=strong means the specific collision mechanism is supported by current session facts. hypothesisStrength=plausible means a specific conditional mechanism with a clearly identified missing fact needed to confirm or reject it; missingEvidence must name that fact. Do not disguise an invented solution as missing evidence.\n- Both strong and plausible creates have status=hypothesis. Never promote strong to confirmed automatically. Existing lifecycle confirmation rules are unchanged.\n- mechanism must be non-empty. whySpecificToThisPair must explain what ties this causal mechanism to these requirements and session facts, not merely repeat the pair names. Write concise causal statements, not repeated descriptions.\n\nRules:\n- A new finding does not automatically mean a new tension.\n- tensionChanges is only for lifecycle-only update or dismiss of existing tensions. Do not put create operations in tensionChanges.\n- For tensionChanges update or dismiss, targetTensionId must be the exact existing tension id.\n- Lifecycle operations must repeat the existing sideA, sideB and mechanism unchanged. Semantic changes require an explicit refine in a separate delta.\n- All new admitted tensions belong inside explorationCandidates[].tension with mode=create, including tensions not selected for this panel (question=null).\n- explorationCandidates[].tension.mode=create must set targetTensionId=null and include status=hypothesis, coreSideAFindingId, coreSideBFindingId, mechanism, reason, hypothesisStrength, whySpecificToThisPair and missingEvidence. The backend derives sideA/sideB text from those confirmed findings.\n- explorationCandidates[].tension.mode=existing must set targetTensionId to the exact existing tension id and must not include sideA, sideB, mechanism or status.\n- explorationCandidates[].tension.mode=refine must contain only mode, targetTensionId, mechanism, hypothesisStrength, whySpecificToThisPair, missingEvidence and reason. The target must have resolved identity; grounding must include both of its existing core finding IDs. Refine replaces semantic content, preserves core pair, direction and lifecycle, and may strengthen or weaken hypothesisStrength. plausible requires non-empty missingEvidence; strong requires missingEvidence=null. Do not combine refine with a lifecycle operation or another refine for the same target in one delta. Duplicate create only merges evidence and never refines semantic content.\n- Put grounding once at explorationCandidates[].groundedInFindingIds. Do not repeat grounding inside uncertainty or question.\n- uncertainty contains only key and description. Use distinct uncertainty keys across candidates; these identify uncertainties, not cross-candidate references.\n- question is null or contains only text, reason, intentKind, facetKind and subjectRef. For context/finding-gap questions set tension=null, without inventing a tension. tension and question cannot both be null. Every question with tension=null must use subjectRef={kind:\"finding\",findingId:<existing confirmed finding ID>,side:null}. Without a suitable confirmed finding anchor, omit that question. Never use free text, uncertainty.key, question text, turnId or sourceMessageId for identity. If that targetRef/intentKind/subjectRef/facetKind identity was answered, choose another unresolved facet or intention.\n- Do not use transaction-local ids or clientRef fields.\n- confirmed status requires a non-empty mechanism, confirmed source findings and at least one real user evidence message.\n- dismissed means the conversation establishes that the suspected relationship does not apply.\n- Questions must use the final post-update tension state and must not ask again for information already present in conversation, confirmed findings or confirmed mechanisms.\n- Choose exactly 3 highest-value questions for a requested panel: tension probes, questions testing whether a plausible tension exists, or context/finding-gap questions with tension=null. Do not force 3 tension probes. A plausible probe must permit evidence against the conflict, not presuppose it exists.\n- The 3 questions should concern meaningfully distinct issues. Do not define diversity through semanticKey equality.\n- When language=Polish, user-facing questions must be natural, concise, technical Polish. Do not use Wy/Wasz/Państwo forms."
+      },
+      {
+        "role": "user",
+        "content": "Task: engine2-state-analysis-v2\n\nLanguage: Polish\n\nCleaned input: {\"language\":\"pl\",\"trialId\":\"engine2-canonical-ab-frozen-v1\",\"conversation\":[{\"id\":\"u-ab-requirements\",\"role\":\"user\",\"content\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point). Produkt powinien mieć niską wagę. Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta. Projekt powinien wymagać niskich nakładów inwestycyjnych. Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. Produkt musi mieć gwarancję niezawodności. Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną. Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta. Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia. Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"replyToQuestionId\":null}],\"confirmedFindings\":[{\"id\":\"engine2-finding-efe4931c8e3bb220be66\",\"status\":\"confirmed\",\"text\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-cfbe327664c2373de001\",\"status\":\"confirmed\",\"text\":\"Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point).\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-017726f86f7ffc933859\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć niską wagę.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-be8275963bb3a21d3791\",\"status\":\"confirmed\",\"text\":\"Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-44cf22a2e1cdf5764e96\",\"status\":\"confirmed\",\"text\":\"Projekt powinien wymagać niskich nakładów inwestycyjnych.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-0595c5bdde71ff1f0633\",\"status\":\"confirmed\",\"text\":\"Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-c8d673a39b7fe306e825\",\"status\":\"confirmed\",\"text\":\"Produkt musi mieć gwarancję niezawodności.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-ac8517d03af5c1b5e2f0\",\"status\":\"confirmed\",\"text\":\"Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-7c2fbeb4f8c84a7c173b\",\"status\":\"confirmed\",\"text\":\"Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-2fff3df7be77cef754ec\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-d90481f29500da29745f\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]}],\"canonicalTensions\":[],\"questionHistory\":[],\"latestAcceptedFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-cfbe327664c2373de001\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-be8275963bb3a21d3791\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-c8d673a39b7fe306e825\",\"engine2-finding-ac8517d03af5c1b5e2f0\",\"engine2-finding-7c2fbeb4f8c84a7c173b\",\"engine2-finding-2fff3df7be77cef754ec\",\"engine2-finding-d90481f29500da29745f\"],\"latestUserMessage\":{\"id\":\"u-ab-requirements\",\"role\":\"user\",\"content\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point). Produkt powinien mieć niską wagę. Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta. Projekt powinien wymagać niskich nakładów inwestycyjnych. Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. Produkt musi mieć gwarancję niezawodności. Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną. Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta. Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia. Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"replyToQuestionId\":null},\"explicitReplyToQuestionId\":null}\n\nInstructions:\n\nAnalyze all materially plausible non-generic tensions before selecting questions. Return lifecycle-only tensionChanges and variable-length self-contained explorationCandidates. A panel is required: exactly 3 candidates must have question != null; tension may be null for context questions."
+      }
+    ],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "engine2_state_analysis",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "tensionChanges",
+            "explorationCandidates"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "type": "string",
+              "const": "engine2.state_analysis.v2"
+            },
+            "tensionChanges": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "operation",
+                  "targetTensionId",
+                  "status",
+                  "sideA",
+                  "sideB",
+                  "mechanism",
+                  "sourceFindingIds",
+                  "evidenceMessageIds",
+                  "evidenceQuestionIds",
+                  "reason"
+                ],
+                "properties": {
+                  "operation": {
+                    "type": "string",
+                    "enum": [
+                      "update",
+                      "dismiss"
+                    ]
+                  },
+                  "targetTensionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "hypothesis",
+                      "confirmed",
+                      "dismissed"
+                    ]
+                  },
+                  "sideA": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "sideB": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "mechanism": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 600
+                  },
+                  "sourceFindingIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "evidenceMessageIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "evidenceQuestionIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                }
+              }
+            },
+            "explorationCandidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "groundedInFindingIds",
+                  "tension",
+                  "uncertainty",
+                  "question"
+                ],
+                "properties": {
+                  "groundedInFindingIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "tension": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId",
+                          "status",
+                          "coreSideAFindingId",
+                          "coreSideBFindingId",
+                          "mechanism",
+                          "reason",
+                          "hypothesisStrength",
+                          "whySpecificToThisPair",
+                          "missingEvidence"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "create"
+                          },
+                          "targetTensionId": {
+                            "type": "null"
+                          },
+                          "status": {
+                            "type": "string",
+                            "const": "hypothesis"
+                          },
+                          "coreSideAFindingId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "coreSideBFindingId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "mechanism": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "hypothesisStrength": {
+                            "type": "string",
+                            "enum": [
+                              "strong",
+                              "plausible"
+                            ]
+                          },
+                          "whySpecificToThisPair": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "missingEvidence": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 320
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "existing"
+                          },
+                          "targetTensionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId",
+                          "mechanism",
+                          "hypothesisStrength",
+                          "whySpecificToThisPair",
+                          "missingEvidence",
+                          "reason"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "refine"
+                          },
+                          "targetTensionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                          },
+                          "mechanism": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "hypothesisStrength": {
+                            "type": "string",
+                            "enum": [
+                              "strong",
+                              "plausible"
+                            ]
+                          },
+                          "whySpecificToThisPair": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "missingEvidence": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 320
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "uncertainty": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "key",
+                      "description"
+                    ],
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 320
+                      }
+                    }
+                  },
+                  "question": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "reason",
+                      "intentKind",
+                      "facetKind",
+                      "subjectRef"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 320
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      },
+                      "intentKind": {
+                        "type": "string",
+                        "enum": [
+                          "test_tension",
+                          "specify_constraint",
+                          "obtain_evidence",
+                          "set_priority",
+                          "describe_context"
+                        ]
+                      },
+                      "facetKind": {
+                        "type": "string",
+                        "enum": [
+                          "existence",
+                          "boundary",
+                          "minimum_value",
+                          "maximum_value",
+                          "change_allowed",
+                          "observed_result",
+                          "measurement_method",
+                          "usage_condition",
+                          "priority"
+                        ]
+                      },
+                      "subjectRef": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "side",
+                          "findingId"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "tension",
+                              "finding",
+                              "context",
+                              "none"
+                            ]
+                          },
+                          "side": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "sideA",
+                              "sideB",
+                              "both",
+                              null
+                            ]
+                          },
+                          "findingId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 120
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "max_completion_tokens": 12000
+  },
+  "maxOutputTokens": 12000,
+  "frozenMaxOutputTokens": 3600,
+  "timeoutMs": 120000,
+  "frozenTimeoutMs": 35000,
+  "resume": true,
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T17:54:09.817Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_80e56494e0e549eaa65656b60f8b8ded",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMdGMEpnRWT9lefyk5GRo9gCuouoP\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789062850,\n  \"model\": \"gpt-5-mini-2025-08-07\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\n  \\\"schemaVersion\\\": \\\"engine2.state_analysis.v2\\\",\\n  \\\"tensionChanges\\\": [],\\n  \\\"explorationCandidates\\\": [\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-efe4931c8e3bb220be66\\\",\\n        \\\"engine2-finding-0595c5bdde71ff1f0633\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-efe4931c8e3bb220be66\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\n        \\\"mechanism\\\": \\\"Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.\\\",\\n        \\\"reason\\\": \\\"Bez zgody na zmianę interfejsów/rozmiarów innowacje zmieniające te parametry nie będą możliwe bez utraty zastępowalności.\\\",\\n        \\\"hypothesisStrength\\\": \\\"strong\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.\\\",\\n        \\\"missingEvidence\\\": null\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"compatibility-scope\\\",\\n        \\\"description\\\": \\\"Nie wiadomo, które dokładnie cechy istniejących produktów muszą być zachowane (wymiary zewnętrzne, punkty montażowe, konkretne złącza elektryczne, protokoły komunikacyjne, tolerancje wymiarowe).\\\"\\n      },\\n      \\\"question\\\": {\\n        \\\"text\\\": \\\"Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?\\\",\\n        \\\"reason\\\": \\\"Potrzebujemy precyzyjnych granic zastępowalności, by ocenić które innowacje są technicznie możliwe bez utraty zgodności.\\\",\\n        \\\"intentKind\\\": \\\"obtain_evidence\\\",\\n        \\\"facetKind\\\": \\\"boundary\\\",\\n        \\\"subjectRef\\\": {\\n          \\\"kind\\\": \\\"finding\\\",\\n          \\\"side\\\": null,\\n          \\\"findingId\\\": \\\"engine2-finding-efe4931c8e3bb220be66\\\"\\n        }\\n      }\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-017726f86f7ffc933859\\\",\\n        \\\"engine2-finding-c8d673a39b7fe306e825\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-017726f86f7ffc933859\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-c8d673a39b7fe306e825\\\",\\n        \\\"mechanism\\\": \\\"Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.\\\",\\n        \\\"reason\\\": \\\"Waga i niezawodność są bezpośrednio powiązane przez mechanikę strukturalną i wytrzymałość materiałów; zmniejszenie masy bez określenia ścisłych dopuszczalnych kompromisów może złamać gwarancję niezawodności.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.\\\",\\n        \\\"missingEvidence\\\": \\\"Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"reliability-targets\\\",\\n        \\\"description\\\": \\\"Brakuje konkretnych metryk niezawodności i środowiskowych warunków, pod które produkt musi być kwalifikowany.\\\"\\n      },\\n      \\\"question\\\": null\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\n        \\\"engine2-finding-be8275963bb3a21d3791\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-be8275963bb3a21d3791\\\",\\n        \\\"mechanism\\\": \\\"Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.\\\",\\n        \\\"reason\\\": \\\"Ograniczenie możliwości zmian w linii klienta blokuje innowacje, które zmieniają proces montażu lub testowania produktu.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.\\\",\\n        \\\"missingEvidence\\\": \\\"Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"innovation-manufacturing-impact\\\",\\n        \\\"description\\\": \\\"Nie wiadomo, które planowane innowacje (jakie typy funkcji/zmian konstrukcyjnych) wpływałyby na proces montażu po stronie klienta.\\\"\\n      },\\n      \\\"question\\\": null\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-2fff3df7be77cef754ec\\\",\\n        \\\"engine2-finding-c8d673a39b7fe306e825\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-2fff3df7be77cef754ec\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-c8d673a39b7fe306e825\\\",\\n        \\\"mechanism\\\": \\\"Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.\\\",\\n        \\\"reason\\\": \\\"Wysoka niezawodność jest zwykle osiągana przez wyraźne techniczne środki (lepsze komponenty, redundancja, testy) które mają bezpośredni wpływ na BOM i procesy montażowe.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.\\\",\\n        \\\"missingEvidence\\\": \\\"Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"reliability-vs-cost-details\\\",\\n        \\\"description\\\": \\\"Brakuje informacji o wymaganiach niezawodności tłumaczonych na konkretne komponenty/procedury i ich wpływie na koszt jednostkowy.\\\"\\n      },\\n      \\\"question\\\": null\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-7c2fbeb4f8c84a7c173b\\\",\\n        \\\"engine2-finding-be8275963bb3a21d3791\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-7c2fbeb4f8c84a7c173b\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-be8275963bb3a21d3791\\\",\\n        \\\"mechanism\\\": \\\"Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.\\\",\\n        \\\"reason\\\": \\\"Modularność zwykle wymaga przygotowania mechanicznego/elektrycznego produktu, co koliduje z zakazem zmian w linii klienta jeśli instalacja opcji miałaby wymagać dodatkowych operacji.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.\\\",\\n        \\\"missingEvidence\\\": \\\"Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"options-assembly-requirements\\\",\\n        \\\"description\\\": \\\"Nie wiadomo, które opcje są istotne i jakie konkretne zmiany montażowe/łączeniowe wymagałyby ich dołożenie.\\\"\\n      },\\n      \\\"question\\\": {\\n        \\\"text\\\": \\\"Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?\\\",\\n        \\\"reason\\\": \\\"To potwierdzi, czy modularność/opcje faktycznie wymusiłyby zmiany w linii klienta (potwierdzając lub odrzucając napięcie między opcjami a zakazem zmian linii).\\\",\\n        \\\"intentKind\\\": \\\"test_tension\\\",\\n        \\\"facetKind\\\": \\\"existence\\\",\\n        \\\"subjectRef\\\": {\\n          \\\"kind\\\": \\\"finding\\\",\\n          \\\"side\\\": null,\\n          \\\"findingId\\\": \\\"engine2-finding-7c2fbeb4f8c84a7c173b\\\"\\n        }\\n      }\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-ac8517d03af5c1b5e2f0\\\",\\n        \\\"engine2-finding-44cf22a2e1cdf5764e96\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-ac8517d03af5c1b5e2f0\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\n        \\\"mechanism\\\": \\\"Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.\\\",\\n        \\\"reason\\\": \\\"Skalowanie wydajności produkcji ma bezpośrednie skutki w zakresie wymagań inwestycyjnych; bez sprecyzowania docelowego throughputu nie da się pogodzić obu celów.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.\\\",\\n        \\\"missingEvidence\\\": \\\"Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"scaling-throughput-target\\\",\\n        \\\"description\\\": \\\"Brakuje celów produkcyjnych (jednostki/dzień lub czas cyklu), które decydują o konieczności inwestycji w sprzęt.\\\"\\n      },\\n      \\\"question\\\": null\\n    },\\n    {\\n      \\\"groundedInFindingIds\\\": [\\n        \\\"engine2-finding-d90481f29500da29745f\\\",\\n        \\\"engine2-finding-0595c5bdde71ff1f0633\\\"\\n      ],\\n      \\\"tension\\\": {\\n        \\\"mode\\\": \\\"create\\\",\\n        \\\"targetTensionId\\\": null,\\n        \\\"status\\\": \\\"hypothesis\\\",\\n        \\\"coreSideAFindingId\\\": \\\"engine2-finding-d90481f29500da29745f\\\",\\n        \\\"coreSideBFindingId\\\": \\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\n        \\\"mechanism\\\": \\\"Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.\\\",\\n        \\\"reason\\\": \\\"Czas rozwoju i wprowadzenie innowacji konkurują o zasoby i etapy walidacji; bez wcześniejszych gotowych rozwiązań innowacje zwiększają ryzyko opóźnień.\\\",\\n        \\\"hypothesisStrength\\\": \\\"plausible\\\",\\n        \\\"whySpecificToThisPair\\\": \\\"Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).\\\",\\n        \\\"missingEvidence\\\": \\\"Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów.\\\"\\n      },\\n      \\\"uncertainty\\\": {\\n        \\\"key\\\": \\\"innovation-maturity\\\",\\n        \\\"description\\\": \\\"Nie wiadomo, jak bardzo proponowane innowacje wymagają nowych, niekwalifikowanych komponentów lub procesów versus adaptacji istniejących, kwalifikowanych elementów.\\\"\\n      },\\n      \\\"question\\\": {\\n        \\\"text\\\": \\\"Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?\\\",\\n        \\\"reason\\\": \\\"Dokładne wymagania niezawodności pozwolą ocenić wpływ na materiał, masę i koszty oraz zweryfikować kilka postulowanych napięć (waga vs niezawodność, koszt vs niezawodność).\\\",\\n        \\\"intentKind\\\": \\\"obtain_evidence\\\",\\n        \\\"facetKind\\\": \\\"boundary\\\",\\n        \\\"subjectRef\\\": {\\n          \\\"kind\\\": \\\"finding\\\",\\n          \\\"side\\\": null,\\n          \\\"findingId\\\": \\\"engine2-finding-c8d673a39b7fe306e825\\\"\\n        }\\n      }\\n    }\\n  ]\\n}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3408,\n    \"completion_tokens\": 7324,\n    \"total_tokens\": 10732,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 3328,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 3456,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": null\n}\n",
+  "rawProviderOutput": "{\n  \"schemaVersion\": \"engine2.state_analysis.v2\",\n  \"tensionChanges\": [],\n  \"explorationCandidates\": [\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-efe4931c8e3bb220be66\",\n        \"engine2-finding-0595c5bdde71ff1f0633\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-efe4931c8e3bb220be66\",\n        \"coreSideBFindingId\": \"engine2-finding-0595c5bdde71ff1f0633\",\n        \"mechanism\": \"Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.\",\n        \"reason\": \"Bez zgody na zmianę interfejsów/rozmiarów innowacje zmieniające te parametry nie będą możliwe bez utraty zastępowalności.\",\n        \"hypothesisStrength\": \"strong\",\n        \"whySpecificToThisPair\": \"Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.\",\n        \"missingEvidence\": null\n      },\n      \"uncertainty\": {\n        \"key\": \"compatibility-scope\",\n        \"description\": \"Nie wiadomo, które dokładnie cechy istniejących produktów muszą być zachowane (wymiary zewnętrzne, punkty montażowe, konkretne złącza elektryczne, protokoły komunikacyjne, tolerancje wymiarowe).\"\n      },\n      \"question\": {\n        \"text\": \"Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?\",\n        \"reason\": \"Potrzebujemy precyzyjnych granic zastępowalności, by ocenić które innowacje są technicznie możliwe bez utraty zgodności.\",\n        \"intentKind\": \"obtain_evidence\",\n        \"facetKind\": \"boundary\",\n        \"subjectRef\": {\n          \"kind\": \"finding\",\n          \"side\": null,\n          \"findingId\": \"engine2-finding-efe4931c8e3bb220be66\"\n        }\n      }\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-017726f86f7ffc933859\",\n        \"engine2-finding-c8d673a39b7fe306e825\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-017726f86f7ffc933859\",\n        \"coreSideBFindingId\": \"engine2-finding-c8d673a39b7fe306e825\",\n        \"mechanism\": \"Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.\",\n        \"reason\": \"Waga i niezawodność są bezpośrednio powiązane przez mechanikę strukturalną i wytrzymałość materiałów; zmniejszenie masy bez określenia ścisłych dopuszczalnych kompromisów może złamać gwarancję niezawodności.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.\",\n        \"missingEvidence\": \"Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"reliability-targets\",\n        \"description\": \"Brakuje konkretnych metryk niezawodności i środowiskowych warunków, pod które produkt musi być kwalifikowany.\"\n      },\n      \"question\": null\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-0595c5bdde71ff1f0633\",\n        \"engine2-finding-be8275963bb3a21d3791\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-0595c5bdde71ff1f0633\",\n        \"coreSideBFindingId\": \"engine2-finding-be8275963bb3a21d3791\",\n        \"mechanism\": \"Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.\",\n        \"reason\": \"Ograniczenie możliwości zmian w linii klienta blokuje innowacje, które zmieniają proces montażu lub testowania produktu.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.\",\n        \"missingEvidence\": \"Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"innovation-manufacturing-impact\",\n        \"description\": \"Nie wiadomo, które planowane innowacje (jakie typy funkcji/zmian konstrukcyjnych) wpływałyby na proces montażu po stronie klienta.\"\n      },\n      \"question\": null\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-2fff3df7be77cef754ec\",\n        \"engine2-finding-c8d673a39b7fe306e825\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-2fff3df7be77cef754ec\",\n        \"coreSideBFindingId\": \"engine2-finding-c8d673a39b7fe306e825\",\n        \"mechanism\": \"Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.\",\n        \"reason\": \"Wysoka niezawodność jest zwykle osiągana przez wyraźne techniczne środki (lepsze komponenty, redundancja, testy) które mają bezpośredni wpływ na BOM i procesy montażowe.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.\",\n        \"missingEvidence\": \"Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"reliability-vs-cost-details\",\n        \"description\": \"Brakuje informacji o wymaganiach niezawodności tłumaczonych na konkretne komponenty/procedury i ich wpływie na koszt jednostkowy.\"\n      },\n      \"question\": null\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-7c2fbeb4f8c84a7c173b\",\n        \"engine2-finding-be8275963bb3a21d3791\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-7c2fbeb4f8c84a7c173b\",\n        \"coreSideBFindingId\": \"engine2-finding-be8275963bb3a21d3791\",\n        \"mechanism\": \"Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.\",\n        \"reason\": \"Modularność zwykle wymaga przygotowania mechanicznego/elektrycznego produktu, co koliduje z zakazem zmian w linii klienta jeśli instalacja opcji miałaby wymagać dodatkowych operacji.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.\",\n        \"missingEvidence\": \"Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"options-assembly-requirements\",\n        \"description\": \"Nie wiadomo, które opcje są istotne i jakie konkretne zmiany montażowe/łączeniowe wymagałyby ich dołożenie.\"\n      },\n      \"question\": {\n        \"text\": \"Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?\",\n        \"reason\": \"To potwierdzi, czy modularność/opcje faktycznie wymusiłyby zmiany w linii klienta (potwierdzając lub odrzucając napięcie między opcjami a zakazem zmian linii).\",\n        \"intentKind\": \"test_tension\",\n        \"facetKind\": \"existence\",\n        \"subjectRef\": {\n          \"kind\": \"finding\",\n          \"side\": null,\n          \"findingId\": \"engine2-finding-7c2fbeb4f8c84a7c173b\"\n        }\n      }\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-ac8517d03af5c1b5e2f0\",\n        \"engine2-finding-44cf22a2e1cdf5764e96\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-ac8517d03af5c1b5e2f0\",\n        \"coreSideBFindingId\": \"engine2-finding-44cf22a2e1cdf5764e96\",\n        \"mechanism\": \"Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.\",\n        \"reason\": \"Skalowanie wydajności produkcji ma bezpośrednie skutki w zakresie wymagań inwestycyjnych; bez sprecyzowania docelowego throughputu nie da się pogodzić obu celów.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.\",\n        \"missingEvidence\": \"Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"scaling-throughput-target\",\n        \"description\": \"Brakuje celów produkcyjnych (jednostki/dzień lub czas cyklu), które decydują o konieczności inwestycji w sprzęt.\"\n      },\n      \"question\": null\n    },\n    {\n      \"groundedInFindingIds\": [\n        \"engine2-finding-d90481f29500da29745f\",\n        \"engine2-finding-0595c5bdde71ff1f0633\"\n      ],\n      \"tension\": {\n        \"mode\": \"create\",\n        \"targetTensionId\": null,\n        \"status\": \"hypothesis\",\n        \"coreSideAFindingId\": \"engine2-finding-d90481f29500da29745f\",\n        \"coreSideBFindingId\": \"engine2-finding-0595c5bdde71ff1f0633\",\n        \"mechanism\": \"Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.\",\n        \"reason\": \"Czas rozwoju i wprowadzenie innowacji konkurują o zasoby i etapy walidacji; bez wcześniejszych gotowych rozwiązań innowacje zwiększają ryzyko opóźnień.\",\n        \"hypothesisStrength\": \"plausible\",\n        \"whySpecificToThisPair\": \"Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).\",\n        \"missingEvidence\": \"Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów.\"\n      },\n      \"uncertainty\": {\n        \"key\": \"innovation-maturity\",\n        \"description\": \"Nie wiadomo, jak bardzo proponowane innowacje wymagają nowych, niekwalifikowanych komponentów lub procesów versus adaptacji istniejących, kwalifikowanych elementów.\"\n      },\n      \"question\": {\n        \"text\": \"Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?\",\n        \"reason\": \"Dokładne wymagania niezawodności pozwolą ocenić wpływ na materiał, masę i koszty oraz zweryfikować kilka postulowanych napięć (waga vs niezawodność, koszt vs niezawodność).\",\n        \"intentKind\": \"obtain_evidence\",\n        \"facetKind\": \"boundary\",\n        \"subjectRef\": {\n          \"kind\": \"finding\",\n          \"side\": null,\n          \"findingId\": \"engine2-finding-c8d673a39b7fe306e825\"\n        }\n      }\n    }\n  ]\n}",
+  "latencyMs": 87143.08769700001,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-5-mini-2025-08-07",
+  "inputTokens": 3408,
+  "outputTokens": 7324,
+  "reasoningTokens": 3456,
+  "cachedInputTokens": 3328,
+  "estimatedCostUsd": 0.0147512,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+          "reason": "Bez zgody na zmianę interfejsów/rozmiarów innowacje zmieniające te parametry nie będą możliwe bez utraty zastępowalności.",
+          "hypothesisStrength": "strong",
+          "whySpecificToThisPair": "Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.",
+          "missingEvidence": null
+        },
+        "uncertainty": {
+          "key": "compatibility-scope",
+          "description": "Nie wiadomo, które dokładnie cechy istniejących produktów muszą być zachowane (wymiary zewnętrzne, punkty montażowe, konkretne złącza elektryczne, protokoły komunikacyjne, tolerancje wymiarowe)."
+        },
+        "question": {
+          "text": "Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?",
+          "reason": "Potrzebujemy precyzyjnych granic zastępowalności, by ocenić które innowacje są technicznie możliwe bez utraty zgodności.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+          "mechanism": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+          "reason": "Waga i niezawodność są bezpośrednio powiązane przez mechanikę strukturalną i wytrzymałość materiałów; zmniejszenie masy bez określenia ścisłych dopuszczalnych kompromisów może złamać gwarancję niezawodności.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.",
+          "missingEvidence": "Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje."
+        },
+        "uncertainty": {
+          "key": "reliability-targets",
+          "description": "Brakuje konkretnych metryk niezawodności i środowiskowych warunków, pod które produkt musi być kwalifikowany."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+          "reason": "Ograniczenie możliwości zmian w linii klienta blokuje innowacje, które zmieniają proces montażu lub testowania produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.",
+          "missingEvidence": "Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta."
+        },
+        "uncertainty": {
+          "key": "innovation-manufacturing-impact",
+          "description": "Nie wiadomo, które planowane innowacje (jakie typy funkcji/zmian konstrukcyjnych) wpływałyby na proces montażu po stronie klienta."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+          "mechanism": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+          "reason": "Wysoka niezawodność jest zwykle osiągana przez wyraźne techniczne środki (lepsze komponenty, redundancja, testy) które mają bezpośredni wpływ na BOM i procesy montażowe.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.",
+          "missingEvidence": "Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów."
+        },
+        "uncertainty": {
+          "key": "reliability-vs-cost-details",
+          "description": "Brakuje informacji o wymaganiach niezawodności tłumaczonych na konkretne komponenty/procedury i ich wpływie na koszt jednostkowy."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+          "reason": "Modularność zwykle wymaga przygotowania mechanicznego/elektrycznego produktu, co koliduje z zakazem zmian w linii klienta jeśli instalacja opcji miałaby wymagać dodatkowych operacji.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.",
+          "missingEvidence": "Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta."
+        },
+        "uncertainty": {
+          "key": "options-assembly-requirements",
+          "description": "Nie wiadomo, które opcje są istotne i jakie konkretne zmiany montażowe/łączeniowe wymagałyby ich dołożenie."
+        },
+        "question": {
+          "text": "Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?",
+          "reason": "To potwierdzi, czy modularność/opcje faktycznie wymusiłyby zmiany w linii klienta (potwierdzając lub odrzucając napięcie między opcjami a zakazem zmian linii).",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-7c2fbeb4f8c84a7c173b"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-ac8517d03af5c1b5e2f0",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+          "reason": "Skalowanie wydajności produkcji ma bezpośrednie skutki w zakresie wymagań inwestycyjnych; bez sprecyzowania docelowego throughputu nie da się pogodzić obu celów.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.",
+          "missingEvidence": "Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu."
+        },
+        "uncertainty": {
+          "key": "scaling-throughput-target",
+          "description": "Brakuje celów produkcyjnych (jednostki/dzień lub czas cyklu), które decydują o konieczności inwestycji w sprzęt."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-d90481f29500da29745f",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-d90481f29500da29745f",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+          "reason": "Czas rozwoju i wprowadzenie innowacji konkurują o zasoby i etapy walidacji; bez wcześniejszych gotowych rozwiązań innowacje zwiększają ryzyko opóźnień.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).",
+          "missingEvidence": "Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów."
+        },
+        "uncertainty": {
+          "key": "innovation-maturity",
+          "description": "Nie wiadomo, jak bardzo proponowane innowacje wymagają nowych, niekwalifikowanych komponentów lub procesów versus adaptacji istniejących, kwalifikowanych elementów."
+        },
+        "question": {
+          "text": "Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?",
+          "reason": "Dokładne wymagania niezawodności pozwolą ocenić wpływ na materiał, masę i koszty oraz zweryfikować kilka postulowanych napięć (waga vs niezawodność, koszt vs niezawodność).",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-c8d673a39b7fe306e825"
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+            "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+            "mechanism": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+            "reason": "Bez zgody na zmianę interfejsów/rozmiarów innowacje zmieniające te parametry nie będą możliwe bez utraty zastępowalności.",
+            "hypothesisStrength": "strong",
+            "whySpecificToThisPair": "Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.",
+            "missingEvidence": null
+          },
+          "uncertainty": {
+            "key": "compatibility_scope",
+            "description": "Nie wiadomo, które dokładnie cechy istniejących produktów muszą być zachowane (wymiary zewnętrzne, punkty montażowe, konkretne złącza elektryczne, protokoły komunikacyjne, tolerancje wymiarowe)."
+          },
+          "question": {
+            "text": "Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?",
+            "reason": "Potrzebujemy precyzyjnych granic zastępowalności, by ocenić które innowacje są technicznie możliwe bez utraty zgodności.",
+            "intentKind": "obtain_evidence",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-efe4931c8e3bb220be66"
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+            "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+            "mechanism": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+            "reason": "Waga i niezawodność są bezpośrednio powiązane przez mechanikę strukturalną i wytrzymałość materiałów; zmniejszenie masy bez określenia ścisłych dopuszczalnych kompromisów może złamać gwarancję niezawodności.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.",
+            "missingEvidence": "Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje."
+          },
+          "uncertainty": {
+            "key": "reliability_targets",
+            "description": "Brakuje konkretnych metryk niezawodności i środowiskowych warunków, pod które produkt musi być kwalifikowany."
+          },
+          "question": null
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+            "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+            "mechanism": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+            "reason": "Ograniczenie możliwości zmian w linii klienta blokuje innowacje, które zmieniają proces montażu lub testowania produktu.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.",
+            "missingEvidence": "Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta."
+          },
+          "uncertainty": {
+            "key": "innovation_manufacturing_impact",
+            "description": "Nie wiadomo, które planowane innowacje (jakie typy funkcji/zmian konstrukcyjnych) wpływałyby na proces montażu po stronie klienta."
+          },
+          "question": null
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+            "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+            "mechanism": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+            "reason": "Wysoka niezawodność jest zwykle osiągana przez wyraźne techniczne środki (lepsze komponenty, redundancja, testy) które mają bezpośredni wpływ na BOM i procesy montażowe.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.",
+            "missingEvidence": "Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów."
+          },
+          "uncertainty": {
+            "key": "reliability_vs_cost_details",
+            "description": "Brakuje informacji o wymaganiach niezawodności tłumaczonych na konkretne komponenty/procedury i ich wpływie na koszt jednostkowy."
+          },
+          "question": null
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-7c2fbeb4f8c84a7c173b",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-7c2fbeb4f8c84a7c173b",
+            "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+            "mechanism": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+            "reason": "Modularność zwykle wymaga przygotowania mechanicznego/elektrycznego produktu, co koliduje z zakazem zmian w linii klienta jeśli instalacja opcji miałaby wymagać dodatkowych operacji.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.",
+            "missingEvidence": "Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta."
+          },
+          "uncertainty": {
+            "key": "options_assembly_requirements",
+            "description": "Nie wiadomo, które opcje są istotne i jakie konkretne zmiany montażowe/łączeniowe wymagałyby ich dołożenie."
+          },
+          "question": {
+            "text": "Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?",
+            "reason": "To potwierdzi, czy modularność/opcje faktycznie wymusiłyby zmiany w linii klienta (potwierdzając lub odrzucając napięcie między opcjami a zakazem zmian linii).",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-7c2fbeb4f8c84a7c173b"
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-ac8517d03af5c1b5e2f0",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+            "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+            "mechanism": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+            "reason": "Skalowanie wydajności produkcji ma bezpośrednie skutki w zakresie wymagań inwestycyjnych; bez sprecyzowania docelowego throughputu nie da się pogodzić obu celów.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.",
+            "missingEvidence": "Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu."
+          },
+          "uncertainty": {
+            "key": "scaling_throughput_target",
+            "description": "Brakuje celów produkcyjnych (jednostki/dzień lub czas cyklu), które decydują o konieczności inwestycji w sprzęt."
+          },
+          "question": null
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-d90481f29500da29745f",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-d90481f29500da29745f",
+            "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+            "mechanism": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+            "reason": "Czas rozwoju i wprowadzenie innowacji konkurują o zasoby i etapy walidacji; bez wcześniejszych gotowych rozwiązań innowacje zwiększają ryzyko opóźnień.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).",
+            "missingEvidence": "Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów."
+          },
+          "uncertainty": {
+            "key": "innovation_maturity",
+            "description": "Nie wiadomo, jak bardzo proponowane innowacje wymagają nowych, niekwalifikowanych komponentów lub procesów versus adaptacji istniejących, kwalifikowanych elementów."
+          },
+          "question": {
+            "text": "Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?",
+            "reason": "Dokładne wymagania niezawodności pozwolą ocenić wpływ na materiał, masę i koszty oraz zweryfikować kilka postulowanych napięć (waga vs niezawodność, koszt vs niezawodność).",
+            "intentKind": "obtain_evidence",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-c8d673a39b7fe306e825"
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+          "reason": "Bez zgody na zmianę interfejsów/rozmiarów innowacje zmieniające te parametry nie będą możliwe bez utraty zastępowalności.",
+          "hypothesisStrength": "strong",
+          "whySpecificToThisPair": "Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.",
+          "missingEvidence": null
+        },
+        "uncertainty": {
+          "key": "compatibility_scope",
+          "description": "Nie wiadomo, które dokładnie cechy istniejących produktów muszą być zachowane (wymiary zewnętrzne, punkty montażowe, konkretne złącza elektryczne, protokoły komunikacyjne, tolerancje wymiarowe)."
+        },
+        "question": {
+          "text": "Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?",
+          "reason": "Potrzebujemy precyzyjnych granic zastępowalności, by ocenić które innowacje są technicznie możliwe bez utraty zgodności.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+          "mechanism": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+          "reason": "Waga i niezawodność są bezpośrednio powiązane przez mechanikę strukturalną i wytrzymałość materiałów; zmniejszenie masy bez określenia ścisłych dopuszczalnych kompromisów może złamać gwarancję niezawodności.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.",
+          "missingEvidence": "Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje."
+        },
+        "uncertainty": {
+          "key": "reliability_targets",
+          "description": "Brakuje konkretnych metryk niezawodności i środowiskowych warunków, pod które produkt musi być kwalifikowany."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+          "reason": "Ograniczenie możliwości zmian w linii klienta blokuje innowacje, które zmieniają proces montażu lub testowania produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.",
+          "missingEvidence": "Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta."
+        },
+        "uncertainty": {
+          "key": "innovation_manufacturing_impact",
+          "description": "Nie wiadomo, które planowane innowacje (jakie typy funkcji/zmian konstrukcyjnych) wpływałyby na proces montażu po stronie klienta."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+          "mechanism": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+          "reason": "Wysoka niezawodność jest zwykle osiągana przez wyraźne techniczne środki (lepsze komponenty, redundancja, testy) które mają bezpośredni wpływ na BOM i procesy montażowe.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.",
+          "missingEvidence": "Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów."
+        },
+        "uncertainty": {
+          "key": "reliability_vs_cost_details",
+          "description": "Brakuje informacji o wymaganiach niezawodności tłumaczonych na konkretne komponenty/procedury i ich wpływie na koszt jednostkowy."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+          "reason": "Modularność zwykle wymaga przygotowania mechanicznego/elektrycznego produktu, co koliduje z zakazem zmian w linii klienta jeśli instalacja opcji miałaby wymagać dodatkowych operacji.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.",
+          "missingEvidence": "Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta."
+        },
+        "uncertainty": {
+          "key": "options_assembly_requirements",
+          "description": "Nie wiadomo, które opcje są istotne i jakie konkretne zmiany montażowe/łączeniowe wymagałyby ich dołożenie."
+        },
+        "question": {
+          "text": "Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?",
+          "reason": "To potwierdzi, czy modularność/opcje faktycznie wymusiłyby zmiany w linii klienta (potwierdzając lub odrzucając napięcie między opcjami a zakazem zmian linii).",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-7c2fbeb4f8c84a7c173b"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-ac8517d03af5c1b5e2f0",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+          "reason": "Skalowanie wydajności produkcji ma bezpośrednie skutki w zakresie wymagań inwestycyjnych; bez sprecyzowania docelowego throughputu nie da się pogodzić obu celów.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.",
+          "missingEvidence": "Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu."
+        },
+        "uncertainty": {
+          "key": "scaling_throughput_target",
+          "description": "Brakuje celów produkcyjnych (jednostki/dzień lub czas cyklu), które decydują o konieczności inwestycji w sprzęt."
+        },
+        "question": null
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-d90481f29500da29745f",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-d90481f29500da29745f",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+          "reason": "Czas rozwoju i wprowadzenie innowacji konkurują o zasoby i etapy walidacji; bez wcześniejszych gotowych rozwiązań innowacje zwiększają ryzyko opóźnień.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).",
+          "missingEvidence": "Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów."
+        },
+        "uncertainty": {
+          "key": "innovation_maturity",
+          "description": "Nie wiadomo, jak bardzo proponowane innowacje wymagają nowych, niekwalifikowanych komponentów lub procesów versus adaptacji istniejących, kwalifikowanych elementów."
+        },
+        "question": {
+          "text": "Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?",
+          "reason": "Dokładne wymagania niezawodności pozwolą ocenić wpływ na materiał, masę i koszty oraz zweryfikować kilka postulowanych napięć (waga vs niezawodność, koszt vs niezawodność).",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-c8d673a39b7fe306e825"
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 7,
+  "newTensionCount": 7,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 1,
+  "plausibleTensionCount": 6,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 3,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "status": "hypothesis",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "hypothesisStrength": "strong",
+        "whySpecificToThisPair": "Tension dotyczy bezpośrednio relacji między koniecznością fizyczno-elektrycznego dopasowania do istniejących produktów a naturą innowacji, które często wymagają innych wymiarów lub dodatkowych interfejsów; mechanizm opiera się na faktycznym wymogu 'zastępowalności' z potwierdzonego wymagania.",
+        "missingEvidence": null,
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_musi_byc_zastepowalny_z_istniejacymi_obecnie_stosowanymi_produktami_produkt_powinien_wyrozniac_sie_innowacyjnos",
+        "title": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. / Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "description": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+        "supportingFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-10b59e4e0a5b7dbf73751233",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien mieć niską wagę.",
+        "sideB": "Produkt musi mieć gwarancję niezawodności.",
+        "mechanism": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+        "sourceFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Konkretny konflikt wynika z technicznego kompromisu między masą elementów konstrukcyjnych a ich wytrzymałością na udar, zmęczenie i drgania, co jest zasadniczo związane z wymaganiem 'niska waga' vs 'gwarancja niezawodności'.",
+        "missingEvidence": "Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje.",
+        "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+        "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-c8d673a39b7fe306e825\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_miec_niska_wage_produkt_musi_miec_gwarancje_niezawodnosci",
+        "title": "Produkt powinien mieć niską wagę. / Produkt musi mieć gwarancję niezawodności.",
+        "description": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+        "supportingFindingIds": [
+          "engine2-finding-017726f86f7ffc933859",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-0af1a17b8b73f81679b8dae9",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "sideB": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "mechanism": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+        "sourceFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Mechanizm odnosi się do specyficznej zależności między zmianami procesu montażu wymaganymi przez pewne innowacje a zakazem zmian w wyposażeniu linii klienta.",
+        "missingEvidence": "Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta.",
+        "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-be8275963bb3a21d3791\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_wyrozniac_sie_innowacyjnoscia_i_odrozniac_sie_od_konkurencyjnych_rozwiazan_nie_jest_wymagana_zmiana_is",
+        "title": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. / Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "description": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+        "supportingFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-748b589c45d859656b4cda91",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "sideB": "Produkt musi mieć gwarancję niezawodności.",
+        "mechanism": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+        "sourceFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Konflikt opisuje konkretne techniczne środki (komponenty i testy) potrzebne do niezawodności i ich bezpośredni wpływ na koszty produkcji.",
+        "missingEvidence": "Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów.",
+        "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+        "coreSideBFindingId": "engine2-finding-c8d673a39b7fe306e825",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-2fff3df7be77cef754ec\",\"engine2-finding-c8d673a39b7fe306e825\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_miec_przystepna_cene_sprzedazy_co_oznacza_niskie_koszty_wytworzenia_produkt_musi_miec_gwarancje_nieza",
+        "title": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia. / Produkt musi mieć gwarancję niezawodności.",
+        "description": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+        "supportingFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-c8d673a39b7fe306e825"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-22b8a7610d76a77957f990ec",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.",
+        "sideB": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "mechanism": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+        "sourceFindingIds": [
+          "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Dotyczy bezpośredniej zależności między projektem produktów przewidującym miejsca/łącza dla opcji a brakiem możliwości doposażenia/zmiany procesów po stronie klienta.",
+        "missingEvidence": "Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta.",
+        "coreSideAFindingId": "engine2-finding-7c2fbeb4f8c84a7c173b",
+        "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-7c2fbeb4f8c84a7c173b\",\"engine2-finding-be8275963bb3a21d3791\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_umozliwiac_atwe_do_ozenie_funkcjonalnych_opcji_jesli_takie_istnieja_u_konkurencji_lub_sa_na_liscie_zy",
+        "title": "Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta. / Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "description": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+        "supportingFindingIds": [
+          "engine2-finding-7c2fbeb4f8c84a7c173b",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-47ee0a329bac728e1c440e23",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "sideB": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "mechanism": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+        "sourceFindingIds": [
+          "engine2-finding-ac8517d03af5c1b5e2f0",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Konflikt dotyczy technicznego powiązania między wymaganym poziomem wydajności a rodzajem wyposażenia niezbędnego do osiągnięcia takiego poziomu.",
+        "missingEvidence": "Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu.",
+        "coreSideAFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_umozliwiac_atwe_skalowanie_i_zapewniac_wysoka_wydajnosc_produkcyjna_projekt_powinien_wymagac_niskich",
+        "title": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną. / Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "description": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+        "supportingFindingIds": [
+          "engine2-finding-ac8517d03af5c1b5e2f0",
+          "engine2-finding-44cf22a2e1cdf5764e96"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-0f273f0324199f9d99255338",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+        "sourceFindingIds": [
+          "engine2-finding-d90481f29500da29745f",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Mechanizm wiąże brak czasu na kwalifikację i integrację (krótki harmonogram) z wymogiem wprowadzenia nowych, niezweryfikowanych rozwiązań (innowacyjność).",
+        "missingEvidence": "Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów.",
+        "coreSideAFindingId": "engine2-finding-d90481f29500da29745f",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-d90481f29500da29745f\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_miec_krotki_czas_rozwoju_oraz_uruchomienia_produkcji_seryjnej_produkt_powinien_wyrozniac_sie_innowacyj",
+        "title": "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej. / Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "description": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+        "supportingFindingIds": [
+          "engine2-finding-d90481f29500da29745f",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 7,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 7,
+      "appliedCandidateCount": 7,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 7,
+      "newTensionCount": 7,
+      "strongTensionCount": 1,
+      "plausibleTensionCount": 6,
+      "contextQuestionCount": 0,
+      "tensionProbeQuestionCount": 3,
+      "questionCandidateCount": 3
+    }
+  },
+  "valid": true,
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

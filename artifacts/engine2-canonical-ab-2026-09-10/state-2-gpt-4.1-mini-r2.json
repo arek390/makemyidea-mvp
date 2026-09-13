@@ -1,0 +1,363 @@
+{
+  "id": "state-2-gpt-4.1-mini-r2",
+  "model": "gpt-4.1-mini",
+  "state": "state-2",
+  "repetition": 2,
+  "semanticRequestHash": "1e441ffef5434a28f7e9958ee96824c510f706efe7e1911834bd65f6041b2ea3",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:57:38.609Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_48fd05caac7b4a039a5c306661b8b0ec",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMaVXrLxKXZjMsOeYANsHnTa2qdgg\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789052259,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-0595c5bdde71ff1f0633\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"existing\\\",\\\"targetTensionId\\\":\\\"engine2-tension-e7b3bef2a76068735cb3db21\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"innovation_interface_change_example\\\",\\\"description\\\":\\\"Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany najważniejszych interfejsów z aplikacją?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?\\\",\\\"reason\\\":\\\"Potrzebujemy potwierdzić, czy innowacje faktycznie kolidują z wymogiem niezmienności interfejsów, aby zweryfikować hipotezę napięcia.\\\",\\\"intentKind\\\":\\\"obtain_evidence\\\",\\\"facetKind\\\":\\\"observed_result\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"sideB\\\",\\\"findingId\\\":\\\"engine2-finding-0595c5bdde71ff1f0633\\\"}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\\"engine2-finding-ac8517d03af5c1b5e2f0\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"existing\\\",\\\"targetTensionId\\\":\\\"engine2-tension-47ee0a329bac728e1c440e23\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"production_capacity_and_investment_limits\\\",\\\"description\\\":\\\"Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\\\",\\\"reason\\\":\\\"Potrzebujemy danych o wymaganiach i ograniczeniach produkcyjnych, aby ocenić, czy istnieje konflikt między skalowalnością a nakładami inwestycyjnymi.\\\",\\\"intentKind\\\":\\\"specify_constraint\\\",\\\"facetKind\\\":\\\"boundary\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"both\\\",\\\"findingId\\\":null}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-2fff3df7be77cef754ec\\\",\\\"engine2-finding-d90481f29500da29745f\\\"],\\\"tension\\\":null,\\\"uncertainty\\\":{\\\"key\\\":\\\"cost_vs_development_time_tradeoff\\\",\\\"description\\\":\\\"Jakie są szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?\\\",\\\"reason\\\":\\\"Zrozumienie relacji między kosztami a czasem rozwoju pomoże w identyfikacji potencjalnych napięć lub ograniczeń projektowych.\\\",\\\"intentKind\\\":\\\"describe_context\\\",\\\"facetKind\\\":\\\"change_allowed\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"finding\\\",\\\"side\\\":null,\\\"findingId\\\":\\\"engine2-finding-2fff3df7be77cef754ec\\\"}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 4702,\n    \"completion_tokens\": 719,\n    \"total_tokens\": 5421,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 4480,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-0595c5bdde71ff1f0633\"],\"tension\":{\"mode\":\"existing\",\"targetTensionId\":\"engine2-tension-e7b3bef2a76068735cb3db21\"},\"uncertainty\":{\"key\":\"innovation_interface_change_example\",\"description\":\"Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany najważniejszych interfejsów z aplikacją?\"},\"question\":{\"text\":\"Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?\",\"reason\":\"Potrzebujemy potwierdzić, czy innowacje faktycznie kolidują z wymogiem niezmienności interfejsów, aby zweryfikować hipotezę napięcia.\",\"intentKind\":\"obtain_evidence\",\"facetKind\":\"observed_result\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"}}} ,{\"groundedInFindingIds\":[\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"],\"tension\":{\"mode\":\"existing\",\"targetTensionId\":\"engine2-tension-47ee0a329bac728e1c440e23\"},\"uncertainty\":{\"key\":\"production_capacity_and_investment_limits\",\"description\":\"Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\"},\"question\":{\"text\":\"Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\",\"reason\":\"Potrzebujemy danych o wymaganiach i ograniczeniach produkcyjnych, aby ocenić, czy istnieje konflikt między skalowalnością a nakładami inwestycyjnymi.\",\"intentKind\":\"specify_constraint\",\"facetKind\":\"boundary\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null}}} ,{\"groundedInFindingIds\":[\"engine2-finding-2fff3df7be77cef754ec\",\"engine2-finding-d90481f29500da29745f\"],\"tension\":null,\"uncertainty\":{\"key\":\"cost_vs_development_time_tradeoff\",\"description\":\"Jakie są szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?\"},\"question\":{\"text\":\"Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?\",\"reason\":\"Zrozumienie relacji między kosztami a czasem rozwoju pomoże w identyfikacji potencjalnych napięć lub ograniczeń projektowych.\",\"intentKind\":\"describe_context\",\"facetKind\":\"change_allowed\",\"subjectRef\":{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-2fff3df7be77cef754ec\"}}}]}",
+  "latencyMs": 9013.152166000014,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 4702,
+  "outputTokens": 719,
+  "reasoningTokens": 0,
+  "cachedInputTokens": 4480,
+  "estimatedCostUsd": 0.0016872,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+        },
+        "uncertainty": {
+          "key": "innovation_interface_change_example",
+          "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany najważniejszych interfejsów z aplikacją?"
+        },
+        "question": {
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?",
+          "reason": "Potrzebujemy potwierdzić, czy innowacje faktycznie kolidują z wymogiem niezmienności interfejsów, aby zweryfikować hipotezę napięcia.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+        },
+        "uncertainty": {
+          "key": "production_capacity_and_investment_limits",
+          "description": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+        },
+        "question": {
+          "text": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?",
+          "reason": "Potrzebujemy danych o wymaganiach i ograniczeniach produkcyjnych, aby ocenić, czy istnieje konflikt między skalowalnością a nakładami inwestycyjnymi.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "cost_vs_development_time_tradeoff",
+          "description": "Jakie są szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?"
+        },
+        "question": {
+          "text": "Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?",
+          "reason": "Zrozumienie relacji między kosztami a czasem rozwoju pomoże w identyfikacji potencjalnych napięć lub ograniczeń projektowych.",
+          "intentKind": "describe_context",
+          "facetKind": "change_allowed",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tension": {
+            "mode": "existing",
+            "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+          },
+          "uncertainty": {
+            "key": "innovation_interface_change_example",
+            "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany najważniejszych interfejsów z aplikacją?"
+          },
+          "question": {
+            "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?",
+            "reason": "Potrzebujemy potwierdzić, czy innowacje faktycznie kolidują z wymogiem niezmienności interfejsów, aby zweryfikować hipotezę napięcia.",
+            "intentKind": "obtain_evidence",
+            "facetKind": "observed_result",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "sideB",
+              "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "tension": {
+            "mode": "existing",
+            "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+          },
+          "uncertainty": {
+            "key": "production_capacity_and_investment_limits",
+            "description": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+          },
+          "question": {
+            "text": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?",
+            "reason": "Potrzebujemy danych o wymaganiach i ograniczeniach produkcyjnych, aby ocenić, czy istnieje konflikt między skalowalnością a nakładami inwestycyjnymi.",
+            "intentKind": "specify_constraint",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "both",
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "tension": null,
+          "uncertainty": {
+            "key": "cost_vs_development_time_tradeoff",
+            "description": "Jakie są szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?"
+          },
+          "question": {
+            "text": "Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?",
+            "reason": "Zrozumienie relacji między kosztami a czasem rozwoju pomoże w identyfikacji potencjalnych napięć lub ograniczeń projektowych.",
+            "intentKind": "describe_context",
+            "facetKind": "change_allowed",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-2fff3df7be77cef754ec"
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+        },
+        "uncertainty": {
+          "key": "innovation_interface_change_example",
+          "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany najważniejszych interfejsów z aplikacją?"
+        },
+        "question": {
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?",
+          "reason": "Potrzebujemy potwierdzić, czy innowacje faktycznie kolidują z wymogiem niezmienności interfejsów, aby zweryfikować hipotezę napięcia.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+        },
+        "uncertainty": {
+          "key": "production_capacity_and_investment_limits",
+          "description": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+        },
+        "question": {
+          "text": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?",
+          "reason": "Potrzebujemy danych o wymaganiach i ograniczeniach produkcyjnych, aby ocenić, czy istnieje konflikt między skalowalnością a nakładami inwestycyjnymi.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-2fff3df7be77cef754ec",
+          "engine2-finding-d90481f29500da29745f"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "cost_vs_development_time_tradeoff",
+          "description": "Jakie są szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?"
+        },
+        "question": {
+          "text": "Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?",
+          "reason": "Zrozumienie relacji między kosztami a czasem rozwoju pomoże w identyfikacji potencjalnych napięć lub ograniczeń projektowych.",
+          "intentKind": "describe_context",
+          "facetKind": "change_allowed",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 1,
+  "tensionProbeQuestionCount": 2,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+        "whySpecificToThisPair": "Hipoteza dotyczy granicy dopuszczalnych zmian produktu zastępującego obecnie stosowany produkt.",
+        "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      },
+      {
+        "id": "engine2-tension-47ee0a329bac728e1c440e23",
+        "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "coreSideBFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "sideB": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+        "whySpecificToThisPair": "Hipoteza wiąże nakłady projektu z docelową wydajnością tego produktu, bez wskazywania technologii.",
+        "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+        "sourceFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 2,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 0,
+      "appliedCandidateCount": 0,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 0,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 0,
+      "contextQuestionCount": 1,
+      "tensionProbeQuestionCount": 2,
+      "questionCandidateCount": 3
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

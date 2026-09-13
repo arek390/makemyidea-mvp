@@ -1,3 +1,5 @@
+import type { Engine2QuestionSubjectRef } from './conversationGuide'
+
 export const ENGINE2_API_CONTRACT_VERSION = 1
 export type Engine2RequestLanguage = 'pl' | 'en'
 
@@ -29,6 +31,12 @@ export const resolveEngine2EffectiveReplyTarget = ({
 export type Engine2OpenQuestionPayload = {
   id: string
   semanticKey?: string
+  identityKey?: string | null
+  targetRef?: string | null
+  targetTensionId?: string | null
+  intentKind?: string | null
+  facetKind?: string | null
+  subjectRef?: Engine2QuestionSubjectRef | null
   question: string
   intent?: string
   status?: 'open' | 'answered' | 'covered' | 'obsolete' | 'dismissed' | 'superseded' | 'resolved' | 'retired' | 'skipped' | 'replaced' | 'backlog'
@@ -173,6 +181,12 @@ export const buildAnalyzeMessageRequestBody = ({
     ? openQuestions.map((entry) => ({
         id: entry.id,
         ...(entry.semanticKey ? { semanticKey: entry.semanticKey } : {}),
+        ...(entry.identityKey !== undefined ? { identityKey: entry.identityKey } : {}),
+        ...(entry.targetRef !== undefined ? { targetRef: entry.targetRef } : {}),
+        ...(entry.targetTensionId !== undefined ? { targetTensionId: entry.targetTensionId } : {}),
+        ...(entry.intentKind !== undefined ? { intentKind: entry.intentKind } : {}),
+        ...(entry.facetKind !== undefined ? { facetKind: entry.facetKind } : {}),
+        ...(entry.subjectRef !== undefined ? { subjectRef: entry.subjectRef } : {}),
         question: entry.question,
         ...(entry.intent ? { intent: entry.intent } : {}),
         ...(entry.status ? { status: entry.status } : {}),
@@ -194,7 +208,7 @@ export const buildAnalyzeMessageRequestBody = ({
   reportReadiness,
   reportAvailable,
   sessionSnapshot: {
-    schemaVersion: 'engine2.session.v5',
+    schemaVersion: 'engine2.session.v6',
     conversation: toEngine2HistoryPayload(history),
     findings,
     findingEvents,

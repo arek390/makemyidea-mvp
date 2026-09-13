@@ -1,0 +1,79 @@
+{
+  "id": "state-1-gpt-5-mini-r1",
+  "model": "gpt-5-mini",
+  "state": "state-1",
+  "repetition": 1,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:54:51.270Z",
+  "transportError": {
+    "name": "AbortError",
+    "code": 20,
+    "message": "This operation was aborted"
+  },
+  "latencyMs": 35007.279507,
+  "finishReason": null,
+  "responseTruncated": null,
+  "providerModel": null,
+  "inputTokens": null,
+  "outputTokens": null,
+  "reasoningTokens": null,
+  "cachedInputTokens": null,
+  "estimatedCostUsd": null,
+  "parsedProviderOutput": null,
+  "validation": {
+    "ok": false,
+    "errors": [
+      "schemaVersion must equal engine2.state_analysis.v2",
+      "explorationCandidates must be an array",
+      "tensionChanges must be an array",
+      "stateAnalysis must be an object",
+      "panel generation requires exactly 3 candidates with question != null"
+    ],
+    "output": {
+      "schemaVersion": "",
+      "tensionChanges": [],
+      "explorationCandidates": []
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "",
+    "tensionChanges": [],
+    "explorationCandidates": []
+  },
+  "explorationCandidateCount": 0,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 0,
+  "panelQuestionCount": 0,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": false,
+    "tensions": [],
+    "tensionDiagnostics": {
+      "canonicalAnalyzer": true,
+      "duplicateCreateWithinDeltaCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": []
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

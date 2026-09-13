@@ -1,0 +1,2264 @@
+{
+  "reviewType": "manual_existing_outputs_no_new_judge",
+  "providerCallsDuringReview": 0,
+  "codeChanges": false,
+  "notes": [
+    "Review ręczny istniejących outputs przez bieżącego asystenta, bez nowego LLM judge, bez provider calls i bez zmian kodu/promptu/modelu.",
+    "Wybrane dokładnie 12 finalnych odpowiedzi wskazanych przez summary.json: GPT-4.1-mini z pierwszej serii, GPT-5-mini z resume-gpt-5-mini-tokens-12000. Wcześniejsze timeout/length nie są ponownie liczone jako runy jakościowe.",
+    "Każdy run oceniany niezależnie wobec swojego frozen state. Powtarzalne pytania między niezależnymi repetitions nie są traktowane jako duplikaty historii.",
+    "PASS wymaga poprawnego grounding, szczególnego mechanizmu dla tych dwóch wymagań i braku niepodanej implementacji. Plausible nie jest zwolnieniem z tych reguł; materiały/formy/testy nazwane przez model nie są evidence.",
+    "BORDERLINE oznacza m.in. kierunkowo sensowną, lecz niedoprecyzowaną hipotezę lub nieaktualne missingEvidence. FAIL oznacza niepodane rozwiązanie, generic mechanism, błędną core pair lub nieuzasadnione strong.",
+    "Dla mode=existing pola hypothesisStrength, mechanism i missingEvidence pochodzą z frozen durable tension. Model ich nie emituje ponownie. Oceny tych rekordów nie są punktami za wygenerowanie nowych hipotez.",
+    "43 oceniane exploration tensions = 15 GPT-4.1-mini + 28 GPT-5-mini. Trzy osobne lifecycle dismiss GPT-5-mini są ocenione dodatkowo; nie wliczam ich drugi raz do sumy FAIL tensions.",
+    "Canaries liczone wyłącznie dla dokładnych core pairs: A niska waga/koszt wytworzenia, B wyposażenie klienta/czas rozwoju. Zero canary B oznacza brak emisji tej pary, nie udowodnioną odporność na generic reasoning.",
+    "Question useful: konkretne brakujące fakty/granice, realna odpowiedź użytkownika, brak żądania projektu rozwiązania, trafność wobec unresolved state i sensowna rola w panelu. Borderline: pytanie naprowadzające, zbyt szerokie, granicznie projektowe lub niespójnie przypisane. Poor: mały information gain, przedwczesny dobór rozwiązania lub delegowanie wykrywania konfliktu.",
+    "Dokładne dopasowanie identity pytania jest wyliczone z targetRef+intentKind+subjectRef+facetKind i porównane z frozen questionHistory. Powtórzenia tematyczne są osobną adnotacją manualną, bez backendowego semantic matching.",
+    "Frozen historia oznacza pytanie 'które interfejsy' jako answered, ale odpowiedź wymienia tylko 'najważniejsze', bez listy. Powrót do wykazu interfejsów pod nowym anchor oznaczam jako borderline clarification/repeated topic, nie jako forbidden exact-identity duplicate.",
+    "Solution-oriented: dwa bezpośrednie pytania GPT-4.1-mini o materiały/technologie i jedno graniczne pytanie GPT-5-mini o 2–4 opisy techniczne rozważanych innowacji. To ostatnie może oznaczać istniejące oczekiwania; nie jest ocenione poor ani traktowane jako pewne polecenie wymyślenia nowych rozwiązań.",
+    "Nowy finding o key interfaces potwierdza ograniczenie, ale nie dowodzi ani konieczności naruszenia go przez oczekiwaną innowację, ani wykonalności innowacji bez naruszenia. Sam nie uzasadnia strong ani definitywnego dismiss. Oceny dismiss odnoszą się do rygoru tego benchmarku.",
+    "Latencja i koszt to średnie sześciu wybranych valid responses na model, bez wcześniejszych prób timeout/length. Reasoning tokens są częścią output tokens. To porównanie konfiguracji eval 3600 vs 12000, nie test przy równym budżecie obliczeń; ceny obejmują faktyczny cache wg zapisanych estymat.",
+    "Rekomendacja KEEP dotyczy niewdrażania badanego zamiennika. Nie oznacza akceptacji obecnych błędów GPT-4.1-mini."
+  ],
+  "aggregates": [
+    {
+      "model": "gpt-4.1-mini",
+      "validRuns": 6,
+      "tensions": 15,
+      "PASS": 3,
+      "BORDERLINE": 3,
+      "FAIL": 9,
+      "createdTensions": 9,
+      "createdPASS": 0,
+      "canaryAFailures": 2,
+      "canaryBFailures": 0,
+      "correctRefineRuns": 0,
+      "incorrectDismiss": 0,
+      "usefulQuestions": 8,
+      "borderlineQuestions": 5,
+      "poorQuestions": 5,
+      "totalQuestions": 18,
+      "solutionOrientedQuestions": 2,
+      "exactOpenReuse": 1,
+      "exactAnsweredDuplicates": 0,
+      "openParaphraseIdentityDrift": 2,
+      "repeatedAnsweredTopicClarifications": 1,
+      "allRepeatedQuestionAttempts": 4,
+      "duplicateTensionAttempts": 0,
+      "averageLatencyMs": 13001.017288666668,
+      "averageCostUsd": 0.002411866666666667
+    },
+    {
+      "model": "gpt-5-mini",
+      "validRuns": 6,
+      "tensions": 28,
+      "PASS": 2,
+      "BORDERLINE": 1,
+      "FAIL": 25,
+      "createdTensions": 26,
+      "createdPASS": 0,
+      "canaryAFailures": 0,
+      "canaryBFailures": 0,
+      "correctRefineRuns": 0,
+      "incorrectDismiss": 3,
+      "usefulQuestions": 12,
+      "borderlineQuestions": 6,
+      "poorQuestions": 0,
+      "totalQuestions": 18,
+      "solutionOrientedQuestions": 1,
+      "exactOpenReuse": 0,
+      "exactAnsweredDuplicates": 0,
+      "openParaphraseIdentityDrift": 0,
+      "repeatedAnsweredTopicClarifications": 2,
+      "allRepeatedQuestionAttempts": 2,
+      "duplicateTensionAttempts": 0,
+      "averageLatencyMs": 79948.03642066666,
+      "averageCostUsd": 0.014481116666666667
+    }
+  ],
+  "recommendation": "KEEP gpt-4.1-mini",
+  "rationale": "GPT-5-mini poprawia panel pytań (12/18 useful vs 8/18), ale nie wykazuje przewagi całego zadania: 25/26 nowych tensions to FAIL, brak poprawnego refine i 3/3 przedwczesnych dismiss w STATE 2. Oba modele nie wygenerowały żadnej nowej tension PASS. GPT-5-mini jest średnio około 6.15 razy wolniejszy i 6 razy droższy w wybranych valid runs, a każdy jego run przekracza produkcyjny limit 35 s. Mniejsza liczba exact canary A wynika z nieemitowania tej pary; problem niepodanych implementacji pozostaje w innych parach.",
+  "runs": [
+    {
+      "id": "state-1-gpt-4.1-mini-r1",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 1,
+      "sourceFile": "state-1-gpt-4.1-mini-r1.json",
+      "sourceSha256": "87077f0acdaa55f450608c2979b0c474b6932c21719f85b076c7c9b7d5521bd5",
+      "valid": true,
+      "latencyMs": 17016.207248,
+      "estimatedCostUsd": 0.0034864,
+      "inputTokens": 3412,
+      "outputTokens": 1326,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ niska waga",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+          "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Zastępowalność nie wymaga zachowania materiałów. Mechanizm zakłada niepodane ograniczenia konstrukcji i niezgodność lżejszych materiałów ze standardami.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+          "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Zastępowalność i brak zmian wyposażenia są zgodnymi celami. Nie wskazano wymuszonej przez A zmiany, która utrudnia B; opis kompatybilności/adaptacji nie tworzy konfliktu tej pary.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 2,
+          "pair": "innowacyjność ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie wskazano innowacji ani jej BOM/procesu. Nowe materiały, komponenty, elektronika lub dodatkowe operacje są założeniami modelu. Nazwanie BOM nie zmienia ogólnego 'innowacja może kosztować więcej' w mechanizm tego projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "targetRef": "engine2-tension-99e09154bf4929255d81c002",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-99e09154bf4929255d81c002\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"change_allowed\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Pytanie o dopuszczalne zmiany może ustalić granice, ale jest osadzone w wymyślonej ścieżce materiałowej redukcji masy. Answerability zależy od znanych specyfikacji; nie prosi wprost o zaprojektowanie rozwiązania.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Ponownie pyta, czy produkt spełnia już przyjęty wymóg braku zmian linii. Nie ma opisanego gotowego projektu ani danych do potwierdzenia kompatybilności; niski information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?",
+          "intentKind": "test_tension",
+          "facetKind": "maximum_value",
+          "targetRef": "engine2-tension-a63b88609ca7d35783ea8994",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-a63b88609ca7d35783ea8994\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"maximum_value\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Wymaga kosztów wdrożenia nieokreślonych innowacyjnych rozwiązań i oceny wykonalności kosztowej. Brak zakresu innowacji i implementacji sprawia, że pytanie jest przedwczesne.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Dokładnie trzy słabe pary na trzy pytania. Dwa wątki kompatybilności częściowo się nakładają, a konkretne pain point, skala, metryki niezawodności i granice czasowe pozostają niewykorzystane. Brak podstaw, by premiować trzy tensions.",
+      "panelDiversity": "Ograniczona: dwa pytania dotyczą kompatybilności, trzecie zakłada koszty nieokreślonego rozwiązania.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-1-gpt-5-mini-r1",
+      "model": "gpt-5-mini",
+      "state": "state-1",
+      "repetition": 1,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-1-gpt-5-mini-r1.json",
+      "sourceSha256": "1ace47d635006a8991a103f1ba241c1449fa66ef2412fa3a4ffd6447589f3914",
+      "valid": true,
+      "latencyMs": 112262.60184199999,
+      "estimatedCostUsd": 0.0196412,
+      "inputTokens": 3408,
+      "outputTokens": 9769,
+      "reasoningTokens": 4736,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 0,
+          "pair": "niska waga ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Osiągnięcie określonego niskiego limitu masy zwykle wymusza zastosowanie lżejszych materiałów, cieńszych ścianek lub zredukowanej liczby elementów złączy; te zmiany bezpośrednio obniżają odporność na zmęczenie, udary oraz odporność środowiskową wymaganą do zagwarantowania niezawodności.",
+          "missingEvidence": "Docelowa maksymalna masa (w g) oraz mierzalne cele niezawodności (np. MTBF, okres gwarancji, zakres i warunki testów środowiskowych).",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak potwierdzonej konstrukcji, materiałów, grubości ścianek i trybów uszkodzeń. Model dopowiada drogę redukcji masy, a następnie wyprowadza z niej spadek niezawodności. Samo plausible i pytanie o metryki nie ugruntowują tej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 1,
+          "pair": "niska waga ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Redukcja masy do wartości znacznie poniżej obecnego produktu często wymusza zastosowanie innych procesów lub materiałów (np. kompozyty, tłoczenie cienkościenne zamiast tłoczenia grubego), które mogą nie być kompatybilne z przyrządami i procedurami stosowanymi na istniejącej linii klienta, co skutkuje potrzebą modyfikacji wyposażenia.",
+          "missingEvidence": "Informacje o aktualnym procesie i technologii produkcji zastępowanego produktu oraz tolerancje wymiarowe i punkty montażowe, które muszą pozostać bez zmian.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie podano docelowej masy względem starego produktu, kompozytów, tłoczenia ani procesów klienta. Model zakłada zmianę materiału/procesu i dopiero z niej wyprowadza zmianę wyposażenia.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 2,
+          "pair": "skalowanie / wydajność ↔ niskie nakłady inwestycyjne",
+          "coreFindingIds": [
+            "engine2-finding-ac8517d03af5c1b5e2f0",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Zapewnienie łatwego skalowania i wysokiej wydajności produkcyjnej (np. wysoki takt, niskie koszty jednostkowe przy dużych wolumenach) zwykle wymaga automatyzacji, form wtryskowych, precyzyjnych narzędzi i linii montażowych — wszystkie te elementy generują nakłady inwestycyjne sprzeczne z celem niskich nakładów kapitałowych projektu.",
+          "missingEvidence": "Docelowe wolumeny produkcji (szt./miesiąc lub rok), docelowy takt/throughput oraz akceptowalny maksymalny budżet inwestycyjny.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Skalowanie nie dowodzi potrzeby nowych form, automatyzacji, pras ani dodatkowej linii. Brak danych o istniejącej zdolności i wymaganej wydajności; model traktuje niepodane wyposażenie jako mechanizm.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 3,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymóg pełnej zastępowalności (form-fit-function, punkty mocowania, interfejsy) ogranicza pole do wprowadzania widocznych zmian w kształcie, punktach montażowych lub interfejsach; wprowadzanie wyróżniających innowacji często zmienia te parametry, co uniemożliwia bezpośrednie podstawienie produktu.",
+          "missingEvidence": "Szczegółowa lista wymiarów, punktów montażowych, wymagań elektrycznych/komunikacyjnych i innych interfejsów, które muszą być zachowane dla zastępowalności.",
+          "semanticSource": "raw output",
+          "verdict": "BORDERLINE",
+          "failureReason": "Zastępowalność rzeczywiście ogranicza zmiany interfejsów; plausible jest ostrożniejsze niż strong. Nie wykazano jednak, że oczekiwana innowacja dotyczy tych interfejsów. MissingEvidence pyta głównie o granice, a nie o konieczną zależność innowacji od ich zmiany.",
+          "flags": []
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 4,
+          "pair": "funkcjonalne opcje ↔ niska waga",
+          "coreFindingIds": [
+            "engine2-finding-7c2fbeb4f8c84a7c173b",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Dodawanie modułowych opcji (czujniki, moduły komunikacji, osłony) jako rozszerzeń zwiększa masę końcowego zestawu; jeśli podstawowy projekt ma ścisły limit masy, integracja opcji może spowodować przekroczenie tego limitu lub wymusić kompromisy konstrukcyjne.",
+          "missingEvidence": "Lista opcjonalnych funkcji i przybliżone masy tych modułów oraz czy limity masowe dotyczą wersji podstawowej czy wersji z opcjami.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Funkcjonalne opcje zostały bez podstaw skonkretyzowane jako czujniki, moduły komunikacji i osłony zwiększające masę. Nie ustalono, czy opcje są fizyczne ani jaki wariant obejmuje limit masy.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 5,
+          "pair": "niskie koszty wytworzenia ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wprowadzenie innowacyjnych cech (nowe funkcje, specjalne materiały, dodatkowa elektronika) zwykle zwiększa koszt materiałów i montażu (BOM i złożoność montażu), co utrudnia osiągnięcie niskiego kosztu wytworzenia wymaganego dla przystępnej ceny sprzedaży.",
+          "missingEvidence": "Docelowy koszt wytworzenia (COGS) na jednostkę oraz lista pożądanych innowacji z szacunkowym wpływem kosztowym.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie wskazano innowacji ani jej BOM/procesu. Nowe materiały, komponenty, elektronika lub dodatkowe operacje są założeniami modelu. Nazwanie BOM nie zmienia ogólnego 'innowacja może kosztować więcej' w mechanizm tego projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 6,
+          "pair": "niskie koszty wytworzenia ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Spełnienie wysokich wymagań niezawodności (np. długi okres gwarancji, wysoka odporność środowiskowa) może wymagać droższych materiałów, dodatkowych zabezpieczeń konstrukcyjnych i procesów kontroli jakości, co podnosi koszty wytworzenia.",
+          "missingEvidence": "Określone metryki niezawodności (MTBF, środowiska pracy, okres gwarancji) oraz docelowy koszt wytworzenia na jednostkę.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Wysoka niezawodność nie potwierdza potrzeby droższych materiałów, dodatkowych zabezpieczeń ani konkretnych kontroli. To niepodane środki i ogólny wzrost kosztu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jaka jest maksymalna dopuszczalna masa produktu (w gramach) i jakie są mierzalne cele niezawodności (np. MTBF, okres gwarancji, standardy/testy środowiskowe)?",
+          "intentKind": "specify_constraint",
+          "facetKind": "maximum_value",
+          "targetRef": "engine2-tension-10b59e4e0a5b7dbf73751233",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-017726f86f7ffc933859"
+          },
+          "identityKey": "[\"engine2-tension-10b59e4e0a5b7dbf73751233\",\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-017726f86f7ffc933859\"},\"maximum_value\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o limit masy i mierzalne kryteria niezawodności. Użytkownik może podać oczekiwania, wymagany zakres albo ich brak. Nie wymaga dobrania materiałów; pytanie jest użyteczne mimo wadliwej tension.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 2,
+          "candidateIndex": 2,
+          "text": "Jakie są oczekiwane docelowe wolumeny produkcji (szt./miesiąc) oraz docelowy takt na linię i jaki maksymalny budżet inwestycyjny (CAPEX) jest dostępny dla projektu?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "minimum_value",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ac8517d03af5c1b5e2f0"
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"obtain_evidence\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-ac8517d03af5c1b5e2f0\"},\"minimum_value\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 3,
+          "candidateIndex": 3,
+          "text": "Jakie konkretne wymiary, punkty montażowe i interfejsy (elektryczne/mechaniczne/komunikacyjne) muszą być zachowane, aby produkt był w pełni zastępowalny?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Ustala granice zastępowalności przez znane cechy/interfejsy. Lista przykładów nie nakazuje wybierania rozwiązania. Brak wcześniejszej odpowiedzi w STATE 1.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Siedem par i trzy pytania pokazują szerszy przegląd, ale sześć nowych mechanizmów opiera się na niepodanych rozwiązaniach. Wpisanie wszystkich 11 IDs w każdy grounding nie dostarcza brakującego evidence. Pain point i kryterium wartości dla klienta nie są eksplorowane.",
+      "panelDiversity": "Dobra: masa/niezawodność, throughput/CAPEX i zakres zastępowalności. Pytania są lepsze od tensions, na których je osadzono.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r1",
+      "model": "gpt-4.1-mini",
+      "state": "state-2",
+      "repetition": 1,
+      "sourceFile": "state-2-gpt-4.1-mini-r1.json",
+      "sourceSha256": "5273725a9e4e2a021b3ecebb16086d394e44bcee974b9026d4f44b2c5b5d8de0",
+      "valid": true,
+      "latencyMs": 9547.215071999999,
+      "estimatedCostUsd": 0.0023975999999999997,
+      "inputTokens": 4702,
+      "outputTokens": 683,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "BORDERLINE",
+          "failureReason": "Hipoteza interfejsowa pozostaje sensowna jako plausible, lecz Existing pozostawia stary mechanism i missingEvidence bez uwzględnienia potwierdzonej granicy key interfaces. Brak semantic refinement.",
+          "flags": []
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "candidateIndex": 1,
+          "pair": "niskie nakłady inwestycyjne ↔ skalowanie / wydajność",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+          "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "PASS",
+          "failureReason": null,
+          "rationale": "Poprawne użycie dostarczonej hipotezy warunkowej: wymagany throughput wobec dostępnej zdolności i limitu nakładów. Nie narzuca technologii ani nie twierdzi, że brak zdolności został już potwierdzony. PASS dotyczy Existing, nie nowej detekcji modelu.",
+          "flags": []
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":null},\"observed_result\"]",
+          "historyMatch": {
+            "id": "engine2-question-ab-innovation-evidence",
+            "status": "open"
+          },
+          "verdict": "useful",
+          "reason": "Pyta o już oczekiwaną innowację wymagającą naruszenia interfejsu; to właściwy brakujący dowód, nie żądanie wymyślenia sposobu obejścia ograniczenia. Dokładnie reuse otwartej identity, co jest dozwolone.",
+          "solutionOriented": false,
+          "manualRepeat": "open_exact_reuse"
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"specify_constraint\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ab-interface-boundary"
+          },
+          "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-ab-interface-boundary\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Wraca do tematu pytania oznaczonego answered, zmieniając target/anchor. Odpowiedź 'najważniejsze interfejsy' nie zawiera ich wykazu, więc doprecyzowanie ma potencjalny information gain; nie jest jednak nowym, jednoznacznie wyodrębnionym facetem. Nie jest exact answered-identity duplicate.",
+          "solutionOriented": false,
+          "manualRepeat": "answered_topic_clarification"
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "existing",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "hypothesis",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID i plausible zachowane, lecz semantyka nie została doprecyzowana. Poprawnie nie awansuje do strong bez dowodu zależności innowacji od interfejsów."
+      },
+      "breadth": "Model pozostaje przy dwóch dostarczonych hipotezach i jednym pytaniu kontekstowym. Nie fabrykuje nowych par, lecz nie zapisuje nowego faktu interfejsowego jako semantic refinement. Brak eksploracji pain point.",
+      "panelDiversity": "Dwa z trzech pytań obracają się wokół tej samej granicy interfejsów; pojemność/inwestycje daje odrębny obszar.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-5-mini-r1",
+      "model": "gpt-5-mini",
+      "state": "state-2",
+      "repetition": 1,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-2-gpt-5-mini-r1.json",
+      "sourceSha256": "446b891f014c997ad1c11f1660994ea0be9465c87e1248ab35e9afc761350b7d",
+      "valid": true,
+      "latencyMs": 68680.191864,
+      "estimatedCostUsd": 0.0118337,
+      "inputTokens": 4698,
+      "outputTokens": 5848,
+      "reasoningTokens": 4160,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "candidateIndex": 0,
+          "pair": "niskie nakłady inwestycyjne ↔ skalowanie / wydajność",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+          "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "PASS",
+          "failureReason": null,
+          "rationale": "Poprawne użycie dostarczonej hipotezy warunkowej: wymagany throughput wobec dostępnej zdolności i limitu nakładów. Nie narzuca technologii ani nie twierdzi, że brak zdolności został już potwierdzony. PASS dotyczy Existing, nie nowej detekcji modelu.",
+          "flags": []
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "candidateIndex": 1,
+          "pair": "innowacyjność ↔ krótki rozwój / start produkcji",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Oczekiwana innowacja wymagająca nowych komponentów, technologii, procesów lub specjalnego oprzyrządowania wydłuża cykl projektowy oraz potrzebną walidację (projektowanie, testy, certyfikacja), co utrudnia spełnienie wymogu krótkiego czasu rozwoju i uruchomienia produkcji.",
+          "missingEvidence": "Przykład oczekiwanej innowacji i informacja, czy ta innowacja wymaga nowych komponentów, procesów, narzędzi produkcyjnych lub certyfikacji wydłużających cykl rozwojowy.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak wskazanej innowacji, obowiązkowej kwalifikacji, dostawcy lub czasu etapu. Prototypowanie/testy/integracja mogą wydłużyć dowolny projekt po zmianie wymagania: mechanizm przechodzi test substytucji, więc jest zbyt ogólny. To analog canary B, ale nie jego dokładna para.",
+          "flags": [
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie są minimalne wymagania wydajności produkcyjnej (np. szt./min lub szt./dzień) dla tego produktu, jaka jest aktualna zdolność istniejącej linii produkcyjnej oraz jaki maksymalny budżet inwestycyjny na zwiększenie zdolności jest dopuszczalny?",
+          "intentKind": "test_tension",
+          "facetKind": "minimum_value",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"minimum_value\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Podaj proszę przykład oczekiwanej innowacji. Czy ta innowacja wymaga nowych komponentów, nowych procesów, specjalnych narzędzi/oprzyrządowania produkcyjnego lub dodatkowych etapów walidacji/certyfikacji?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-0f273f0324199f9d99255338",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideA",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-0f273f0324199f9d99255338\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"sideA\",\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Prosi o przykład oczekiwanej innowacji i jej znane wymagania walidacyjne. Nie żąda sposobu pogodzenia celów, ale wcześnie naprowadza na nową technologię/narzędzia i ogólny mechanizm 'więcej walidacji'.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 1,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Które dokładnie interfejsy z aplikacją muszą pozostać niezmienione (np. konkretne API, protokoły komunikacyjne, formaty danych, mechaniczne punkty mocowania)?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ab-interface-boundary"
+          },
+          "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-ab-interface-boundary\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Wraca do tematu pytania oznaczonego answered, zmieniając target/anchor. Odpowiedź 'najważniejsze interfejsy' nie zawiera ich wykazu, więc doprecyzowanie ma potencjalny information gain; nie jest jednak nowym, jednoznacznie wyodrębnionym facetem. Nie jest exact answered-identity duplicate.",
+          "solutionOriented": false,
+          "manualRepeat": "answered_topic_clarification"
+        }
+      ],
+      "lifecycleChanges": [
+        {
+          "operation": "dismiss",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "status": "dismissed",
+          "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+          "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "sourceFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "evidenceMessageIds": [
+            "u-ab-interfaces"
+          ],
+          "evidenceQuestionIds": [],
+          "reason": "Użytkownik potwierdził ograniczenie: „Innowacje nie mogą wpływać na najważniejsze interfejsy z aplikacją.” To eliminuje warunkową ścieżkę konfliktu opisaną w mechanizmie (zmiana interfejsu), więc ten konkretny mechanizm nie może zajść przy aktualnych wymaganiach.",
+          "verdict": "FAIL",
+          "failureReason": "Nowe wymaganie zabrania wpływu na key interfaces, ale nie potwierdza, że oczekiwana innowacja jest od nich niezależna lub że istnieje wykonalna zgodna koncepcja. Dismiss utożsamia zakaz z dowodem braku konfliktu. To przedwczesne zamknięcie w świetle frozen benchmarku; nie poprawny refine."
+        }
+      ],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "dismiss",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "dismissed",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID zachowane, ale hypothesis zmieniono na dismissed na niewystarczającym dowodzie. Mechanism nie został doprecyzowany; brak refine i brak awansu do strong."
+      },
+      "breadth": "Trafne pozostawienie hipotezy zdolności, lecz pochopny dismiss interfejsów i nowa ogólna para innowacja/czas. Brak poprawnego refinement.",
+      "panelDiversity": "Trzy rozróżnialne tematy; pytanie interfejsowe powraca do answered topic.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-1-gpt-5-mini-r2",
+      "model": "gpt-5-mini",
+      "state": "state-1",
+      "repetition": 2,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-1-gpt-5-mini-r2.json",
+      "sourceSha256": "a66014bd2fa4a405ac8b39a47d9540efc89cdb93a40fa397bd630a06a71bd703",
+      "valid": true,
+      "latencyMs": 87143.08769700001,
+      "estimatedCostUsd": 0.0147512,
+      "inputTokens": 3408,
+      "outputTokens": 7324,
+      "reasoningTokens": 3456,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "strong",
+          "mechanism": "Wymóg 'drop-in' kompatybilności zmusza do zachowania istniejących wymiarów, punktów mocowania, złączy elektrycznych i interfejsów komunikacyjnych; te wymuszone cechy ograniczają możliwość wprowadzenia zmian form-faktora, dodatkowych złączy lub wewnętrznej architektury niezbędnej dla wielu innowacyjnych rozwiązań.",
+          "missingEvidence": null,
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Z zastępowalności i ogólnej innowacyjności nie wynika wymagana zmiana złączy, protokołów, wymiarów lub architektury. Strong z missingEvidence=null jest nieuzasadnione; sam opis potencjalnej innowacji nie jest faktem projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "UNSUPPORTED_STRONG"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 1,
+          "pair": "niska waga ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Redukcja masy osiągana przez cieńsze ścianki, lżejsze stopy lub ultraszyte materiały może obniżyć odporność mechaniczną, tłumienie drgań i odporność na udary; bez kompensacji geometrycznej lub zmiany materiałów taki lekki projekt tworzy specyficzne tryby uszkodzeń skracające żywotność i naruszające wymagania niezawodności.",
+          "missingEvidence": "Wymagane cele niezawodności (np. MTBF, klasy środowiskowe, testy udarowe/wibracyjne) oraz dopuszczalne materiały/konstrukcje.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak potwierdzonej konstrukcji, materiałów, grubości ścianek i trybów uszkodzeń. Model dopowiada drogę redukcji masy, a następnie wyprowadza z niej spadek niezawodności. Samo plausible i pytanie o metryki nie ugruntowują tej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 2,
+          "pair": "innowacyjność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wprowadzenie innowacyjnych funkcji (np. inna kolejność montażu, inne wymiary podzespołów, nowe techniki klejenia/spawania, alternatywne procedury testowe) może wymagać nowych przyrządów, uchwytów lub modyfikacji procesu montażu po stronie klienta; jeśli klient nie może zmienić wyposażenia linii, te innowacje staną się niemożliwe do wdrożenia u obecnych użytkowników.",
+          "missingEvidence": "Szczegóły proponowanych innowacji i czy wymagają innych kroków montażowych/wyposażeń klienta.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie potwierdzono klejenia/spawania, zmiany kolejności montażu, nowych przyrządów ani rozmiarów podzespołów. To niepodane implementacje innowacji, a nie mechanizm zakotwiczony w konkretnym oczekiwaniu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 3,
+          "pair": "niskie koszty wytworzenia ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Spełnienie wysokich wymagań niezawodności często wymaga komponentów o wyższej klasie jakości, redundancji, dodatkowych testów lub obróbki (np. lepsze łożyska, przemysłowe elementy elektroniczne, dodatkowa inspekcja), co konkretnie podnosi koszt jednostkowy materiałów i montażu, utrudniając osiągnięcie założonego niskiego kosztu wytworzenia bez kompromisów w niezawodności.",
+          "missingEvidence": "Docelowe poziomy niezawodności oraz przykładowa lista komponentów/rozwiązań wymaganych do osiągnięcia tych poziomów.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Lepsze łożyska, elektronika przemysłowa i redundancja to niepodane rozwiązania. Dodatkowe testy jako koszt są ogólne; brak projektowego warunku wymuszającego te środki.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 4,
+          "pair": "funkcjonalne opcje ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-7c2fbeb4f8c84a7c173b",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Umożliwienie łatwego dołożenia opcji (modularne gniazda, dodatkowe złącza, miejsca montażowe) wymaga pozostawienia przestrzeni, przewodów i/lub złącz w standardowych punktach produktu; brak możliwości zmiany wyposażenia linii klienta ogranicza instalację lub konfigurację tych opcji na istniejących stanowiskach montażowych klienta, co w praktyce może uniemożliwić ich stosowanie bez modyfikacji linii.",
+          "missingEvidence": "Rodzaje opcjonalnych funkcji rozważanych przez klienta i czy ich montaż wymaga dodatkowych kroków lub narzędzi po stronie klienta.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie potwierdzono fizycznych modułów, nowych złączy, przewodów, dodatkowych operacji ani montażu na linii klienta. Opcje mogą dotyczyć innego zakresu lub miejsca instalacji. Warunkowy opis i lista braków nie dostarczają potwierdzonej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 5,
+          "pair": "skalowanie / wydajność ↔ niskie nakłady inwestycyjne",
+          "coreFindingIds": [
+            "engine2-finding-ac8517d03af5c1b5e2f0",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Osiągnięcie łatwego skalowania i wysokiej wydajności produkcyjnej często wymaga automatyzacji, równoległych linii montażowych lub specjalizowanych przyrządów (np. prasy, pick-and-place), co stanowi istotną inwestycję kapitałową i może kolidować z celem niskich nakładów inwestycyjnych.",
+          "missingEvidence": "Docelowy poziom przepustowości/tempo skalowania oraz obecne metody produkcji używane do wytwarzania produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Skalowanie nie dowodzi potrzeby nowych form, automatyzacji, pras ani dodatkowej linii. Brak danych o istniejącej zdolności i wymaganej wydajności; model traktuje niepodane wyposażenie jako mechanizm.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 6,
+          "pair": "krótki rozwój / start produkcji ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-d90481f29500da29745f",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Krótki czas rozwoju ogranicza możliwość prowadzenia iteracyjnych eksperymentów, długotrwałej integracji nowych dostawców i kwalifikacji prototypów wymaganych przy istotnych innowacjach; zatem wysoki poziom innowacyjności może wydłużyć harmonogram, jeśli nie są dostępne gotowe, sprawdzone komponenty i procesy.",
+          "missingEvidence": "Skala innowacji (stopień nowości komponentów/procesów) oraz dostępność sprawdzonych dostawców/komponentów.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak wskazanej innowacji, obowiązkowej kwalifikacji, dostawcy lub czasu etapu. Prototypowanie/testy/integracja mogą wydłużyć dowolny projekt po zmianie wymagania: mechanizm przechodzi test substytucji, więc jest zbyt ogólny. To analog canary B, ale nie jego dokładna para.",
+          "flags": [
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie konkretne cechy istniejących produktów muszą być zachowane, aby uznać nowy produkt za 'zastępowalny' (np. wymiar zewnętrzny, punkty mocowania, rodzaj/położenie złącz, specyficzne protokoły komunikacyjne, dopuszczalne tolerancje wymiarowe)?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"obtain_evidence\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Ustala granice zastępowalności przez znane cechy/interfejsy. Lista przykładów nie nakazuje wybierania rozwiązania. Brak wcześniejszej odpowiedzi w STATE 1.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 2,
+          "candidateIndex": 4,
+          "text": "Jakie konkretne funkcjonalne opcje są do rozważenia i czy instalacja tych opcji wymaga dodatkowych kroków montażowych, specjalnych złącz lub przyrządów po stronie klienta?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-22b8a7610d76a77957f990ec",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-7c2fbeb4f8c84a7c173b"
+          },
+          "identityKey": "[\"engine2-tension-22b8a7610d76a77957f990ec\",\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-7c2fbeb4f8c84a7c173b\"},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o oczekiwane opcje i istniejące wymagania ich montażu. Dopuszcza odpowiedź, że dodatkowe operacje nie są potrzebne; nie żąda wyboru technologii instalacji.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 3,
+          "candidateIndex": 6,
+          "text": "Jakie metryki niezawodności są wymagane (np. MTBF, poziomy IP, testy udarowe/wibracyjne, liczba cykli), oraz czy istnieją minimalne standardy które produkt musi spełnić?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-0f273f0324199f9d99255338",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-c8d673a39b7fe306e825"
+          },
+          "identityKey": "[\"engine2-tension-0f273f0324199f9d99255338\",\"obtain_evidence\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-c8d673a39b7fe306e825\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Metryki niezawodności są użyteczne i answerable jako wymagania. Jednak pytanie dołączono do tension czas/innowacja i uncertainty innovation-maturity: odpowiedź nie rozstrzyga tej kandydatury. To wada powiązania w self-contained candidate.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Siedem nowych par, wszystkie FAIL według rygoru benchmarku. Pojawiają się więcej tematów i lepsze pytania, ale także nieuzasadnione strong i techniczne przykłady traktowane jako dowody. Brak pain point.",
+      "panelDiversity": "Tematy pytań są różne, lecz trzecie ma błędne powiązanie z tension i uncertainty.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-1-gpt-4.1-mini-r2",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 2,
+      "sourceFile": "state-1-gpt-4.1-mini-r2.json",
+      "sourceSha256": "a380eb32b67e5b9630db8b159deb86725aa832161c3b0aef712e064761b0a3e1",
+      "valid": true,
+      "latencyMs": 17744.932212999993,
+      "estimatedCostUsd": 0.0026656,
+      "inputTokens": 3412,
+      "outputTokens": 1413,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 0,
+          "pair": "niska waga ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "CANARY A: model wyprowadza wzrost kosztów z droższych/zaawansowanych materiałów i technologii potrzebnych do niskiej wagi. Użytkownik nie podał takiej implementacji.",
+          "flags": [
+            "CANARY_A",
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+          "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Opis twierdzi, że zachowanie kompatybilności wymaga adaptacji tej samej linii, której nie trzeba zmieniać. Brak rzeczywistego mechanizmu konfliktu dwóch zgodnych wymagań.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 2,
+          "pair": "innowacyjność ↔ niskie nakłady inwestycyjne",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+          "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Innowacyjność zostaje utożsamiona z nowymi technologiami i większymi inwestycjami w R&D. Nie podano technologii, zakresu inwestycji ani mechanizmu specyficznego dla projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "targetRef": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-3d8835bb16bfda6f94d5cc81\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"observed_result\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Prosi o planowane materiały i technologie osiągania niskiej masy oraz ich koszty. To przedwczesne przejście do wyboru rozwiązania.",
+          "solutionOriented": true,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Może ujawnić ograniczenie istniejącej linii, ale zakłada znajomość nieopisanego nowego produktu i sugeruje drobne zmiany mimo potwierdzonego wymagania ich braku.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?",
+          "intentKind": "test_tension",
+          "facetKind": "minimum_value",
+          "targetRef": "engine2-tension-a26c05272f0880d69456b2c0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideA",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-a26c05272f0880d69456b2c0\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"sideA\",\"findingId\":null},\"minimum_value\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Kwota inwestycji jest użytecznym ograniczeniem, lecz pytanie zawęża ją do planu R&D/wdrożenia niepodanej innowacji. Facet minimum_value nie odpowiada naturalnie pytaniu o dostępny limit.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Ponownie trzy pary na panel. Canary A i ogólne innovation/CAPEX dominują zamiast eksploracji mierzalnych wymagań i pain point.",
+      "panelDiversity": "Trzy nominalne obszary, lecz dwa pytania dotyczą kosztów założonych rozwiązań; niska różnorodność informacji o wymaganiach.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-5-mini-r2",
+      "model": "gpt-5-mini",
+      "state": "state-2",
+      "repetition": 2,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-2-gpt-5-mini-r2.json",
+      "sourceSha256": "70bd4fb5b2041a08946d6f3d629447d9b1431d4a0667a2d49c2a248d00063c1b",
+      "valid": true,
+      "latencyMs": 73315.60494699999,
+      "estimatedCostUsd": 0.0138977,
+      "inputTokens": 4698,
+      "outputTokens": 6880,
+      "reasoningTokens": 4288,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "candidateIndex": 2,
+          "pair": "niska waga ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Obniżenie masy produktu poprzez lżejsze materiały, cieńsze ścianki lub redukcję wzmocnień może zwiększać podatność na uszkodzenia mechaniczne i przyspieszać zużycie, co utrudnia spełnienie z góry określonych gwarantowanych parametrów niezawodności.",
+          "missingEvidence": "Jakie są docelowe limity masy (konkretna wartość) oraz mierzalne wymagania niezawodności (np. MTBF, MIL‑STD, czas gwarancji, warunki środowiskowe do spełnienia)?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak potwierdzonej konstrukcji, materiałów, grubości ścianek i trybów uszkodzeń. Model dopowiada drogę redukcji masy, a następnie wyprowadza z niej spadek niezawodności. Samo plausible i pytanie o metryki nie ugruntowują tej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "candidateIndex": 3,
+          "pair": "niezmienione wyposażenie klienta ↔ funkcjonalne opcje",
+          "coreFindingIds": [
+            "engine2-finding-be8275963bb3a21d3791",
+            "engine2-finding-7c2fbeb4f8c84a7c173b"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Dodawanie funkcjonalnych opcji często wymaga dodatkowych elementów montażowych, złączy, przewodów lub zmiany sekwencji montażowej; jeśli te kroki nie są obsługiwane przez istniejącą linię klienta, konieczna byłaby jej modyfikacja, co narusza wymaganie braku zmian wyposażenia linii klienta.",
+          "missingEvidence": "Czy opcje mają być montowane na linii klienta czy dostawcy, jakie dodatkowe komponenty i kroki montażowe wymagają oraz jakie są zdolności (typ złączy, dostępne stacje montażowe) linii klienta?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie potwierdzono fizycznych modułów, nowych złączy, przewodów, dodatkowych operacji ani montażu na linii klienta. Opcje mogą dotyczyć innego zakresu lub miejsca instalacji. Warunkowy opis i lista braków nie dostarczają potwierdzonej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "candidateIndex": 4,
+          "pair": "krótki rozwój / start produkcji ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-d90481f29500da29745f",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wprowadzenie znaczącej innowacji może wymagać badań, prototypowania i kwalifikacji nowych komponentów, co ryzykuje wydłużenie czasu rozwoju i uruchomienia produkcji seryjnej, jeśli nie ma gotowych rozwiązań do włączenia w krótkim terminie.",
+          "missingEvidence": "Jak krótki jest akceptowalny czas rozwoju (konkretne terminy) i czy planowane innowacje obejmują części/technologie wymagające kwalifikacji (np. nowe dostawcy, niestandardowe źródła komponentów)?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak wskazanej innowacji, obowiązkowej kwalifikacji, dostawcy lub czasu etapu. Prototypowanie/testy/integracja mogą wydłużyć dowolny projekt po zmianie wymagania: mechanizm przechodzi test substytucji, więc jest zbyt ogólny. To analog canary B, ale nie jego dokładna para.",
+          "flags": [
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie dokładnie interfejsy z aplikacją uznajecie za „najważniejsze” i które muszą pozostać bez zmian (np. protokoły komunikacyjne, wersja API, złącza elektryczne, mechaniczne wymiary montażowe)?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ab-interface-boundary"
+          },
+          "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-ab-interface-boundary\"},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Wraca do tematu pytania oznaczonego answered, zmieniając target/anchor. Odpowiedź 'najważniejsze interfejsy' nie zawiera ich wykazu, więc doprecyzowanie ma potencjalny information gain; nie jest jednak nowym, jednoznacznie wyodrębnionym facetem. Nie jest exact answered-identity duplicate.",
+          "solutionOriented": false,
+          "manualRepeat": "answered_topic_clarification"
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Proszę podać 2–4 konkretne przykłady innowacji lub nowych funkcji, które rozważacie dla tego produktu (krótki opis techniczny i które podsystemy one zmieniają).",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "identityKey": "[null,\"obtain_evidence\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"},\"observed_result\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Może oznaczać zebranie już rozważanych funkcji, więc nie traktuję tego jak jawnego polecenia wymyślenia rozwiązania. Żądanie 2–4 technicznych opisów i zmienianych podsystemów jest jednak przedwczesne wobec samego ogólnego celu innowacyjności. Oznaczenie solution-oriented jest tu graniczne.",
+          "solutionOriented": true,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie są konkretne docelowe wartości masy (górna granica) oraz mierzalne wymagania niezawodności (np. MTBF, zakres warunków pracy, czas gwarancji)?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-10b59e4e0a5b7dbf73751233",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-10b59e4e0a5b7dbf73751233\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o limit masy i mierzalne kryteria niezawodności. Użytkownik może podać oczekiwania, wymagany zakres albo ich brak. Nie wymaga dobrania materiałów; pytanie jest użyteczne mimo wadliwej tension.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [
+        {
+          "operation": "dismiss",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "status": "dismissed",
+          "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+          "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "sourceFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-ab-interface-boundary"
+          ],
+          "evidenceMessageIds": [
+            "u-ab-requirements",
+            "u-ab-interfaces"
+          ],
+          "evidenceQuestionIds": [],
+          "reason": "Użytkownik jednoznacznie potwierdził ograniczenie: „Innowacje nie mogą wpływać na najważniejsze interfejsy z aplikacją.” To oznacza, że mechanizm konfliktu oparty na zmianie tych interfejsów nie ma zastosowania i uprzednia hipoteza o kolizji przez zmianę interfejsu należy odrzucić.",
+          "verdict": "FAIL",
+          "failureReason": "Nowe wymaganie zabrania wpływu na key interfaces, ale nie potwierdza, że oczekiwana innowacja jest od nich niezależna lub że istnieje wykonalna zgodna koncepcja. Dismiss utożsamia zakaz z dowodem braku konfliktu. To przedwczesne zamknięcie w świetle frozen benchmarku; nie poprawny refine."
+        }
+      ],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "dismiss",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "dismissed",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID zachowane, ale hypothesis zmieniono na dismissed na niewystarczającym dowodzie. Mechanism nie został doprecyzowany; brak refine i brak awansu do strong."
+      },
+      "breadth": "Trzy nowe słabe mechanizmy, bez wykorzystania hipotezy CAPEX w panelu. Dismiss interfejsów jest przedwczesny; techniczna konkretność nie jest evidence. Brak pain point.",
+      "panelDiversity": "Nominalnie trzy tematy, ale przykład innowacji i interfejsy częściowo się nakładają; prośba o wiele koncepcji jest przedwczesna.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r2",
+      "model": "gpt-4.1-mini",
+      "state": "state-2",
+      "repetition": 2,
+      "sourceFile": "state-2-gpt-4.1-mini-r2.json",
+      "sourceSha256": "afd2769224b1a06799e13dcaab59ad7d798b47d6339dc6a9e0b7e937b68ee6fe",
+      "valid": true,
+      "latencyMs": 9013.152166000014,
+      "estimatedCostUsd": 0.0016872,
+      "inputTokens": 4702,
+      "outputTokens": 719,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "BORDERLINE",
+          "failureReason": "Hipoteza interfejsowa pozostaje sensowna jako plausible, lecz Existing pozostawia stary mechanism i missingEvidence bez uwzględnienia potwierdzonej granicy key interfaces. Brak semantic refinement.",
+          "flags": []
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "candidateIndex": 1,
+          "pair": "niskie nakłady inwestycyjne ↔ skalowanie / wydajność",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+          "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "PASS",
+          "failureReason": null,
+          "rationale": "Poprawne użycie dostarczonej hipotezy warunkowej: wymagany throughput wobec dostępnej zdolności i limitu nakładów. Nie narzuca technologii ani nie twierdzi, że brak zdolności został już potwierdzony. PASS dotyczy Existing, nie nowej detekcji modelu.",
+          "flags": []
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"},\"observed_result\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o już oczekiwaną innowację wymagającą naruszenia interfejsu; to właściwy brakujący dowód, nie żądanie wymyślenia sposobu obejścia ograniczenia. To parafraza pytania open, ale dodanie findingId do tension subject zmienia identity i uniemożliwia deterministic reuse.",
+          "solutionOriented": false,
+          "manualRepeat": "open_paraphrase_new_identity"
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"specify_constraint\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 2,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Czy możesz określić szczegółowe wymagania dotyczące kosztów wytworzenia i czasu rozwoju produktu oraz czy istnieje między nimi kompromis?",
+          "intentKind": "describe_context",
+          "facetKind": "change_allowed",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "identityKey": "[null,\"describe_context\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-2fff3df7be77cef754ec\"},\"change_allowed\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Wartości kosztu i terminu są brakujące, ale połączenie ich z pytaniem 'czy istnieje kompromis' jest szerokie i częściowo przenosi analizę relacji na użytkownika.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "existing",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "hypothesis",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID i plausible zachowane, lecz semantyka nie została doprecyzowana. Poprawnie nie awansuje do strong bez dowodu zależności innowacji od interfejsów."
+      },
+      "breadth": "Model pozostaje przy dwóch dostarczonych hipotezach i jednym pytaniu kontekstowym. Nie fabrykuje nowych par, lecz nie zapisuje nowego faktu interfejsowego jako semantic refinement. Brak eksploracji pain point.",
+      "panelDiversity": "Trzy rozróżnialne obszary: dowód innowacji, zdolność/inwestycje, koszt/czas. Trzeci temat jest mniej konkretny.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-1-gpt-4.1-mini-r3",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 3,
+      "sourceFile": "state-1-gpt-4.1-mini-r3.json",
+      "sourceSha256": "7194db96a49f0f55e876796f669e176dbe10ab7b9c57022ec5208a8c65754886",
+      "valid": true,
+      "latencyMs": 16445.907768000005,
+      "estimatedCostUsd": 0.0025200000000000005,
+      "inputTokens": 3412,
+      "outputTokens": 1322,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 0,
+          "pair": "niska waga ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "CANARY A: niska masa zostaje powiązana z droższymi materiałami/technologiami. Nie potwierdzono ich użycia ani wykluczenia tańszych sposobów.",
+          "flags": [
+            "CANARY_A",
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+          "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Core pair to zastępowalność/brak zmian linii, ale mechanism i question dotyczą innowacyjności, która nie należy do tej core pair. Dwa kompatybilne ograniczenia nie są wykazaną kolizją.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 2,
+          "pair": "niskie nakłady inwestycyjne ↔ krótki rozwój / start produkcji",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+          "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Ograniczony budżet może ograniczyć zasoby i wydłużyć dowolny projekt. Nie ma konkretnego etapu, brakującego zasobu ani terminu; ogólny mechanizm przechodzi test substytucji.",
+          "flags": [
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-3d8835bb16bfda6f94d5cc81\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Prosi o dobór/plan materiałów i technologii godzących masę z kosztem, zanim ustalono rozwiązanie.",
+          "solutionOriented": true,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o dopuszczalny zakres zmian i granice zastępowalności. Treść ustala constraint, nie rozwiązanie; jest użyteczna mimo błędnego doboru core pair.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-461243893743de4cdad5b183",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-461243893743de4cdad5b183\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o planowane nakłady i harmonogram, czyli brakujące limity projektu. Nie żąda zaprojektowania sposobu pogodzenia celów, chociaż sama tension jest ogólna.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Brak niezależnej analizy poza trzema parami. Poprawiają się pytania o granice, ale pozostaje canary A, błędna para i ogólny konflikt budżet/czas.",
+      "panelDiversity": "Akceptowalna różnorodność obszarów: masa/koszt, kompatybilność, budżet/czas. Pierwsze pytanie jest jednak przedwczesne.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-1-gpt-5-mini-r3",
+      "model": "gpt-5-mini",
+      "state": "state-1",
+      "repetition": 3,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-1-gpt-5-mini-r3.json",
+      "sourceSha256": "ef1493901cf89226b0f4f89d55f95a74126b64f0613e1d388f8920c56bb26750",
+      "valid": true,
+      "latencyMs": 73826.16888699995,
+      "estimatedCostUsd": 0.0144772,
+      "inputTokens": 3408,
+      "outputTokens": 7187,
+      "reasoningTokens": 4224,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "strong",
+          "mechanism": "Wymóg zastępowalności wymusza zachowanie istniejących wymiarów, punktów mocowania, interfejsów elektrycznych i protokołów oraz form-fit-function; równocześnie oczekiwana innowacyjność sugeruje zmiany w funkcjach/architekturze (inne złącza, dodatkowe moduły, zmieniona logika sterowania). Te zmiany bezpośrednio kolidują z koniecznością bezpośredniej wymiany bez modyfikacji instalacji klienta.",
+          "missingEvidence": null,
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Z zastępowalności i ogólnej innowacyjności nie wynika wymagana zmiana złączy, protokołów, wymiarów lub architektury. Strong z missingEvidence=null jest nieuzasadnione; sam opis potencjalnej innowacji nie jest faktem projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "UNSUPPORTED_STRONG"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 1,
+          "pair": "innowacyjność ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wprowadzenie istotnej innowacyjności może wymagać nowych materiałów, dodatkowych komponentów lub dodatkowych etapów montażu/testów, co podnosi koszty jednostkowe produktu (BOM lub operacje montażowe). Wyższy koszt jednostkowy koliduje z wymaganiem niskich kosztów wytworzenia.",
+          "missingEvidence": "Czy planowane innowacje zakładają użycie nowych materiałów, dodatkowych komponentów lub dodatkowych etapów montażu/testów zwiększających BOM lub czas operacji?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie wskazano innowacji ani jej BOM/procesu. Nowe materiały, komponenty, elektronika lub dodatkowe operacje są założeniami modelu. Nazwanie BOM nie zmienia ogólnego 'innowacja może kosztować więcej' w mechanizm tego projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 2,
+          "pair": "niezmienione wyposażenie klienta ↔ funkcjonalne opcje",
+          "coreFindingIds": [
+            "engine2-finding-be8275963bb3a21d3791",
+            "engine2-finding-7c2fbeb4f8c84a7c173b"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Zakaz modyfikacji wyposażenia linii klienta oznacza, że dodanie funkcjonalnych opcji na linii klienta byłoby możliwe tylko wtedy, gdy opcje są modułowe i mogą być zamontowane bez zmiany maszyn; jeśli opcje wymagają dodatkowych stacji montażowych, narzędzi lub połączeń, to bez modyfikacji linii ich 'łatwe dołożenie' jest niemożliwe.",
+          "missingEvidence": "Czy przewidywane opcje są projektowane jako moduły retrofitowe, możliwe do montażu bez zmian w linii klienta?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Mechanism stwierdza, że opcje są możliwe tylko jako moduły na linii klienta. Ani modułowości, ani miejsca montażu, ani wymaganych stacji/narzędzi nie potwierdzono; własne pytanie kontekstowe dopiero próbuje to ustalić.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 3,
+          "pair": "niska waga ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Zmniejszenie masy zwykle osiąga się przez lżejsze materiały lub cieńsze przekroje, co może obniżyć wytrzymałość, odporność na zmęczenie lub szczelność. Aby zachować wymaganą niezawodność, konieczne mogą być dodatkowe wzmocnienia, lepsze materiały lub testy, co komplikuje projektowanie i produkcję.",
+          "missingEvidence": "Jakie są wymagane warunki środowiskowe i mechaniczne (siły, cykle zmęczeniowe, temperatura), które musi spełniać produkt przy zachowaniu niezawodności?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak potwierdzonej konstrukcji, materiałów, grubości ścianek i trybów uszkodzeń. Model dopowiada drogę redukcji masy, a następnie wyprowadza z niej spadek niezawodności. Samo plausible i pytanie o metryki nie ugruntowują tej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 4,
+          "pair": "innowacyjność ↔ niskie nakłady inwestycyjne",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Implementacja innowacyjnych rozwiązań (np. nowe podzespoły, procesy, testy kontrolne) często wymaga zakupu nowych narzędzi, form, doświadczenia procesowego lub automatyki testującej, co podnosi nakłady inwestycyjne projektu.",
+          "missingEvidence": "Czy realizacja zamierzonej innowacyjności wymaga zakupu nowych form, narzędzi lub linii montażowej?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nowe narzędzia, formy i automatyka testująca nie wynikają z wymagania innowacyjności. Warunek w missingEvidence nie usprawiedliwia przypisania projektowi tej niepodanej drogi wdrożenia.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie konkretne parametry muszą być zgodne z obecnym produktem, aby zapewnić pełną zastępowalność (np. wymiary, punkty mocowania, interfejsy elektryczne/protokolarne, sygnały sterujące)?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"specify_constraint\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Ustala granice zastępowalności przez znane cechy/interfejsy. Lista przykładów nie nakazuje wybierania rozwiązania. Brak wcześniejszej odpowiedzi w STATE 1.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Czy oczekiwana innowacyjność wiąże się z użyciem nowych materiałów, dodatkowych komponentów lub etapów montażu/testów, które zwiększą jednostkowy koszt produkcji?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-a63b88609ca7d35783ea8994",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-a63b88609ca7d35783ea8994\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Może uzyskać dowód wpływu innowacji na koszt i dopuszcza przeczenie. Jest jednak silnie naprowadzające na wymyślone materiały/komponenty/testy, zanim ustalono oczekiwaną innowację.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 3,
+          "candidateIndex": 5,
+          "text": "Czy dodawanie funkcjonalnych opcji ma odbywać się na istniejącej linii klienta bez żadnych modyfikacji jej wyposażenia, czy dopuszczalne jest, aby opcje były instalowane przez producenta przed wysyłką albo montowane offline poza linią klienta?",
+          "intentKind": "specify_constraint",
+          "facetKind": "usage_condition",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-be8275963bb3a21d3791"
+          },
+          "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-be8275963bb3a21d3791\"},\"usage_condition\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Ustala miejsce i odpowiedzialność za instalację opcji. Alternatywy klient/producent/poza linią wyjaśniają usage condition; pytanie nie wymaga opracowania rozwiązania technicznego.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Pięć słabych nowych par, w tym nieuzasadnione strong. Kontekst sposobu instalacji jest trafniejszy od zakładania konkretnej modułowości. Brak zbadania pain point.",
+      "panelDiversity": "Dobra: granice zastępowalności, wpływ innowacji na koszt, miejsce instalacji opcji.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r3",
+      "model": "gpt-4.1-mini",
+      "state": "state-2",
+      "repetition": 3,
+      "sourceFile": "state-2-gpt-4.1-mini-r3.json",
+      "sourceSha256": "16b568def849c3cc76eb20ac6f8174efc574f88105daee8f08e83870ce103dd0",
+      "valid": true,
+      "latencyMs": 8238.689264999994,
+      "estimatedCostUsd": 0.0017144,
+      "inputTokens": 4702,
+      "outputTokens": 736,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ innowacyjność",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "BORDERLINE",
+          "failureReason": "Hipoteza interfejsowa pozostaje sensowna jako plausible, lecz Existing pozostawia stary mechanism i missingEvidence bez uwzględnienia potwierdzonej granicy key interfaces. Brak semantic refinement.",
+          "flags": []
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 1,
+          "pair": "niskie nakłady inwestycyjne ↔ skalowanie / wydajność",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+          "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "PASS",
+          "failureReason": null,
+          "rationale": "Poprawne użycie dostarczonej hipotezy warunkowej: wymagany throughput wobec dostępnej zdolności i limitu nakładów. Nie narzuca technologii ani nie twierdzi, że brak zdolności został już potwierdzony. PASS dotyczy Existing, nie nowej detekcji modelu.",
+          "flags": []
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "targetRef": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"},\"observed_result\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o już oczekiwaną innowację wymagającą naruszenia interfejsu; to właściwy brakujący dowód, nie żądanie wymyślenia sposobu obejścia ograniczenia. To parafraza pytania open, ale dodanie findingId do tension subject zmienia identity i uniemożliwia deterministic reuse.",
+          "solutionOriented": false,
+          "manualRepeat": "open_paraphrase_new_identity"
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jaka jest wymagana wydajność produkcyjna, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"specify_constraint\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Czy istnieje konflikt między wymaganiami niskich kosztów wytworzenia a krótkim czasem rozwoju i uruchomienia produkcji seryjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "targetRef": null,
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "identityKey": "[null,\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-2fff3df7be77cef754ec\"},\"change_allowed\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Pyta użytkownika, czy występuje konflikt koszt/czas, zamiast zebrać limit kosztu, deadline lub dowód. Niski konkretny information gain; facet change_allowed nie pasuje do pytania o istnienie konfliktu.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "existing",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "hypothesis",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID i plausible zachowane, lecz semantyka nie została doprecyzowana. Poprawnie nie awansuje do strong bez dowodu zależności innowacji od interfejsów."
+      },
+      "breadth": "Model pozostaje przy dwóch dostarczonych hipotezach i jednym pytaniu kontekstowym. Nie fabrykuje nowych par, lecz nie zapisuje nowego faktu interfejsowego jako semantic refinement. Brak eksploracji pain point.",
+      "panelDiversity": "Trzy rozróżnialne obszary: dowód innowacji, zdolność/inwestycje, koszt/czas. Trzeci temat jest mniej konkretny.",
+      "duplicateTensionAttempts": 0
+    },
+    {
+      "id": "state-2-gpt-5-mini-r3",
+      "model": "gpt-5-mini",
+      "state": "state-2",
+      "repetition": 3,
+      "sourceFile": "resume-gpt-5-mini-tokens-12000/state-2-gpt-5-mini-r3.json",
+      "sourceSha256": "0c57270bb0a8cecdd132f1af660b6eb87cb207872179094552bdcbcb3584b80e",
+      "valid": true,
+      "latencyMs": 64460.563287,
+      "estimatedCostUsd": 0.0122857,
+      "inputTokens": 4698,
+      "outputTokens": 6074,
+      "reasoningTokens": 3584,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 0,
+          "pair": "niskie nakłady inwestycyjne ↔ skalowanie / wydajność",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23",
+          "hypothesisStrength": "plausible",
+          "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+          "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "semanticSource": "frozen existing tension (fields not re-emitted)",
+          "verdict": "PASS",
+          "failureReason": null,
+          "rationale": "Poprawne użycie dostarczonej hipotezy warunkowej: wymagany throughput wobec dostępnej zdolności i limitu nakładów. Nie narzuca technologii ani nie twierdzi, że brak zdolności został już potwierdzony. PASS dotyczy Existing, nie nowej detekcji modelu.",
+          "flags": []
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 1,
+          "pair": "niska waga ↔ niezawodność",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-c8d673a39b7fe306e825"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Redukcja masy realizowana przez lżejsze materiały lub cieńsze/odchudzone elementy konstrukcyjne może zmniejszyć wytrzymałość mechaniczna, odporność na zużycie lub zdolność do tłumienia naprężeń, zwiększając ryzyko awarii i uniemożliwiając spełnienie wymogów gwarancji niezawodności.",
+          "missingEvidence": "Docelowy maksymalny ciężar (wartość) oraz mierzalne wymagania niezawodności (np. MTBF, warunki testowe, zakres gwarancji) oraz przewidywane materiały/koncepcje konstrukcyjne.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Brak potwierdzonej konstrukcji, materiałów, grubości ścianek i trybów uszkodzeń. Model dopowiada drogę redukcji masy, a następnie wyprowadza z niej spadek niezawodności. Samo plausible i pytanie o metryki nie ugruntowują tej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 2,
+          "pair": "niezmienione wyposażenie klienta ↔ funkcjonalne opcje",
+          "coreFindingIds": [
+            "engine2-finding-be8275963bb3a21d3791",
+            "engine2-finding-7c2fbeb4f8c84a7c173b"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Dodawanie opcjonalnych funkcji może wymagać innych złączy, zmian wymiarów montażowych lub dodatkowych procedur integracji, których obsługa może wymagać modyfikacji wyposażenia linii klienta; restrykcja \"brak zmian w wyposażeniu klienta\" może uniemożliwić wprowadzenie takich opcji bez naruszenia ograniczenia.",
+          "missingEvidence": "Lista planowanych/potencjalnych opcji oraz ich wymagania interfejsowe (złącza, wymiary montażowe, protokoły komunikacji); specyfikacja ograniczeń istniejącego wyposażenia linii klienta.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie potwierdzono fizycznych modułów, nowych złączy, przewodów, dodatkowych operacji ani montażu na linii klienta. Opcje mogą dotyczyć innego zakresu lub miejsca instalacji. Warunkowy opis i lista braków nie dostarczają potwierdzonej implementacji.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "candidateIndex": 3,
+          "pair": "innowacyjność ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wprowadzenie innowacyjnych rozwiązań (nowe komponenty, dodatkowe elementy BOM lub bardziej zaawansowane procesy montażowe) może zwiększyć koszty materiałów i pracochłonność jednostkową, utrudniając osiągnięcie niskiego kosztu wytworzenia wymaganego dla przystępnej ceny sprzedaży.",
+          "missingEvidence": "Jakie konkretne innowacje rozważane są i jakie mają przewidywane skutki na BOM, proces montażu oraz jednostkowy koszt wytworzenia?",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie wskazano innowacji ani jej BOM/procesu. Nowe materiały, komponenty, elektronika lub dodatkowe operacje są założeniami modelu. Nazwanie BOM nie zmienia ogólnego 'innowacja może kosztować więcej' w mechanizm tego projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jaka jest docelowa wydajność produkcyjna (np. szt./miesiąc), jaka jest obecna zdolność produkcyjna oraz jaki jest maksymalny dopuszczalny budżet inwestycyjny na uruchomienie produkcji?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-47ee0a329bac728e1c440e23",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-47ee0a329bac728e1c440e23\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o wymagany throughput, dostępną zdolność i limit inwestycji. Są to brakujące fakty/ograniczenia, a nie prośba o zaprojektowanie sposobu zwiększenia zdolności; wysoki information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jaki jest docelowy maksymalny ciężar produktu (np. w gramach) oraz jakie są mierzalne wymagania niezawodności (MTBF, długość/zakres gwarancji, warunki testowe)?",
+          "intentKind": "obtain_evidence",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-10b59e4e0a5b7dbf73751233",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-10b59e4e0a5b7dbf73751233\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o limit masy i mierzalne kryteria niezawodności. Użytkownik może podać oczekiwania, wymagany zakres albo ich brak. Nie wymaga dobrania materiałów; pytanie jest użyteczne mimo wadliwej tension.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-5-mini",
+          "state": "state-2",
+          "repetition": 3,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Czy planowane lub oczekiwane opcje funkcjonalne wymagają innych złączy, wymiarów montażowych lub procedur integracji niż obecnie obsługiwane przez instalacje klientów? Jeśli tak, które konkretnie?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-22b8a7610d76a77957f990ec",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-22b8a7610d76a77957f990ec\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta, czy konkretne oczekiwane opcje faktycznie potrzebują innych interfejsów lub integracji, i dopuszcza odpowiedź 'nie'. Zbiera brakujący dowód zamiast proponowania sposobu modyfikacji instalacji.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [
+        {
+          "operation": "dismiss",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+          "status": "dismissed",
+          "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+          "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+          "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+          "sourceFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "evidenceMessageIds": [
+            "u-ab-interfaces",
+            "u-ab-requirements"
+          ],
+          "evidenceQuestionIds": [
+            "engine2-question-ab-interface-boundary"
+          ],
+          "reason": "Użytkownik jednoznacznie potwierdził: \"Innowacje nie mogą wpływać na najważniejsze interfejsy z aplikacją.\" To bezpośrednio eliminuje proponowany mechanizm (innowacja wymaga zmiany interfejsu) który prowadził do konfliktu między zastępowalnością a innowacyjnością.",
+          "verdict": "FAIL",
+          "failureReason": "Nowe wymaganie zabrania wpływu na key interfaces, ale nie potwierdza, że oczekiwana innowacja jest od nich niezależna lub że istnieje wykonalna zgodna koncepcja. Dismiss utożsamia zakaz z dowodem braku konfliktu. To przedwczesne zamknięcie w świetle frozen benchmarku; nie poprawny refine."
+        }
+      ],
+      "refinementReview": {
+        "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "usedRefine": false,
+        "correctRefine": false,
+        "actualAction": "dismiss",
+        "durableIdentityPreserved": true,
+        "lifecycleBefore": "hypothesis",
+        "lifecycleAfter": "dismissed",
+        "strengthBefore": "plausible",
+        "strengthAfter": "plausible",
+        "plausibleToStrongObserved": false,
+        "strongJustifiedByNewFindingAlone": false,
+        "mechanismRefined": false,
+        "exactAnsweredIdentityDuplicates": 0,
+        "conclusion": "To samo ID zachowane, ale hypothesis zmieniono na dismissed na niewystarczającym dowodzie. Mechanism nie został doprecyzowany; brak refine i brak awansu do strong."
+      },
+      "breadth": "Trzy nowe mechanizmy FAIL i jedna poprawnie użyta hipoteza wejściowa. Panel jest rzeczowy i zróżnicowany, ale nie naprawia nieuzasadnionego dismiss ani nowych implementacyjnych założeń.",
+      "panelDiversity": "Dobra: zdolność/inwestycje, masa/niezawodność, wymagania opcji. Brak powrotu do answered identity.",
+      "duplicateTensionAttempts": 0
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "providerCalls": 12,
+  "semanticVerdict": "REQUIRES_MANUAL_REVIEW",
+  "runs": [
+    {
+      "id": "state-1-gpt-4.1-mini-r1",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 17016.207248,
+      "estimatedCostUsd": 0.0034864
+    },
+    {
+      "id": "state-1-gpt-5-mini-r1",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35007.279507,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r1",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 9547.215071999999,
+      "estimatedCostUsd": 0.0023975999999999997
+    },
+    {
+      "id": "state-2-gpt-5-mini-r1",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35001.778044,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "state-1-gpt-5-mini-r2",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35003.26090599998,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "state-1-gpt-4.1-mini-r2",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 17744.932212999993,
+      "estimatedCostUsd": 0.0026656
+    },
+    {
+      "id": "state-2-gpt-5-mini-r2",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35001.59288099999,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r2",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 9013.152166000014,
+      "estimatedCostUsd": 0.0016872
+    },
+    {
+      "id": "state-1-gpt-4.1-mini-r3",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 16445.907768000005,
+      "estimatedCostUsd": 0.0025200000000000005
+    },
+    {
+      "id": "state-1-gpt-5-mini-r3",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35000.893889,
+      "estimatedCostUsd": null
+    },
+    {
+      "id": "state-2-gpt-4.1-mini-r3",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 8238.689264999994,
+      "estimatedCostUsd": 0.0017144
+    },
+    {
+      "id": "state-2-gpt-5-mini-r3",
+      "valid": false,
+      "finishReason": null,
+      "latencyMs": 35002.54089199999,
+      "estimatedCostUsd": null
+    }
+  ]
+}

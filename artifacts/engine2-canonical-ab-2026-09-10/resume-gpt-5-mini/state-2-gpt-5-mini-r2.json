@@ -1,0 +1,131 @@
+{
+  "id": "state-2-gpt-5-mini-r2",
+  "model": "gpt-5-mini",
+  "state": "state-2",
+  "repetition": 2,
+  "semanticRequestHash": "1e441ffef5434a28f7e9958ee96824c510f706efe7e1911834bd65f6041b2ea3",
+  "requestBodyHash": "0f26573f8d166a8b4cb5292911288feb4c4b5bee08fc8c4cc11d7e41b736cfbf",
+  "timeoutMs": 120000,
+  "frozenTimeoutMs": 35000,
+  "resume": true,
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T17:41:18.917Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_524e81f40110489cbf0c8c087feacab8",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMd3vlUhjPawFn8bXRpAhgXvA0hhg\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789062079,\n  \"model\": \"gpt-5-mini-2025-08-07\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"length\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 4698,\n    \"completion_tokens\": 3600,\n    \"total_tokens\": 8298,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 4608,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 3600,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": null\n}\n",
+  "rawProviderOutput": "",
+  "latencyMs": 45932.159075999996,
+  "finishReason": "length",
+  "responseTruncated": true,
+  "providerModel": "gpt-5-mini-2025-08-07",
+  "inputTokens": 4698,
+  "outputTokens": 3600,
+  "reasoningTokens": 3600,
+  "cachedInputTokens": 4608,
+  "estimatedCostUsd": 0.0073377,
+  "parsedProviderOutput": null,
+  "validation": {
+    "ok": false,
+    "errors": [
+      "schemaVersion must equal engine2.state_analysis.v2",
+      "explorationCandidates must be an array",
+      "tensionChanges must be an array",
+      "stateAnalysis must be an object",
+      "panel generation requires exactly 3 candidates with question != null"
+    ],
+    "output": {
+      "schemaVersion": "",
+      "tensionChanges": [],
+      "explorationCandidates": []
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "",
+    "tensionChanges": [],
+    "explorationCandidates": []
+  },
+  "explorationCandidateCount": 0,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 0,
+  "panelQuestionCount": 0,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": false,
+    "tensions": [
+      {
+        "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+        "whySpecificToThisPair": "Hipoteza dotyczy granicy dopuszczalnych zmian produktu zastępującego obecnie stosowany produkt.",
+        "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      },
+      {
+        "id": "engine2-tension-47ee0a329bac728e1c440e23",
+        "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "coreSideBFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "sideB": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+        "whySpecificToThisPair": "Hipoteza wiąże nakłady projektu z docelową wydajnością tego produktu, bez wskazywania technologii.",
+        "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+        "sourceFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      }
+    ],
+    "tensionDiagnostics": {
+      "canonicalAnalyzer": true,
+      "duplicateCreateWithinDeltaCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": []
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

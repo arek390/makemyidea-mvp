@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-09-10T17:51:08.845Z",
+  "plannedCalls": 6,
+  "resume": true,
+  "model": "gpt-5-mini",
+  "timeoutMs": 120000,
+  "maxOutputTokens": 12000,
+  "manifestHash": "7c33b4c8f18ee1828c23ea2b794af341e7ba15f957617e8b80fc494a27be8b1d",
+  "caseIds": [
+    "state-1-gpt-5-mini-r1",
+    "state-2-gpt-5-mini-r1",
+    "state-1-gpt-5-mini-r2",
+    "state-2-gpt-5-mini-r2",
+    "state-1-gpt-5-mini-r3",
+    "state-2-gpt-5-mini-r3"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "state-1-gpt-5-mini-r2",
+  "model": "gpt-5-mini",
+  "state": "state-1",
+  "repetition": 2,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "requestBodyHash": "d0373a72cfbcf2473f33d556f524f9f6cf1ac634b6db89d1e359a2bbb28c49d6",
+  "timeoutMs": 120000,
+  "frozenTimeoutMs": 35000,
+  "resume": true,
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T17:40:37.194Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_e25dbecdd8854f3683cf30555925e0d0",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMd3FGBLAeDkbW0tdGr0g2z0ZXAEx\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789062037,\n  \"model\": \"gpt-5-mini-2025-08-07\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"finish_reason\": \"length\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3408,\n    \"completion_tokens\": 3600,\n    \"total_tokens\": 7008,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 3328,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 3600,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": null\n}\n",
+  "rawProviderOutput": "",
+  "latencyMs": 41721.467137,
+  "finishReason": "length",
+  "responseTruncated": true,
+  "providerModel": "gpt-5-mini-2025-08-07",
+  "inputTokens": 3408,
+  "outputTokens": 3600,
+  "reasoningTokens": 3600,
+  "cachedInputTokens": 3328,
+  "estimatedCostUsd": 0.0073032,
+  "parsedProviderOutput": null,
+  "validation": {
+    "ok": false,
+    "errors": [
+      "schemaVersion must equal engine2.state_analysis.v2",
+      "explorationCandidates must be an array",
+      "tensionChanges must be an array",
+      "stateAnalysis must be an object",
+      "panel generation requires exactly 3 candidates with question != null"
+    ],
+    "output": {
+      "schemaVersion": "",
+      "tensionChanges": [],
+      "explorationCandidates": []
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "",
+    "tensionChanges": [],
+    "explorationCandidates": []
+  },
+  "explorationCandidateCount": 0,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 0,
+  "panelQuestionCount": 0,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": false,
+    "tensions": [],
+    "tensionDiagnostics": {
+      "canonicalAnalyzer": true,
+      "duplicateCreateWithinDeltaCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": []
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

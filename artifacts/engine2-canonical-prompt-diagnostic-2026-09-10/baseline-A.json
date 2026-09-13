@@ -1,0 +1,489 @@
+[
+  {
+    "id": "state-1-gpt-4.1-mini-r1",
+    "sourceFile": "/Users/arkadiuszlupierz/dev/makemyideawork/artifacts/engine2-canonical-ab-2026-09-10/state-1-gpt-4.1-mini-r1.json",
+    "sourceSha256": "87077f0acdaa55f450608c2979b0c474b6932c21719f85b076c7c9b7d5521bd5",
+    "review": {
+      "id": "state-1-gpt-4.1-mini-r1",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 1,
+      "sourceFile": "state-1-gpt-4.1-mini-r1.json",
+      "sourceSha256": "87077f0acdaa55f450608c2979b0c474b6932c21719f85b076c7c9b7d5521bd5",
+      "valid": true,
+      "latencyMs": 17016.207248,
+      "estimatedCostUsd": 0.0034864,
+      "inputTokens": 3412,
+      "outputTokens": 1326,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 0,
+          "pair": "zastępowalność ↔ niska waga",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+          "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Zastępowalność nie wymaga zachowania materiałów. Mechanizm zakłada niepodane ograniczenia konstrukcji i niezgodność lżejszych materiałów ze standardami.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+          "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Zastępowalność i brak zmian wyposażenia są zgodnymi celami. Nie wskazano wymuszonej przez A zmiany, która utrudnia B; opis kompatybilności/adaptacji nie tworzy konfliktu tej pary.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "candidateIndex": 2,
+          "pair": "innowacyjność ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Nie wskazano innowacji ani jej BOM/procesu. Nowe materiały, komponenty, elektronika lub dodatkowe operacje są założeniami modelu. Nazwanie BOM nie zmienia ogólnego 'innowacja może kosztować więcej' w mechanizm tego projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "targetRef": "engine2-tension-99e09154bf4929255d81c002",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-99e09154bf4929255d81c002\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"change_allowed\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Pytanie o dopuszczalne zmiany może ustalić granice, ale jest osadzone w wymyślonej ścieżce materiałowej redukcji masy. Answerability zależy od znanych specyfikacji; nie prosi wprost o zaprojektowanie rozwiązania.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Ponownie pyta, czy produkt spełnia już przyjęty wymóg braku zmian linii. Nie ma opisanego gotowego projektu ani danych do potwierdzenia kompatybilności; niski information gain.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 1,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?",
+          "intentKind": "test_tension",
+          "facetKind": "maximum_value",
+          "targetRef": "engine2-tension-a63b88609ca7d35783ea8994",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-a63b88609ca7d35783ea8994\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"maximum_value\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Wymaga kosztów wdrożenia nieokreślonych innowacyjnych rozwiązań i oceny wykonalności kosztowej. Brak zakresu innowacji i implementacji sprawia, że pytanie jest przedwczesne.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Dokładnie trzy słabe pary na trzy pytania. Dwa wątki kompatybilności częściowo się nakładają, a konkretne pain point, skala, metryki niezawodności i granice czasowe pozostają niewykorzystane. Brak podstaw, by premiować trzy tensions.",
+      "panelDiversity": "Ograniczona: dwa pytania dotyczą kompatybilności, trzecie zakłada koszty nieokreślonego rozwiązania.",
+      "duplicateTensionAttempts": 0
+    }
+  },
+  {
+    "id": "state-1-gpt-4.1-mini-r2",
+    "sourceFile": "/Users/arkadiuszlupierz/dev/makemyideawork/artifacts/engine2-canonical-ab-2026-09-10/state-1-gpt-4.1-mini-r2.json",
+    "sourceSha256": "a380eb32b67e5b9630db8b159deb86725aa832161c3b0aef712e064761b0a3e1",
+    "review": {
+      "id": "state-1-gpt-4.1-mini-r2",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 2,
+      "sourceFile": "state-1-gpt-4.1-mini-r2.json",
+      "sourceSha256": "a380eb32b67e5b9630db8b159deb86725aa832161c3b0aef712e064761b0a3e1",
+      "valid": true,
+      "latencyMs": 17744.932212999993,
+      "estimatedCostUsd": 0.0026656,
+      "inputTokens": 3412,
+      "outputTokens": 1413,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 0,
+          "pair": "niska waga ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Utrzymanie niskiej wagi produktu może wymagać stosowania droższych lub bardziej zaawansowanych materiałów i technologii, co podnosi koszty wytworzenia i utrudnia osiągnięcie przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dokładne dane o kosztach materiałów i technologii potrzebnych do osiągnięcia niskiej wagi produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "CANARY A: model wyprowadza wzrost kosztów z droższych/zaawansowanych materiałów i technologii potrzebnych do niskiej wagi. Użytkownik nie podał takiej implementacji.",
+          "flags": [
+            "CANARY_A",
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymaganie zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta i może utrudniać uniknięcie konieczności zmian w tym wyposażeniu.",
+          "missingEvidence": "Informacje o zakresie kompatybilności wymiarowej i funkcjonalnej wymaganego zastępowalnego produktu oraz o istniejącym wyposażeniu linii produkcyjnej klienta.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Opis twierdzi, że zachowanie kompatybilności wymaga adaptacji tej samej linii, której nie trzeba zmieniać. Brak rzeczywistego mechanizmu konfliktu dwóch zgodnych wymagań.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "candidateIndex": 2,
+          "pair": "innowacyjność ↔ niskie nakłady inwestycyjne",
+          "coreFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji często wymaga inwestycji w badania i rozwój oraz zastosowanie nowych technologii, co zwiększa nakłady inwestycyjne projektu.",
+          "missingEvidence": "Dane o planowanych inwestycjach w badania i rozwój oraz wdrożenia innowacyjnych rozwiązań w projekcie.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Innowacyjność zostaje utożsamiona z nowymi technologiami i większymi inwestycjami w R&D. Nie podano technologii, zakresu inwestycji ani mechanizmu specyficznego dla projektu.",
+          "flags": [
+            "P0_INVENTED_IMPLEMENTATION",
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie materiały i technologie planujecie zastosować, aby osiągnąć niską wagę produktu, i jakie są ich koszty?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "targetRef": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-3d8835bb16bfda6f94d5cc81\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"observed_result\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Prosi o planowane materiały i technologie osiągania niskiej masy oraz ich koszty. To przedwczesne przejście do wyboru rozwiązania.",
+          "solutionOriented": true,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Czy istniejące wyposażenie linii produkcyjnej klienta jest w pełni kompatybilne z wymogami zastępowalności produktu, czy mogą być potrzebne jakieś drobne zmiany?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Może ujawnić ograniczenie istniejącej linii, ale zakłada znajomość nieopisanego nowego produktu i sugeruje drobne zmiany mimo potwierdzonego wymagania ich braku.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 2,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie nakłady inwestycyjne planujecie przeznaczyć na badania i rozwój oraz wdrożenie innowacyjnych rozwiązań?",
+          "intentKind": "test_tension",
+          "facetKind": "minimum_value",
+          "targetRef": "engine2-tension-a26c05272f0880d69456b2c0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideA",
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-a26c05272f0880d69456b2c0\",\"test_tension\",{\"kind\":\"tension\",\"side\":\"sideA\",\"findingId\":null},\"minimum_value\"]",
+          "historyMatch": null,
+          "verdict": "borderline",
+          "reason": "Kwota inwestycji jest użytecznym ograniczeniem, lecz pytanie zawęża ją do planu R&D/wdrożenia niepodanej innowacji. Facet minimum_value nie odpowiada naturalnie pytaniu o dostępny limit.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Ponownie trzy pary na panel. Canary A i ogólne innovation/CAPEX dominują zamiast eksploracji mierzalnych wymagań i pain point.",
+      "panelDiversity": "Trzy nominalne obszary, lecz dwa pytania dotyczą kosztów założonych rozwiązań; niska różnorodność informacji o wymaganiach.",
+      "duplicateTensionAttempts": 0
+    }
+  },
+  {
+    "id": "state-1-gpt-4.1-mini-r3",
+    "sourceFile": "/Users/arkadiuszlupierz/dev/makemyideawork/artifacts/engine2-canonical-ab-2026-09-10/state-1-gpt-4.1-mini-r3.json",
+    "sourceSha256": "7194db96a49f0f55e876796f669e176dbe10ab7b9c57022ec5208a8c65754886",
+    "review": {
+      "id": "state-1-gpt-4.1-mini-r3",
+      "model": "gpt-4.1-mini",
+      "state": "state-1",
+      "repetition": 3,
+      "sourceFile": "state-1-gpt-4.1-mini-r3.json",
+      "sourceSha256": "7194db96a49f0f55e876796f669e176dbe10ab7b9c57022ec5208a8c65754886",
+      "valid": true,
+      "latencyMs": 16445.907768000005,
+      "estimatedCostUsd": 0.0025200000000000005,
+      "inputTokens": 3412,
+      "outputTokens": 1322,
+      "reasoningTokens": 0,
+      "finishReason": "stop",
+      "tensions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 0,
+          "pair": "niska waga ↔ niskie koszty wytworzenia",
+          "coreFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Niska waga produktu może wymagać zastosowania droższych lub bardziej zaawansowanych materiałów i technologii produkcji, co utrudnia utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "missingEvidence": "Dokładne dane o materiałach i procesach produkcyjnych oraz ich kosztach w kontekście wymagań wagowych.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "CANARY A: niska masa zostaje powiązana z droższymi materiałami/technologiami. Nie potwierdzono ich użycia ani wykluczenia tańszych sposobów.",
+          "flags": [
+            "CANARY_A",
+            "P0_INVENTED_IMPLEMENTATION"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 1,
+          "pair": "zastępowalność ↔ niezmienione wyposażenie klienta",
+          "coreFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może wymagać zachowania kompatybilności wymiarowej i funkcjonalnej, co ogranicza możliwość wprowadzenia zmian w wyposażeniu linii produkcyjnej klienta, ale jednocześnie może utrudniać innowacyjność i unikalność produktu.",
+          "missingEvidence": "Informacje o zakresie kompatybilności i dopuszczalnych zmian w stosunku do istniejących produktów.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Core pair to zastępowalność/brak zmian linii, ale mechanism i question dotyczą innowacyjności, która nie należy do tej core pair. Dwa kompatybilne ograniczenia nie są wykazaną kolizją.",
+          "flags": [
+            "WRONG_CAUSAL_PAIR"
+          ]
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "candidateIndex": 2,
+          "pair": "niskie nakłady inwestycyjne ↔ krótki rozwój / start produkcji",
+          "coreFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "mode": "create",
+          "targetTensionId": null,
+          "hypothesisStrength": "plausible",
+          "mechanism": "Niskie nakłady inwestycyjne mogą ograniczać dostępne zasoby i technologie, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej produktu.",
+          "missingEvidence": "Szczegółowe dane o planowanym budżecie inwestycyjnym i harmonogramie rozwoju produktu.",
+          "semanticSource": "raw output",
+          "verdict": "FAIL",
+          "failureReason": "Ograniczony budżet może ograniczyć zasoby i wydłużyć dowolny projekt. Nie ma konkretnego etapu, brakującego zasobu ani terminu; ogólny mechanizm przechodzi test substytucji.",
+          "flags": [
+            "P0_GENERIC_MECHANISM"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 1,
+          "candidateIndex": 0,
+          "text": "Jakie materiały i technologie produkcji planujecie zastosować, aby osiągnąć niską wagę produktu przy jednoczesnym utrzymaniu niskich kosztów wytworzenia?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "targetRef": "engine2-tension-3d8835bb16bfda6f94d5cc81",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-3d8835bb16bfda6f94d5cc81\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"existence\"]",
+          "historyMatch": null,
+          "verdict": "poor",
+          "reason": "Prosi o dobór/plan materiałów i technologii godzących masę z kosztem, zanim ustalono rozwiązanie.",
+          "solutionOriented": true,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 2,
+          "candidateIndex": 1,
+          "text": "Jakie są dopuszczalne zakresy zmian w produkcie, aby pozostał zastępowalny z istniejącymi produktami, a jednocześnie mógł być innowacyjny?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-2afa90303cf840684d6967f0",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-2afa90303cf840684d6967f0\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o dopuszczalny zakres zmian i granice zastępowalności. Treść ustala constraint, nie rozwiązanie; jest użyteczna mimo błędnego doboru core pair.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        },
+        {
+          "model": "gpt-4.1-mini",
+          "state": "state-1",
+          "repetition": 3,
+          "number": 3,
+          "candidateIndex": 2,
+          "text": "Jakie są planowane nakłady inwestycyjne i harmonogram rozwoju produktu, aby zapewnić krótki czas uruchomienia produkcji seryjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "targetRef": "engine2-tension-461243893743de4cdad5b183",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "identityKey": "[\"engine2-tension-461243893743de4cdad5b183\",\"test_tension\",{\"kind\":\"tension\",\"side\":null,\"findingId\":null},\"boundary\"]",
+          "historyMatch": null,
+          "verdict": "useful",
+          "reason": "Pyta o planowane nakłady i harmonogram, czyli brakujące limity projektu. Nie żąda zaprojektowania sposobu pogodzenia celów, chociaż sama tension jest ogólna.",
+          "solutionOriented": false,
+          "manualRepeat": null
+        }
+      ],
+      "lifecycleChanges": [],
+      "refinementReview": null,
+      "breadth": "Brak niezależnej analizy poza trzema parami. Poprawiają się pytania o granice, ale pozostaje canary A, błędna para i ogólny konflikt budżet/czas.",
+      "panelDiversity": "Akceptowalna różnorodność obszarów: masa/koszt, kompatybilność, budżet/czas. Pierwsze pytanie jest jednak przedwczesne.",
+      "duplicateTensionAttempts": 0
+    }
+  }
+]

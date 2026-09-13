@@ -1,0 +1,400 @@
+{
+  "type": "json_schema",
+  "json_schema": {
+    "name": "engine2_state_analysis",
+    "strict": true,
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "tensionChanges",
+        "explorationCandidates"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "engine2.state_analysis.v2"
+        },
+        "tensionChanges": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "operation",
+              "targetTensionId",
+              "status",
+              "sideA",
+              "sideB",
+              "mechanism",
+              "sourceFindingIds",
+              "evidenceMessageIds",
+              "evidenceQuestionIds",
+              "reason"
+            ],
+            "properties": {
+              "operation": {
+                "type": "string",
+                "enum": [
+                  "update",
+                  "dismiss"
+                ]
+              },
+              "targetTensionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "hypothesis",
+                  "confirmed",
+                  "dismissed"
+                ]
+              },
+              "sideA": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "sideB": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 220
+              },
+              "mechanism": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 600
+              },
+              "sourceFindingIds": {
+                "type": "array",
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "evidenceMessageIds": {
+                "type": "array",
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "evidenceQuestionIds": {
+                "type": "array",
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              }
+            }
+          }
+        },
+        "explorationCandidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "groundedInFindingIds",
+              "tension",
+              "uncertainty",
+              "question"
+            ],
+            "properties": {
+              "groundedInFindingIds": {
+                "type": "array",
+                "maxItems": 24,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "tension": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "targetTensionId",
+                      "status",
+                      "coreSideAFindingId",
+                      "coreSideBFindingId",
+                      "mechanism",
+                      "reason",
+                      "hypothesisStrength",
+                      "whySpecificToThisPair",
+                      "missingEvidence"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "create"
+                      },
+                      "targetTensionId": {
+                        "type": "null"
+                      },
+                      "status": {
+                        "type": "string",
+                        "const": "hypothesis"
+                      },
+                      "coreSideAFindingId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "coreSideBFindingId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "mechanism": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 600
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      },
+                      "hypothesisStrength": {
+                        "type": "string",
+                        "enum": [
+                          "strong",
+                          "plausible"
+                        ]
+                      },
+                      "whySpecificToThisPair": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      },
+                      "missingEvidence": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 320
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "targetTensionId"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "existing"
+                      },
+                      "targetTensionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "targetTensionId",
+                      "mechanism",
+                      "hypothesisStrength",
+                      "whySpecificToThisPair",
+                      "missingEvidence",
+                      "reason"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "type": "string",
+                        "const": "refine"
+                      },
+                      "targetTensionId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                      },
+                      "mechanism": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 600
+                      },
+                      "hypothesisStrength": {
+                        "type": "string",
+                        "enum": [
+                          "strong",
+                          "plausible"
+                        ]
+                      },
+                      "whySpecificToThisPair": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      },
+                      "missingEvidence": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 320
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "uncertainty": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "key",
+                  "description"
+                ],
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 320
+                  }
+                }
+              },
+              "question": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "reason",
+                  "intentKind",
+                  "facetKind",
+                  "subjectRef"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 320
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "intentKind": {
+                    "type": "string",
+                    "enum": [
+                      "test_tension",
+                      "specify_constraint",
+                      "obtain_evidence",
+                      "set_priority",
+                      "describe_context"
+                    ]
+                  },
+                  "facetKind": {
+                    "type": "string",
+                    "enum": [
+                      "existence",
+                      "boundary",
+                      "minimum_value",
+                      "maximum_value",
+                      "change_allowed",
+                      "observed_result",
+                      "measurement_method",
+                      "usage_condition",
+                      "priority"
+                    ]
+                  },
+                  "subjectRef": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "side",
+                      "findingId"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "tension",
+                          "finding",
+                          "context",
+                          "none"
+                        ]
+                      },
+                      "side": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "sideA",
+                          "sideB",
+                          "both",
+                          null
+                        ]
+                      },
+                      "findingId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 120
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+

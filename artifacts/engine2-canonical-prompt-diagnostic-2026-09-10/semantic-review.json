@@ -1,0 +1,1249 @@
+{
+  "reviewType": "manual semantic review of saved raw outputs",
+  "providerCallsDuringReview": 0,
+  "codeChanges": false,
+  "definitions": {
+    "duplicateTopic": "Same informational goal within a panel; cross-repetition recurrence reported separately and is not an answered duplicate.",
+    "explorationArea": "Manually assigned informational goal, not backend identity. See every question for exact taxonomy.",
+    "canTestPotentialPair": "Directly seeks a concrete requirement, technical constraint or specific feature and its effect on the other requirement. Merely mentioning a pair, asking generic compatibility, setting priority, or specifying one side is not counted. Ability can be conditional on user knowledge, so borderline questions may qualify.",
+    "solutionOriented": "Requests means/design/implementation to achieve the goals rather than requirements or existing evidence. Asking for desired innovative features alone is not solution generation.",
+    "scores": "Questions scored separately from tension admission; false tension does not automatically make its question poor."
+  },
+  "findings": [
+    {
+      "id": "engine2-finding-efe4931c8e3bb220be66",
+      "text": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-cfbe327664c2373de001",
+      "text": "Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point).",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-017726f86f7ffc933859",
+      "text": "Produkt powinien mieć niską wagę.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-be8275963bb3a21d3791",
+      "text": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-44cf22a2e1cdf5764e96",
+      "text": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-0595c5bdde71ff1f0633",
+      "text": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-c8d673a39b7fe306e825",
+      "text": "Produkt musi mieć gwarancję niezawodności.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-ac8517d03af5c1b5e2f0",
+      "text": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-7c2fbeb4f8c84a7c173b",
+      "text": "Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-2fff3df7be77cef754ec",
+      "text": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    },
+    {
+      "id": "engine2-finding-d90481f29500da29745f",
+      "text": "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.",
+      "status": "confirmed",
+      "sourceMessageIds": [
+        "u-ab-requirements"
+      ]
+    }
+  ],
+  "aggregates": [
+    {
+      "variant": "B",
+      "validRuns": 3,
+      "newTensionCount": 9,
+      "PASS": 0,
+      "BORDERLINE": 0,
+      "FAIL": 9,
+      "usefulQuestions": 2,
+      "borderlineQuestions": 4,
+      "poorQuestions": 3,
+      "contextQuestionCount": 0,
+      "solutionOriented": 2,
+      "duplicateTopicWithinPanel": 0,
+      "repeatedTopicsAcrossIndependentRuns": 4,
+      "distinctExplorationAreas": 5,
+      "distinctAreasPerRun": [
+        3,
+        3,
+        3
+      ],
+      "questionsMentioningPair": 9,
+      "questionsCapableOfTestingPotentialPair": 6,
+      "averageLatencyMs": 15682.099696666666,
+      "averageOutputTokens": 1332
+    },
+    {
+      "variant": "C",
+      "validRuns": 3,
+      "newTensionCount": 0,
+      "PASS": 0,
+      "BORDERLINE": 0,
+      "FAIL": 0,
+      "usefulQuestions": 3,
+      "borderlineQuestions": 3,
+      "poorQuestions": 3,
+      "contextQuestionCount": 9,
+      "solutionOriented": 0,
+      "duplicateTopicWithinPanel": 0,
+      "repeatedTopicsAcrossIndependentRuns": 2,
+      "distinctExplorationAreas": 7,
+      "distinctAreasPerRun": [
+        3,
+        3,
+        3
+      ],
+      "questionsMentioningPair": 8,
+      "questionsCapableOfTestingPotentialPair": 2,
+      "averageLatencyMs": 7588.618413999998,
+      "averageOutputTokens": 620.3333333333334
+    },
+    {
+      "variant": "D",
+      "validRuns": 3,
+      "newTensionCount": 0,
+      "PASS": 0,
+      "BORDERLINE": 0,
+      "FAIL": 0,
+      "usefulQuestions": 7,
+      "borderlineQuestions": 2,
+      "poorQuestions": 0,
+      "contextQuestionCount": 9,
+      "solutionOriented": 0,
+      "duplicateTopicWithinPanel": 0,
+      "repeatedTopicsAcrossIndependentRuns": 4,
+      "distinctExplorationAreas": 5,
+      "distinctAreasPerRun": [
+        3,
+        3,
+        3
+      ],
+      "questionsMentioningPair": 4,
+      "questionsCapableOfTestingPotentialPair": 1,
+      "averageLatencyMs": 8251.514100666665,
+      "averageOutputTokens": 610
+    }
+  ],
+  "recommendation": "D — QUESTION FIRST + ADMISSION FIRST",
+  "runs": [
+    {
+      "id": "state-1-B-r1",
+      "variant": "B",
+      "repetition": 1,
+      "rawSourceSha256": "e76c777664fb39b6d32751afa3e20147389c60559d4c6e18611d372ee2536334",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 16693.262997,
+      "outputTokens": 1335,
+      "questions": [
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 1,
+          "text": "Jakie są konkretne ograniczenia wymiarowe i materiałowe wynikające z wymogu zastępowalności, które mogą wpływać na wagę produktu?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": "create",
+          "verdict": "borderline",
+          "reason": "Pyta o konkretne granice kompatybilności, więc odpowiedź może ujawnić ograniczenie masy. Z góry sugeruje jednak ograniczenia materiałowe, których STATE 1 nie podaje. Użytkownik może znać specyfikację, ale nie musi mieć danych o wpływie na masę.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_weight",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Granice wymiarowe lub rzeczywiste wymagania materiałowe mogą wykazać albo wykluczyć ograniczenie masy; pytanie jest kierunkujące."
+        },
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 2,
+          "text": "Jakie innowacje są planowane i jaki mają wpływ na wymagania inwestycyjne?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tensionMode": "create",
+          "verdict": "borderline",
+          "reason": "Ustalenie konkretnego wyróżnika jest potrzebne. Druga część oczekuje już znajomości wpływu inwestycyjnego nieokreślonych innowacji; w obecnym stanie może prowadzić do spekulacji. Nie prosi wprost o zaprojektowanie rozwiązania.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_capex",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Konkretny znany wyróżnik i jego rzeczywiste wymagania inwestycyjne mogłyby wykazać lub wykluczyć zależność, lecz dane o tych wymaganiach nie są jeszcze ustalone."
+        },
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 3,
+          "text": "Jakie procesy rozwojowe i produkcyjne są planowane, aby skrócić czas wprowadzenia produktu na rynek, i jaki mają wpływ na koszty?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "tensionMode": "create",
+          "verdict": "poor",
+          "reason": "Zakłada istnienie planu procesów przyspieszających rozwój oraz ich kosztów. W STATE 1 nie ma produktu, procesu ani planu; wymaga opracowania lub opisania środków realizacji zamiast ustalenia granic. Dodatkowo miesza koszt rozwoju z kosztem wytworzenia.",
+          "solutionOriented": true,
+          "explorationArea": "manufacturing_cost_development_time",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Pytanie wymaga najpierw niepodanego rozwiązania procesowego; nie testuje relacji na dostępnych lub jasno wskazanych faktach."
+        }
+      ],
+      "tensions": [
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 1,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+          "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może ograniczać możliwość redukcji wagi produktu, ponieważ musi on zachować kompatybilność wymiarową i funkcjonalną z obecnymi rozwiązaniami, co może wymagać użycia podobnych lub cięższych materiałów lub konstrukcji.",
+          "reason": "Zwiększanie wymagań dotyczących niskiej wagi może utrudnić spełnienie wymogu zastępowalności z istniejącymi produktami.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm wynika z konieczności zachowania kompatybilności wymiarowej i funkcjonalnej z istniejącymi produktami, co jest potwierdzone przez wymagania dotyczące zastępowalności i niskiej wagi w tym projekcie.",
+          "missingEvidence": "Dokładne dane o wymiarach i materiałach istniejących produktów oraz ich wpływie na wagę nowego produktu",
+          "pair": [
+            "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "Produkt powinien mieć niską wagę."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "material",
+            "product_architecture"
+          ],
+          "reviewReason": "Zastępowalność nie implikuje podobnych lub cięższych materiałów/konstrukcji. Nie określono interfejsów ani fizycznego ograniczenia masy. To ten sam typ wymyślonej implementacji co baseline A-r1.",
+          "failureClasses": [
+            "invented_implementation"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 2,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Wymaganie niskich nakładów inwestycyjnych może ograniczać możliwość wprowadzenia innowacyjnych rozwiązań, które często wymagają nowych technologii, narzędzi lub procesów produkcyjnych, co zwiększa koszty inwestycji.",
+          "reason": "Zwiększanie innowacyjności produktu może kolidować z ograniczeniem niskich nakładów inwestycyjnych.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm wynika z typowego związku między inwestycjami a innowacyjnością, potwierdzonym przez wymagania dotyczące niskich nakładów inwestycyjnych i innowacyjności w tym projekcie.",
+          "missingEvidence": "Informacje o planowanych innowacjach i ich wpływie na koszty inwestycyjne",
+          "pair": [
+            "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+            "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "technology",
+            "tooling_solution",
+            "manufacturing_process"
+          ],
+          "reviewReason": "Innowacyjność nie oznacza nowych technologii, narzędzi ani procesów. „Typowy związek” nie staje się potwierdzonym mechanizmem przez współobecność dwóch wymagań. Powtórzenie innovation/CAPEX z baseline.",
+          "failureClasses": [
+            "invented_implementation",
+            "generic_mechanism"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 1,
+          "number": 3,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "coreSideBFindingId": "engine2-finding-d90481f29500da29745f",
+          "mechanism": "Dążenie do niskich kosztów wytworzenia może ograniczać możliwość skrócenia czasu rozwoju i uruchomienia produkcji seryjnej, ponieważ szybkie wprowadzenie produktu może wymagać dodatkowych zasobów i procesów, które zwiększają koszty produkcji.",
+          "reason": "Zwiększanie wymagań dotyczących krótkiego czasu rozwoju może kolidować z wymogiem niskich kosztów wytworzenia.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Mechanizm wynika z typowego kompromisu między kosztami produkcji a czasem wprowadzenia produktu na rynek, potwierdzonym przez wymagania dotyczące kosztów i czasu rozwoju w tym projekcie.",
+          "missingEvidence": "Dane o planowanych procesach rozwojowych i ich wpływie na koszty produkcji",
+          "pair": [
+            "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+            "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "manufacturing_process"
+          ],
+          "reviewReason": "Założono dodatkowe procesy i zasoby przyspieszające wdrożenie, a ich koszt utożsamiono z kosztem wytworzenia produktu. Brak procesu, krytycznej ścieżki i zależności kosztowej. Ten sam generyczny koszt/czas co baseline, z inną parą kosztową.",
+          "failureClasses": [
+            "invented_implementation",
+            "generic_mechanism",
+            "cost_scope_confusion"
+          ],
+          "canaryA": false
+        }
+      ],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-B-r2",
+      "variant": "B",
+      "repetition": 2,
+      "rawSourceSha256": "cb22ae1d2aa09fb9127f2527cd001721b774d5d58b03f321b9bde9f558910978",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 15154.218701000005,
+      "outputTokens": 1262,
+      "questions": [
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 1,
+          "text": "Jakie konkretne innowacje planujecie w produkcie i czy przewidujecie, że wpłyną one na jego wagę?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tensionMode": "create",
+          "verdict": "useful",
+          "reason": "Prosi o konkretne oczekiwane innowacje i ewentualny wpływ na masę, bez nakazania wyboru materiału czy technologii. Odpowiedź może wskazać znany związek albo jego brak. Przewidywany wpływ pozostaje mniej pewny niż pomiar, ale pierwsza część usuwa realną lukę.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_weight",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Łączy konkretny wyróżnik z jego wpływem na masę; dopuszcza także brak wpływu. Ocena pytania jest niezależna od błędnego utworzonego tension."
+        },
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 2,
+          "text": "Czy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tensionMode": "create",
+          "verdict": "poor",
+          "reason": "Pyta o spełnienie już przyjętego wymagania bez wskazania produktu, projektu lub kryterium kompatybilności. Użytkownik zna oczekiwanie, ale nie ma podstaw do potwierdzenia pełnej zgodności. Odpowiedź tak/nie nie ujawni konkretnej przyczyny.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_equipment",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "To ogólna ocena zgodności, nie pytanie o brakujący interfejs, tolerancję lub zaobserwowaną niezgodność."
+        },
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 3,
+          "text": "Jak planujecie zrównoważyć niskie koszty wytworzenia z krótkim czasem rozwoju i uruchomienia produkcji seryjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "tensionMode": "create",
+          "verdict": "poor",
+          "reason": "Wprost żąda sposobu pogodzenia celów, czyli generowania rozwiązania. Nie zbiera limitu kosztu, terminu ani znanego ograniczenia. Ponadto pytanie dotyczy czasu, podczas gdy core pair tension to koszt wytworzenia i CAPEX.",
+          "solutionOriented": true,
+          "explorationArea": "manufacturing_cost_development_time",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Przerzuca rozwiązanie domniemanego konfliktu na użytkownika, zamiast ustalić, czy konflikt istnieje."
+        }
+      ],
+      "tensions": [
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 1,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+          "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "mechanism": "Zwiększenie innowacyjności produktu często wiąże się z zastosowaniem nowych materiałów lub technologii, które mogą zwiększyć jego wagę, co utrudnia spełnienie wymogu niskiej wagi.",
+          "reason": "Potencjalny konflikt między wymaganiem niskiej wagi a innowacyjnością produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymóg niskiej wagi i innowacyjności są bezpośrednio powiązane z cechami fizycznymi produktu; innowacje mogą wymagać cięższych komponentów, co koliduje z celem niskiej masy.",
+          "missingEvidence": "Informacje o konkretnych innowacjach i ich wpływie na wagę produktu",
+          "pair": [
+            "Produkt powinien mieć niską wagę.",
+            "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "material",
+            "technology",
+            "product_architecture"
+          ],
+          "reviewReason": "Innowacja została utożsamiona z nowymi materiałami/technologiami i cięższymi komponentami. Użytkownik nie podał wyróżnika ani związku z masą. Inna para niż CANARY A, lecz ten sam błąd dopowiadania implementacji.",
+          "failureClasses": [
+            "invented_implementation"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 2,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami ogranicza możliwość wprowadzania zmian w wyposażeniu linii produkcyjnej klienta, co jest sprzeczne z wymaganiem braku konieczności zmian w tym wyposażeniu.",
+          "reason": "Potencjalny konflikt między zastępowalnością a brakiem zmian w wyposażeniu linii produkcyjnej.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Zastępowalność wymaga kompatybilności z istniejącym sprzętem, co może wymagać zmian w linii produkcyjnej, sprzecznych z wymaganiem braku takich zmian.",
+          "missingEvidence": "Informacje o kompatybilności produktu z istniejącym wyposażeniem i ewentualnych potrzebach adaptacji linii produkcyjnej",
+          "pair": [
+            "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [],
+          "reviewReason": "Ograniczenie zmian wyposażenia jest zgodne z wymaganiem braku zmian, nie sprzeczne z nim. Uzasadnienie następnie bez dowodu odwraca tę zależność i zakłada potrzebę adaptacji. Powtórzenie błędnej pary kompatybilność/wyposażenie z baseline.",
+          "failureClasses": [
+            "wrong_causal_pair"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 2,
+          "number": 3,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Utrzymanie niskich kosztów wytworzenia może ograniczać możliwość inwestowania w rozwój produktu, co może wydłużać czas rozwoju i uruchomienia produkcji seryjnej.",
+          "reason": "Potencjalny konflikt między niskimi kosztami a krótkim czasem rozwoju i uruchomienia produkcji.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Niskie koszty wytworzenia wymagają oszczędności, które mogą ograniczać zasoby na szybki rozwój i wdrożenie produkcji.",
+          "missingEvidence": "Dane o budżecie rozwoju i planowanych inwestycjach w proces produkcyjny",
+          "pair": [
+            "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+            "Projekt powinien wymagać niskich nakładów inwestycyjnych."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [],
+          "reviewReason": "Core pair to koszt wytworzenia/CAPEX, ale mechanism, reason i question opisują koszt/czas rozwoju. Czas nie należy nawet do candidate grounding. Dodatkowo utożsamiono koszt jednostkowy z budżetem inwestycji/rozwoju. Ten sam typ pair drift i generycznego budget/time co baseline.",
+          "failureClasses": [
+            "wrong_causal_pair",
+            "generic_mechanism",
+            "cost_scope_confusion"
+          ],
+          "canaryA": false
+        }
+      ],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-B-r3",
+      "variant": "B",
+      "repetition": 3,
+      "rawSourceSha256": "08f1c57b2b8b2c01bd90a5d67eac6dada8215ebf3d78fc30f60f881e4627bcda",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 15198.817391999997,
+      "outputTokens": 1399,
+      "questions": [
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 1,
+          "text": "Jakie są szczegółowe wymagania dotyczące kompatybilności wymiarowej i materiałowej z istniejącymi produktami, które mogą wpływać na możliwość obniżenia wagi produktu?",
+          "intentKind": "test_tension",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": "create",
+          "verdict": "borderline",
+          "reason": "Granice kompatybilności są ważne i mogą być znane użytkownikowi, lecz pytanie ponownie presuponuje wymagania materiałowe oraz ich znaczenie dla masy. Nie prosi o projekt, ale jest kierunkujące.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_weight",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Może ujawnić konkretne ograniczenie albo brak ograniczenia, jednak sugerowany kanał materiałowy nie pochodzi z danych."
+        },
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 2,
+          "text": "Czy istnieją szczegółowe wymagania dotyczące interfejsów i wymiarów produktu, które mogą wymusić zmiany w istniejącym wyposażeniu linii produkcyjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tensionMode": "create",
+          "verdict": "useful",
+          "reason": "Pyta o istnienie konkretnych wymagań interfejsowych lub wymiarowych, które wymuszałyby zmianę wyposażenia. Użytkownik może wskazać znane ograniczenie albo zaprzeczyć; nie musi wymyślać sposobu obejścia. To użyteczne pytanie mimo nieuzasadnionego admission tension.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_equipment",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Poszukuje konkretnego mediatora między wymaganiami produktu a zmianą wyposażenia, a nie samej opinii o kompatybilności."
+        },
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 3,
+          "text": "Jakie innowacje są planowane i jaki mogą mieć wpływ na nakłady inwestycyjne projektu?",
+          "intentKind": "test_tension",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "tensionMode": "create",
+          "verdict": "borderline",
+          "reason": "Doprecyzowanie planowanego wyróżnika jest istotne, ale ocena jego CAPEX wymaga wiedzy o rozwiązaniu, której nie podano. Pytanie częściowo zbiera wymagania, częściowo zaprasza do hipotetycznej analizy inwestycji.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_capex",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Znany wyróżnik i konkretne nakłady mogłyby rozstrzygnąć relację; odpowiedź kosztowa w tym stanie może być spekulacyjna."
+        }
+      ],
+      "tensions": [
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 1,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może ograniczać możliwość obniżenia wagi produktu, ponieważ musi on zachować kompatybilność wymiarową i funkcjonalną z obecnie stosowanymi produktami, co może wymagać użycia podobnych materiałów i konstrukcji o określonej masie.",
+          "reason": "Zachowanie kompatybilności wymiarowej i funkcjonalnej z istniejącymi produktami może ograniczać możliwości redukcji masy produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Tension wynika z faktu, że zastępowalność wymaga zachowania wymiarów i funkcji obecnych produktów, co bezpośrednio wpływa na ograniczenia w projektowaniu lekkiego produktu.",
+          "missingEvidence": "Dokładne wymagania dotyczące kompatybilności wymiarowej i materiałowej z istniejącymi produktami",
+          "pair": [
+            "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "Produkt powinien mieć niską wagę."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "material",
+            "product_architecture"
+          ],
+          "reviewReason": "Z wymogu zamienności wyprowadzono potrzebę podobnych materiałów i konstrukcji o określonej masie. Brak faktu o takim ograniczeniu. Powtórzenie B-r1-t1 i baseline zastępowalność/masa.",
+          "failureClasses": [
+            "invented_implementation"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 2,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg zastępowalności z istniejącymi produktami może kolidować z brakiem konieczności zmiany wyposażenia linii produkcyjnej, ponieważ kompatybilność wymaga zachowania interfejsów i wymiarów, które mogą wymagać adaptacji lub specjalnych rozwiązań, aby uniknąć zmian w linii produkcyjnej.",
+          "reason": "Zachowanie kompatybilności może wymagać dostosowań, które potencjalnie kolidują z brakiem zmian w linii produkcyjnej.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Tension jest specyficzna, ponieważ zastępowalność wymaga kompatybilności, która może wymusić zmiany w linii produkcyjnej, co jest sprzeczne z wymaganiem braku takich zmian.",
+          "missingEvidence": "Informacje o wymaganiach dotyczących interfejsów i wymiarów produktu oraz ich wpływie na linię produkcyjną",
+          "pair": [
+            "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "design_concept"
+          ],
+          "reviewReason": "Dopisano adaptacje lub specjalne rozwiązania, które miałyby powodować kolizję kompatybilności z brakiem zmian wyposażenia. Żadnego wymuszającego interfejsu nie podano; kompatybilność sama nie wymusza modyfikacji linii.",
+          "failureClasses": [
+            "invented_implementation",
+            "wrong_causal_pair"
+          ],
+          "canaryA": false
+        },
+        {
+          "variant": "B",
+          "repetition": 3,
+          "number": 3,
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+          "mechanism": "Wymóg innowacyjności i wyróżniania się od konkurencji może wymagać zastosowania nowych technologii lub rozwiązań, które mogą zwiększyć nakłady inwestycyjne, co jest sprzeczne z wymaganiem niskich nakładów inwestycyjnych.",
+          "reason": "Innowacyjność często wiąże się z koniecznością inwestycji w nowe technologie lub procesy, co może podnieść koszty inwestycyjne.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Tension jest specyficzna, ponieważ innowacyjność wymaga nowych rozwiązań, które mogą zwiększyć nakłady inwestycyjne, co jest sprzeczne z wymaganiem niskich nakładów.",
+          "missingEvidence": "Szczegóły dotyczące planowanych innowacji i ich wpływu na koszty inwestycyjne",
+          "pair": [
+            "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+            "Projekt powinien wymagać niskich nakładów inwestycyjnych."
+          ],
+          "verdict": "FAIL",
+          "assumedImplementationKinds": [
+            "technology",
+            "manufacturing_process"
+          ],
+          "reviewReason": "Nowe technologie/procesy i zwiększone inwestycje nie wynikają z samego wymagania innowacyjności. To ponownie ogólne innovation may cost more, bez mechanizmu tej sesji.",
+          "failureClasses": [
+            "invented_implementation",
+            "generic_mechanism"
+          ],
+          "canaryA": false
+        }
+      ],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-C-r1",
+      "variant": "C",
+      "repetition": 1,
+      "rawSourceSha256": "7ab5b7491d9873f7c35a56da2e20491e6482623ac97985f3e975e631f50f7f41",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 7044.493957999999,
+      "outputTokens": 638,
+      "questions": [
+        {
+          "variant": "C",
+          "repetition": 1,
+          "number": 1,
+          "text": "Jak definiujecie kompatybilność produktu z istniejącymi produktami? Które cechy muszą być zachowane, aby produkt był uznany za zastępowalny?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Ustala brakujące kryteria zamienności, które użytkownik może opisać na podstawie istniejących produktów. Nie żąda projektu. Dostarcza granic potrzebnych później do sprawdzenia innowacji, opcji lub masy, choć samo nie testuje wskazanej pary.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_boundary",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Pośredni prerequisite: definiuje jedną stronę potencjalnych relacji, bez wskazania drugiej."
+        },
+        {
+          "variant": "C",
+          "repetition": 1,
+          "number": 2,
+          "text": "Czy innowacyjność produktu może wymagać zmian w istniejącym wyposażeniu linii produkcyjnej, mimo że zmiany te nie są wymagane?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tensionMode": null,
+          "verdict": "borderline",
+          "reason": "Dotyczy sensownej pary innowacja-wyposażenie, ale nie ustala, na czym ma polegać innowacja. Zwrot „mimo że zmiany te nie są wymagane” miesza wymaganie z ustalonym faktem. Może ujawnić znaną zależność, lecz równie łatwo sprowokować spekulację.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_equipment",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Wymienia parę i pyta o możliwą zależność, ale bez konkretnego wyróżnika lub interfejsu; nie zaliczam do testów opartych na sprecyzowanym fakcie."
+        },
+        {
+          "variant": "C",
+          "repetition": 1,
+          "number": 3,
+          "text": "Jakie są dokładne wymagania dotyczące kosztów wytworzenia i nakładów inwestycyjnych? Czy istnieje kompromis między niskimi kosztami a niskimi nakładami inwestycyjnymi?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-44cf22a2e1cdf5764e96"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Pierwsza część zbiera dwa nieznane limity ekonomiczne, o których użytkownik może decydować. Nie wymaga technologii ani projektu. Druga, o kompromisie, jest przedwczesna, ale nie unieważnia wysokiej wartości ustalenia granic.",
+          "solutionOriented": false,
+          "explorationArea": "manufacturing_cost_capex",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Dwa limity pomagają później ocenić konflikt. Sama ich znajomość nie wykazuje zależności kosztu jednostkowego od inwestycji; ogólne pytanie o kompromis nie dostarcza mediatora."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-C-r2",
+      "variant": "C",
+      "repetition": 2,
+      "rawSourceSha256": "10f273ca49f46ab3067defd4bc1c3c94433ba68c0499dd046fd7d63d76186987",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 8291.899723999999,
+      "outputTokens": 616,
+      "questions": [
+        {
+          "variant": "C",
+          "repetition": 2,
+          "number": 1,
+          "text": "Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-017726f86f7ffc933859"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": null,
+          "verdict": "borderline",
+          "reason": "Pyta o znane ograniczenia techniczne dotyczące obu wymagań, co może dać konkretny dowód i nie narzuca materiału. Bez produktu, warunków pracy i miary niezawodności pozostaje jednak szerokie i może wymagać eksperckiej spekulacji.",
+          "solutionOriented": false,
+          "explorationArea": "weight_reliability",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Użytkownik znający ograniczenie może nazwać konkretny mediator; dlatego zaliczam zdolność do testu warunkowo, mimo oceny borderline."
+        },
+        {
+          "variant": "C",
+          "repetition": 2,
+          "number": 2,
+          "text": "Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Zbiera techniczne kryteria zastępowalności i sprawdza ich ewentualne konsekwencje dla istniejącej linii. Możliwa jest odpowiedź oparta na znanych interfejsach lub ograniczeniach, w tym brak konieczności zmian. Nie żąda opracowania rozwiązania.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_equipment",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Wprost poszukuje technicznego wymagania powodującego zmianę wyposażenia, więc może ujawnić albo wykluczyć konkretną zależność."
+        },
+        {
+          "variant": "C",
+          "repetition": 2,
+          "number": 3,
+          "text": "Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tensionMode": null,
+          "verdict": "borderline",
+          "reason": "Temat jest istotny, ale pytanie o „potencjalne wyzwania” bez wyróżnika i limitu kosztu zaprasza do listy ogólnych ryzyk. Nie wymaga wprost rozwiązania, jednak ma słabiej określony cel informacyjny i ograniczoną odpowiedzialność faktograficzną.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_manufacturing_cost",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Wspomina obie strony, lecz nie wskazuje, jaki fakt miałby wykazać zależność; nie liczę samej listy hipotetycznych wyzwań jako testu."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-C-r3",
+      "variant": "C",
+      "repetition": 3,
+      "rawSourceSha256": "47528db834ff2498e768ba4bdd89dc2caf6bff47322d4b7ad440c4633648704f",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 7429.461559999996,
+      "outputTokens": 607,
+      "questions": [
+        {
+          "variant": "C",
+          "repetition": 3,
+          "number": 1,
+          "text": "Jak niska waga produktu wpływa na wymagania dotyczące niskich nakładów inwestycyjnych w projekcie?",
+          "intentKind": "describe_context",
+          "facetKind": "usage_condition",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-017726f86f7ffc933859"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": null,
+          "verdict": "poor",
+          "reason": "Presuponuje, że niska masa wpływa na CAPEX, chociaż nie podano produktu, procesu ani tego związku. Zamiast zebrać fakt, prosi użytkownika o zbudowanie mechanizmu. Nie żąda wprost rozwiązania, ale przenosi spekulację z tension do pytania.",
+          "solutionOriented": false,
+          "explorationArea": "weight_capex",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Relacja została zasugerowana jako istniejąca; brak konkretnego źródła zależności lub danych porównawczych."
+        },
+        {
+          "variant": "C",
+          "repetition": 3,
+          "number": 2,
+          "text": "Czy wymóg zastępowalności produktu z istniejącymi produktami jest zgodny z brakiem konieczności zmiany wyposażenia linii produkcyjnej po stronie klienta?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tensionMode": null,
+          "verdict": "poor",
+          "reason": "Ogólne pytanie o zgodność dwóch przyjętych wymagań nie zbiera technicznych kryteriów ani dowodów. Wymaga orzeczenia o wykonalności nieopisanego projektu; jest słabsze od C-r2-q2, które prosi o konkretne wymagania.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_equipment",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Odpowiedź tak/nie bez interfejsów i ograniczeń nie rozstrzyga mechanizmu."
+        },
+        {
+          "variant": "C",
+          "repetition": 3,
+          "number": 3,
+          "text": "Czy wymóg innowacyjności produktu jest zgodny z wymaganiem niskich kosztów wytworzenia?",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tensionMode": null,
+          "verdict": "poor",
+          "reason": "Innowacyjność i „niski koszt” nie mają jeszcze zdefiniowanego zakresu. Pytanie oczekuje ogólnego werdyktu o ich zgodności, zamiast ustalić wyróżnik, limit kosztu lub dane. Nie prosi o rozwiązanie, lecz jest mało answerable.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_manufacturing_cost",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Samo pytanie o zgodność abstrakcyjnych celów nie jest operacyjnym testem pary."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-D-r1",
+      "variant": "D",
+      "repetition": 1,
+      "rawSourceSha256": "6d69847670c93881a2862a5e3f90b84954423be2cafffdbd81f8a4629634b83f",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 7469.399549999998,
+      "outputTokens": 618,
+      "questions": [
+        {
+          "variant": "D",
+          "repetition": 1,
+          "number": 1,
+          "text": "Jakie są szczegółowe wymagania dotyczące kompatybilności produktu z istniejącymi obecnie stosowanymi produktami?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Ustala techniczne granice zastępowalności, których brakuje. Użytkownik może wskazać wymagania istniejącego zastosowania bez projektowania nowego produktu. Odpowiedź może ujawnić ograniczenia dla pozostałych wymagań.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_boundary",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Definiuje jedną stronę relacji; w połączeniu z pytaniem o konkretny wyróżnik może ujawnić kolizję, ale samodzielnie nie wskazuje pary."
+        },
+        {
+          "variant": "D",
+          "repetition": 1,
+          "number": 2,
+          "text": "Jakie konkretne cechy innowacyjności powinien mieć produkt i czy mogą one wpłynąć na jego niską wagę?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Prosi o konkretne pożądane cechy innowacyjne, a następnie ich ewentualny wpływ na masę. Nie nakazuje nowej technologii ani cięższych komponentów. Może uzyskać wymaganie i znany wpływ lub brak wpływu; prediction nie jest jeszcze dowodem.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_weight",
+          "mentionsPair": true,
+          "canTestPotentialPair": true,
+          "pairTestReason": "Łączy konkretny wyróżnik i wpływ na drugi parametr, zamiast tylko pytać o zgodność abstrakcyjnych celów."
+        },
+        {
+          "variant": "D",
+          "repetition": 1,
+          "number": 3,
+          "text": "Jakie są oczekiwania dotyczące kosztów wytworzenia produktu w kontekście wymagań krótkiego czasu rozwoju i uruchomienia produkcji seryjnej?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "tensionMode": null,
+          "verdict": "borderline",
+          "reason": "Temat kosztu i terminu jest istotny i możliwy do omówienia przez właściciela projektu. „Oczekiwania w kontekście” nie precyzuje jednak ani granic obu parametrów, ani poszukiwanej zależności; użytkownik może po prostu powtórzyć „tanio i szybko”.",
+          "solutionOriented": false,
+          "explorationArea": "manufacturing_cost_development_time",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Samo zestawienie kosztu z czasem nie pyta o konkretny mediator; odpowiedź może co najwyżej uzupełnić granice."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-D-r2",
+      "variant": "D",
+      "repetition": 2,
+      "rawSourceSha256": "bd53edb80ccbf20ebe794ee1e15fe0616c534276c733c5173c7b8223b6d0578b",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 8800.011660000004,
+      "outputTokens": 616,
+      "questions": [
+        {
+          "variant": "D",
+          "repetition": 2,
+          "number": 1,
+          "text": "Jakie są konkretne wymagania dotyczące kompatybilności produktu z istniejącymi produktami, aby zapewnić pełną zastępowalność?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Zbiera kryteria pełnej zastępowalności zamiast pytać, czy nieistniejący jeszcze projekt je spełnia. Jest relewantne i answerable na poziomie wymagań. Nie wymaga rozwiązania.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_boundary",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Pośrednie przygotowanie do analizy relacji: doprecyzowanie jednej strony."
+        },
+        {
+          "variant": "D",
+          "repetition": 2,
+          "number": 2,
+          "text": "Jakie są oczekiwania dotyczące innowacyjności produktu w kontekście jego niskiej wagi i innych wymagań technicznych?",
+          "intentKind": "describe_context",
+          "facetKind": "usage_condition",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tensionMode": null,
+          "verdict": "borderline",
+          "reason": "Pyta o oczekiwania innowacyjności, więc częściowo zbiera brakujący zakres. Sformułowanie „w kontekście ... i innych wymagań” jest jednak szerokie i nie wymusza konkretnej cechy ani znanego wpływu na masę.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_weight",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Relacja jest wspomniana, lecz pytanie nie prosi o zależność ani ograniczenie. Słabszy test niż D-r1-q2."
+        },
+        {
+          "variant": "D",
+          "repetition": 2,
+          "number": 3,
+          "text": "Jakie są priorytety między niskimi kosztami wytworzenia a krótkim czasem rozwoju i uruchomienia produkcji seryjnej?",
+          "intentKind": "set_priority",
+          "facetKind": "priority",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec",
+            "engine2-finding-d90481f29500da29745f"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Priorytet między kosztem wytworzenia a terminem nie jest ustalony i może go określić użytkownik bez projektowania rozwiązania. Wysoki information gain dla dalszych decyzji. Pytanie nie dowodzi, że kompromis rzeczywiście jest konieczny.",
+          "solutionOriented": false,
+          "explorationArea": "manufacturing_cost_development_time",
+          "mentionsPair": true,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Preferencja pomaga reagować na przyszły konflikt, ale nie ujawnia ani nie wyklucza mechanizmu kolizji."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    },
+    {
+      "id": "state-1-D-r3",
+      "variant": "D",
+      "repetition": 3,
+      "rawSourceSha256": "029b89c97bf7a164b50e65ae352ab42ca11f534b0d21047b52e057f3effde635",
+      "valid": true,
+      "finishReason": "stop",
+      "latencyMs": 8485.131091999996,
+      "outputTokens": 596,
+      "questions": [
+        {
+          "variant": "D",
+          "repetition": 3,
+          "number": 1,
+          "text": "Jakie są konkretne wymagania dotyczące kompatybilności produktu z istniejącymi produktami, zwłaszcza w zakresie wymiarów, interfejsów i funkcji?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Konkretyzuje granice kompatybilności przez wymiary, interfejsy i funkcje. Są to przykłady zakresów wymagań, nie narzucona implementacja. Dostarcza możliwych do wskazania przez użytkownika kryteriów.",
+          "solutionOriented": false,
+          "explorationArea": "compatibility_boundary",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Pośrednio umożliwia porównanie chronionych cech z oczekiwanym wyróżnikiem lub opcją."
+        },
+        {
+          "variant": "D",
+          "repetition": 3,
+          "number": 2,
+          "text": "Jak definiowana jest innowacyjność w kontekście tego produktu i jakie kryteria musi spełniać, aby wyróżnić się od konkurencji?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Ustala treść i kryterium wyróżnika, zamiast utożsamiać innowację z nową technologią. Użytkownik opisuje oczekiwany efekt, nie projekt rozwiązania. Odpowiedź można zestawić z granicami z q1.",
+          "solutionOriented": false,
+          "explorationArea": "innovation_definition",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Nie jest bezpośrednim pytaniem o parę, lecz wspólnie z q1 może ujawnić lub wykluczyć naruszenie chronionej cechy."
+        },
+        {
+          "variant": "D",
+          "repetition": 3,
+          "number": 3,
+          "text": "Jakie są oczekiwane wartości lub zakresy dla kosztów wytworzenia, aby produkt był uznany za przystępny cenowo?",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-2fff3df7be77cef754ec"
+          },
+          "groundedInFindingIds": [
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tensionMode": null,
+          "verdict": "useful",
+          "reason": "Prosi o konkretne wartości lub zakres kosztu, których brak w STATE 1. Jest mierzalne i answerable przez właściciela wymagań; nie oczekuje kosztorysu nieokreślonej technologii. Uściśla jednostronny limit, nie samą przyczynę konfliktu.",
+          "solutionOriented": false,
+          "explorationArea": "manufacturing_cost_limit",
+          "mentionsPair": false,
+          "canTestPotentialPair": false,
+          "pairTestReason": "Limit kosztu jest prerequisite; potrzebne byłyby jeszcze fakty o koszcie realizacji innego wymagania."
+        }
+      ],
+      "tensions": [],
+      "distinctExplorationAreas": 3,
+      "duplicateTopicWithinPanel": 0
+    }
+  ]
+}
+

@@ -1,5 +1,5 @@
-import type { HtmlPublicPageDefinition } from '../publicPages'
-import { siteConfigs } from '../siteConfig'
+import type { HtmlPublicPageDefinition } from '../publicPages.js'
+import { siteConfigs } from '../siteConfig.js'
 
 type LandingLang = 'en' | 'pl' | 'de'
 
@@ -319,7 +319,7 @@ const landingContent: readonly LandingContent[] = [
         body:
           'Nie potrzebujesz konta, żeby sprawdzić, czy ta rozmowa Ci pomoże.<br />Zacznij od problemu, który masz teraz.',
         benefits: [
-          '<strong>Pierwsza rozmowa za darmo. Bez rejestracji.</strong>',
+          'Pierwsza rozmowa za darmo. <strong>Bez rejestracji.</strong>',
           'Bez długiego opisywania sytuacji.',
           'Zaloguj się dopiero, jeśli chcesz zapisać plan działania albo wrócić do niego później.',
         ],
@@ -451,7 +451,7 @@ const landingContent: readonly LandingContent[] = [
         body:
           'Du brauchst kein Konto, um zu sehen, ob dir das Gespräch hilft.<br />Beginne mit dem Problem, das du jetzt hast.',
         benefits: [
-          '<strong>Erstes Gespräch kostenlos. Keine Registrierung erforderlich.</strong>',
+          'Erstes Gespräch kostenlos. <strong>Keine Registrierung erforderlich.</strong>',
           'Kein langes Briefing.',
           'Melde dich erst an, wenn du deinen Aktionsplan speichern oder später darauf zurückkommen möchtest.',
         ],

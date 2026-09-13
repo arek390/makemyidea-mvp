@@ -1,0 +1,708 @@
+{
+  "id": "state-1-C-r2",
+  "variant": "C",
+  "repetition": 2,
+  "state": "state-1",
+  "model": "gpt-4.1-mini",
+  "requestBody": {
+    "model": "gpt-4.1-mini",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are Engine 2's canonical semantic state analyzer.\nReturn strict JSON with schemaVersion, lifecycle-only tensionChanges, and explorationCandidates.\nDo not evaluate report readiness. Do not generate findings. Do not use semantic keys, fingerprints or clusters for identity.\n\nYou are the only semantic owner for this canonical path:\n- choose whether existing tensions need lifecycle-only update or dismiss;\n- refine existing tensions before creating new ones;\n- confirm tensions only when user-confirmed project-specific evidence explains how/why the two sides constrain each other;\n- extract or refine the mechanism;\n- decide which uncertainty remains;\n- select exactly 3 next questions before tension analysis when a panel is requested.\n\nInternal sequence:\n1. Determine everything currently known.\n2. Incorporate the latest accepted findings.\n3. Determine unresolved uncertainties.\n4. Mark answered uncertainties as resolved.\n5. First select exactly 3 highest-information questions from the unresolved state when a panel is requested. A useful question does not require an admitted tension. Do not create a tension in order to justify or target a question.\n6. After question selection, update existing tensions before evaluating new ones.\n7. Independently analyze all materially plausible, non-generic constraint relationships under the existing tension admission rules. There is no minimum, target count or three-tension quota. Refine existing tensions rather than duplicate them. explorationCandidates has variable length: exactly 3 candidates have question != null for a panel; other admitted tensions have question=null. Without a panel request, question may be null for every tension.\n\nQuestion-first goal:\nFirst select exactly 3 highest-information questions from the unresolved\nstate.\n\nA useful question does NOT require an admitted tension.\n\nDo not create a tension in order to justify or target a question.\n\nAfter question selection, independently evaluate whether any relationships\nalready satisfy the existing tension admission rules.\n\nQuestions may use tension=null.\n\nTension admission contract:\n- A tension hypothesis exists only when tightening one confirmed requirement creates a credible and specific mechanism that materially makes another confirmed requirement harder to satisfy, without assuming an implementation choice not provided by the user.\n- Explain the direction: tightening sideA -> specific causal mechanism -> material difficulty satisfying sideB. Mere association is not a tension.\n- Reject generic mechanisms such as \"may cost more\", \"may require more testing\" or \"may extend development\", and mechanisms dependent on invented implementation choices. Low weight does not imply expensive materials. Unchanged customer equipment does not itself imply extra testing or longer development.\n- Before emitting a tension, apply the substitution test: if replacing one side with several unrelated confirmed requirements leaves essentially the same mechanism valid, reject the tension as generic. Do not emit rejected pairings as tensions.\n- hypothesisStrength=strong means the specific collision mechanism is supported by current session facts. hypothesisStrength=plausible means a specific conditional mechanism with a clearly identified missing fact needed to confirm or reject it; missingEvidence must name that fact. Do not disguise an invented solution as missing evidence.\n- Both strong and plausible creates have status=hypothesis. Never promote strong to confirmed automatically. Existing lifecycle confirmation rules are unchanged.\n- mechanism must be non-empty. whySpecificToThisPair must explain what ties this causal mechanism to these requirements and session facts, not merely repeat the pair names. Write concise causal statements, not repeated descriptions.\n\nRules:\n- A new finding does not automatically mean a new tension.\n- tensionChanges is only for lifecycle-only update or dismiss of existing tensions. Do not put create operations in tensionChanges.\n- For tensionChanges update or dismiss, targetTensionId must be the exact existing tension id.\n- Lifecycle operations must repeat the existing sideA, sideB and mechanism unchanged. Semantic changes require an explicit refine in a separate delta.\n- All new admitted tensions belong inside explorationCandidates[].tension with mode=create, including tensions not selected for this panel (question=null).\n- explorationCandidates[].tension.mode=create must set targetTensionId=null and include status=hypothesis, coreSideAFindingId, coreSideBFindingId, mechanism, reason, hypothesisStrength, whySpecificToThisPair and missingEvidence. The backend derives sideA/sideB text from those confirmed findings.\n- explorationCandidates[].tension.mode=existing must set targetTensionId to the exact existing tension id and must not include sideA, sideB, mechanism or status.\n- explorationCandidates[].tension.mode=refine must contain only mode, targetTensionId, mechanism, hypothesisStrength, whySpecificToThisPair, missingEvidence and reason. The target must have resolved identity; grounding must include both of its existing core finding IDs. Refine replaces semantic content, preserves core pair, direction and lifecycle, and may strengthen or weaken hypothesisStrength. plausible requires non-empty missingEvidence; strong requires missingEvidence=null. Do not combine refine with a lifecycle operation or another refine for the same target in one delta. Duplicate create only merges evidence and never refines semantic content.\n- Put grounding once at explorationCandidates[].groundedInFindingIds. Do not repeat grounding inside uncertainty or question.\n- uncertainty contains only key and description. Use distinct uncertainty keys across candidates; these identify uncertainties, not cross-candidate references.\n- question is null or contains only text, reason, intentKind, facetKind and subjectRef. For context/finding-gap questions set tension=null, without inventing a tension. tension and question cannot both be null. Every question with tension=null must use subjectRef={kind:\"finding\",findingId:<existing confirmed finding ID>,side:null}. Without a suitable confirmed finding anchor, omit that question. Never use free text, uncertainty.key, question text, turnId or sourceMessageId for identity. If that targetRef/intentKind/subjectRef/facetKind identity was answered, choose another unresolved facet or intention.\n- Do not use transaction-local ids or clientRef fields.\n- confirmed status requires a non-empty mechanism, confirmed source findings and at least one real user evidence message.\n- dismissed means the conversation establishes that the suspected relationship does not apply.\n- Questions must use the final post-update tension state and must not ask again for information already present in conversation, confirmed findings or confirmed mechanisms.\n- Choose exactly 3 highest-value questions for a requested panel: tension probes, questions testing whether a plausible tension exists, or context/finding-gap questions with tension=null. Do not force 3 tension probes. A plausible probe must permit evidence against the conflict, not presuppose it exists.\n- The 3 questions should concern meaningfully distinct issues. Do not define diversity through semanticKey equality.\n- When language=Polish, user-facing questions must be natural, concise, technical Polish. Do not use Wy/Wasz/Państwo forms."
+      },
+      {
+        "role": "user",
+        "content": "Task: engine2-state-analysis-v2\n\nLanguage: Polish\n\nCleaned input: {\"language\":\"pl\",\"trialId\":\"engine2-canonical-ab-frozen-v1\",\"conversation\":[{\"id\":\"u-ab-requirements\",\"role\":\"user\",\"content\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point). Produkt powinien mieć niską wagę. Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta. Projekt powinien wymagać niskich nakładów inwestycyjnych. Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. Produkt musi mieć gwarancję niezawodności. Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną. Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta. Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia. Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"replyToQuestionId\":null}],\"confirmedFindings\":[{\"id\":\"engine2-finding-efe4931c8e3bb220be66\",\"status\":\"confirmed\",\"text\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-cfbe327664c2373de001\",\"status\":\"confirmed\",\"text\":\"Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point).\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-017726f86f7ffc933859\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć niską wagę.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-be8275963bb3a21d3791\",\"status\":\"confirmed\",\"text\":\"Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-44cf22a2e1cdf5764e96\",\"status\":\"confirmed\",\"text\":\"Projekt powinien wymagać niskich nakładów inwestycyjnych.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-0595c5bdde71ff1f0633\",\"status\":\"confirmed\",\"text\":\"Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-c8d673a39b7fe306e825\",\"status\":\"confirmed\",\"text\":\"Produkt musi mieć gwarancję niezawodności.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-ac8517d03af5c1b5e2f0\",\"status\":\"confirmed\",\"text\":\"Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-7c2fbeb4f8c84a7c173b\",\"status\":\"confirmed\",\"text\":\"Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-2fff3df7be77cef754ec\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]},{\"id\":\"engine2-finding-d90481f29500da29745f\",\"status\":\"confirmed\",\"text\":\"Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"sourceMessageIds\":[\"u-ab-requirements\"],\"sourceQuestionIds\":[]}],\"canonicalTensions\":[],\"questionHistory\":[],\"latestAcceptedFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-cfbe327664c2373de001\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-be8275963bb3a21d3791\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-c8d673a39b7fe306e825\",\"engine2-finding-ac8517d03af5c1b5e2f0\",\"engine2-finding-7c2fbeb4f8c84a7c173b\",\"engine2-finding-2fff3df7be77cef754ec\",\"engine2-finding-d90481f29500da29745f\"],\"latestUserMessage\":{\"id\":\"u-ab-requirements\",\"role\":\"user\",\"content\":\"Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point). Produkt powinien mieć niską wagę. Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta. Projekt powinien wymagać niskich nakładów inwestycyjnych. Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. Produkt musi mieć gwarancję niezawodności. Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną. Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta. Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia. Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.\",\"replyToQuestionId\":null},\"explicitReplyToQuestionId\":null}\n\nInstructions:\n\nFirst select exactly 3 highest-information questions from the unresolved state; a useful question does not require an admitted tension. Do not create a tension to justify or target a question. After question selection, independently evaluate all materially plausible non-generic relationships under the existing tension admission rules. Return lifecycle-only tensionChanges and variable-length self-contained explorationCandidates. A panel is required: exactly 3 candidates must have question != null; tension may be null for context questions."
+      }
+    ],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "engine2_state_analysis",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "tensionChanges",
+            "explorationCandidates"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "type": "string",
+              "const": "engine2.state_analysis.v2"
+            },
+            "tensionChanges": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "operation",
+                  "targetTensionId",
+                  "status",
+                  "sideA",
+                  "sideB",
+                  "mechanism",
+                  "sourceFindingIds",
+                  "evidenceMessageIds",
+                  "evidenceQuestionIds",
+                  "reason"
+                ],
+                "properties": {
+                  "operation": {
+                    "type": "string",
+                    "enum": [
+                      "update",
+                      "dismiss"
+                    ]
+                  },
+                  "targetTensionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "hypothesis",
+                      "confirmed",
+                      "dismissed"
+                    ]
+                  },
+                  "sideA": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "sideB": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 220
+                  },
+                  "mechanism": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 600
+                  },
+                  "sourceFindingIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "evidenceMessageIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "evidenceQuestionIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                }
+              }
+            },
+            "explorationCandidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "groundedInFindingIds",
+                  "tension",
+                  "uncertainty",
+                  "question"
+                ],
+                "properties": {
+                  "groundedInFindingIds": {
+                    "type": "array",
+                    "maxItems": 24,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    }
+                  },
+                  "tension": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId",
+                          "status",
+                          "coreSideAFindingId",
+                          "coreSideBFindingId",
+                          "mechanism",
+                          "reason",
+                          "hypothesisStrength",
+                          "whySpecificToThisPair",
+                          "missingEvidence"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "create"
+                          },
+                          "targetTensionId": {
+                            "type": "null"
+                          },
+                          "status": {
+                            "type": "string",
+                            "const": "hypothesis"
+                          },
+                          "coreSideAFindingId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "coreSideBFindingId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120
+                          },
+                          "mechanism": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "hypothesisStrength": {
+                            "type": "string",
+                            "enum": [
+                              "strong",
+                              "plausible"
+                            ]
+                          },
+                          "whySpecificToThisPair": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "missingEvidence": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 320
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "existing"
+                          },
+                          "targetTensionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "mode",
+                          "targetTensionId",
+                          "mechanism",
+                          "hypothesisStrength",
+                          "whySpecificToThisPair",
+                          "missingEvidence",
+                          "reason"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "const": "refine"
+                          },
+                          "targetTensionId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 120,
+                            "pattern": "^engine2-tension-[A-Za-z0-9_-]+$"
+                          },
+                          "mechanism": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "hypothesisStrength": {
+                            "type": "string",
+                            "enum": [
+                              "strong",
+                              "plausible"
+                            ]
+                          },
+                          "whySpecificToThisPair": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          },
+                          "missingEvidence": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 320
+                          },
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 400
+                          }
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "uncertainty": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "key",
+                      "description"
+                    ],
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "description": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 320
+                      }
+                    }
+                  },
+                  "question": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "reason",
+                      "intentKind",
+                      "facetKind",
+                      "subjectRef"
+                    ],
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 320
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 400
+                      },
+                      "intentKind": {
+                        "type": "string",
+                        "enum": [
+                          "test_tension",
+                          "specify_constraint",
+                          "obtain_evidence",
+                          "set_priority",
+                          "describe_context"
+                        ]
+                      },
+                      "facetKind": {
+                        "type": "string",
+                        "enum": [
+                          "existence",
+                          "boundary",
+                          "minimum_value",
+                          "maximum_value",
+                          "change_allowed",
+                          "observed_result",
+                          "measurement_method",
+                          "usage_condition",
+                          "priority"
+                        ]
+                      },
+                      "subjectRef": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "kind",
+                          "side",
+                          "findingId"
+                        ],
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "tension",
+                              "finding",
+                              "context",
+                              "none"
+                            ]
+                          },
+                          "side": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "enum": [
+                              "sideA",
+                              "sideB",
+                              "both",
+                              null
+                            ]
+                          },
+                          "findingId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "minLength": 1,
+                            "maxLength": 120
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "max_tokens": 3600,
+    "temperature": 0.12
+  },
+  "requestBodyHash": "ccba4c8508c2bbb265c617f4bea5fbc5fafb81a7d0e550aa52965d4dcd5f69c9",
+  "timeoutMs": 35000,
+  "startedAt": "2026-09-10T19:50:29.566Z",
+  "providerCalls": 1,
+  "frozenInputHash": "a8ba0289bed7b7bd3b9497cd66182fc6aeece7990967067fe92d0b20e96d6c07",
+  "httpStatus": 200,
+  "providerRequestId": "req_0d6f428815d24cae8deaa56192613370",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMf4xbA6JofDugdXay3fSEZTn3nkD\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789069831,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-017726f86f7ffc933859\\\"],\\\"tension\\\":null,\\\"uncertainty\\\":{\\\"key\\\":\\\"weight_impact_on_reliability\\\",\\\"description\\\":\\\"Czy niska waga produktu może wpływać negatywnie na gwarancję niezawodności produktu?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?\\\",\\\"reason\\\":\\\"Zbadanie potencjalnego konfliktu między wymaganiem niskiej wagi a gwarancją niezawodności.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"finding\\\",\\\"side\\\":null,\\\"findingId\\\":\\\"engine2-finding-017726f86f7ffc933859\\\"}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-be8275963bb3a21d3791\\\"],\\\"tension\\\":null,\\\"uncertainty\\\":{\\\"key\\\":\\\"compatibility_vs_no_line_change\\\",\\\"description\\\":\\\"Czy wymaganie zastępowalności produktu z istniejącymi produktami jest sprzeczne z brakiem konieczności zmiany wyposażenia linii produkcyjnej?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?\\\",\\\"reason\\\":\\\"Sprawdzenie, czy zastępowalność produktu może kolidować z wymogiem braku zmian w linii produkcyjnej klienta.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"finding\\\",\\\"side\\\":null,\\\"findingId\\\":\\\"engine2-finding-efe4931c8e3bb220be66\\\"}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\\"engine2-finding-2fff3df7be77cef754ec\\\"],\\\"tension\\\":null,\\\"uncertainty\\\":{\\\"key\\\":\\\"innovation_vs_low_cost\\\",\\\"description\\\":\\\"Czy innowacyjność produktu może być osiągnięta przy jednoczesnym zachowaniu niskich kosztów wytworzenia?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?\\\",\\\"reason\\\":\\\"Ocena możliwych ograniczeń między innowacyjnością a przystępną ceną produktu.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"finding\\\",\\\"side\\\":null,\\\"findingId\\\":\\\"engine2-finding-0595c5bdde71ff1f0633\\\"}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3556,\n    \"completion_tokens\": 616,\n    \"total_tokens\": 4172,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 3328,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-017726f86f7ffc933859\"],\"tension\":null,\"uncertainty\":{\"key\":\"weight_impact_on_reliability\",\"description\":\"Czy niska waga produktu może wpływać negatywnie na gwarancję niezawodności produktu?\"},\"question\":{\"text\":\"Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?\",\"reason\":\"Zbadanie potencjalnego konfliktu między wymaganiem niskiej wagi a gwarancją niezawodności.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-017726f86f7ffc933859\"}}} ,{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-be8275963bb3a21d3791\"],\"tension\":null,\"uncertainty\":{\"key\":\"compatibility_vs_no_line_change\",\"description\":\"Czy wymaganie zastępowalności produktu z istniejącymi produktami jest sprzeczne z brakiem konieczności zmiany wyposażenia linii produkcyjnej?\"},\"question\":{\"text\":\"Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?\",\"reason\":\"Sprawdzenie, czy zastępowalność produktu może kolidować z wymogiem braku zmian w linii produkcyjnej klienta.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"}}} ,{\"groundedInFindingIds\":[\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-2fff3df7be77cef754ec\"],\"tension\":null,\"uncertainty\":{\"key\":\"innovation_vs_low_cost\",\"description\":\"Czy innowacyjność produktu może być osiągnięta przy jednoczesnym zachowaniu niskich kosztów wytworzenia?\"},\"question\":{\"text\":\"Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?\",\"reason\":\"Ocena możliwych ograniczeń między innowacyjnością a przystępną ceną produktu.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"}}}]}",
+  "latencyMs": 8291.899723999999,
+  "finishReason": "stop",
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 3556,
+  "outputTokens": 616,
+  "cachedInputTokens": 3328,
+  "reasoningTokens": 0,
+  "estimatedCostUsd": 0.0014096,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "weight_impact_on_reliability",
+          "description": "Czy niska waga produktu może wpływać negatywnie na gwarancję niezawodności produktu?"
+        },
+        "question": {
+          "text": "Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?",
+          "reason": "Zbadanie potencjalnego konfliktu między wymaganiem niskiej wagi a gwarancją niezawodności.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-017726f86f7ffc933859"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "compatibility_vs_no_line_change",
+          "description": "Czy wymaganie zastępowalności produktu z istniejącymi produktami jest sprzeczne z brakiem konieczności zmiany wyposażenia linii produkcyjnej?"
+        },
+        "question": {
+          "text": "Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?",
+          "reason": "Sprawdzenie, czy zastępowalność produktu może kolidować z wymogiem braku zmian w linii produkcyjnej klienta.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "innovation_vs_low_cost",
+          "description": "Czy innowacyjność produktu może być osiągnięta przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+        },
+        "question": {
+          "text": "Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?",
+          "reason": "Ocena możliwych ograniczeń między innowacyjnością a przystępną ceną produktu.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tension": null,
+          "uncertainty": {
+            "key": "weight_impact_on_reliability",
+            "description": "Czy niska waga produktu może wpływać negatywnie na gwarancję niezawodności produktu?"
+          },
+          "question": {
+            "text": "Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?",
+            "reason": "Zbadanie potencjalnego konfliktu między wymaganiem niskiej wagi a gwarancją niezawodności.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-017726f86f7ffc933859"
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": null,
+          "uncertainty": {
+            "key": "compatibility_vs_no_line_change",
+            "description": "Czy wymaganie zastępowalności produktu z istniejącymi produktami jest sprzeczne z brakiem konieczności zmiany wyposażenia linii produkcyjnej?"
+          },
+          "question": {
+            "text": "Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?",
+            "reason": "Sprawdzenie, czy zastępowalność produktu może kolidować z wymogiem braku zmian w linii produkcyjnej klienta.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-efe4931c8e3bb220be66"
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tension": null,
+          "uncertainty": {
+            "key": "innovation_vs_low_cost",
+            "description": "Czy innowacyjność produktu może być osiągnięta przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+          },
+          "question": {
+            "text": "Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?",
+            "reason": "Ocena możliwych ograniczeń między innowacyjnością a przystępną ceną produktu.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "weight_impact_on_reliability",
+          "description": "Czy niska waga produktu może wpływać negatywnie na gwarancję niezawodności produktu?"
+        },
+        "question": {
+          "text": "Czy istnieją techniczne ograniczenia, które mogą utrudniać jednoczesne osiągnięcie niskiej wagi i wysokiej niezawodności produktu?",
+          "reason": "Zbadanie potencjalnego konfliktu między wymaganiem niskiej wagi a gwarancją niezawodności.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-017726f86f7ffc933859"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "compatibility_vs_no_line_change",
+          "description": "Czy wymaganie zastępowalności produktu z istniejącymi produktami jest sprzeczne z brakiem konieczności zmiany wyposażenia linii produkcyjnej?"
+        },
+        "question": {
+          "text": "Jakie są techniczne wymagania dotyczące zastępowalności produktu i czy mogą one wymagać zmian w istniejącym wyposażeniu linii produkcyjnej?",
+          "reason": "Sprawdzenie, czy zastępowalność produktu może kolidować z wymogiem braku zmian w linii produkcyjnej klienta.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-efe4931c8e3bb220be66"
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "innovation_vs_low_cost",
+          "description": "Czy innowacyjność produktu może być osiągnięta przy jednoczesnym zachowaniu niskich kosztów wytworzenia?"
+        },
+        "question": {
+          "text": "Jakie są potencjalne wyzwania w realizacji innowacyjnego produktu przy jednoczesnym utrzymaniu niskich kosztów produkcji?",
+          "reason": "Ocena możliwych ograniczeń między innowacyjnością a przystępną ceną produktu.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-0595c5bdde71ff1f0633"
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 3,
+  "tensionProbeQuestionCount": 0,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [],
+    "tensionDiagnostics": {
+      "detectedTensions": 0,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 0,
+      "appliedCandidateCount": 0,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 0,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 0,
+      "contextQuestionCount": 3,
+      "tensionProbeQuestionCount": 0,
+      "questionCandidateCount": 3
+    }
+  },
+  "valid": true,
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensions": null,
+    "questions": null
+  }
+}

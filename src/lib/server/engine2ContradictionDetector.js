@@ -12,6 +12,18 @@ import {
 
 export const ENGINE2_CONTRADICTION_DETECTION_SCHEMA_VERSION = 'engine2.contradiction_detection.v1'
 export const ENGINE2_CONTRADICTION_DETECTION_TIMEOUT_MS = 15_000
+export const ENGINE2_TENSION_TYPES = [
+  'technical_contradiction',
+  'tradeoff_tension',
+  'process_tension',
+  'contextual_tension',
+]
+export const ENGINE2_TENSION_EVIDENCE_STATUSES = ['detected', 'supported']
+export const ENGINE2_TENSION_RELEVANCE_STATUSES = ['unclear', 'relevant', 'not_relevant']
+export const ENGINE2_TENSION_LIFECYCLE_STATUSES = ['detected', 'active', 'duplicate', 'resolved', 'dismissed']
+export const ENGINE2_TENSION_CANDIDATE_LIMIT = 8
+export const ENGINE2_CONTRADICTION_DETECTION_OUTPUT_TOKENS = 3200
+export const ENGINE2_TENSION_RELEVANCE_EVIDENCE_KINDS = ['explicit_relation', 'case_specific_constraint']
 
 const text = (value, max = 0) => {
   const normalized = String(value ?? '').replace(/\s+/g, ' ').trim()
@@ -195,6 +207,64 @@ const contradictionChangeSchema = {
   },
 }
 
+const processSourceSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['kind', 'label', 'reason'],
+  properties: {
+    kind: { type: ['string', 'null'], maxLength: 80 },
+    label: { type: ['string', 'null'], maxLength: 160 },
+    reason: { type: ['string', 'null'], maxLength: 300 },
+  },
+}
+
+const relevanceEvidenceSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['sourceMessageIds', 'evidenceText', 'evidenceKind'],
+  properties: {
+    sourceMessageIds: { type: 'array', minItems: 1, maxItems: 4, items: { type: 'string', minLength: 1, maxLength: 120 } },
+    evidenceText: { type: 'string', minLength: 1, maxLength: 220 },
+    evidenceKind: { type: 'string', enum: ENGINE2_TENSION_RELEVANCE_EVIDENCE_KINDS },
+  },
+}
+
+export const engine2TensionCandidateSchema = {
+  type: 'object',
+  additionalProperties: false,
+  required: [
+    'candidateId', 'type', 'title', 'description', 'sideA', 'sideB',
+    'supportingFindingIds', 'sourceMessageIds', 'evidenceStatus', 'evidenceReason',
+    'semanticKey', 'semanticFingerprint', 'clusterRelation', 'relatedTensionId',
+    'relatedClusterId', 'clusterTitle', 'relevanceStatus', 'relevanceEvidence', 'distinctnessReason',
+    'duplicateOfTensionId', 'processSource', 'rejectionReason',
+  ],
+  properties: {
+    candidateId: { type: ['string', 'null'], maxLength: 120 },
+    type: { type: 'string', enum: ENGINE2_TENSION_TYPES },
+    title: { type: 'string', minLength: 1, maxLength: 160 },
+    description: { type: 'string', minLength: 1, maxLength: 500 },
+    sideA: { type: ['string', 'null'], maxLength: 260 },
+    sideB: { type: ['string', 'null'], maxLength: 260 },
+    supportingFindingIds: { type: 'array', maxItems: 12, items: { type: 'string', minLength: 1, maxLength: 120 } },
+    sourceMessageIds: { type: 'array', maxItems: 12, items: { type: 'string', minLength: 1, maxLength: 120 } },
+    evidenceStatus: { type: 'string', enum: ENGINE2_TENSION_EVIDENCE_STATUSES },
+    evidenceReason: { type: ['string', 'null'], maxLength: 500 },
+    semanticKey: { type: 'string', minLength: 1, maxLength: 120 },
+    semanticFingerprint: { type: ['string', 'null'], maxLength: 160 },
+    clusterRelation: { type: 'string', enum: ['new_cluster', 'same_cluster', 'duplicate_of_existing', 'unclear'] },
+    relatedTensionId: { type: ['string', 'null'], maxLength: 120 },
+    relatedClusterId: { type: ['string', 'null'], maxLength: 120 },
+    clusterTitle: { type: ['string', 'null'], maxLength: 160 },
+    relevanceStatus: { type: 'string', enum: ENGINE2_TENSION_RELEVANCE_STATUSES },
+    relevanceEvidence: { anyOf: [relevanceEvidenceSchema, { type: 'null' }] },
+    distinctnessReason: { type: ['string', 'null'], maxLength: 500 },
+    duplicateOfTensionId: { type: ['string', 'null'], maxLength: 120 },
+    processSource: { anyOf: [processSourceSchema, { type: 'null' }] },
+    rejectionReason: { type: ['string', 'null'], maxLength: 300 },
+  },
+}
+
 export const ENGINE2_CONTRADICTION_DETECTION_RESPONSE_FORMAT = {
   type: 'json_schema',
   json_schema: {
@@ -203,10 +273,11 @@ export const ENGINE2_CONTRADICTION_DETECTION_RESPONSE_FORMAT = {
     schema: {
       type: 'object',
       additionalProperties: false,
-      required: ['schemaVersion', 'contradictionChanges'],
+      required: ['schemaVersion', 'contradictionChanges', 'tensionCandidates'],
       properties: {
         schemaVersion: { type: 'string', const: ENGINE2_CONTRADICTION_DETECTION_SCHEMA_VERSION },
         contradictionChanges: { type: 'array', maxItems: 8, items: contradictionChangeSchema },
+        tensionCandidates: { type: 'array', maxItems: ENGINE2_TENSION_CANDIDATE_LIMIT, items: engine2TensionCandidateSchema },
       },
     },
   },
@@ -215,14 +286,21 @@ export const ENGINE2_CONTRADICTION_DETECTION_RESPONSE_FORMAT = {
 export const ENGINE2_CONTRADICTION_DETECTION_SYSTEM_PROMPT = `You detect Engine 2 contradictions and tensions after confirmed findings changed.
 Return only strict JSON.
 Do not generate questions. Do not evaluate readiness. Do not propose findings.
-Use LLM semantic judgment to create, update, resolve, dismiss or supersede contradictions grounded in confirmed findings.
+Use LLM semantic judgment to detect, dedupe and cluster tensions grounded in confirmed findings.
 Heuristic soft-tension patterns are diagnostics only. Never create, update, resolve, dismiss or supersede contradictions because a phrase matches a simple pattern.
-Use contradictionMatrixReference only as internal inspiration for possible improving/worsening axes. It is not a checklist, not a source of canned contradictions, and not user-facing language.
+Use contradictionMatrixReference and APQP-like process reasoning only as internal inspiration. They are not checklists, not sources of canned contradictions, and not user-facing language.
 Never turn a contradictionMatrixReference parameter into a user requirement. If the user did not state or confirm a side, return no formal contradiction for it.
-If there is no real tension, return contradictionChanges=[].
-Detect not only hard logical contradictions, but also ambiguous alternatives, design tensions, requirements that may imply two different operating modes, and compressed phrases such as "A / B", "simultaneously and separately", "simple but very precise", "cheap but premium", or "rigid but flexible".
-Do not treat a plain alternative ("battery or USB", "A albo B") as a contradiction unless the wider context requires both sides simultaneously or shows a real trade-off.
-Treat switchable/regulatable ranges or modes requested by the user, such as wide-to-spot light adjustment, quiet/high-performance modes, folded/unfolded states or manual/automatic control, as evidenceStatus=alternative_or_mode, not as formal contradictions.
+	If there is no real tension, return contradictionChanges=[] and tensionCandidates=[].
+	Find all clearly meaningful, non-duplicate tension candidates supported or suggested by the available session evidence, up to the technical safety cap. Do not fill the cap with weak candidates.
+	Keep title, description, evidenceReason and distinctnessReason concise. Use short complete phrases; avoid verbose explanations.
+	Detect technical contradictions, trade-off tensions, process tensions and contextual tensions, including compact notation like "A / B". Do not treat a plain alternative ("battery or USB", "A albo B") as a contradiction unless the wider context requires both sides simultaneously or shows a real trade-off.
+	For contradictionChanges, treat switchable/regulatable ranges or modes requested by the user, such as wide-to-spot light adjustment, quiet/high-performance modes, folded/unfolded states or manual/automatic control, as evidenceStatus=alternative_or_mode, not as formal contradictions.
+	For tensionCandidates, answer two separate questions: evidenceStatus says whether confirmed evidence exists; type says what relationship exists between the evidence. Supported evidence for both sides does not automatically mean technical_contradiction.
+	For tensionCandidates, set evidenceStatus=detected for hypotheses or weak evidence and evidenceStatus=supported only when supportingFindingIds point to confirmed findings that support the tension. Prefer evidenceStatus=supported only for confirmed findings, not speculative questions or hypothetical matrix ideas.
+	Use type=technical_contradiction only when the context supports a direct technical conflict, a mechanism where one requirement/condition interferes with another, or a trade where improving one side worsens the other. "Both sides are confirmed and may be difficult to reconcile" is not enough.
+Use type=tradeoff_tension when there is a credible competitive relationship between goals but not enough evidence to call it a formal technical contradiction. If the existence of the tension itself is still uncertain, keep evidenceStatus=detected.
+	For tensionCandidates, distinguish duplicate_of_existing from same_cluster. A duplicate must not create a second canonical tension; a same_cluster candidate can remain an independent tension in the same semantic cluster.
+Most relevanceStatus values should remain unclear. Do not infer relevance unless explicitly confirmed by a later user answer to an existing question targeting that same tension. If relevanceStatus=relevant, relevanceEvidence must quote or tightly extract that targeted user answer. Use relevanceEvidence=null when relevance is unclear or not_relevant. Generic engineering reasoning or an original requirements list mentioning both sides is never relevance evidence.
 For every returned candidate include sideASourceFindingIds/sideBSourceFindingIds and sideASourceMessageIds/sideBSourceMessageIds. Formal contradictions require evidence for both sides from user-provided or confirmed material.
 Set evidenceStatus=confirmed_requirement_tension, origin=user_requirements and formalEligible=true only when both sides come from user requirements and simultaneous fulfillment may be difficult or impossible.
 Set evidenceStatus=exploration_hypothesis and formalEligible=false for matrix-inspired possibilities missing one side of user evidence. Set evidenceStatus=alternative_or_mode and formalEligible=false for modes/options the user wants to switch or regulate.
@@ -461,6 +539,32 @@ export const buildEngine2ContradictionDetectionInput = (input) => ({
       sourceMessageIds: idArray(contradiction?.sourceMessageIds || contradiction?.messageIds),
     }))
     .filter((contradiction) => contradiction.id || contradiction.semanticKey || contradiction.description),
+  existingTensions: (Array.isArray(input.tensions) ? input.tensions : [])
+    .map((tension) => ({
+      id: text(tension?.id, 120),
+      type: ENGINE2_TENSION_TYPES.includes(tension?.type) ? tension.type : 'technical_contradiction',
+      semanticKey: text(tension?.semanticKey, 120),
+      semanticFingerprint: text(tension?.semanticFingerprint, 160) || null,
+      title: text(tension?.title || tension?.semanticKey, 160),
+      description: text(tension?.description, 500),
+      sideA: text(tension?.sideA, 260) || null,
+      sideB: text(tension?.sideB, 260) || null,
+      evidenceStatus: ENGINE2_TENSION_EVIDENCE_STATUSES.includes(tension?.evidenceStatus) ? tension.evidenceStatus : 'detected',
+      relevanceStatus: ENGINE2_TENSION_RELEVANCE_STATUSES.includes(tension?.relevanceStatus) ? tension.relevanceStatus : 'unclear',
+      lifecycleStatus: ENGINE2_TENSION_LIFECYCLE_STATUSES.includes(tension?.lifecycleStatus) ? tension.lifecycleStatus : 'detected',
+      semanticClusterId: text(tension?.semanticClusterId, 120) || null,
+      duplicateOfTensionId: text(tension?.duplicateOfTensionId, 120) || null,
+    }))
+    .filter((tension) => tension.id || tension.semanticKey || tension.description),
+  existingTensionClusters: (Array.isArray(input.tensionClusters) ? input.tensionClusters : [])
+    .map((cluster) => ({
+      id: text(cluster?.id, 120),
+      title: text(cluster?.title || cluster?.label, 160) || null,
+      semanticKey: text(cluster?.semanticKey, 120) || null,
+      tensionIds: idArray(cluster?.tensionIds),
+      distinctnessReason: text(cluster?.distinctnessReason, 500) || null,
+    }))
+    .filter((cluster) => cluster.id),
   openPanelQuestions: (Array.isArray(input.questions) ? input.questions : [])
     .filter((question) => question?.status === 'open' && question?.presentation === 'panel')
     .map((question) => ({
@@ -470,6 +574,264 @@ export const buildEngine2ContradictionDetectionInput = (input) => ({
       targetContradictionId: text(question?.targetContradictionId, 120) || null,
     })),
 })
+
+const normalizeProcessSource = (value) => {
+  if (!isObject(value)) return null
+  const kind = text(value.kind, 80) || null
+  const label = text(value.label, 160) || null
+  const reason = text(value.reason, 300) || null
+  return kind || label || reason ? { kind, label, reason } : null
+}
+
+const normalizeRelevanceEvidence = (value) => {
+  if (!isObject(value)) return null
+  const sourceMessageIds = idArray(value.sourceMessageIds).slice(0, 4)
+  const evidenceText = text(value.evidenceText, 220)
+  const evidenceKind = ENGINE2_TENSION_RELEVANCE_EVIDENCE_KINDS.includes(value.evidenceKind)
+    ? value.evidenceKind
+    : null
+  return sourceMessageIds.length && evidenceText && evidenceKind
+    ? { sourceMessageIds, evidenceText, evidenceKind }
+    : null
+}
+
+const normalizedEvidenceText = (value) => text(value)
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9ąćęłńóśźż]+/gi, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+
+const evidenceSignificantTokens = (value) => normalizedEvidenceText(value)
+  .split(' ')
+  .map((token) => token.trim())
+  .filter((token) => token.length >= 4)
+
+const looksLikeGenericRelevanceReasoning = (value) => {
+  const normalized = normalizedEvidenceText(value)
+  return /\b(can|could|may|might|often|usually|generally|typically|tends?|sometimes|plausible|generic)\b/.test(normalized) ||
+    /\b(moze|moga|mogl|czesto|zwykle|zazwyczaj|generalnie|typowo|czasem|prawdopodobn|hipotez|plauzybil)\b/.test(normalized)
+}
+
+const messageTimestamp = (message) => {
+  const time = Date.parse(String(message?.createdAt || message?.created_at || message?.timestamp || ''))
+  return Number.isFinite(time) ? time : null
+}
+
+const questionTimestamp = (question) => {
+  const time = Date.parse(String(question?.createdAt || question?.created_at || ''))
+  return Number.isFinite(time) ? time : null
+}
+
+const tensionTimestamp = (tension) => {
+  const time = Date.parse(String(tension?.createdAt || tension?.created_at || ''))
+  return Number.isFinite(time) ? time : null
+}
+
+const tensionCandidateRefs = (candidate) => idArray([
+  candidate?.candidateId,
+  candidate?.id,
+  candidate?.semanticKey,
+  candidate?.relatedTensionId,
+  candidate?.duplicateOfTensionId,
+  candidate?.resolvedExistingTensionId,
+  candidate?.resolvedExistingTensionSemanticKey,
+])
+
+const activeExistingTensions = (context = {}) => activeCanonicalTensions(context.existingTensions || [])
+
+const resolveExistingTensionForCandidate = (candidate, context = {}) => {
+  if (candidate?.clusterRelation === 'same_cluster' && candidate?.relatedClusterId) {
+    const clusterTensions = activeExistingTensions(context)
+      .filter((tension) => text(tension?.semanticClusterId, 120) === text(candidate.relatedClusterId, 120))
+    const semanticKey = normalizeKey(candidate?.semanticKey)
+    const semanticFingerprint = normalizeKey(candidate?.semanticFingerprint)
+    const semantic = clusterTensions.find((tension) =>
+      (semanticKey && normalizeKey(tension?.semanticKey) === semanticKey) ||
+      (semanticFingerprint && normalizeKey(tension?.semanticFingerprint) === semanticFingerprint)
+    )
+    if (semantic) return { tension: semantic, resolutionPath: 'same_cluster_relatedClusterId_semantic_identity' }
+  }
+
+  const directRefs = new Set(idArray([
+    candidate?.relatedTensionId,
+    candidate?.duplicateOfTensionId,
+    candidate?.resolvedExistingTensionId,
+  ]))
+  const direct = directRefs.size
+    ? activeExistingTensions(context).find((tension) => directRefs.has(text(tension?.id, 120))) || null
+    : null
+  if (direct) return { tension: direct, resolutionPath: 'direct_stable_tension_id' }
+  return { tension: null, resolutionPath: null }
+}
+
+const candidateWithResolvedExistingTension = (candidate, context = {}) => {
+  const resolved = resolveExistingTensionForCandidate(candidate, context)
+  if (!resolved.tension) return candidate
+  return {
+    ...candidate,
+    resolvedExistingTensionId: text(resolved.tension.id, 120) || null,
+    resolvedExistingTensionSemanticKey: text(resolved.tension.semanticKey, 120) || null,
+    identityResolutionPath: resolved.resolutionPath,
+  }
+}
+
+const questionTargetsTensionCandidate = (question, candidate) => {
+  const refs = new Set(tensionCandidateRefs(candidate))
+  return [
+    question?.targetTensionId,
+    question?.targetContradictionId,
+    question?.targetTensionCandidateId,
+  ].some((ref) => refs.has(text(ref, 120)))
+}
+
+const existingTensionForCandidate = (candidate, context = {}) => {
+  return resolveExistingTensionForCandidate(candidate, context).tension
+}
+
+const hasAnsweredTargetedQuestionEvidence = ({ candidate, evidence, messages, context }) => {
+  const messageById = new Map(messages.map((message) => [text(message?.id, 120), message]).filter(([id]) => id))
+  const existingTension = existingTensionForCandidate(candidate, context)
+  const existingTensionCreatedAt = tensionTimestamp(existingTension)
+  for (const question of Array.isArray(context.questions) ? context.questions : []) {
+    if (!questionTargetsTensionCandidate(question, candidate)) continue
+    const answeredIds = new Set(idArray(question?.answeredByMessageIds))
+    const matchingIds = evidence.sourceMessageIds.filter((id) => answeredIds.has(id))
+    if (!matchingIds.length) continue
+    for (const messageId of matchingIds) {
+      const message = messageById.get(messageId)
+      if (!message || message.role !== 'user') continue
+      const replyToQuestionId = text(message.replyToQuestionId || message.questionId, 120)
+      if (replyToQuestionId && replyToQuestionId !== text(question.id, 120)) continue
+      const responseAt = messageTimestamp(message)
+      const questionCreatedAt = questionTimestamp(question)
+      if (responseAt && questionCreatedAt && responseAt <= questionCreatedAt) continue
+      if (responseAt && existingTensionCreatedAt && responseAt <= existingTensionCreatedAt) continue
+      return true
+    }
+  }
+  return false
+}
+
+export const validateEngine2TensionRelevanceEvidence = (candidate, context = {}) => {
+  if (candidate?.relevanceStatus !== 'relevant') {
+    return { ok: true, relevanceEvidence: null, reason: null }
+  }
+  const evidence = normalizeRelevanceEvidence(candidate?.relevanceEvidence)
+  if (!evidence) return { ok: false, relevanceEvidence: null, reason: 'MISSING_RELEVANCE_EVIDENCE' }
+  const messages = Array.isArray(context.history) ? context.history : []
+  const messageById = new Map(messages.map((message) => [text(message?.id, 120), message]).filter(([id]) => id))
+  const referencedMessages = evidence.sourceMessageIds.map((id) => messageById.get(id)).filter(Boolean)
+  if (referencedMessages.length !== evidence.sourceMessageIds.length) {
+    return { ok: false, relevanceEvidence: evidence, reason: 'RELEVANCE_EVIDENCE_UNKNOWN_MESSAGE' }
+  }
+  if (!referencedMessages.every((message) => message?.role === 'user')) {
+    return { ok: false, relevanceEvidence: evidence, reason: 'RELEVANCE_EVIDENCE_REQUIRES_USER_MESSAGE' }
+  }
+  if (!hasAnsweredTargetedQuestionEvidence({ candidate, evidence, messages, context })) {
+    return { ok: false, relevanceEvidence: evidence, reason: 'RELEVANCE_REQUIRES_ANSWERED_TARGETED_QUESTION' }
+  }
+  if (looksLikeGenericRelevanceReasoning(evidence.evidenceText)) {
+    return { ok: false, relevanceEvidence: evidence, reason: 'RELEVANCE_EVIDENCE_LOOKS_GENERIC' }
+  }
+  const sourceText = normalizedEvidenceText(referencedMessages.map((message) => message?.content || message?.text).join(' '))
+  const evidenceText = normalizedEvidenceText(evidence.evidenceText)
+  const tokens = evidenceSignificantTokens(evidence.evidenceText)
+  const groundedByExtract = Boolean(evidenceText && sourceText.includes(evidenceText))
+  const groundedByTokens = tokens.length >= 3 && tokens.every((token) => sourceText.includes(token))
+  if (!groundedByExtract && !groundedByTokens) {
+    return { ok: false, relevanceEvidence: evidence, reason: 'RELEVANCE_EVIDENCE_NOT_GROUNDED_IN_USER_MESSAGE' }
+  }
+  return { ok: true, relevanceEvidence: evidence, reason: null }
+}
+
+const enforceTensionRelevanceEvidence = (candidate, context = {}) => {
+  candidate = candidateWithResolvedExistingTension(candidate, context)
+  const requestedRelevanceStatus = candidate.relevanceStatus
+  const validation = validateEngine2TensionRelevanceEvidence(candidate, context)
+  if (requestedRelevanceStatus !== 'relevant') {
+    return {
+      ...candidate,
+      relevanceEvidence: validation.relevanceEvidence,
+      relevanceDiagnostics: {
+        requestedRelevanceStatus,
+        appliedRelevanceStatus: candidate.relevanceStatus,
+        relevanceEvidencePresent: Boolean(validation.relevanceEvidence),
+        evidenceSourceMessageIds: validation.relevanceEvidence?.sourceMessageIds || [],
+        relevanceDemoted: false,
+        demotionReason: null,
+        identityResolutionPath: candidate.identityResolutionPath || null,
+        resolvedExistingTensionId: candidate.resolvedExistingTensionId || null,
+      },
+    }
+  }
+  if (validation.ok) {
+    return {
+      ...candidate,
+      relevanceEvidence: validation.relevanceEvidence,
+      relevanceDiagnostics: {
+        requestedRelevanceStatus,
+        appliedRelevanceStatus: 'relevant',
+        relevanceEvidencePresent: true,
+        evidenceSourceMessageIds: validation.relevanceEvidence.sourceMessageIds,
+        relevanceDemoted: false,
+        demotionReason: null,
+        identityResolutionPath: candidate.identityResolutionPath || null,
+        resolvedExistingTensionId: candidate.resolvedExistingTensionId || null,
+      },
+    }
+  }
+  return {
+    ...candidate,
+    relevanceStatus: 'unclear',
+    relevanceEvidence: validation.relevanceEvidence,
+    relevanceDiagnostics: {
+      requestedRelevanceStatus,
+      appliedRelevanceStatus: 'unclear',
+      relevanceEvidencePresent: Boolean(validation.relevanceEvidence),
+      evidenceSourceMessageIds: validation.relevanceEvidence?.sourceMessageIds || [],
+      relevanceDemoted: true,
+      demotionReason: validation.reason,
+      identityResolutionPath: candidate.identityResolutionPath || null,
+      resolvedExistingTensionId: candidate.resolvedExistingTensionId || null,
+    },
+  }
+}
+
+export const canonicalizeEngine2TensionCandidates = (value) => {
+  const source = Array.isArray(value?.tensionCandidates) ? value.tensionCandidates : []
+  return source.map((candidate, index) => {
+    const semanticKey = normalizeKey(candidate?.semanticKey || candidate?.title || candidate?.description || `candidate_${index}`)
+    return {
+      candidateId: text(candidate?.candidateId || candidate?.id, 120) || null,
+      type: ENGINE2_TENSION_TYPES.includes(candidate?.type) ? candidate.type : 'technical_contradiction',
+      title: text(candidate?.title || candidate?.semanticKey || semanticKey, 160),
+      description: text(candidate?.description, 500),
+      sideA: text(candidate?.sideA, 260) || null,
+      sideB: text(candidate?.sideB, 260) || null,
+      supportingFindingIds: idArray(candidate?.supportingFindingIds || candidate?.sourceFindingIds || candidate?.findingIds),
+      sourceMessageIds: idArray(candidate?.sourceMessageIds || candidate?.messageIds),
+      evidenceStatus: ENGINE2_TENSION_EVIDENCE_STATUSES.includes(candidate?.evidenceStatus) ? candidate.evidenceStatus : 'detected',
+      evidenceReason: text(candidate?.evidenceReason, 500) || null,
+      semanticKey,
+      semanticFingerprint: normalizeKey(candidate?.semanticFingerprint || `${candidate?.type || ''}_${candidate?.sideA || ''}_${candidate?.sideB || ''}_${candidate?.description || ''}`) || semanticKey,
+      clusterRelation: ['new_cluster', 'same_cluster', 'duplicate_of_existing', 'unclear'].includes(candidate?.clusterRelation)
+        ? candidate.clusterRelation
+        : 'unclear',
+      relatedTensionId: text(candidate?.relatedTensionId, 120) || null,
+      relatedClusterId: text(candidate?.relatedClusterId, 120) || null,
+      clusterTitle: text(candidate?.clusterTitle || candidate?.title, 160) || null,
+      relevanceStatus: ENGINE2_TENSION_RELEVANCE_STATUSES.includes(candidate?.relevanceStatus) ? candidate.relevanceStatus : 'unclear',
+      relevanceEvidence: normalizeRelevanceEvidence(candidate?.relevanceEvidence),
+      distinctnessReason: text(candidate?.distinctnessReason, 500) || null,
+      duplicateOfTensionId: text(candidate?.duplicateOfTensionId, 120) || null,
+      processSource: normalizeProcessSource(candidate?.processSource),
+      rejectionReason: text(candidate?.rejectionReason, 300) || null,
+      ...(isObject(candidate?.relevanceDiagnostics) ? { relevanceDiagnostics: candidate.relevanceDiagnostics } : {}),
+    }
+  })
+}
 
 export const canonicalizeEngine2ContradictionDetectionOutput = (value) => ({
   schemaVersion: text(value?.schemaVersion, 80) || ENGINE2_CONTRADICTION_DETECTION_SCHEMA_VERSION,
@@ -495,7 +857,213 @@ export const canonicalizeEngine2ContradictionDetectionOutput = (value) => ({
     formalEligible: change?.formalEligible === true,
     rejectionReason: text(change?.rejectionReason, 300) || null,
   })),
+  tensionCandidates: canonicalizeEngine2TensionCandidates(value),
 })
+
+const stableTensionId = ({ trialId, semanticKey, semanticFingerprint }) =>
+  `engine2-tension-${hash(`${trialId || 'trial'}:${semanticKey || semanticFingerprint || 'tension'}`)}`
+
+const stableTensionClusterId = ({ trialId, semanticKey, semanticFingerprint }) =>
+  `engine2-tension-cluster-${hash(`${trialId || 'trial'}:${semanticKey || semanticFingerprint || 'cluster'}`)}`
+
+const activeCanonicalTensions = (tensions = []) => (Array.isArray(tensions) ? tensions : [])
+  .filter((tension) => !['duplicate', 'resolved', 'dismissed'].includes(tension?.lifecycleStatus) && !tension?.duplicateOfTensionId)
+
+const tensionSignature = (tension) => normalizeKey(`${tension?.type || ''}_${tension?.semanticFingerprint || tension?.semanticKey || ''}_${tension?.sideA || ''}_${tension?.sideB || ''}`)
+
+export const summarizeEngine2Tensions = ({ tensions = [], tensionClusters = [] } = {}) => {
+  const canonical = activeCanonicalTensions(tensions)
+  const evidenceSupported = canonical.filter((tension) => tension.evidenceStatus === 'supported' || tension.evidenceStatus === 'confirmed')
+  const relevant = canonical.filter((tension) => tension.relevanceStatus === 'relevant')
+  return {
+    detectedTensions: canonical.length,
+    evidenceConfirmedTensions: evidenceSupported.length,
+    relevanceConfirmedTensions: relevant.length,
+    distinctRelevantTensionClusters: new Set(relevant.map((tension) => tension.semanticClusterId || tension.id)).size,
+    distinctSupportedTensionClusters: new Set(evidenceSupported.map((tension) => tension.semanticClusterId || tension.id)).size,
+    lifecycleActive: false,
+    clusterCount: Array.isArray(tensionClusters) ? tensionClusters.length : 0,
+    candidateLimit: null,
+    rawCandidateCount: 0,
+    appliedCandidateCount: 0,
+    rejectedCandidateCount: 0,
+    candidateLimitReached: false,
+  }
+}
+
+export const applyEngine2TensionCandidates = ({
+  candidates = [],
+  existingTensions = [],
+  existingClusters = [],
+  findings = [],
+  history = [],
+  questions = [],
+  trialId = null,
+  now = new Date().toISOString(),
+} = {}) => {
+  const confirmedFindingIds = new Set((Array.isArray(findings) ? findings : [])
+    .filter((finding) => finding?.status === 'confirmed')
+    .map((finding) => finding.id)
+    .filter(Boolean))
+  const nextTensions = (Array.isArray(existingTensions) ? existingTensions : []).map((tension) => ({ ...tension }))
+  const nextClusters = (Array.isArray(existingClusters) ? existingClusters : []).map((cluster) => ({
+    ...cluster,
+    tensionIds: idArray(cluster?.tensionIds),
+  }))
+  const tensionIds = new Set(nextTensions.map((tension) => tension.id).filter(Boolean))
+  const clusterIds = new Set(nextClusters.map((cluster) => cluster.id).filter(Boolean))
+  const applied = []
+  const rejected = []
+  const canonicalBySignature = new Map(activeCanonicalTensions(nextTensions).map((tension) => [tensionSignature(tension), tension]))
+  const canonicalBySemanticKey = new Map(activeCanonicalTensions(nextTensions).map((tension) => [normalizeKey(tension.semanticKey), tension]))
+
+  for (const [index, rawCandidate] of (Array.isArray(candidates) ? candidates : []).entries()) {
+    const candidate = enforceTensionRelevanceEvidence(
+      canonicalizeEngine2TensionCandidates({ tensionCandidates: [rawCandidate] })[0],
+      { history, questions, existingTensions }
+    )
+    const rejectionReasons = []
+    if (!candidate.title || !candidate.description || !candidate.semanticKey) rejectionReasons.push('MISSING_REQUIRED_TENSION_TEXT')
+    const invalidSupportedFindingIds = candidate.supportingFindingIds.filter((id) => !confirmedFindingIds.has(id))
+    if (candidate.evidenceStatus === 'supported' && (candidate.supportingFindingIds.length === 0 || invalidSupportedFindingIds.length > 0)) {
+      rejectionReasons.push('SUPPORTED_TENSION_REQUIRES_CONFIRMED_FINDINGS')
+    }
+    if (candidate.clusterRelation === 'duplicate_of_existing' && !candidate.duplicateOfTensionId && !candidate.relatedTensionId) {
+      rejectionReasons.push('DUPLICATE_REFERENCE_REQUIRED')
+    }
+    if (candidate.relatedTensionId && !tensionIds.has(candidate.relatedTensionId)) rejectionReasons.push('INVALID_TENSION_REFERENCE')
+    if (candidate.duplicateOfTensionId && !tensionIds.has(candidate.duplicateOfTensionId)) rejectionReasons.push('INVALID_TENSION_REFERENCE')
+    if (candidate.relatedClusterId && !clusterIds.has(candidate.relatedClusterId)) rejectionReasons.push('INVALID_CLUSTER_REFERENCE')
+    if (rejectionReasons.length) {
+      rejected.push({ index, candidate, rejectionReason: rejectionReasons.join(',') })
+      continue
+    }
+
+    const signature = tensionSignature(candidate)
+    const resolvedDuplicate = candidate.resolvedExistingTensionId
+      ? nextTensions.find((tension) => tension.id === candidate.resolvedExistingTensionId) || null
+      : null
+    const duplicate = resolvedDuplicate || (candidate.clusterRelation === 'duplicate_of_existing'
+      ? nextTensions.find((tension) => tension.id === (candidate.duplicateOfTensionId || candidate.relatedTensionId)) || null
+      : canonicalBySignature.get(signature) || canonicalBySemanticKey.get(normalizeKey(candidate.semanticKey)) || null)
+    if (duplicate) {
+      if (candidate.evidenceStatus === 'supported' && candidate.relevanceStatus === 'relevant') {
+        const duplicateIndex = nextTensions.findIndex((tension) => tension.id === duplicate.id)
+        if (duplicateIndex >= 0) {
+          nextTensions[duplicateIndex] = {
+            ...nextTensions[duplicateIndex],
+            evidenceStatus: 'supported',
+            relevanceStatus: 'relevant',
+            relevanceEvidence: candidate.relevanceEvidence,
+            relevanceDiagnostics: candidate.relevanceDiagnostics,
+            lifecycleStatus: 'active',
+            updatedAt: now,
+          }
+          applied.push({ index, candidate, assignedTensionId: duplicate.id, assignedClusterId: nextTensions[duplicateIndex].semanticClusterId || null, updatedExisting: true })
+          continue
+        }
+      }
+      rejected.push({
+        index,
+        candidate: { ...candidate, duplicateOfTensionId: duplicate.id },
+        rejectionReason: 'DUPLICATE_OF_EXISTING_TENSION',
+      })
+      continue
+    }
+
+    const clusterId = candidate.relatedClusterId ||
+      (candidate.relatedTensionId
+        ? nextTensions.find((tension) => tension.id === candidate.relatedTensionId)?.semanticClusterId || null
+        : null) ||
+      stableTensionClusterId({ trialId, semanticKey: candidate.semanticKey, semanticFingerprint: candidate.semanticFingerprint })
+    const id = stableTensionId({ trialId, semanticKey: candidate.semanticKey, semanticFingerprint: candidate.semanticFingerprint })
+    if (!clusterIds.has(clusterId)) {
+      nextClusters.push({
+        id: clusterId,
+        label: candidate.clusterTitle || candidate.semanticKey,
+        title: candidate.clusterTitle || candidate.title,
+        semanticKey: candidate.semanticKey,
+        tensionIds: [],
+        distinctnessReason: candidate.distinctnessReason,
+      })
+      clusterIds.add(clusterId)
+    }
+    const tension = {
+      id,
+      type: candidate.type,
+      semanticKey: candidate.semanticKey,
+      semanticFingerprint: candidate.semanticFingerprint,
+      title: candidate.title,
+      description: candidate.description,
+      ...(candidate.sideA ? { sideA: candidate.sideA } : {}),
+      ...(candidate.sideB ? { sideB: candidate.sideB } : {}),
+      sourceFindingIds: candidate.supportingFindingIds.filter((idValue) => confirmedFindingIds.has(idValue)),
+      sourceMessageIds: candidate.sourceMessageIds,
+      supportingFindingIds: candidate.supportingFindingIds.filter((idValue) => confirmedFindingIds.has(idValue)),
+      evidenceStatus: candidate.evidenceStatus,
+      evidenceReason: candidate.evidenceReason,
+      relevanceStatus: candidate.relevanceStatus,
+      relevanceEvidence: candidate.relevanceEvidence,
+      relevanceDiagnostics: candidate.relevanceDiagnostics,
+      lifecycleStatus: candidate.evidenceStatus === 'supported' && candidate.relevanceStatus === 'relevant' ? 'active' : 'detected',
+      semanticClusterId: clusterId,
+      source: 'v6',
+      legacyContradictionId: null,
+      duplicateOfTensionId: null,
+      distinctnessReason: candidate.distinctnessReason,
+      processSource: candidate.processSource,
+      createdAt: now,
+      updatedAt: now,
+    }
+    nextTensions.push(tension)
+    canonicalBySignature.set(signature, tension)
+    canonicalBySemanticKey.set(normalizeKey(tension.semanticKey), tension)
+    tensionIds.add(id)
+    const cluster = nextClusters.find((entry) => entry.id === clusterId)
+    if (cluster) cluster.tensionIds = [...new Set([...(cluster.tensionIds || []), id])]
+    applied.push({ index, candidate, assignedTensionId: id, assignedClusterId: clusterId })
+  }
+
+  const rawCandidateCount = Array.isArray(candidates) ? candidates.length : 0
+  const relevanceDecisions = applied.map((entry) => ({
+    index: entry.index,
+    candidateId: entry.candidate?.candidateId || null,
+    semanticKey: entry.candidate?.semanticKey || null,
+    requestedRelevanceStatus: entry.candidate?.relevanceDiagnostics?.requestedRelevanceStatus || entry.candidate?.relevanceStatus || 'unclear',
+    appliedRelevanceStatus: entry.candidate?.relevanceStatus || 'unclear',
+    relevanceEvidencePresent: Boolean(entry.candidate?.relevanceEvidence),
+    evidenceSourceMessageIds: entry.candidate?.relevanceEvidence?.sourceMessageIds || [],
+    relevanceDemoted: Boolean(entry.candidate?.relevanceDiagnostics?.relevanceDemoted),
+    demotionReason: entry.candidate?.relevanceDiagnostics?.demotionReason || null,
+    identityResolutionPath: entry.candidate?.relevanceDiagnostics?.identityResolutionPath || entry.candidate?.identityResolutionPath || null,
+    resolvedExistingTensionId: entry.candidate?.relevanceDiagnostics?.resolvedExistingTensionId || entry.candidate?.resolvedExistingTensionId || null,
+  }))
+  const rawRelevantCount = relevanceDecisions.filter((entry) => entry.requestedRelevanceStatus === 'relevant').length
+  const appliedRelevantCount = relevanceDecisions.filter((entry) => entry.appliedRelevanceStatus === 'relevant').length
+  const relevanceDemotedCount = relevanceDecisions.filter((entry) => entry.relevanceDemoted).length
+  const diagnostics = {
+    ...summarizeEngine2Tensions({ tensions: nextTensions, tensionClusters: nextClusters }),
+    candidateLimit: ENGINE2_TENSION_CANDIDATE_LIMIT,
+    rawCandidateCount,
+    appliedCandidateCount: applied.length,
+    rejectedCandidateCount: rejected.length,
+    candidateLimitReached: rawCandidateCount > ENGINE2_TENSION_CANDIDATE_LIMIT,
+    relevanceDecisions,
+    rawRelevantCount,
+    appliedRelevantCount,
+    relevanceDemotedCount,
+    unclearCount: relevanceDecisions.filter((entry) => entry.appliedRelevanceStatus === 'unclear').length,
+    activeCount: nextTensions.filter((tension) => tension.lifecycleStatus === 'active').length,
+  }
+  return {
+    tensions: nextTensions,
+    tensionClusters: nextClusters,
+    tensionDiagnostics: diagnostics,
+    appliedTensionCandidates: applied,
+    rejectedTensionCandidates: rejected,
+    rawTensionCandidates: Array.isArray(candidates) ? candidates : [],
+  }
+}
 
 const latestUserMessageFromHistory = (history) => [...(Array.isArray(history) ? history : [])]
   .reverse()
@@ -585,10 +1153,18 @@ const repairEngine2ContradictionDetectionOutput = (output, context = {}) => {
 export const validateEngine2ContradictionDetectionOutput = (value, context = {}) => {
   const canonicalOutput = canonicalizeEngine2ContradictionDetectionOutput(value)
   const repair = repairEngine2ContradictionDetectionOutput(canonicalOutput, context)
-  const output = repair.output
+  const output = {
+    ...repair.output,
+    tensionCandidates: (repair.output.tensionCandidates || []).map((candidate) =>
+      enforceTensionRelevanceEvidence(candidate, context)
+    ),
+  }
   const errors = []
   if (output.schemaVersion !== ENGINE2_CONTRADICTION_DETECTION_SCHEMA_VERSION && !Array.isArray(value?.contradictionChanges)) {
     errors.push(`schemaVersion must equal ${ENGINE2_CONTRADICTION_DETECTION_SCHEMA_VERSION}`)
+  }
+  if (output.tensionCandidates.length > ENGINE2_TENSION_CANDIDATE_LIMIT) {
+    errors.push(`tensionCandidates exceeds technical safety cap ${ENGINE2_TENSION_CANDIDATE_LIMIT}`)
   }
   const findingIds = new Set((context.findings || [])
     .filter((finding) => finding?.status === 'confirmed')
@@ -618,26 +1194,44 @@ export const validateEngine2ContradictionDetectionOutput = (value, context = {})
 
 const modelInput = (input) => JSON.stringify(buildEngine2ContradictionDetectionInput(input))
 const inputHash = (value) => createHash('sha256').update(String(value || '')).digest('hex').slice(0, 24)
+const finishReason = (attempt) =>
+  text(attempt?.meta?.finishReason || attempt?.meta?.providerDiagnostics?.finishReason, 80) || null
+const outputTokensUsed = (attempt) => Number(attempt?.meta?.tokens?.output || 0)
+const isOutputTokenLimitTruncation = (attempt) => {
+  const reason = finishReason(attempt)
+  if (reason) return ['length', 'max_tokens', 'output_limit'].includes(reason)
+  const limit = Number(attempt?.maxOutputTokens || 0)
+  return attempt?.meta?.errorCategory === 'PARSE_ERROR' && limit > 0 && outputTokensUsed(attempt) >= limit
+}
+const detectionTaskInstructions = (retry = false) => (
+  retry
+    ? `Return a complete valid structured JSON replacement after the previous response was cut off at the output token limit. Keep every title, description, evidenceReason and distinctnessReason concise. Return all clearly meaningful non-duplicate tension candidates up to ${ENGINE2_TENSION_CANDIDATE_LIMIT}; return fewer or zero when evidence supports fewer. Do not return questions, readiness or findings.`
+    : `Return contradictionChanges and tensionCandidates only. Do not return questions, readiness or findings. Return all clearly meaningful non-duplicate tension candidates up to ${ENGINE2_TENSION_CANDIDATE_LIMIT}; return fewer or zero when evidence supports fewer. Keep title, description, evidenceReason and distinctnessReason concise.`
+)
 
-export const detectEngine2Contradictions = async ({
-  input, apiKey, aiSupportEnabled, rateLimiter = null, rateLimitKey = null, runTask = runLlmTask,
+const runDetectionAttempt = async ({
+  input,
+  serializedInput,
+  apiKey,
+  aiSupportEnabled,
+  rateLimiter,
+  rateLimitKey,
+  runTask,
+  retry = false,
 }) => {
-  const startedAt = Date.now()
-  const builtInput = buildEngine2ContradictionDetectionInput(input)
-  const serializedInput = JSON.stringify(builtInput)
   let rawOutput = null
   const result = await runTask({
     apiKey,
     aiSupportEnabled,
-    task: 'engine2-detect-contradictions',
+    task: retry ? 'engine2-detect-contradictions-retry' : 'engine2-detect-contradictions',
     input: serializedInput,
     language: input.language === 'pl' ? 'Polish' : 'English',
-    taskInstructions: 'Return only contradictionChanges. Do not return questions, readiness or findings.',
+    taskInstructions: detectionTaskInstructions(retry),
     parseResponse: parseObject,
     fallbackData: null,
     skipPreprocess: true,
     useDefaultModelWhenSkippingPreprocess: true,
-    maxOutputTokens: 1200,
+    maxOutputTokens: ENGINE2_CONTRADICTION_DETECTION_OUTPUT_TOKENS,
     maxInputChars: 40_000,
     temperature: 0.1,
     timeoutMs: ENGINE2_CONTRADICTION_DETECTION_TIMEOUT_MS,
@@ -647,16 +1241,64 @@ export const detectEngine2Contradictions = async ({
     rateLimitKey,
     onRawResponse: ({ content }) => { rawOutput = content },
   })
-  const validation = result.ok
-    ? validateEngine2ContradictionDetectionOutput(result.data, {
+  return { ...result, rawOutput, maxOutputTokens: ENGINE2_CONTRADICTION_DETECTION_OUTPUT_TOKENS }
+}
+
+export const detectEngine2Contradictions = async ({
+  input, apiKey, aiSupportEnabled, rateLimiter = null, rateLimitKey = null, runTask = runLlmTask,
+}) => {
+  const startedAt = Date.now()
+  const builtInput = buildEngine2ContradictionDetectionInput(input)
+  const serializedInput = JSON.stringify(builtInput)
+  const attempts = []
+  const validate = (attempt) => (attempt.ok
+    ? validateEngine2ContradictionDetectionOutput(attempt.data, {
         findings: input.allFindings,
         contradictions: input.contradictions,
         history: input.history,
+        questions: input.questions,
+        existingTensions: input.tensions,
         latestUserAnswer: builtInput.latestUserAnswer,
         language: input.language,
       })
-    : { ok: false, errors: [result.meta?.errorCategory || 'contradiction detection failed'] }
+    : {
+        ok: false,
+        errors: [
+          attempt.meta?.errorCategory === 'PARSE_ERROR' && isOutputTokenLimitTruncation(attempt)
+            ? 'PARSE_ERROR_AFTER_OUTPUT_TRUNCATION'
+            : attempt.meta?.errorCategory || 'contradiction detection failed',
+        ],
+      })
+  const first = await runDetectionAttempt({
+    input, serializedInput, apiKey, aiSupportEnabled, rateLimiter, rateLimitKey, runTask, retry: false,
+  })
+  first.validation = validate(first)
+  attempts.push(first)
+  if (!first.ok && first.meta?.errorCategory === 'PARSE_ERROR' && isOutputTokenLimitTruncation(first)) {
+    const retry = await runDetectionAttempt({
+      input, serializedInput, apiKey, aiSupportEnabled, rateLimiter, rateLimitKey, runTask, retry: true,
+    })
+    retry.validation = validate(retry)
+    attempts.push(retry)
+  }
+  const result = attempts.at(-1)
+  const validation = result.validation
   const output = validation.output || canonicalizeEngine2ContradictionDetectionOutput(result.data)
+  const tensionCandidates = result.ok ? (output.tensionCandidates || []) : []
+  const relevanceDecisions = tensionCandidates.map((candidate, index) => ({
+    index,
+    candidateId: candidate.candidateId || null,
+    semanticKey: candidate.semanticKey || null,
+    requestedRelevanceStatus: candidate.relevanceDiagnostics?.requestedRelevanceStatus || candidate.relevanceStatus || 'unclear',
+    appliedRelevanceStatus: candidate.relevanceStatus || 'unclear',
+    relevanceEvidencePresent: Boolean(candidate.relevanceEvidence),
+    evidenceSourceMessageIds: candidate.relevanceEvidence?.sourceMessageIds || [],
+    relevanceDemoted: Boolean(candidate.relevanceDiagnostics?.relevanceDemoted),
+    demotionReason: candidate.relevanceDiagnostics?.demotionReason || null,
+    identityResolutionPath: candidate.relevanceDiagnostics?.identityResolutionPath || candidate.identityResolutionPath || null,
+    resolvedExistingTensionId: candidate.relevanceDiagnostics?.resolvedExistingTensionId || candidate.resolvedExistingTensionId || null,
+  }))
+  const rawTensionCandidateCount = (canonicalizeEngine2ContradictionDetectionOutput(result.data).tensionCandidates || []).length
   const allModelChanges = result.ok ? (output.contradictionChanges || []) : []
   const validModelChanges = result.ok && validation.ok
     ? allModelChanges.filter(isEngine2FormalContradictionChangeEligible)
@@ -690,50 +1332,81 @@ export const detectEngine2Contradictions = async ({
   const ok = Boolean(result.ok && validation.ok)
   return {
     ok,
-    output: { ...output, contradictionChanges: allModelChanges },
+    output: { ...output, contradictionChanges: allModelChanges, tensionCandidates },
     contradictionChanges: ok ? mergedChanges : [],
-    validation,
-    rejectedContradictionCandidates,
-    heuristicContradictionChanges,
-    attempts: [{
-      ok: result.ok,
-      rawOutput,
-      parsedOutput: result.data || null,
-      validation,
-      meta: result.meta,
-    }],
-    meta: {
-      startedAt,
-      finishedAt: Date.now(),
-      durationMs: Date.now() - startedAt,
-      inputBytes: Buffer.byteLength(serializedInput, 'utf8'),
-      inputHash: inputHash(serializedInput),
-      inputPreview: serializedInput.slice(0, 800),
-      outputBytes: Buffer.byteLength(String(rawOutput || ''), 'utf8'),
-      attemptCount: 1,
-      timeoutMs: ENGINE2_CONTRADICTION_DETECTION_TIMEOUT_MS,
-      providerCalls: result.meta?.providerCalled === false ? 0 : 1,
-      tokens: result.meta?.tokens || { input: 0, output: 0, total: 0 },
-      modelUsed: result.meta?.modelUsed || result.meta?.attemptedModel || null,
-      providerRequestIds: [result.meta?.providerRequestId].filter(Boolean),
-      providerDiagnostics: result.meta?.providerDiagnostics || null,
-      providerCallStartedAt: result.meta?.providerCallStartedAt || null,
-      providerCallResolvedAt: result.meta?.providerCallResolvedAt || null,
-      providerCallAbortedAt: result.meta?.providerCallAbortedAt || null,
-      abortReason: result.meta?.abortReason || null,
-      timeoutSource: result.meta?.timeoutSource || null,
-      responseFormatName: result.meta?.responseFormatName || ENGINE2_CONTRADICTION_DETECTION_RESPONSE_FORMAT.json_schema.name,
-      errorCategory: ok ? null : result.meta?.errorCategory || validation.errors?.[0] || 'CONTRADICTION_DETECTION_FAILED',
-      outputHash: hash(rawOutput || ''),
-      inputIncludesRecentUserMessages: Array.isArray(builtInput.recentUserMessages) && builtInput.recentUserMessages.length > 0,
+    tensionCandidates: ok ? tensionCandidates : [],
+	    validation,
+	    rejectedContradictionCandidates,
+	    heuristicContradictionChanges,
+	    attempts: attempts.map((attempt) => ({
+	      ok: attempt.ok,
+	      rawOutput: attempt.rawOutput,
+	      parsedOutput: attempt.data || null,
+	      validation: attempt.validation,
+	      meta: attempt.meta,
+	      maxOutputTokens: attempt.maxOutputTokens,
+	    })),
+	    meta: {
+	      startedAt,
+	      finishedAt: Date.now(),
+	      durationMs: Date.now() - startedAt,
+	      inputBytes: Buffer.byteLength(serializedInput, 'utf8'),
+	      inputHash: inputHash(serializedInput),
+	      inputPreview: serializedInput.slice(0, 800),
+	      outputBytes: Buffer.byteLength(String(result.rawOutput || ''), 'utf8'),
+	      attemptCount: attempts.length,
+	      timeoutMs: ENGINE2_CONTRADICTION_DETECTION_TIMEOUT_MS,
+	      providerCalls: attempts.filter((attempt) => attempt?.meta?.providerCalled !== false).length,
+	      tokens: attempts.reduce((sum, attempt) => ({
+	        input: sum.input + Number(attempt?.meta?.tokens?.input || 0),
+	        cachedInput: sum.cachedInput + Number(attempt?.meta?.tokens?.cachedInput || attempt?.meta?.tokens?.cached_input || attempt?.meta?.tokens?.cached_input_tokens || 0),
+	        output: sum.output + Number(attempt?.meta?.tokens?.output || 0),
+	        total: sum.total + Number(attempt?.meta?.tokens?.total || 0),
+	      }), { input: 0, cachedInput: 0, output: 0, total: 0 }),
+	      modelUsed: result.meta?.modelUsed || result.meta?.attemptedModel || null,
+	      providerRequestIds: attempts.map((attempt) => attempt?.meta?.providerRequestId).filter(Boolean),
+	      providerAttemptUsage: attempts.map((attempt) => attempt?.meta || {}),
+	      providerDiagnostics: result.meta?.providerDiagnostics || null,
+	      providerCallStartedAt: result.meta?.providerCallStartedAt || null,
+	      providerCallResolvedAt: result.meta?.providerCallResolvedAt || null,
+	      providerCallAbortedAt: result.meta?.providerCallAbortedAt || null,
+	      abortReason: result.meta?.abortReason || null,
+	      timeoutSource: result.meta?.timeoutSource || null,
+	      finishReason: finishReason(result),
+	      outputTokenLimit: ENGINE2_CONTRADICTION_DETECTION_OUTPUT_TOKENS,
+	      outputTokensUsed: outputTokensUsed(result),
+	      outputTokenLimitReached: isOutputTokenLimitTruncation(result),
+	      responseTruncated: isOutputTokenLimitTruncation(result),
+	      responseFormatName: result.meta?.responseFormatName || ENGINE2_CONTRADICTION_DETECTION_RESPONSE_FORMAT.json_schema.name,
+	      errorCategory: ok ? null : result.meta?.errorCategory || validation.errors?.[0] || 'CONTRADICTION_DETECTION_FAILED',
+	      candidateExtractionStatus: ok ? 'completed' : isOutputTokenLimitTruncation(result) ? 'truncated' : 'parse_failed',
+	      repairRetry: attempts.length > 1,
+	      firstAttemptTruncated: isOutputTokenLimitTruncation(first),
+	      outputHash: hash(result.rawOutput || ''),
+	      inputIncludesRecentUserMessages: Array.isArray(builtInput.recentUserMessages) && builtInput.recentUserMessages.length > 0,
       recentMessageCount: Array.isArray(builtInput.recentConversation) ? builtInput.recentConversation.length : 0,
       recentUserMessageCount: Array.isArray(builtInput.recentUserMessages) ? builtInput.recentUserMessages.length : 0,
       latestQuestion: builtInput.latestUserAnswer?.replyToQuestionText || builtInput.activeQuestion?.question || null,
       latestAnswer: builtInput.latestUserAnswer?.content || null,
-      rawModelOutput: rawOutput,
+      rawModelOutput: result.rawOutput,
       detectedRawContradictionCount: (canonicalizeEngine2ContradictionDetectionOutput(result.data).contradictionChanges || []).length,
+      detectedRawTensionCandidateCount: rawTensionCandidateCount,
       acceptedContradictionCandidateCount: validModelChanges.length,
       rejectedContradictionCandidateCount: rejectedContradictionCandidates.length,
+      acceptedTensionCandidateCount: ok ? tensionCandidates.length : 0,
+      relevanceDecisions,
+      rawRelevantCount: relevanceDecisions.filter((entry) => entry.requestedRelevanceStatus === 'relevant').length,
+      appliedRelevantCount: relevanceDecisions.filter((entry) => entry.appliedRelevanceStatus === 'relevant').length,
+      relevanceDemotedCount: relevanceDecisions.filter((entry) => entry.relevanceDemoted).length,
+      unclearCount: relevanceDecisions.filter((entry) => entry.appliedRelevanceStatus === 'unclear').length,
+      activeCount: tensionCandidates.filter((candidate) =>
+        candidate.evidenceStatus === 'supported' && candidate.relevanceStatus === 'relevant'
+      ).length,
+      candidateLimit: ENGINE2_TENSION_CANDIDATE_LIMIT,
+      rawCandidateCount: rawTensionCandidateCount,
+      appliedCandidateCount: ok ? tensionCandidates.length : 0,
+      rejectedCandidateCount: ok ? 0 : rawTensionCandidateCount,
+      candidateLimitReached: rawTensionCandidateCount > ENGINE2_TENSION_CANDIDATE_LIMIT,
       rejectedContradictionCandidates,
       repairedContradictionCandidates: validation.repairs || [],
       weakGroundingContradictionCandidateCount: validation.weakGroundingCount || 0,

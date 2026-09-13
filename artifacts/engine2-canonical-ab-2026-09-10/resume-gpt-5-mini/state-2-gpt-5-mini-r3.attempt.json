@@ -1,0 +1,13 @@
+{
+  "id": "state-2-gpt-5-mini-r3",
+  "model": "gpt-5-mini",
+  "state": "state-2",
+  "repetition": 3,
+  "semanticRequestHash": "1e441ffef5434a28f7e9958ee96824c510f706efe7e1911834bd65f6041b2ea3",
+  "requestBodyHash": "0f26573f8d166a8b4cb5292911288feb4c4b5bee08fc8c4cc11d7e41b736cfbf",
+  "timeoutMs": 120000,
+  "frozenTimeoutMs": 35000,
+  "resume": true,
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T17:42:49.399Z"
+}

@@ -1,0 +1,522 @@
+{
+  "id": "state-1-gpt-4.1-mini-r1",
+  "model": "gpt-4.1-mini",
+  "state": "state-1",
+  "repetition": 1,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:54:34.246Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_bac591e86de1430b91436bc122904441",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMaSafyQCCaSWOBoP8J5ZM0w41MOx\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789052076,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-017726f86f7ffc933859\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-017726f86f7ffc933859\\\",\\\"mechanism\\\":\\\"Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.\\\",\\\"reason\\\":\\\"Konflikt między wymaganiem zastępowalności a niską wagą produktu.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.\\\",\\\"missingEvidence\\\":\\\"Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"weight_compatibility\\\",\\\"description\\\":\\\"Czy istnieje możliwość zmiany materiałów lub wymiarów produktu przy zachowaniu zastępowalności z istniejącymi produktami?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?\\\",\\\"reason\\\":\\\"Potrzebne jest wyjaśnienie, czy można zmodyfikować konstrukcję dla redukcji wagi bez utraty zastępowalności.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"change_allowed\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}} \\n,\\n{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-be8275963bb3a21d3791\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-be8275963bb3a21d3791\\\",\\\"mechanism\\\":\\\"Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.\\\",\\\"reason\\\":\\\"Konflikt między zastępowalnością produktu a brakiem zmian w wyposażeniu linii produkcyjnej klienta.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.\\\",\\\"missingEvidence\\\":\\\"Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"production_line_compatibility\\\",\\\"description\\\":\\\"Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej bez konieczności zmian?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?\\\",\\\"reason\\\":\\\"Potrzebne jest potwierdzenie kompatybilności produktu z linią produkcyjną bez konieczności jej modyfikacji.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"existence\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}}\\n,\\n{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\\"engine2-finding-2fff3df7be77cef754ec\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"create\\\",\\\"targetTensionId\\\":null,\\\"status\\\":\\\"hypothesis\\\",\\\"coreSideAFindingId\\\":\\\"engine2-finding-0595c5bdde71ff1f0633\\\",\\\"coreSideBFindingId\\\":\\\"engine2-finding-2fff3df7be77cef754ec\\\",\\\"mechanism\\\":\\\"Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.\\\",\\\"reason\\\":\\\"Konflikt między innowacyjnością produktu a wymaganiem niskich kosztów produkcji i ceny.\\\",\\\"hypothesisStrength\\\":\\\"plausible\\\",\\\"whySpecificToThisPair\\\":\\\"Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.\\\",\\\"missingEvidence\\\":\\\"Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu.\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"innovation_costs\\\",\\\"description\\\":\\\"Jakie są koszty wdrożenia innowacyjnych rozwiązań i ich wpływ na cenę produktu?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?\\\",\\\"reason\\\":\\\"Potrzebne jest zrozumienie, czy innowacyjność jest możliwa do osiągnięcia bez przekroczenia budżetu kosztowego.\\\",\\\"intentKind\\\":\\\"test_tension\\\",\\\"facetKind\\\":\\\"maximum_value\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":null,\\\"findingId\\\":null}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 3412,\n    \"completion_tokens\": 1326,\n    \"total_tokens\": 4738,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 0,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-017726f86f7ffc933859\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-efe4931c8e3bb220be66\",\"coreSideBFindingId\":\"engine2-finding-017726f86f7ffc933859\",\"mechanism\":\"Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.\",\"reason\":\"Konflikt między wymaganiem zastępowalności a niską wagą produktu.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.\",\"missingEvidence\":\"Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności.\"},\"uncertainty\":{\"key\":\"weight_compatibility\",\"description\":\"Czy istnieje możliwość zmiany materiałów lub wymiarów produktu przy zachowaniu zastępowalności z istniejącymi produktami?\"},\"question\":{\"text\":\"Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?\",\"reason\":\"Potrzebne jest wyjaśnienie, czy można zmodyfikować konstrukcję dla redukcji wagi bez utraty zastępowalności.\",\"intentKind\":\"test_tension\",\"facetKind\":\"change_allowed\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}} \n,\n{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-be8275963bb3a21d3791\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-efe4931c8e3bb220be66\",\"coreSideBFindingId\":\"engine2-finding-be8275963bb3a21d3791\",\"mechanism\":\"Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.\",\"reason\":\"Konflikt między zastępowalnością produktu a brakiem zmian w wyposażeniu linii produkcyjnej klienta.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.\",\"missingEvidence\":\"Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych.\"},\"uncertainty\":{\"key\":\"production_line_compatibility\",\"description\":\"Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej bez konieczności zmian?\"},\"question\":{\"text\":\"Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?\",\"reason\":\"Potrzebne jest potwierdzenie kompatybilności produktu z linią produkcyjną bez konieczności jej modyfikacji.\",\"intentKind\":\"test_tension\",\"facetKind\":\"existence\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}}\n,\n{\"groundedInFindingIds\":[\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-2fff3df7be77cef754ec\"],\"tension\":{\"mode\":\"create\",\"targetTensionId\":null,\"status\":\"hypothesis\",\"coreSideAFindingId\":\"engine2-finding-0595c5bdde71ff1f0633\",\"coreSideBFindingId\":\"engine2-finding-2fff3df7be77cef754ec\",\"mechanism\":\"Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.\",\"reason\":\"Konflikt między innowacyjnością produktu a wymaganiem niskich kosztów produkcji i ceny.\",\"hypothesisStrength\":\"plausible\",\"whySpecificToThisPair\":\"Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.\",\"missingEvidence\":\"Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu.\"},\"uncertainty\":{\"key\":\"innovation_costs\",\"description\":\"Jakie są koszty wdrożenia innowacyjnych rozwiązań i ich wpływ na cenę produktu?\"},\"question\":{\"text\":\"Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?\",\"reason\":\"Potrzebne jest zrozumienie, czy innowacyjność jest możliwa do osiągnięcia bez przekroczenia budżetu kosztowego.\",\"intentKind\":\"test_tension\",\"facetKind\":\"maximum_value\",\"subjectRef\":{\"kind\":\"tension\",\"side\":null,\"findingId\":null}}}]}",
+  "latencyMs": 17016.207248,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 3412,
+  "outputTokens": 1326,
+  "reasoningTokens": 0,
+  "cachedInputTokens": 0,
+  "estimatedCostUsd": 0.0034864,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+          "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+          "reason": "Konflikt między wymaganiem zastępowalności a niską wagą produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.",
+          "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności."
+        },
+        "uncertainty": {
+          "key": "weight_compatibility",
+          "description": "Czy istnieje możliwość zmiany materiałów lub wymiarów produktu przy zachowaniu zastępowalności z istniejącymi produktami?"
+        },
+        "question": {
+          "text": "Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?",
+          "reason": "Potrzebne jest wyjaśnienie, czy można zmodyfikować konstrukcję dla redukcji wagi bez utraty zastępowalności.",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+          "reason": "Konflikt między zastępowalnością produktu a brakiem zmian w wyposażeniu linii produkcyjnej klienta.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.",
+          "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych."
+        },
+        "uncertainty": {
+          "key": "production_line_compatibility",
+          "description": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej bez konieczności zmian?"
+        },
+        "question": {
+          "text": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+          "reason": "Potrzebne jest potwierdzenie kompatybilności produktu z linią produkcyjną bez konieczności jej modyfikacji.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "reason": "Konflikt między innowacyjnością produktu a wymaganiem niskich kosztów produkcji i ceny.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.",
+          "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu."
+        },
+        "uncertainty": {
+          "key": "innovation_costs",
+          "description": "Jakie są koszty wdrożenia innowacyjnych rozwiązań i ich wpływ na cenę produktu?"
+        },
+        "question": {
+          "text": "Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?",
+          "reason": "Potrzebne jest zrozumienie, czy innowacyjność jest możliwa do osiągnięcia bez przekroczenia budżetu kosztowego.",
+          "intentKind": "test_tension",
+          "facetKind": "maximum_value",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-017726f86f7ffc933859"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+            "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+            "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+            "reason": "Konflikt między wymaganiem zastępowalności a niską wagą produktu.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.",
+            "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności."
+          },
+          "uncertainty": {
+            "key": "weight_compatibility",
+            "description": "Czy istnieje możliwość zmiany materiałów lub wymiarów produktu przy zachowaniu zastępowalności z istniejącymi produktami?"
+          },
+          "question": {
+            "text": "Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?",
+            "reason": "Potrzebne jest wyjaśnienie, czy można zmodyfikować konstrukcję dla redukcji wagi bez utraty zastępowalności.",
+            "intentKind": "test_tension",
+            "facetKind": "change_allowed",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-be8275963bb3a21d3791"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+            "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+            "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+            "reason": "Konflikt między zastępowalnością produktu a brakiem zmian w wyposażeniu linii produkcyjnej klienta.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.",
+            "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych."
+          },
+          "uncertainty": {
+            "key": "production_line_compatibility",
+            "description": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej bez konieczności zmian?"
+          },
+          "question": {
+            "text": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+            "reason": "Potrzebne jest potwierdzenie kompatybilności produktu z linią produkcyjną bez konieczności jej modyfikacji.",
+            "intentKind": "test_tension",
+            "facetKind": "existence",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-0595c5bdde71ff1f0633",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+            "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+            "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+            "reason": "Konflikt między innowacyjnością produktu a wymaganiem niskich kosztów produkcji i ceny.",
+            "hypothesisStrength": "plausible",
+            "whySpecificToThisPair": "Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.",
+            "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu."
+          },
+          "uncertainty": {
+            "key": "innovation_costs",
+            "description": "Jakie są koszty wdrożenia innowacyjnych rozwiązań i ich wpływ na cenę produktu?"
+          },
+          "question": {
+            "text": "Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?",
+            "reason": "Potrzebne jest zrozumienie, czy innowacyjność jest możliwa do osiągnięcia bez przekroczenia budżetu kosztowego.",
+            "intentKind": "test_tension",
+            "facetKind": "maximum_value",
+            "subjectRef": {
+              "kind": "tension",
+              "side": null,
+              "findingId": null
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+          "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+          "reason": "Konflikt między wymaganiem zastępowalności a niską wagą produktu.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.",
+          "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności."
+        },
+        "uncertainty": {
+          "key": "weight_compatibility",
+          "description": "Czy istnieje możliwość zmiany materiałów lub wymiarów produktu przy zachowaniu zastępowalności z istniejącymi produktami?"
+        },
+        "question": {
+          "text": "Czy dopuszczalne są zmiany wymiarów lub materiałów produktu, które mogłyby obniżyć jego wagę, przy zachowaniu zastępowalności z istniejącymi produktami?",
+          "reason": "Potrzebne jest wyjaśnienie, czy można zmodyfikować konstrukcję dla redukcji wagi bez utraty zastępowalności.",
+          "intentKind": "test_tension",
+          "facetKind": "change_allowed",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+          "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+          "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+          "reason": "Konflikt między zastępowalnością produktu a brakiem zmian w wyposażeniu linii produkcyjnej klienta.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.",
+          "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych."
+        },
+        "uncertainty": {
+          "key": "production_line_compatibility",
+          "description": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej bez konieczności zmian?"
+        },
+        "question": {
+          "text": "Czy nowy produkt jest w pełni kompatybilny z istniejącym wyposażeniem linii produkcyjnej klienta, tak aby nie wymagać żadnych zmian?",
+          "reason": "Potrzebne jest potwierdzenie kompatybilności produktu z linią produkcyjną bez konieczności jej modyfikacji.",
+          "intentKind": "test_tension",
+          "facetKind": "existence",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "tension": {
+          "mode": "create",
+          "targetTensionId": null,
+          "status": "hypothesis",
+          "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+          "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+          "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+          "reason": "Konflikt między innowacyjnością produktu a wymaganiem niskich kosztów produkcji i ceny.",
+          "hypothesisStrength": "plausible",
+          "whySpecificToThisPair": "Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.",
+          "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu."
+        },
+        "uncertainty": {
+          "key": "innovation_costs",
+          "description": "Jakie są koszty wdrożenia innowacyjnych rozwiązań i ich wpływ na cenę produktu?"
+        },
+        "question": {
+          "text": "Jakie są przewidywane koszty wdrożenia innowacyjnych rozwiązań i czy można je utrzymać w ramach wymagań niskich kosztów produkcji i przystępnej ceny?",
+          "reason": "Potrzebne jest zrozumienie, czy innowacyjność jest możliwa do osiągnięcia bez przekroczenia budżetu kosztowego.",
+          "intentKind": "test_tension",
+          "facetKind": "maximum_value",
+          "subjectRef": {
+            "kind": "tension",
+            "side": null,
+            "findingId": null
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 3,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 3,
+  "contextQuestionCount": 0,
+  "tensionProbeQuestionCount": 3,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [],
+  "openQuestionReuseAttempts": 0,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-99e09154bf4929255d81c002",
+        "status": "hypothesis",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien mieć niską wagę.",
+        "mechanism": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Wymóg zastępowalności wymusza kompatybilność wymiarową i funkcjonalną z istniejącymi produktami, co może ograniczać zastosowanie lżejszych materiałów lub konstrukcji, które nie są zgodne z obecnymi standardami.",
+        "missingEvidence": "Informacje o dopuszczalnych zmianach wymiarów i materiałów w celu zachowania zastępowalności.",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-017726f86f7ffc933859",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-017726f86f7ffc933859\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_musi_byc_zastepowalny_z_istniejacymi_obecnie_stosowanymi_produktami_produkt_powinien_miec_niska_wage",
+        "title": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. / Produkt powinien mieć niską wagę.",
+        "description": "Zachowanie zastępowalności z istniejącymi produktami może wymagać utrzymania podobnych wymiarów i materiałów, co ogranicza możliwości redukcji wagi produktu.",
+        "supportingFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-017726f86f7ffc933859"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-2afa90303cf840684d6967f0",
+        "status": "hypothesis",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "mechanism": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Zachowanie zastępowalności wymaga kompatybilności z istniejącym wyposażeniem, a jednocześnie brak zmian w linii produkcyjnej ogranicza możliwość adaptacji do nowych wymagań produktu.",
+        "missingEvidence": "Informacje o kompatybilności nowego produktu z istniejącym wyposażeniem i ewentualnych wymaganiach adaptacyjnych.",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-be8275963bb3a21d3791",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-be8275963bb3a21d3791\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_musi_byc_zastepowalny_z_istniejacymi_obecnie_stosowanymi_produktami_nie_jest_wymagana_zmiana_istniejacego_wypos",
+        "title": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami. / Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "description": "Wymóg braku zmian w istniejącym wyposażeniu linii produkcyjnej ogranicza możliwość wprowadzenia nowych rozwiązań konstrukcyjnych lub technologicznych, które mogłyby być potrzebne do zachowania zastępowalności produktu.",
+        "supportingFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-be8275963bb3a21d3791"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      },
+      {
+        "id": "engine2-tension-a63b88609ca7d35783ea8994",
+        "status": "hypothesis",
+        "sideA": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "sideB": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "mechanism": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+        "sourceFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "hypothesisStrength": "plausible",
+        "whySpecificToThisPair": "Innowacyjność często wiąże się z wprowadzaniem nowych rozwiązań, które mogą być droższe w produkcji, co stoi w sprzeczności z wymaganiem niskich kosztów i ceny.",
+        "missingEvidence": "Dane o kosztach wdrożenia innowacyjnych rozwiązań i ich wpływie na cenę produktu.",
+        "coreSideAFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-2fff3df7be77cef754ec\"]",
+        "identityStatus": "resolved",
+        "evidenceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T11:00:00.000Z",
+        "updatedAt": "2026-09-10T11:00:00.000Z",
+        "type": "tradeoff_tension",
+        "semanticKey": "produkt_powinien_wyrozniac_sie_innowacyjnoscia_i_odrozniac_sie_od_konkurencyjnych_rozwiazan_produkt_powinien_miec_przys",
+        "title": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań. / Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "description": "Wyróżnianie się innowacyjnością i odróżnianie od konkurencji może wymagać zastosowania nowych, kosztownych technologii lub materiałów, co może utrudnić utrzymanie niskich kosztów wytworzenia i przystępnej ceny sprzedaży.",
+        "supportingFindingIds": [
+          "engine2-finding-0595c5bdde71ff1f0633",
+          "engine2-finding-2fff3df7be77cef754ec"
+        ],
+        "sourceMessageIds": [
+          "u-ab-requirements",
+          "u-ab-requirements"
+        ],
+        "relevanceEvidence": null,
+        "source": "canonical_v2",
+        "lifecycleStatus": "detected",
+        "relevanceStatus": "unclear",
+        "evidenceStatus": "detected"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 3,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 3,
+      "appliedCandidateCount": 3,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 3,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 3,
+      "contextQuestionCount": 0,
+      "tensionProbeQuestionCount": 3,
+      "questionCandidateCount": 3
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

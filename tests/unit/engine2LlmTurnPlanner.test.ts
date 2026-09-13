@@ -6,8 +6,10 @@ import {
   canonicalizeEngine2TurnDelta,
   ENGINE2_QUESTION_MIGRATION_VERSION,
   ENGINE2_TURN_JSON_SCHEMA,
+  ENGINE2_TURN_LIMITS,
   ENGINE2_TURN_SCHEMA_VERSION,
   ENGINE2_TURN_SYSTEM_PROMPT,
+  isMechanicallyTruncatedEngine2FindingText,
   migrateEngine2QuestionLedger,
   planEngine2LlmTurn,
   validateEngine2TurnDelta,
@@ -152,6 +154,121 @@ describe('Engine 2 turn v3', () => {
     expect(planned.canonicalizationChanges).toEqual([
       'substantive_information reclassified as unsolicited_substantive_information without replyToQuestionId',
     ])
+  })
+
+  it('repairs a mechanically truncated long finding into complete atomic findings', async () => {
+    const longMessage = 'Projekt ma być zamienny z istniejącymi produktami klienta, usuwać obecny pain point użytkownika, mieć niską wagę, nie wymagać zmian wyposażenia linii klienta, ograniczać nakłady inwestycyjne, być innowacyjny, niezawodny, skalowalny, pozwalać dodawać opcje, mieć przystępną cenę sprzedaży dzięki niskim kosztom wytworzenia, krótki czas rozwoju oraz krótki czas uruchomienia produkcji.'
+    const truncatedText = `${'Projekt ma spełnić wiele wymagań: zamienność z istniejącymi produktami klienta, rozwiązanie pain pointa, niska waga, brak zmian wyposażenia linii klienta, niskie nakłady inwestycyjne, innowacyjność, niezawodność, skalowalność, możliwość dodawania opcji, przystępna cena sprzedaży i niskie koszty wytworzenia'.padEnd(491, 'x')} oraz krÓ`
+    expect(truncatedText).toHaveLength(500)
+    expect(isMechanicallyTruncatedEngine2FindingText(truncatedText)).toBe(true)
+    const repairedFindings = [
+      ['replacement', 'Produkt ma być zamienny z istniejącymi produktami klienta.'],
+      ['pain_point', 'Produkt ma rozwiązywać obecny pain point klienta.'],
+      ['low_weight', 'Produkt ma mieć niską wagę.'],
+      ['line_equipment', 'Produkt nie powinien wymagać zmian wyposażenia linii klienta.'],
+      ['investment', 'Projekt ma wymagać niskich nakładów inwestycyjnych.'],
+      ['innovation', 'Produkt ma być innowacyjny.'],
+      ['reliability', 'Produkt ma być niezawodny.'],
+      ['scalability', 'Rozwiązanie ma być skalowalne.'],
+      ['options', 'Rozwiązanie ma pozwalać dodawać opcje.'],
+      ['price_cost', 'Produkt ma mieć przystępną cenę sprzedaży dzięki niskim kosztom wytworzenia.'],
+      ['development_time', 'Projekt ma mieć krótki czas rozwoju.'],
+      ['production_launch', 'Projekt ma mieć krótki czas uruchomienia produkcji.'],
+    ].map(([key, textValue]) => ({
+      operation: 'add',
+      clientRef: key,
+      semanticKey: key,
+      text: textValue,
+      subject: 'product',
+      perspective: 'desired',
+    }))
+    const runTask = runner(
+      base({
+        turnKind: 'substantive_information',
+        assistantReply: null,
+        findingChanges: [{
+          operation: 'add',
+          clientRef: 'project_requirements',
+          semanticKey: 'project_requirements',
+          text: truncatedText,
+          subject: 'product',
+          perspective: 'desired',
+        }],
+      }),
+      base({
+        turnKind: 'substantive_information',
+        assistantReply: null,
+        findingChanges: repairedFindings,
+      }),
+    )
+
+    const planned = await planEngine2LlmTurn({
+      input: context({
+        conversation: [{ id: 'u-long', role: 'user', content: longMessage }],
+        lastUserMessageId: 'u-long',
+        messageId: 'u-long',
+        replyToGapId: null,
+        questions: [],
+        activeQuestionId: null,
+      }),
+      apiKey: 'x',
+      aiSupportEnabled: true,
+      runTask,
+    })
+
+    expect(runTask.mock.calls[0][0].input).toContain('krótki czas uruchomienia produkcji')
+    expect(runTask.mock.calls[1][0].task).toBe('engine2-turn-v3-structural-repair')
+    expect(JSON.parse(runTask.mock.calls[1][0].input).repair.errors).toEqual(expect.arrayContaining([
+      expect.stringContaining('appears mechanically truncated'),
+    ]))
+    expect(planned.ok).toBe(true)
+    expect(planned.delta.findingChanges).toHaveLength(12)
+    expect(planned.delta.findingChanges.some((finding: any) => finding.text.includes('krótki czas uruchomienia produkcji'))).toBe(true)
+    expect(planned.delta.findingChanges.every((finding: any) => !isMechanicallyTruncatedEngine2FindingText(finding.text))).toBe(true)
+    expect(planned.delta.findingChanges.every((finding: any) => finding.text.length <= ENGINE2_TURN_LIMITS.maxFindingChars)).toBe(true)
+  })
+
+  it('repairs output above maxFindingsPerResponse without losing tail requirements', async () => {
+    const tooManyFindings = Array.from({ length: ENGINE2_TURN_LIMITS.maxFindingChanges + 1 }, (_, index) => ({
+      operation: 'add',
+      clientRef: `req_${index + 1}`,
+      semanticKey: `req_${index + 1}`,
+      text: index === ENGINE2_TURN_LIMITS.maxFindingChanges
+        ? 'Projekt ma mieć krótki czas uruchomienia produkcji.'
+        : `Projekt ma wymaganie numer ${index + 1}.`,
+      subject: 'product',
+      perspective: 'desired',
+    }))
+    const repaired = tooManyFindings.slice(0, ENGINE2_TURN_LIMITS.maxFindingChanges - 1).concat({
+      operation: 'add',
+      clientRef: 'tail_requirements',
+      semanticKey: 'tail_requirements',
+      text: 'Projekt ma zachować końcowe wymagania, w tym krótki czas uruchomienia produkcji.',
+      subject: 'product',
+      perspective: 'desired',
+    })
+    const runTask = runner(
+      base({ turnKind: 'substantive_information', assistantReply: null, findingChanges: tooManyFindings }),
+      base({ turnKind: 'substantive_information', assistantReply: null, findingChanges: repaired }),
+    )
+    const planned = await planEngine2LlmTurn({
+      input: context({
+        conversation: [{ id: 'u-overflow', role: 'user', content: 'Lista trzynastu wymagań, kończy się krótkim czasem uruchomienia produkcji.' }],
+        lastUserMessageId: 'u-overflow',
+        messageId: 'u-overflow',
+        replyToGapId: null,
+        questions: [],
+        activeQuestionId: null,
+      }),
+      apiKey: 'x',
+      aiSupportEnabled: true,
+      runTask,
+    })
+    expect(planned.ok).toBe(true)
+    expect(planned.attempts).toHaveLength(2)
+    expect(planned.attempts[0].validation.errors).toContain('findingChanges is invalid')
+    expect(planned.delta.findingChanges).toHaveLength(ENGINE2_TURN_LIMITS.maxFindingChanges)
+    expect(planned.delta.findingChanges.at(-1).text).toContain('krótki czas uruchomienia produkcji')
   })
 
   it('stages an answered close with the pending proposal and commits it only after confirmation', () => {

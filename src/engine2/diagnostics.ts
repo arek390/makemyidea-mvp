@@ -811,7 +811,7 @@ export const buildCompactEngine2Diagnostics = ({
   const safeTraces = Array.isArray(traces) ? traces : []
   const session = asRecord(sessionState)
   const latestGenerateTrace = latestTraceWithValue(safeTraces, (trace) =>
-    trace.action === 'generate_panel_questions' ? trace : null
+    trace.action === 'generate_panel_questions' || trace.action === 'generate_tension_panel_questions' ? trace : null
   )
   const latestFrontend = asRecord(latestGenerateTrace?.frontend) || null
   const latestQuestionBackend = asRecord(latestGenerateTrace?.backendTrace) || null
@@ -973,12 +973,12 @@ export const createFrontendTraceFromApi = ({
     decisionPackageAfter: null,
     allPackageItemsDecided: null,
     shouldTriggerContinueAfterDecisions: null,
-    continueAfterDecisionsTriggered: actionName === 'generate_panel_questions',
-    continueAfterDecisionsTraceId: actionName === 'generate_panel_questions'
+    continueAfterDecisionsTriggered: actionName === 'generate_panel_questions' || actionName === 'generate_tension_panel_questions',
+    continueAfterDecisionsTraceId: actionName === 'generate_panel_questions' || actionName === 'generate_tension_panel_questions'
       ? String(backendTrace?.traceId || payload.traceId || '') || null
       : null,
-    generatePanelQuestionsTriggered: actionName === 'generate_panel_questions',
-    generatePanelQuestionsTraceId: actionName === 'generate_panel_questions'
+    generatePanelQuestionsTriggered: actionName === 'generate_panel_questions' || actionName === 'generate_tension_panel_questions',
+    generatePanelQuestionsTraceId: actionName === 'generate_panel_questions' || actionName === 'generate_tension_panel_questions'
       ? String(backendTrace?.traceId || payload.traceId || '') || null
       : null,
     generatePanelQuestionsStartedAt: String(payload.generatePanelQuestionsStartedAt || backendTrace?.generatePanelQuestionsStartedAt || '') || null,

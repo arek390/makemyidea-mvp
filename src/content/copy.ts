@@ -7,6 +7,7 @@ import {
   blogArticleSalesPitchEn,
   blogArticleSalesPitchPl,
 } from './blog'
+import { blogArticleSeoBySlug, blogArticleSlugs } from './blogMetadata'
 
 export type Language = 'English' | 'Polish'
 export type BlogId = 'blog-1' | 'blog-2' | 'blog-3'
@@ -484,12 +485,10 @@ export type Translations = {
 
 export type CreateTranslationsParams = {
   canonicalDisplayHost: string
-  blogArticleSlugs: Record<Language, Record<BlogId, string>>
 }
 
 export function createTranslationResolver({
   canonicalDisplayHost,
-  blogArticleSlugs,
 }: CreateTranslationsParams) {
   const translations: Partial<Record<Language, Partial<Translations>>> & { Polish: Translations } = {
     English: {
@@ -667,24 +666,21 @@ export function createTranslationResolver({
       blogDescription: 'Articles related to the MakeMyIdea.com application.',
       blogItems: [
         {
-          title: 'You don’t need more ideas. You need better questions.',
-          description:
-            '“We need a few concepts, an action plan, and answers for the client. Preferably by tomorrow.” Sound familiar? This is everyday life for many engineering teams. The problem is that decisions have to be made with incomplete data and under time pressure. See how facilitation and AI can help you move from uncertainty to a concrete action plan.',
           slug: blogArticleSlugs.English['blog-1'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-1'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-1'])?.description || '',
           article: blogArticleNeedBetterQuestionsEn,
         },
         {
-          title: 'From Sales Pitch to Action Plan in 15 Minutes',
-          description:
-            'Most people start by looking for ideas. Yet every good idea begins with a clearly defined need. What should you do if a client is looking for a solution that your company has never produced before, and you need to come up with a response by the end of the day? This article shows you how to move from a description of the problem to a concrete action plan – before the first solution is even developed.',
           slug: blogArticleSlugs.English['blog-2'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-2'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-2'])?.description || '',
           article: blogArticleSalesPitchEn,
         },
         {
-          title: 'Can AI Save Your Weekend?',
-          description:
-            'Friday, 2:00 p.m. Your boss asks for an action plan for a project that doesn’t exist yet. The material is due at the board meeting on Monday morning. You’re short on time, information, and ready-made answers. How can you prepare a sensible plan without sacrificing your entire weekend? This example shows how to combine a project manager’s experience with the capabilities of AI to create a starting point for further decisions in just a few minutes.',
           slug: blogArticleSlugs.English['blog-3'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-3'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.English['blog-3'])?.description || '',
           article: blogArticleAiWeekendEn,
         },
       ],
@@ -1349,24 +1345,21 @@ export function createTranslationResolver({
       blogDescription: 'Artykuły powiązane z tematyką aplikacji makemyidea.com.',
       blogItems: [
         {
-          title: 'Nie potrzebujesz więcej pomysłów. Potrzebujesz lepszych pytań.',
-          description:
-            '„Potrzebujemy kilku koncepcji, planu działania i odpowiedzi dla klienta. Najlepiej na jutro.” Brzmi znajomo? To codzienność wielu zespołów inżynierskich. Problem polega na tym, że decyzje trzeba podejmować przy niepełnych danych i pod presją czasu. Zobacz, jak podejście facilitation oraz AI mogą pomóc przejść od niepewności do konkretnego planu działania.',
           slug: blogArticleSlugs.Polish['blog-1'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-1'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-1'])?.description || '',
           article: blogArticleNeedBetterQuestionsPl,
         },
         {
-          title: 'Od rozmowy handlowej do action planu w 15 minut',
-          description:
-            'Większość ludzi zaczyna od szukania pomysłów. Tymczasem każdy dobry pomysł zaczyna się od dobrze opisanej potrzeby. Co zrobić, gdy klient oczekuje rozwiązania, którego firma nigdy wcześniej nie produkowała, a odpowiedź trzeba przygotować jeszcze tego samego dnia? Ten artykuł pokazuje, jak przejść od opisu problemu do konkretnego planu działania – zanim powstanie pierwsze rozwiązanie.',
           slug: blogArticleSlugs.Polish['blog-2'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-2'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-2'])?.description || '',
           article: blogArticleSalesPitchPl,
         },
         {
-          title: 'Czy AI może uratować Twój weekend?',
-          description:
-            'Piątek, 14:00. Szef prosi o plan działania dla projektu, który jeszcze nie istnieje. W poniedziałek rano materiał ma trafić na spotkanie zarządu. Brakuje czasu, informacji i gotowych odpowiedzi. Jak przygotować sensowny plan bez poświęcania całego weekendu? Ten przykład pokazuje, jak połączyć doświadczenie kierownika projektu z możliwościami AI, aby w kilkanaście minut stworzyć punkt startowy do dalszych decyzji.',
           slug: blogArticleSlugs.Polish['blog-3'],
+          title: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-3'])?.title || '',
+          description: blogArticleSeoBySlug.get(blogArticleSlugs.Polish['blog-3'])?.description || '',
           article: blogArticleAiWeekendPl,
         },
       ],

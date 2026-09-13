@@ -554,18 +554,6 @@
   cursor: not-allowed;
 }
 
-.engine2-progress {
-  display: inline-flex;
-  gap: 0.45rem;
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.engine2-progress strong {
-  color: var(--navy);
-}
-
 .engine2-finding-card {
   min-width: 0;
   padding: 0.95rem;
@@ -697,6 +685,77 @@
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.4;
+}
+
+.engine2-session-ai-usage {
+  margin: 0.85rem 1.1rem 0;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(215, 217, 223, 0.72);
+}
+
+.engine2-session-ai-usage h3 {
+  margin: 0 0 0.25rem;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.engine2-session-ai-usage p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.engine2-ai-usage {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.engine2-ai-usage h4,
+.engine2-ai-usage__subhead {
+  margin: 0;
+}
+
+.engine2-ai-usage h4 {
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.engine2-ai-usage__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.engine2-ai-usage__grid div {
+  border: 1px solid rgba(215, 217, 223, 0.72);
+  border-radius: 8px;
+  padding: 0.55rem;
+}
+
+.engine2-ai-usage__grid dt {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.engine2-ai-usage__grid dd {
+  margin: 0.2rem 0 0;
+  font-weight: 700;
+}
+
+.engine2-tension-list {
+  margin: 0.65rem 0 0;
+  padding-left: 1.35rem;
+  color: var(--navy);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.engine2-tension-list li + li {
+  margin-top: 0.65rem;
 }
 
 .engine2-diagnostics-panel {

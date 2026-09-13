@@ -1,9 +1,21 @@
 import { createHash } from 'node:crypto'
 import { createRateLimiter } from '../../../../llm/llmRouter.mjs'
 import { sendJson, resolveAiSupportEnabled, resolveDiagnosticsEnabled } from '../http.js'
-import { calculateOpenAIUsageCost, resolveFxUsdPln } from '../openaiPricing.js'
+import {
+  calculateOpenAIUsageCostDetailed,
+  calculateOpenAIUsageCostFromSnapshot,
+  getLocalOpenAIModelPrice,
+  resolveFxUsdPln,
+} from '../openaiPricing.js'
 import { getSupabaseAdmin } from '../supabaseAdmin.js'
 import { resolveEngine2DiagnosticsRequest } from '../engine2Diagnostics.js'
+import {
+  aggregateEngine2AiUsage,
+  appendEngine2ProviderCallUsage,
+  buildEngine2ProviderCallUsage,
+  createEmptyEngine2AiUsage,
+  extractCachedInputTokens,
+} from '../engine2AiUsage.js'
 import {
   applyEngine2TurnDelta,
   applyStagedEngine2QuestionTransition,
@@ -25,10 +37,26 @@ import {
   normalizeEngine2QuestionTargetType,
 } from '../engine2PanelQuestionGenerator.js'
 import {
+  applyEngine2TensionCandidates,
   detectEngine2Contradictions,
   inferEngine2SoftTensionSignals,
   inferEngine2TensionContradictionChanges,
+  summarizeEngine2Tensions,
 } from '../engine2ContradictionDetector.js'
+import {
+  generateEngine2TensionPanelQuestions,
+  mapEngine2QuestionTensionReferences,
+} from '../engine2TensionPanelQuestionGenerator.js'
+import {
+  analyzeEngine2State,
+  summarizeEngine2ExplorationCandidates,
+  applyEngine2StateAnalysis,
+  engine2CanonicalStateAnalyzerFlagRaw,
+  ENGINE2_STATE_ANALYSIS_SCHEMA_VERSION,
+  canonicalQuestionIdentityKey,
+  normalizeQuestionSubjectRef,
+  normalizePersistedQuestionIdentityKey,
+} from '../engine2StateAnalyzer.js'
 import {
   directPolishDisplayText,
   ENGINE2_OPEN_CONTRADICTION_STATUSES,
@@ -53,6 +81,9 @@ const limiterByTrial = createRateLimiter({ windowMs: 60_000, max: 40 })
 const completedTurns = new Map()
 const completedMessages = new Map()
 const inFlightTurns = new Set()
+const ENGINE2_FORCE_LEGACY_TENSION_PANEL_GENERATOR_FLAG = 'ENGINE2_FORCE_LEGACY_TENSION_PANEL_GENERATOR'
+const envFlagEnabled = (name) =>
+  ['1', 'true', 'on', 'yes'].includes(String(process.env[name] || '').toLowerCase())
 const trialUsage = new Map()
 const TURN_CACHE_TTL_MS = 5 * 60_000
 const TRIAL_USAGE_TTL_MS = 6 * 60 * 60_000
@@ -63,6 +94,10 @@ const toText = (value, maxLength = 0) => {
 }
 
 const stableHash = (value) => createHash('sha256').update(String(value ?? '')).digest('hex').slice(0, 24)
+const latestUserMessageId = (history) => [...(Array.isArray(history) ? history : [])]
+  .reverse()
+  .find((message) => message?.role === 'user' && toText(message?.id, 120))
+  ?.id || null
 const hasDuplicateIds = (entries) => {
   const ids = (Array.isArray(entries) ? entries : []).map((entry) => toText(entry?.id, 120)).filter(Boolean)
   return new Set(ids).size !== ids.length
@@ -118,6 +153,7 @@ const normalizeMessages = (value) => {
     const id = toText(message.id, 120)
     return role && content && id ? [{
       id, role, content,
+      ...(toText(message.createdAt ?? message.created_at, 80) ? { createdAt: toText(message.createdAt ?? message.created_at, 80) } : {}),
       ...(toText(message.questionId, 120) ? { questionId: toText(message.questionId, 120) } : {}),
       ...(toText(message.replyToQuestionId, 120) ? { replyToQuestionId: toText(message.replyToQuestionId, 120) } : {}),
       ...(toText(message.replyToQuestionText, ENGINE2_TURN_LIMITS.maxQuestionChars) ? { replyToQuestionText: toText(message.replyToQuestionText, ENGINE2_TURN_LIMITS.maxQuestionChars) } : {}),
@@ -140,6 +176,11 @@ const normalizeQuestion = (question, defaults = {}) => {
     id,
     // Compatibility input: old payloads may only have gapKey; runtime uses semanticKey.
     semanticKey: toText(question.semanticKey ?? question.gapKey ?? id, 120),
+    identityKey: normalizePersistedQuestionIdentityKey(question.identityKey),
+    targetRef: toText(question.targetRef ?? question.targetTensionId ?? question.targetContradictionId, 160) || null,
+    intentKind: toText(question.intentKind, 80) || null,
+    facetKind: toText(question.facetKind, 80) || null,
+    subjectRef: normalizeQuestionSubjectRef(question.subjectRef),
     question: text,
     text,
     intent: toText(question.intent ?? question.semanticKey ?? question.gapKey ?? text, ENGINE2_TURN_LIMITS.maxQuestionChars),
@@ -167,6 +208,8 @@ const normalizeQuestion = (question, defaults = {}) => {
       ? question.targetType
       : null,
     targetContradictionId: toText(question.targetContradictionId ?? question.targetContradictionRef, 120) || null,
+    targetTensionId: toText(question.targetTensionId, 120) || null,
+    targetTensionCandidateId: toText(question.targetTensionCandidateId, 120) || null,
     explorationArea: toText(question.explorationArea, 160) || null,
     semanticExplorationKey: toText(question.semanticExplorationKey, 120) || null,
     contradictionHypothesis: toText(question.contradictionHypothesis, 360) || null,
@@ -221,6 +264,7 @@ const QUESTION_EVENT_STATUS = Object.freeze({
 
 export const reconcileEngine2QuestionsFromEvents = (questions, questionEvents) => {
   const statusByQuestionId = new Map()
+  const answeredByQuestionId = new Map()
   const orderedEvents = (Array.isArray(questionEvents) ? questionEvents : [])
     .map((event, index) => ({ event, index, time: Date.parse(String(event?.createdAt || '')) }))
     .sort((left, right) => Number.isFinite(left.time) && Number.isFinite(right.time) && left.time !== right.time
@@ -230,14 +274,20 @@ export const reconcileEngine2QuestionsFromEvents = (questions, questionEvents) =
     const entityId = toText(event?.entityId, 120)
     const status = QUESTION_EVENT_STATUS[event?.operation]
     if (entityId && status) statusByQuestionId.set(entityId, status)
+    const messageId = toText(event?.messageId, 120)
+    if (entityId && status === 'answered' && messageId) {
+      answeredByQuestionId.set(entityId, [...new Set([...(answeredByQuestionId.get(entityId) || []), messageId])])
+    }
   }
   return (Array.isArray(questions) ? questions : []).map((question) => {
     const eventStatus = statusByQuestionId.get(question.id)
     const status = eventStatus || question.status
+    const eventAnsweredByMessageIds = answeredByQuestionId.get(question.id) || []
     return {
       ...question,
       status,
       presentation: status === 'open' ? question.presentation : 'hidden',
+      answeredByMessageIds: [...new Set([...(question.answeredByMessageIds || []), ...eventAnsweredByMessageIds])],
     }
   })
 }
@@ -308,7 +358,7 @@ export const validateEngine2Request = (body) => {
   if (JSON.stringify(body).length > ENGINE2_LIMITS.maxRequestChars) return { ok: false, status: 413, error: 'REQUEST_TOO_LARGE' }
   if (Number(body.version) !== ENGINE2_LIMITS.contractVersion) return { ok: false, status: 400, error: 'UNSUPPORTED_CONTRACT_VERSION' }
   const action = toText(body.action, 80)
-  if (!['analyze_message', 'commit_finding_decisions', 'generate_panel_questions', 'detect_contradictions', 'evaluate_readiness'].includes(action)) return { ok: false, status: 400, error: 'INVALID_ACTION' }
+  if (!['analyze_message', 'commit_finding_decisions', 'generate_tension_panel_questions', 'generate_panel_questions', 'detect_contradictions', 'evaluate_readiness'].includes(action)) return { ok: false, status: 400, error: 'INVALID_ACTION' }
   const trialId = toText(body.trialId, 120)
   const turnId = toText(body.turnId, 120)
   if (!trialId || !turnId) return { ok: false, status: 400, error: 'TRIAL_AND_TURN_REQUIRED' }
@@ -324,6 +374,12 @@ export const validateEngine2Request = (body) => {
   )) return { ok: false, status: 413, error: 'HISTORY_MESSAGE_TOO_LONG' }
   if (history.length > ENGINE2_LIMITS.maxHistoryMessages) return { ok: false, status: 413, error: 'HISTORY_TOO_LONG' }
   const messageId = toText(body.message?.id, 120) || turnId
+  const rootUserMessageId = toText(
+    body.rootUserMessageId ??
+      snapshot.rootUserMessageId ??
+      (action === 'analyze_message' ? messageId : latestUserMessageId(history)),
+    120
+  ) || messageId
   if (hasDuplicateIds(rawHistory)) return { ok: false, status: 400, error: 'DUPLICATE_CONVERSATION_MESSAGE_ID' }
   if (action === 'analyze_message' && !history.some((entry) => entry.id === messageId && entry.role === 'user' && entry.content === latestUserMessage)) {
     return { ok: false, status: 400, error: 'CURRENT_MESSAGE_MISSING_FROM_CONVERSATION' }
@@ -395,11 +451,28 @@ export const validateEngine2Request = (body) => {
       turnId,
       language: normalizeLanguage(body.language),
       messageId,
+      rootUserMessageId,
+      operationTurnId: turnId,
       latestUserMessage,
       history,
       findings: normalizedFindings,
       findingEvents: Array.isArray(snapshot.findingEvents) ? snapshot.findingEvents : [],
       contradictions: normalizeContradictions(snapshot.contradictions ?? body.contradictions),
+      tensions: Array.isArray(snapshot.tensions) ? snapshot.tensions : [],
+      tensionEvents: Array.isArray(snapshot.tensionEvents) ? snapshot.tensionEvents : [],
+      tensionClusters: Array.isArray(snapshot.tensionClusters) ? snapshot.tensionClusters : [],
+      tensionDiagnostics: snapshot.tensionDiagnostics && typeof snapshot.tensionDiagnostics === 'object'
+        ? snapshot.tensionDiagnostics
+        : null,
+      facilitation: snapshot.facilitation && typeof snapshot.facilitation === 'object'
+        ? snapshot.facilitation
+        : null,
+      quality: snapshot.quality && typeof snapshot.quality === 'object'
+        ? snapshot.quality
+        : null,
+      actionPlanSeed: snapshot.actionPlanSeed && typeof snapshot.actionPlanSeed === 'object'
+        ? snapshot.actionPlanSeed
+        : null,
       questionEvents,
       questions,
       openQuestions: panelOpenQuestions(questions),
@@ -434,6 +507,7 @@ export const validateEngine2Request = (body) => {
       pendingQuestionTransition,
       clientSuccessfulTrialTurns: Math.max(0, Math.trunc(Number(body.trialCounters?.successfulTrialTurns || 0))),
       clientProviderCalls: Math.max(0, Math.trunc(Number(body.trialCounters?.providerCalls || 0))),
+      aiUsage: aggregateEngine2AiUsage(Array.isArray(snapshot.aiUsage?.providerCallLedger) ? snapshot.aiUsage.providerCallLedger : []),
       successfulTurnMessageIds: Array.isArray(body.trialCounters?.successfulTurnMessageIds)
         ? [...new Set(body.trialCounters.successfulTurnMessageIds
             .map((id) => toText(id, 120))
@@ -441,6 +515,7 @@ export const validateEngine2Request = (body) => {
         : [],
       requestId: toText(body.requestId, 160) || turnId,
       stateVersionSent: Math.max(0, Math.trunc(Number(body.stateVersionSent || 0))),
+      baseStateVersion: Math.max(0, Math.trunc(Number(body.baseStateVersion ?? body.stateVersionSent ?? 0))),
       diagnosticsDryRun: Boolean(body?.diagnostics?.dryRun),
     },
   }
@@ -631,10 +706,12 @@ const getTrialUsage = (key) => {
       providerCalls: 0,
       inputTokens: 0,
       outputTokens: 0,
+      cachedInputTokens: 0,
       totalTokens: 0,
       costUsd: 0,
       costPln: 0,
       modelUsage: {},
+      aiUsage: createEmptyEngine2AiUsage(),
       lastCall: null,
     }
   }
@@ -654,6 +731,10 @@ const mergeClientTrialCounters = (usage, data) => {
       Math.max(Number(usage.successfulTrialTurns || 0), data.clientSuccessfulTrialTurns, successfulIds.size)
     ),
     providerCalls: Math.max(Number(usage.providerCalls || 0), data.clientProviderCalls),
+    aiUsage: aggregateEngine2AiUsage([
+      ...(usage.aiUsage?.providerCallLedger || []),
+      ...(data.aiUsage?.providerCallLedger || []),
+    ]),
   }
 }
 
@@ -672,45 +753,94 @@ const recordSuccessfulTrialTurn = (usage, messageId) => {
 }
 
 const estimateCost = async (meta) => {
-  const model = toText(meta?.modelUsed, 120)
+  const model = toText(meta?.modelUsed || meta?.attemptedModel || meta?.model, 120)
   const tokensInput = Math.max(0, Number(meta?.tokens?.input || 0))
+  const tokensCachedInput = extractCachedInputTokens(meta?.tokens || meta)
   const tokensOutput = Math.max(0, Number(meta?.tokens?.output || 0))
-  if (!model || (!tokensInput && !tokensOutput)) return { usage_cost_usd: 0, usage_cost_pln: 0, pricing_source: 'no_usage' }
+  if (!model || (!tokensInput && !tokensCachedInput && !tokensOutput)) {
+    return { costUsd: 0, costPln: 0, pricingStatus: 'priced', pricingSource: 'no_usage', pricingSnapshotId: null }
+  }
   try {
-    return await calculateOpenAIUsageCost(getSupabaseAdmin(), { model, tokensInput, tokensOutput, fxUsdPln: resolveFxUsdPln() })
+    return await calculateOpenAIUsageCostDetailed(getSupabaseAdmin(), {
+      model,
+      tokensInput,
+      tokensCachedInput,
+      tokensOutput,
+      fxUsdPln: resolveFxUsdPln(),
+    })
   } catch {
-    return { usage_cost_usd: 0, usage_cost_pln: 0, pricing_source: 'pricing_unavailable' }
+    const localSnapshot = getLocalOpenAIModelPrice(model, 'text')
+    if (localSnapshot) {
+      return calculateOpenAIUsageCostFromSnapshot(localSnapshot, {
+        tokensInput,
+        tokensCachedInput,
+        tokensOutput,
+        fxUsdPln: resolveFxUsdPln(),
+      })
+    }
+    return { costUsd: null, costPln: null, pricingStatus: 'error', pricingSource: 'pricing_unavailable', pricingSnapshotId: null }
   }
 }
 
-const accumulateUsage = async (usage, meta) => {
-  const attempts = Math.max(0, Number(meta?.providerCalls ?? meta?.attempts ?? 0))
-  if (attempts === 0) return usage
-  const cost = await estimateCost(meta)
-  const model = toText(meta?.modelUsed, 120) || 'unknown'
-  const inputTokens = Math.max(0, Number(meta?.tokens?.input || 0))
-  const outputTokens = Math.max(0, Number(meta?.tokens?.output || 0))
-  const totalTokens = Math.max(0, Number(meta?.tokens?.total || inputTokens + outputTokens))
-  const costUsd = Number(cost.usage_cost_usd || 0)
-  const costPln = Number(cost.usage_cost_pln || 0)
-  const previous = usage.modelUsage[model] || { inputTokens: 0, outputTokens: 0, totalTokens: 0, costUsd: 0, costPln: 0, calls: 0 }
+const accumulateUsage = async (usage, meta, { operation = 'unknown', userMessageId = null, turnId = null, trialId = null } = {}) => {
+  const attemptMetas = Array.isArray(meta?.providerAttemptUsage) && meta.providerAttemptUsage.length
+    ? meta.providerAttemptUsage.filter((attempt) => attempt?.providerCalled !== false)
+    : [meta]
+  if (attemptMetas.length === 0) return usage
+  let aiUsage = usage.aiUsage || createEmptyEngine2AiUsage()
+  for (const [attemptIndex, attemptMeta] of attemptMetas.entries()) {
+    const cost = await estimateCost(attemptMeta)
+    const providerCall = buildEngine2ProviderCallUsage({
+      trialId,
+      turnId,
+      userMessageId,
+      operation,
+      meta: attemptMeta,
+      pricing: cost,
+      attemptIndex,
+    })
+    aiUsage = appendEngine2ProviderCallUsage(aiUsage, providerCall)
+  }
+  const previousProviderCalls = Number(usage.aiUsage?.providerCalls || 0)
+  if (aiUsage.providerCalls === previousProviderCalls) return { ...usage, aiUsage }
+  const newCalls = aiUsage.providerCallLedger.slice(previousProviderCalls)
+  const modelUsage = { ...usage.modelUsage }
+  for (const call of newCalls) {
+    const model = call.model || 'unknown'
+    const previous = modelUsage[model] || { inputTokens: 0, cachedInputTokens: 0, outputTokens: 0, totalTokens: 0, costUsd: 0, costPln: 0, calls: 0 }
+    modelUsage[model] = {
+      inputTokens: previous.inputTokens + call.inputTokens,
+      cachedInputTokens: Number(previous.cachedInputTokens || 0) + call.cachedInputTokens,
+      outputTokens: previous.outputTokens + call.outputTokens,
+      totalTokens: previous.totalTokens + call.totalTokens,
+      costUsd: previous.costUsd + (call.estimatedCostUsd ?? 0),
+      costPln: previous.costPln,
+      calls: previous.calls + 1,
+    }
+  }
+  const lastCall = newCalls.at(-1) || null
   return {
     ...usage,
-    providerCalls: usage.providerCalls + attempts,
-    inputTokens: usage.inputTokens + inputTokens,
-    outputTokens: usage.outputTokens + outputTokens,
-    totalTokens: usage.totalTokens + totalTokens,
-    costUsd: usage.costUsd + costUsd,
-    costPln: usage.costPln + costPln,
-    modelUsage: { ...usage.modelUsage, [model]: {
-      inputTokens: previous.inputTokens + inputTokens,
-      outputTokens: previous.outputTokens + outputTokens,
-      totalTokens: previous.totalTokens + totalTokens,
-      costUsd: previous.costUsd + costUsd,
-      costPln: previous.costPln + costPln,
-      calls: previous.calls + attempts,
-    } },
-    lastCall: { model, inputTokens, outputTokens, totalTokens, costUsd, costPln, pricingSource: cost.pricing_source || null },
+    providerCalls: aiUsage.providerCalls,
+    inputTokens: aiUsage.inputTokens,
+    cachedInputTokens: aiUsage.cachedInputTokens,
+    outputTokens: aiUsage.outputTokens,
+    totalTokens: aiUsage.totalTokens,
+    costUsd: aiUsage.knownCostSubtotalUsd,
+    costPln: usage.costPln,
+    modelUsage,
+    aiUsage,
+    lastCall: lastCall ? {
+      model: lastCall.model || 'unknown',
+      inputTokens: lastCall.inputTokens,
+      cachedInputTokens: lastCall.cachedInputTokens,
+      outputTokens: lastCall.outputTokens,
+      totalTokens: lastCall.totalTokens,
+      costUsd: lastCall.estimatedCostUsd,
+      costPln: null,
+      pricingSource: null,
+      pricingStatus: lastCall.pricingStatus,
+    } : usage.lastCall,
   }
 }
 
@@ -735,14 +865,17 @@ const buildAdmin = (enabled, usage, trialId) => enabled ? {
     providerCalls: usage.providerCalls,
     inputTokens: usage.inputTokens,
     outputTokens: usage.outputTokens,
+    cachedInputTokens: Number(usage.cachedInputTokens || 0),
     totalTokens: usage.totalTokens,
     costUsd: usage.costUsd,
     costPln: usage.costPln,
     modelUsage: usage.modelUsage,
+    aiUsage: usage.aiUsage || createEmptyEngine2AiUsage(),
   },
 } : undefined
 
 const syncUsagePayload = (payload, usage, adminEnabled = false, trialId = null) => {
+  const aiUsage = usage.aiUsage || createEmptyEngine2AiUsage()
   const limits = {
     ...(payload.limits || {}),
     successfulTrialTurns: usage.successfulTrialTurns,
@@ -756,10 +889,11 @@ const syncUsagePayload = (payload, usage, adminEnabled = false, trialId = null) 
   }
   return {
     ...payload,
+    aiUsage,
     limits,
     trialCounters,
     sessionSnapshot: payload.sessionSnapshot
-      ? { ...payload.sessionSnapshot, trialCounters }
+      ? { ...payload.sessionSnapshot, aiUsage, trialCounters }
       : payload.sessionSnapshot,
     ...(adminEnabled && trialId ? { admin: buildAdmin(true, usage, trialId) } : {}),
   }
@@ -797,19 +931,31 @@ const buildResponse = ({
 		    rejectedContradictionCandidateCount: data.rejectedContradictionCandidateCount,
 		    appliedContradictionCount: data.appliedContradictionCount,
 		  })
+      const tensionDiagnostics = data.tensionDiagnostics || summarizeEngine2Tensions({
+        tensions: data.tensions || [],
+        tensionClusters: data.tensionClusters || [],
+      })
 		  return ({
   ok: true,
+  ...(data.canonicalRuntime || {}),
   version: ENGINE2_LIMITS.contractVersion,
   action: data.action,
-  trialId: data.trialId,
-  turnId: data.turnId,
-  requestId: data.requestId,
+	  trialId: data.trialId,
+	  turnId: data.turnId,
+	  operationTurnId: data.operationTurnId,
+	  rootUserMessageId: data.rootUserMessageId,
+	  requestId: data.requestId,
   stateVersionReturned: data.stateVersionSent + 1,
+  baseStateVersion: data.baseStateVersion ?? data.stateVersionSent,
   assistantMessage: null,
   findingProposals: [],
   findingUpdates: findings,
   findingEvents,
   contradictions,
+  tensions: data.tensions || [],
+  tensionEvents: data.tensionEvents || [],
+  tensionClusters: data.tensionClusters || [],
+  tensionDiagnostics,
   questionHistory: questions,
   questions,
   questionEvents,
@@ -863,11 +1009,20 @@ const buildResponse = ({
     providerCalls: usage.providerCalls,
   },
   sessionSnapshot: {
-    schemaVersion: 'engine2.session.v5',
-    conversation: data.history,
+	    schemaVersion: 'engine2.session.v6',
+	    rootUserMessageId: data.rootUserMessageId,
+	    conversation: data.history,
     findings,
     findingEvents,
     contradictions,
+    tensions: data.tensions || [],
+    tensionEvents: data.tensionEvents || [],
+    tensionClusters: data.tensionClusters || [],
+    tensionDiagnostics,
+    facilitation: data.facilitation || { lifecycleActive: false, currentStep: null, awaitingUserTurnId: null },
+    quality: data.quality || { materialCompletenessStatus: readiness?.status || 'not_evaluated', safetyStatus: 'not_evaluated' },
+    actionPlanSeed: data.actionPlanSeed || { status: 'not_started', sourceTensionIds: [] },
+    aiUsage: usage.aiUsage || createEmptyEngine2AiUsage(),
     questions,
     questionEvents,
     rejectedFingerprints: data.rejectedFingerprints,
@@ -1049,6 +1204,9 @@ const withSoftTensionMetadata = ({ counts, softTensionSignalsCount = 0 }) => {
 }
 
 const buildSoftTensionState = (data, { findings = data.findings, contradictions = data.contradictions } = {}) => {
+  // Response serialization must not introduce another semantic writer after
+  // canonical analysis (including failure). Keep previously stored diagnostics.
+  if (data.canonicalRuntime) return data.preservedSoftTensionState
   const confirmedFindings = (Array.isArray(findings) ? findings : []).filter((finding) => finding?.status === 'confirmed')
   const softTensionSignals = inferEngine2SoftTensionSignals({
     language: data.language,
@@ -1580,6 +1738,14 @@ const cacheablePayload = (payload) => {
   return safePayload
 }
 
+const conciseContradictionSide = (value) => toText(value, 140)
+  .replace(/^(produkt|projekt|rozwi[aą]zanie|system|lampa)\s+(musi|powinien|powinna|ma)\s+/i, '')
+  .replace(/^(musi|powinien|powinna|ma)\s+/i, '')
+  .replace(/^(wymagać|wymaga|umożliwiać|umożliwia|zapewniać|zapewnia)\s+/i, '')
+  .replace(/[.,;:]+$/g, '')
+  .trim()
+  .slice(0, 80)
+
 const dataSafeContradictionQuestion = (contradiction) => {
   const description = toText(contradiction?.description, 220)
   const sideA = toText(contradiction?.sideA, 140)
@@ -1596,10 +1762,39 @@ const dataSafeContradictionQuestion = (contradiction) => {
   if (/jasno|nat[eę][zż]en/i.test(`${description} ${sideA} ${sideB}`)) {
     return 'Czy jasność chcesz określać przez konkretne sytuacje pracy, czy przez techniczny zakres regulacji lampy?'
   }
+  if (/ogranic|utrud|zwi[eę]ksz|wydłuż|wydluz|zależ|zalez/i.test(description)) {
+    return `Czy ten mechanizm nadal stanowi istotne ograniczenie w projekcie?`
+  }
   return sideA && sideB
-    ? `Który kierunek ma prowadzić projekt: ${sideA}, ${sideB}, czy przełączanie między nimi zależnie od sytuacji?`
-    : 'Które założenie ma prowadzić projekt w tym napięciu, a kiedy dopuszczasz drugi tryb działania?'
+    ? `Czy można pogodzić ${conciseContradictionSide(sideA)} z ${conciseContradictionSide(sideB)} bez istotnego ograniczenia dla klienta?`
+    : 'Czy można pogodzić te wymagania bez istotnego ograniczenia dla klienta?'
 }
+
+const questionTargetsContradiction = (question, contradiction) => {
+  const refs = new Set([contradiction?.id, contradiction?.semanticKey].map((value) => toText(value, 120)).filter(Boolean))
+  return [
+    question?.targetContradictionId,
+    question?.targetTensionId,
+    question?.targetTensionCandidateId,
+  ].some((ref) => refs.has(toText(ref, 120)))
+}
+
+const hasAnsweredTargetedQuestionForContradiction = (questions, contradiction) => (
+  Array.isArray(questions) && questions.some((question) =>
+    questionTargetsContradiction(question, contradiction) &&
+    ['answered', 'covered', 'resolved'].includes(question?.status) &&
+    Array.isArray(question.answeredByMessageIds) &&
+    question.answeredByMessageIds.length > 0
+  )
+)
+
+const skipCompatibilityQuestionForConfirmedV6Tension = (questions, contradiction) => (
+  contradiction?.source === 'v6' &&
+  contradiction?.status === 'active' &&
+  contradiction?.lifecycleStatus === 'active' &&
+  contradiction?.relevanceStatus === 'relevant' &&
+  hasAnsweredTargetedQuestionForContradiction(questions, contradiction)
+)
 
 const applyQuestionCandidatesToLedger = ({
   questions,
@@ -1621,6 +1816,8 @@ const applyQuestionCandidatesToLedger = ({
   let replacedQuestionCount = 0
   let addedQuestionCount = 0
   let skippedCandidateCount = 0
+  let reusedQuestionIdentityCount = 0
+  let answeredQuestionIdentitySkippedCount = 0
   void coveredSemanticKeys
 	  const contradictionByIdOrKey = new Map((Array.isArray(contradictions) ? contradictions : []).flatMap((contradiction) => [
 	    [contradiction.id, contradiction],
@@ -1635,6 +1832,16 @@ const applyQuestionCandidatesToLedger = ({
     .map((candidate, index) => ({
       clientRef: toText(candidate.clientRef, 120) || `question_${index + 1}`,
       semanticKey: toText(candidate.semanticKey, 120),
+      identityKey: normalizePersistedQuestionIdentityKey(candidate.identityKey) || (candidate.intentKind && candidate.facetKind ? canonicalQuestionIdentityKey({
+        targetRef: candidate.targetRef || candidate.targetTensionId || candidate.targetContradictionId,
+        intentKind: candidate.intentKind,
+        subjectRef: candidate.subjectRef,
+        facetKind: candidate.facetKind,
+      }) : null),
+      targetRef: toText(candidate.targetRef || candidate.targetTensionId || candidate.targetContradictionId, 160) || null,
+      intentKind: toText(candidate.intentKind, 80) || null,
+      facetKind: toText(candidate.facetKind, 80) || null,
+      subjectRef: normalizeQuestionSubjectRef(candidate.subjectRef),
       question: toText(candidate.question ?? candidate.text, ENGINE2_TURN_LIMITS.maxQuestionChars),
       intent: toText(candidate.intent, ENGINE2_TURN_LIMITS.maxQuestionChars),
       presentation: 'panel',
@@ -1648,6 +1855,8 @@ const applyQuestionCandidatesToLedger = ({
       forbiddenGenericCategoryQuestion: candidate.forbiddenGenericCategoryQuestion === false ? false : true,
       targetType: normalizeEngine2QuestionTargetType(candidate.targetType, candidate),
       targetContradictionId: toText(candidate.targetContradictionId ?? candidate.targetContradictionRef, 120) || null,
+      targetTensionId: toText(candidate.targetTensionId, 120) || null,
+      targetTensionCandidateId: toText(candidate.targetTensionCandidateId, 120) || null,
       explorationArea: toText(candidate.explorationArea, 160) || null,
       semanticExplorationKey: engine2QuestionExplorationKey(candidate) || null,
       contradictionHypothesis: toText(candidate.contradictionHypothesis, 360) || null,
@@ -1662,7 +1871,12 @@ const applyQuestionCandidatesToLedger = ({
 	    .sort((left, right) => Number(activeContradictionRefs.has(right.targetContradictionId)) - Number(activeContradictionRefs.has(left.targetContradictionId)))
 	  const openTargetRefs = new Set(previousOpenQuestions.map((question) => question.targetContradictionId).filter(Boolean))
 	  const firstUntargetedContradiction = (Array.isArray(contradictions) ? contradictions : [])
-	    .find((contradiction) => ENGINE2_OPEN_CONTRADICTION_STATUSES.includes(contradiction?.status) && !openTargetRefs.has(contradiction.id) && !openTargetRefs.has(contradiction.semanticKey))
+	    .find((contradiction) =>
+        ENGINE2_OPEN_CONTRADICTION_STATUSES.includes(contradiction?.status) &&
+        !openTargetRefs.has(contradiction.id) &&
+        !openTargetRefs.has(contradiction.semanticKey) &&
+        !skipCompatibilityQuestionForConfirmedV6Tension(migratedQuestions, contradiction)
+      )
 	  if (firstUntargetedContradiction && !normalizedCandidates.some((candidate) => activeContradictionRefs.has(candidate.targetContradictionId))) {
 	    normalizedCandidates = [{
 	      clientRef: `${firstUntargetedContradiction.semanticKey || firstUntargetedContradiction.id}_clarification`,
@@ -1699,6 +1913,20 @@ const applyQuestionCandidatesToLedger = ({
 	  }
 	  const visibleQuestionIds = []
 	  for (const candidate of normalizedCandidates) {
+	    const existingIdentityIndex = candidate.identityKey
+	      ? finalQuestions.findIndex((question) => question.identityKey === candidate.identityKey)
+	      : -1
+	    if (existingIdentityIndex >= 0) {
+	      const existing = finalQuestions[existingIdentityIndex]
+	      if (existing.status === 'open') {
+	        finalQuestions[existingIdentityIndex] = { ...existing, presentation: 'panel', updatedAt: nowIso }
+	        visibleQuestionIds.push(existing.id)
+	        reusedQuestionIdentityCount += 1
+	      } else {
+	        answeredQuestionIdentitySkippedCount += 1
+	      }
+	      continue
+	    }
 	    if (seenCandidateKeys.has(candidate.semanticKey)) {
 	      skippedCandidateCount += 1
 	      continue
@@ -1725,6 +1953,11 @@ const applyQuestionCandidatesToLedger = ({
       const existing = finalQuestions[existingIndex]
       finalQuestions[existingIndex] = {
         ...existing,
+        identityKey: candidate.identityKey || existing.identityKey || null,
+        targetRef: candidate.targetRef || existing.targetRef || null,
+        intentKind: candidate.intentKind || existing.intentKind || null,
+        facetKind: candidate.facetKind || existing.facetKind || null,
+        subjectRef: candidate.subjectRef || existing.subjectRef || null,
         question: candidate.question,
         text: candidate.question,
         intent: candidate.intent,
@@ -1737,6 +1970,8 @@ const applyQuestionCandidatesToLedger = ({
         forbiddenGenericCategoryQuestion: candidate.forbiddenGenericCategoryQuestion,
         targetType: candidate.targetType,
         targetContradictionId: contradictionByIdOrKey.get(candidate.targetContradictionId)?.id || candidate.targetContradictionId,
+        targetTensionId: contradictionByIdOrKey.get(candidate.targetTensionId)?.id || candidate.targetTensionId,
+        targetTensionCandidateId: candidate.targetTensionCandidateId,
         explorationArea: candidate.explorationArea,
         semanticExplorationKey: candidate.semanticExplorationKey,
         contradictionHypothesis: candidate.contradictionHypothesis,
@@ -1767,6 +2002,11 @@ const applyQuestionCandidatesToLedger = ({
     finalQuestions.push({
       id: questionId,
       semanticKey: candidate.semanticKey,
+      identityKey: candidate.identityKey,
+      targetRef: candidate.targetRef,
+      intentKind: candidate.intentKind,
+      facetKind: candidate.facetKind,
+      subjectRef: candidate.subjectRef,
       question: candidate.question,
       text: candidate.question,
       intent: candidate.intent,
@@ -1785,6 +2025,8 @@ const applyQuestionCandidatesToLedger = ({
       forbiddenGenericCategoryQuestion: candidate.forbiddenGenericCategoryQuestion,
       targetType: candidate.targetType,
       targetContradictionId: contradictionByIdOrKey.get(candidate.targetContradictionId)?.id || candidate.targetContradictionId,
+      targetTensionId: contradictionByIdOrKey.get(candidate.targetTensionId)?.id || candidate.targetTensionId,
+      targetTensionCandidateId: candidate.targetTensionCandidateId,
       explorationArea: candidate.explorationArea,
       semanticExplorationKey: candidate.semanticExplorationKey,
       contradictionHypothesis: candidate.contradictionHypothesis,
@@ -1854,6 +2096,175 @@ const applyQuestionCandidatesToLedger = ({
       addedQuestionCount,
       skippedCandidateCount,
       panelFilledFromExistingCount: existingFillIds.length,
+      reusedQuestionIdentityCount,
+      answeredQuestionIdentitySkippedCount,
+    },
+  }
+}
+
+export const applyCanonicalQuestionCandidatesToLedger = ({
+  questions,
+  questionEvents,
+  candidates,
+  trialId,
+  turnId,
+  nowIso = new Date().toISOString(),
+}) => {
+  const migratedQuestions = migrateEngine2QuestionLedger({ questions }).questions
+  let finalQuestions = migratedQuestions
+    .map((question) => ({
+      ...question,
+      identityKey: normalizePersistedQuestionIdentityKey(question.identityKey),
+      subjectRef: normalizeQuestionSubjectRef(question.subjectRef),
+      ...(question.status === 'open' ? { presentation: 'hidden' } : {}),
+    }))
+  const finalQuestionEvents = [...(questionEvents || [])]
+  const visibleQuestionIds = []
+  let reusedQuestionIdentityCount = 0
+  let answeredQuestionIdentitySkippedCount = 0
+  const normalizedCandidates = (Array.isArray(candidates) ? candidates : [])
+    .filter((candidate) => candidate && typeof candidate === 'object')
+    .slice(0, 3)
+    .map((candidate, index) => ({
+      clientRef: toText(candidate.clientRef, 120) || `canonical_question_${index + 1}`,
+      semanticKey: toText(candidate.semanticKey || candidate.uncertaintyKey || candidate.clientRef, 120) || `canonical_question_${index + 1}`,
+      identityKey: normalizePersistedQuestionIdentityKey(candidate.identityKey) || canonicalQuestionIdentityKey({
+        targetRef: candidate.targetRef || candidate.targetTensionId || candidate.targetContradictionId,
+        intentKind: candidate.intentKind,
+        subjectRef: candidate.subjectRef,
+        facetKind: candidate.facetKind,
+      }),
+      targetRef: toText(candidate.targetRef || candidate.targetTensionId || candidate.targetContradictionId, 160) || null,
+      intentKind: toText(candidate.intentKind, 80) || null,
+      facetKind: toText(candidate.facetKind, 80) || null,
+      subjectRef: normalizeQuestionSubjectRef(candidate.subjectRef),
+      question: toText(candidate.question ?? candidate.text, ENGINE2_TURN_LIMITS.maxQuestionChars),
+      intent: toText(candidate.intent || candidate.reason, ENGINE2_TURN_LIMITS.maxQuestionChars),
+      presentation: 'panel',
+      reason: toText(candidate.reason, 500),
+      groundedInFindingIds: Array.isArray(candidate.groundedInFindingIds)
+        ? candidate.groundedInFindingIds.map((id) => toText(id, 120)).filter(Boolean)
+        : [],
+      concreteAnchorText: toText(candidate.concreteAnchorText, 240),
+      uncertaintyToResolve: toText(candidate.uncertaintyToResolve || candidate.reason, 240),
+      userCanAnswerFromExperience: candidate.userCanAnswerFromExperience !== false,
+      forbiddenGenericCategoryQuestion: false,
+      targetType: normalizeEngine2QuestionTargetType(candidate.targetType, candidate),
+      targetContradictionId: toText(candidate.targetContradictionId || candidate.targetTensionId, 120) || null,
+      targetTensionId: toText(candidate.targetTensionId || candidate.targetContradictionId, 120) || null,
+      targetTensionCandidateId: null,
+      targetTensionClientRef: toText(candidate.targetTensionClientRef, 120) || null,
+      resolvedTargetTensionClientRef: toText(candidate.resolvedTargetTensionClientRef, 120) || null,
+      explorationArea: toText(candidate.explorationArea || candidate.uncertaintyKey, 160) || null,
+      semanticExplorationKey: toText(candidate.semanticExplorationKey || candidate.uncertaintyKey || candidate.semanticKey, 120) || null,
+      contradictionHypothesis: toText(candidate.contradictionHypothesis, 360) || null,
+      matrixInspiration: null,
+      matrixInspirationIsHypothesis: false,
+      noveltyReason: toText(candidate.noveltyReason || candidate.reason, 500) || null,
+      diversityReason: toText(candidate.diversityReason, 500) || null,
+      whyNotDuplicate: toText(candidate.whyNotDuplicate, 500) || null,
+      questionPurpose: toText(candidate.questionPurpose || candidate.reason, 500) || null,
+    }))
+    .filter((candidate) => candidate.semanticKey && candidate.question && candidate.intent && candidate.reason)
+
+  for (const candidate of normalizedCandidates) {
+    const existingIdentityIndex = candidate.identityKey
+      ? finalQuestions.findIndex((question) => question.identityKey === candidate.identityKey)
+      : -1
+    if (existingIdentityIndex >= 0) {
+      const existing = finalQuestions[existingIdentityIndex]
+      if (existing.status === 'open') {
+        finalQuestions[existingIdentityIndex] = {
+          ...existing,
+          presentation: 'panel',
+          updatedAt: nowIso,
+        }
+        visibleQuestionIds.push(existing.id)
+        reusedQuestionIdentityCount += 1
+      } else {
+        answeredQuestionIdentitySkippedCount += 1
+      }
+      continue
+    }
+    const questionId = assignedEngine2QuestionId({ trialId, sourceMessageId: turnId, semanticKey: candidate.semanticKey })
+    if (finalQuestions.some((question) => question.id === questionId)) continue
+    visibleQuestionIds.push(questionId)
+    finalQuestions.push({
+      id: questionId,
+      semanticKey: candidate.semanticKey,
+      identityKey: candidate.identityKey,
+      targetRef: candidate.targetRef,
+      intentKind: candidate.intentKind,
+      facetKind: candidate.facetKind,
+      subjectRef: candidate.subjectRef,
+      question: candidate.question,
+      text: candidate.question,
+      intent: candidate.intent,
+      status: 'open',
+      presentation: 'panel',
+      createdFromMessageId: turnId,
+      askedCount: 0,
+      lastAskedAt: null,
+      answeredByMessageIds: [],
+      coveredByFindingIds: [],
+      reason: candidate.reason,
+      groundedInFindingIds: candidate.groundedInFindingIds,
+      concreteAnchorText: candidate.concreteAnchorText,
+      uncertaintyToResolve: candidate.uncertaintyToResolve,
+      userCanAnswerFromExperience: candidate.userCanAnswerFromExperience,
+      forbiddenGenericCategoryQuestion: candidate.forbiddenGenericCategoryQuestion,
+      targetType: candidate.targetType,
+      targetContradictionId: candidate.targetContradictionId,
+      targetTensionId: candidate.targetTensionId,
+      targetTensionCandidateId: null,
+      targetTensionClientRef: candidate.targetTensionClientRef,
+      resolvedTargetTensionClientRef: candidate.resolvedTargetTensionClientRef,
+      explorationArea: candidate.explorationArea,
+      semanticExplorationKey: candidate.semanticExplorationKey,
+      contradictionHypothesis: candidate.contradictionHypothesis,
+      matrixInspiration: candidate.matrixInspiration,
+      matrixInspirationIsHypothesis: candidate.matrixInspirationIsHypothesis,
+      noveltyReason: candidate.noveltyReason,
+      diversityReason: candidate.diversityReason,
+      whyNotDuplicate: candidate.whyNotDuplicate,
+      questionPurpose: candidate.questionPurpose,
+      priorityReason: candidate.reason,
+      updatedAt: nowIso,
+    })
+    finalQuestionEvents.push({
+      id: `engine2-question-event-${stableHash(`${turnId}:${questionId}:ask`)}`,
+      entityId: questionId,
+      operation: 'ask',
+      messageId: null,
+      createdAt: nowIso,
+    })
+  }
+
+  const visible = new Set(visibleQuestionIds.slice(0, 3))
+  finalQuestions = finalQuestions.map((question) => {
+    if (question.status !== 'open') return { ...question, presentation: 'hidden' }
+    return visible.has(question.id)
+      ? { ...question, presentation: 'panel' }
+      : { ...question, presentation: 'hidden' }
+  })
+  const panelQuestions = finalQuestions.filter((question) => question.status === 'open' && question.presentation === 'panel').slice(0, 3)
+  return {
+    questions: finalQuestions,
+    activeQuestion: null,
+    activeQuestionId: null,
+    openQuestions: panelQuestions,
+    migrationVersion: ENGINE2_QUESTION_MIGRATION_VERSION,
+    questionEvents: finalQuestionEvents,
+    diagnostics: {
+      keptExistingQuestionCount: 0,
+      replacedQuestionCount: reusedQuestionIdentityCount,
+      addedQuestionCount: panelQuestions.filter((question) => question.createdFromMessageId === turnId).length,
+      skippedCandidateCount: Math.max(0, (Array.isArray(candidates) ? candidates.length : 0) - normalizedCandidates.length),
+      panelFilledFromExistingCount: 0,
+      reusedQuestionIdentityCount,
+      answeredQuestionIdentitySkippedCount,
+      deterministicFallbackInjected: false,
+      semanticDiversificationApplied: false,
     },
   }
 }
@@ -1872,6 +2283,7 @@ export const buildReadinessEvaluationInput = (data, { findings = data.findings, 
       text: finding.displayText || finding.text || finding.content,
       subject: finding.subject,
       perspective: finding.perspective,
+      sourceMessageIds: Array.isArray(finding.sourceMessageIds) ? finding.sourceMessageIds : [],
     })),
     allFindings: findings,
     activeContradictions,
@@ -1995,10 +2407,24 @@ export const handleEngine2Public = async (req, res) => {
   const validation = validateEngine2Request(req.body)
   if (!validation.ok) return sendJson(res, validation.status, { ok: false, error: validation.error })
   const data = validation.data
+  // Capture the route once, before cache lookup and all response/error paths.
+  const legacyForced = data.action === 'generate_tension_panel_questions'
+    ? envFlagEnabled(ENGINE2_FORCE_LEGACY_TENSION_PANEL_GENERATOR_FLAG) : null
+  if (legacyForced === false) {
+    data.canonicalRuntime = {
+      semanticPath: 'canonical_state_analyzer',
+      legacyForced: false,
+      legacySemanticFunctionsCalled: [],
+      canonicalSemanticApply: false,
+    }
+    const snapshot = req.body.sessionSnapshot || {}
+    const softTensionSignals = Array.isArray(snapshot.softTensionSignals) ? snapshot.softTensionSignals : []
+    data.preservedSoftTensionState = { softTensionSignals, softTensionSignalsCount: softTensionSignals.length }
+  }
   const ip = getIp(req)
   const adminEnabled = await resolveDiagnosticsEnabled(req, res)
   const diagnostics = resolveEngine2DiagnosticsRequest({ req, ip, diagnosticsAdmin: adminEnabled })
-  const turnKey = `${ip}:${data.trialId}:${data.action}:${data.turnId}`
+  const turnKey = `${ip}:${data.trialId}:${data.action}:${data.turnId}${legacyForced === null ? '' : legacyForced ? ':legacy' : ':canonical'}`
   const messageKey = data.action === 'analyze_message' ? `${ip}:${data.trialId}:${data.messageId}` : null
   const cachedTurn = diagnostics.dryRun ? null : getCachedTurn(turnKey)
   const cachedMessage = diagnostics.dryRun || cachedTurn || !messageKey ? null : getCachedMessage(messageKey)
@@ -2012,6 +2438,10 @@ export const handleEngine2Public = async (req, res) => {
       stateVersionReturned: data.stateVersionSent + 1,
       responseOrigin,
       cacheStatus: 'hit',
+      ...(data.canonicalRuntime || {}),
+      ...(data.canonicalRuntime && cached.combinedTensionPanelDiagnostics ? {
+        combinedTensionPanelDiagnostics: { ...cached.combinedTensionPanelDiagnostics, ...data.canonicalRuntime },
+      } : {}),
     }
     if (diagnostics.enabled) {
       replayPayload.engine2Trace = {
@@ -2022,6 +2452,7 @@ export const handleEngine2Public = async (req, res) => {
         messageId: data.messageId,
         responseOrigin,
         cacheStatus: 'hit',
+        ...(data.canonicalRuntime || {}),
         timings: {
           requestReceivedAt: requestReceivedAt.iso,
           llmStartedAt: null,
@@ -2271,6 +2702,8 @@ export const handleEngine2Public = async (req, res) => {
         confirmedFindings,
         allFindings: data.findings,
 	        contradictions: data.contradictions,
+          tensions: data.tensions,
+          tensionClusters: data.tensionClusters,
 	        questions: data.questions,
 	        history: data.history,
 	        activeQuestionId: data.activeQuestionId,
@@ -2283,7 +2716,12 @@ export const handleEngine2Public = async (req, res) => {
         rateLimiter: limiterByTrial,
         rateLimitKey: `${ip}:${data.trialId}:contradictions`,
       })
-      usage = await accumulateUsage(usage, detection.meta)
+      usage = await accumulateUsage(usage, detection.meta, {
+        operation: 'tension_detection',
+        userMessageId: data.rootUserMessageId,
+        turnId: data.turnId,
+        trialId: data.trialId,
+      })
       trialUsage.set(usageKey, { ...usage, updatedAt: now() })
       if (!detection.ok) {
 	        const softTensionState = buildSoftTensionState(data)
@@ -2317,6 +2755,9 @@ export const handleEngine2Public = async (req, res) => {
             readiness: data.readiness, reportAvailable: data.reportAvailable, adminEnabled,
           }),
           pipelineStep: 'detect_contradictions',
+          rawTensionCandidates: detection.output?.tensionCandidates || [],
+          appliedTensionCandidates: [],
+          rejectedTensionCandidates: [],
 	          detectedContradictionCandidates: detection.output?.contradictionChanges || [],
 	          appliedContradictionChanges: [],
 	          contradictionChangesRaw: detection.output?.contradictionChanges || [],
@@ -2341,6 +2782,10 @@ export const handleEngine2Public = async (req, res) => {
         }
         payload.sessionSnapshot = {
           ...payload.sessionSnapshot,
+          tensionDiagnostics: summarizeEngine2Tensions({
+            tensions: data.tensions || [],
+            tensionClusters: data.tensionClusters || [],
+          }),
 	          contradictionExtractionStatus: 'failed',
 	          lastContradictionEvaluationTraceId: traceId,
 	          lastContradictionEvaluationAt: null,
@@ -2376,10 +2821,28 @@ export const handleEngine2Public = async (req, res) => {
 		            rejectedContradictionCandidateCount: detection.meta?.rejectedContradictionCandidateCount || 0,
 		            rejectedContradictionCandidates: detection.meta?.rejectedContradictionCandidates || [],
 		            repairedContradictionCandidates: detection.meta?.repairedContradictionCandidates || [],
-		            weakGroundingContradictionCandidateCount: detection.meta?.weakGroundingContradictionCandidateCount || 0,
-		            heuristicContradictionCandidateCount: detection.meta?.heuristicContradictionCandidateCount || 0,
-		          },
+			            weakGroundingContradictionCandidateCount: detection.meta?.weakGroundingContradictionCandidateCount || 0,
+			            heuristicContradictionCandidateCount: detection.meta?.heuristicContradictionCandidateCount || 0,
+	                detectedRawTensionCandidateCount: detection.meta?.detectedRawTensionCandidateCount || 0,
+	                acceptedTensionCandidateCount: detection.meta?.acceptedTensionCandidateCount || 0,
+	                candidateLimit: detection.meta?.candidateLimit ?? null,
+	                rawCandidateCount: detection.meta?.rawCandidateCount || 0,
+	                appliedCandidateCount: 0,
+	                rejectedCandidateCount: 0,
+	                candidateLimitReached: Boolean(detection.meta?.candidateLimitReached),
+	                candidateExtractionStatus: detection.meta?.candidateExtractionStatus || 'parse_failed',
+	                outputTokenLimit: detection.meta?.outputTokenLimit ?? null,
+	                outputTokensUsed: detection.meta?.outputTokensUsed ?? 0,
+	                outputTokenLimitReached: Boolean(detection.meta?.outputTokenLimitReached),
+	                finishReason: detection.meta?.finishReason || null,
+	                responseTruncated: Boolean(detection.meta?.responseTruncated),
+	                firstAttemptTruncated: Boolean(detection.meta?.firstAttemptTruncated),
+	                repairRetry: Boolean(detection.meta?.repairRetry),
+			          },
 	          contradictionChangesRaw: detection.output?.contradictionChanges || [],
+            rawTensionCandidates: detection.output?.tensionCandidates || [],
+            appliedTensionCandidates: [],
+            rejectedTensionCandidates: [],
             contradictionChangesApplied: [],
             contradictionDetection: {
               validation: detection.validation,
@@ -2442,6 +2905,18 @@ export const handleEngine2Public = async (req, res) => {
       data.questions = applied.questions
       data.questionEvents = applied.questionEvents
       data.activeQuestionId = null
+      const appliedTensions = applyEngine2TensionCandidates({
+        candidates: detection.tensionCandidates || [],
+        existingTensions: data.tensions || [],
+        existingClusters: data.tensionClusters || [],
+        findings: data.findings,
+        history: data.history,
+        questions: data.questions,
+        trialId: data.trialId,
+      })
+      data.tensions = appliedTensions.tensions
+      data.tensionClusters = appliedTensions.tensionClusters
+      data.tensionDiagnostics = appliedTensions.tensionDiagnostics
 	      const softTensionState = buildSoftTensionState(data)
 	      const counts = withSoftTensionMetadata({
 	        counts: contradictionExtractionCounts(data.contradictions),
@@ -2454,6 +2929,9 @@ export const handleEngine2Public = async (req, res) => {
           readiness: data.readiness, reportAvailable: data.readiness.reportAvailable, adminEnabled,
         }),
         pipelineStep: 'detect_contradictions',
+        rawTensionCandidates: appliedTensions.rawTensionCandidates,
+        appliedTensionCandidates: appliedTensions.appliedTensionCandidates,
+        rejectedTensionCandidates: appliedTensions.rejectedTensionCandidates,
 	        detectedContradictionCandidates: detection.output?.contradictionChanges || [],
 	        appliedContradictionChanges: applied.appliedContradictionChanges || [],
 	        contradictionChangesRaw: detection.output?.contradictionChanges || [],
@@ -2481,6 +2959,9 @@ export const handleEngine2Public = async (req, res) => {
       payload.sessionSnapshot = {
         ...payload.sessionSnapshot,
         contradictions: data.contradictions,
+        tensions: data.tensions,
+        tensionClusters: data.tensionClusters,
+        tensionDiagnostics: data.tensionDiagnostics,
 	        contradictionExtractionStatus: 'evaluated',
 	        contradictionPipelineStatus: contradictionPipelineStatus({
 	          contradictionExtractionStatus: 'evaluated',
@@ -2528,10 +3009,28 @@ export const handleEngine2Public = async (req, res) => {
 		            rejectedContradictionCandidateCount: detection.meta?.rejectedContradictionCandidateCount || 0,
 		            rejectedContradictionCandidates: detection.meta?.rejectedContradictionCandidates || [],
 		            repairedContradictionCandidates: detection.meta?.repairedContradictionCandidates || [],
-		            weakGroundingContradictionCandidateCount: detection.meta?.weakGroundingContradictionCandidateCount || 0,
-		            heuristicContradictionCandidateCount: detection.meta?.heuristicContradictionCandidateCount || 0,
-		          },
+			            weakGroundingContradictionCandidateCount: detection.meta?.weakGroundingContradictionCandidateCount || 0,
+			            heuristicContradictionCandidateCount: detection.meta?.heuristicContradictionCandidateCount || 0,
+	                detectedRawTensionCandidateCount: detection.meta?.detectedRawTensionCandidateCount || 0,
+	                acceptedTensionCandidateCount: detection.meta?.acceptedTensionCandidateCount || 0,
+	                candidateLimit: appliedTensions.tensionDiagnostics?.candidateLimit ?? detection.meta?.candidateLimit ?? null,
+	                rawCandidateCount: appliedTensions.tensionDiagnostics?.rawCandidateCount ?? detection.meta?.rawCandidateCount ?? 0,
+	                appliedCandidateCount: appliedTensions.tensionDiagnostics?.appliedCandidateCount ?? 0,
+	                rejectedCandidateCount: appliedTensions.tensionDiagnostics?.rejectedCandidateCount ?? 0,
+	                candidateLimitReached: Boolean(appliedTensions.tensionDiagnostics?.candidateLimitReached),
+	                candidateExtractionStatus: detection.meta?.candidateExtractionStatus || 'completed',
+	                outputTokenLimit: detection.meta?.outputTokenLimit ?? null,
+	                outputTokensUsed: detection.meta?.outputTokensUsed ?? 0,
+	                outputTokenLimitReached: Boolean(detection.meta?.outputTokenLimitReached),
+	                finishReason: detection.meta?.finishReason || null,
+	                responseTruncated: Boolean(detection.meta?.responseTruncated),
+	                firstAttemptTruncated: Boolean(detection.meta?.firstAttemptTruncated),
+	                repairRetry: Boolean(detection.meta?.repairRetry),
+			          },
 	          contradictionChangesRaw: detection.output?.contradictionChanges || [],
+          rawTensionCandidates: appliedTensions.rawTensionCandidates,
+          appliedTensionCandidates: appliedTensions.appliedTensionCandidates,
+          rejectedTensionCandidates: appliedTensions.rejectedTensionCandidates,
           contradictionChangesApplied: applied.appliedContradictionChanges || [],
           contradictionDetection: {
             validation: detection.validation,
@@ -2582,7 +3081,12 @@ export const handleEngine2Public = async (req, res) => {
         rateLimiter: limiterByTrial,
         rateLimitKey: `${ip}:${data.trialId}:readiness`,
       })
-      usage = await accumulateUsage(usage, readinessEvaluation.meta)
+      usage = await accumulateUsage(usage, readinessEvaluation.meta, {
+        operation: 'evaluate_readiness',
+        userMessageId: data.rootUserMessageId,
+        turnId: data.turnId,
+        trialId: data.trialId,
+      })
       trialUsage.set(usageKey, { ...usage, updatedAt: now() })
       if (!readinessEvaluation.ok) {
         const notice = data.language === 'en'
@@ -2784,6 +3288,658 @@ export const handleEngine2Public = async (req, res) => {
       if (!diagnostics.dryRun) completedTurns.set(turnKey, { createdAt: now(), payload: cacheablePayload(guardedPayload) })
       return sendJson(res, 200, guardedPayload)
     }
+    if (data.action === 'generate_tension_panel_questions') {
+      const canonicalAnalyzerFlagRaw = engine2CanonicalStateAnalyzerFlagRaw()
+      const canonicalAnalyzerEnabled = !legacyForced
+      const continuation = continuationDecisionState || {
+        findings: data.findings,
+        findingEvents: data.findingEvents,
+        rejectedFingerprints: data.rejectedFingerprints,
+        questions: data.questions,
+        questionEvents: data.questionEvents,
+        activeQuestionId: null,
+        stagedTransitionApplied: false,
+        allPackageItemsDecided: true,
+        packageId: data.pendingDecisionPackageId,
+      }
+      if (!legacyForced) {
+        const stateAnalysisInput = {
+          language: data.language,
+          trialId: data.trialId,
+          history: data.history,
+          findings: continuation.findings,
+          tensions: data.tensions,
+          questions: continuation.questions,
+          latestAcceptedFindingIds: data.latestAcceptedFindingIds,
+          latestUserMessage: data.latestUserMessage,
+          replyToQuestionId: data.replyToGapId || data.effectiveReplyToGapId || null,
+        }
+        let stateAnalysis
+        try {
+          stateAnalysis = await analyzeEngine2State({
+            input: stateAnalysisInput,
+            apiKey: process.env.OPENAI_API_KEY,
+            aiSupportEnabled: true,
+            rateLimiter: limiterByTrial,
+            rateLimitKey: `${ip}:${data.trialId}:state_analysis`,
+          })
+        } catch (error) {
+          const message = error instanceof Error ? error.message : String(error || 'canonical state analyzer failed')
+          stateAnalysis = {
+            ok: false,
+            output: {
+              schemaVersion: ENGINE2_STATE_ANALYSIS_SCHEMA_VERSION,
+              tensionChanges: [],
+              explorationCandidates: [],
+            },
+            validation: {
+              ok: false,
+              errors: [message],
+              output: {
+                schemaVersion: ENGINE2_STATE_ANALYSIS_SCHEMA_VERSION,
+                tensionChanges: [],
+                explorationCandidates: [],
+              },
+            },
+            attempts: [{
+              ok: false,
+              rawOutput: null,
+              parsedOutput: null,
+              validation: { ok: false, errors: [message] },
+              meta: { errorCategory: 'CANONICAL_STATE_ANALYZER_EXCEPTION' },
+            }],
+            meta: {
+              startedAt,
+              finishedAt: now(),
+              durationMs: now() - startedAt,
+              providerCalls: 0,
+              tokens: { input: 0, output: 0, total: 0 },
+              modelUsed: null,
+              providerCalled: false,
+              errorCategory: 'CANONICAL_STATE_ANALYZER_EXCEPTION',
+              errorMessage: message,
+            },
+          }
+        }
+        usage = await accumulateUsage(usage, stateAnalysis.meta, {
+          operation: 'analyze_engine2_state',
+          userMessageId: data.rootUserMessageId,
+          turnId: data.turnId,
+          trialId: data.trialId,
+        })
+        trialUsage.set(usageKey, { ...usage, updatedAt: now() })
+
+        let appliedState = stateAnalysis.ok
+          ? applyEngine2StateAnalysis({
+              analysis: stateAnalysis.output,
+              existingTensions: data.tensions,
+              findings: continuation.findings,
+              history: data.history,
+              questions: continuation.questions,
+              trialId: data.trialId,
+              turnId: data.turnId,
+              // The transport already checked the generated count. Accepted candidates
+              // remain usable even if the panel needs another generation attempt.
+              requirePanel: false,
+            })
+          : {
+              ok: false,
+              validation: stateAnalysis.validation,
+              tensions: data.tensions,
+              tensionEvents: [],
+              appliedTensionChanges: [],
+              rejectedTensionChanges: [],
+              questionCandidates: [],
+              remainingUncertainties: [],
+              tensionDiagnostics: data.tensionDiagnostics,
+            }
+        // Validate/apply canonical IDs, then assess panel completeness independently.
+        let candidateLedger = appliedState.ok ? applyCanonicalQuestionCandidatesToLedger({
+          questions: continuation.questions,
+          questionEvents: continuation.questionEvents,
+          candidates: appliedState.questionCandidates || [],
+          trialId: data.trialId,
+          turnId: data.turnId,
+        }) : null
+        const panelContractErrors = appliedState.ok && candidateLedger.openQuestions.length !== 3
+          ? ['panel generation requires exactly 3 questions after ledger normalization'] : []
+        if (panelContractErrors.length) {
+          // Preserve accepted entities for the existing retry flow; do not expose an
+          // incomplete panel or manufacture replacement questions.
+          const partialIds = new Set(candidateLedger.openQuestions.map((question) => question.id))
+          candidateLedger.questions = candidateLedger.questions.map((question) => partialIds.has(question.id)
+            ? { ...question, presentation: 'hidden' } : question)
+          candidateLedger.openQuestions = []
+        }
+        if (!appliedState.ok) {
+          stateAnalysis.ok = false
+          stateAnalysis.validation = appliedState.validation || stateAnalysis.validation
+          appliedState = {
+            ...appliedState,
+            tensions: data.tensions,
+            tensionEvents: [],
+            tensionDiagnostics: data.tensionDiagnostics,
+            appliedTensionChanges: [],
+            questionCandidates: [],
+            remainingUncertainties: [],
+          }
+          candidateLedger = { questions: continuation.questions, questionEvents: continuation.questionEvents, openQuestions: [] }
+        }
+        data.tensions = appliedState.tensions
+        data.tensionEvents = [...(data.tensionEvents || []), ...(appliedState.tensionEvents || [])]
+        data.tensionDiagnostics = appliedState.tensionDiagnostics || data.tensionDiagnostics
+        data.questions = candidateLedger.questions
+        data.questionEvents = candidateLedger.questionEvents
+        data.activeQuestionId = null
+        data.findings = continuation.findings
+        data.findingEvents = continuation.findingEvents
+        data.rejectedFingerprints = continuation.rejectedFingerprints
+        data.pendingDecisionPackageId = null
+        data.pendingQuestionTransition = null
+        data.canonicalRuntime.canonicalSemanticApply = appliedState.ok
+
+        const decisionEvents = explicitDecisionEventsForPackage({
+          findingEvents: continuation.findingEvents,
+          packageId: continuation.packageId || data.pendingDecisionPackageId,
+        })
+        const lifecycleInvariants = evaluateDecisionLifecycleInvariants({
+          findings: continuation.findings,
+          findingEvents: continuation.findingEvents,
+          packageId: continuation.packageId || data.pendingDecisionPackageId,
+          finalDecision: Boolean(continuationDecisionState?.allPackageItemsDecided),
+          nextQuestionGenerationTriggered: true,
+        })
+        const questionInvariantResults = evaluateQuestionInvariants({
+          questions: candidateLedger.questions,
+          activeQuestionId: null,
+          conversation: data.history,
+          pendingQuestionTransition: null,
+          turnKind: null,
+          effectiveReplyToGapId: null,
+        })
+        const questionRefreshDiagnostics = {
+          latestFindingCoverageCount: countLatestFindingCoverage({
+            candidates: appliedState.questionCandidates || [],
+            findings: continuation.findings,
+          }),
+          keptExistingQuestionCount: 0,
+          replacedQuestionCount: 0,
+          invalidCandidateCount: stateAnalysis.validation?.rejectedCandidates?.length || 0,
+          panelFilledFromExistingCount: 0,
+          deterministicFallbackInjected: false,
+          semanticDiversificationApplied: false,
+        }
+        const combinedDiagnostics = {
+          ...data.canonicalRuntime,
+          ...stateAnalysis.validation?.diagnostics,
+          rejectedCandidates: stateAnalysis.validation?.rejectedCandidates || [],
+          acceptedCandidateIndexes: stateAnalysis.validation?.acceptedCandidateIndexes || [],
+          analysisApplied: appliedState.ok,
+          appliedCandidateCount: appliedState.ok ? stateAnalysis.output.explorationCandidates.length : 0,
+          panelContractErrors,
+          providerLatencyMs: Number(stateAnalysis.meta?.durationMs || 0),
+          inputTokens: Number(stateAnalysis.meta?.tokens?.input || 0),
+          outputTokens: Number(stateAnalysis.meta?.tokens?.output || 0),
+          rawTensionCandidateCount: Number(stateAnalysis.output?.tensionChanges?.length || 0) +
+            (stateAnalysis.output?.explorationCandidates || []).filter((candidate) => candidate?.tension?.mode === 'create').length,
+          appliedTensionCandidateCount: Number(appliedState.appliedTensionChanges?.length || 0),
+          rejectedTensionCandidateCount: Number(appliedState.rejectedTensionChanges?.length || 0),
+          ...summarizeEngine2ExplorationCandidates(stateAnalysis.output?.explorationCandidates || []),
+          appliedQuestionCount: Number(candidateLedger.openQuestions?.length || 0),
+          panelQuestionCount: Number(candidateLedger.openQuestions?.length || 0),
+          validationFailuresBySection: {
+            stateAnalysis: stateAnalysis.validation?.errors || [],
+            candidates: (stateAnalysis.validation?.rejectedCandidates || []).flatMap((candidate) => candidate.errors),
+            panel: panelContractErrors,
+          },
+          canonicalAnalyzer: true,
+          bypassedOldSemanticFunctions: [
+            'inferEngine2SoftTensionSignals',
+            'inferEngine2TensionContradictionChanges',
+            'applyLocalConfirmedTensionContradictions',
+            'applyEngine2TensionCandidates',
+            'mapEngine2QuestionTensionReferences',
+            'applyQuestionCandidatesToLedger',
+          ],
+        }
+        const hasThreeQuestions = appliedState.ok && candidateLedger.openQuestions.length === 3
+        const payload = {
+          ...buildResponse({
+            data, usage, findings: data.findings, findingEvents: data.findingEvents,
+            contradictions: data.contradictions, questions: candidateLedger.questions, questionEvents: candidateLedger.questionEvents,
+            readiness: data.readiness, reportAvailable: false, adminEnabled,
+          }),
+          conversationStatus: hasThreeQuestions ? 'continue' : 'question_generation_failed',
+          diagnosticCode: hasThreeQuestions ? null : 'ENGINE2_STATE_ANALYSIS_FAILED',
+          notice: hasThreeQuestions ? null : continueErrorNotice(data.language),
+          guideNotice: hasThreeQuestions ? null : continueErrorNotice(data.language),
+          retryable: !hasThreeQuestions,
+          retryMessageId: hasThreeQuestions ? null : data.turnId,
+          decisionApplied: Boolean(continuationDecisionState && Array.isArray(data.decisions) && data.decisions.length > 0),
+          decisionEvents,
+          decisionState: {
+            packageId: continuation.packageId || null,
+            allPackageItemsDecided: true,
+            decisionEventsCount: decisionEvents.length,
+            pendingDecisionPackageId: null,
+            stagedTransitionApplied: continuation.stagedTransitionApplied,
+          },
+          continueApplied: hasThreeQuestions,
+          continueError: hasThreeQuestions ? null : {
+            diagnosticCode: 'ENGINE2_STATE_ANALYSIS_FAILED',
+            message: continueErrorNotice(data.language),
+            retryable: true,
+            validation: stateAnalysis.validation || null,
+            errorCategory: stateAnalysis.meta?.errorCategory || null,
+          },
+          retryableContinueError: !hasThreeQuestions,
+          retryableQuestionGeneration: !hasThreeQuestions,
+          retryableReadinessError: false,
+          questionGenerationAttempted: true,
+          questionGenerationFailed: !hasThreeQuestions,
+          questionGenerationError: hasThreeQuestions ? null : {
+            diagnosticCode: 'ENGINE2_STATE_ANALYSIS_FAILED',
+            errorCategory: stateAnalysis.meta?.errorCategory || null,
+            validation: stateAnalysis.validation || null,
+          },
+          questionCandidates: appliedState.questionCandidates || [],
+          rawTensionCandidates: [
+            ...(stateAnalysis.output?.tensionChanges || []),
+            ...(stateAnalysis.output?.explorationCandidates || [])
+              .filter((candidate) => candidate?.tension?.mode === 'create')
+              .map((candidate) => ({ operation: 'create', ...candidate.tension, groundedInFindingIds: candidate.groundedInFindingIds })),
+          ],
+          appliedTensionCandidates: appliedState.appliedTensionChanges || [],
+          rejectedTensionCandidates: appliedState.rejectedTensionChanges || [],
+          remainingUncertainties: appliedState.remainingUncertainties || [],
+          combinedTensionPanelDiagnostics: combinedDiagnostics,
+          questionRefreshDiagnostics,
+          ...questionRefreshDiagnostics,
+          skippedReadinessBecause: 'canonical_state_analysis_returned_questions_first',
+          skippedContradictionsBecause: 'canonical_state_analysis_owns_tensions',
+          questionsRenderedBeforeReadiness: hasThreeQuestions,
+          pipelineStep: 'analyze_engine2_state',
+          semanticPath: 'canonical_state_analyzer',
+          canonicalAnalyzerFlagRaw,
+          canonicalAnalyzerEnabled,
+          canonicalSchemaVersion: ENGINE2_STATE_ANALYSIS_SCHEMA_VERSION,
+          legacyForced,
+          pendingDecisionPackageId: null,
+          pendingQuestionTransition: null,
+          backendInvariantResults: [...(decisionPackageInvariant ? [decisionPackageInvariant] : []), ...lifecycleInvariants, ...questionInvariantResults],
+          responseOrigin: 'engine2_state_analyzer',
+          cacheStatus: 'miss',
+          turnApplied: appliedState.ok && ((appliedState.questionCandidates || []).length > 0 || (appliedState.appliedTensionChanges || []).length > 0),
+          analysisStatus: hasThreeQuestions ? 'applied' : 'retryable_error',
+        }
+        payload.sessionSnapshot = {
+          ...payload.sessionSnapshot,
+          pendingDecisionPackageId: null,
+          pendingQuestionTransition: null,
+          tensions: data.tensions,
+          tensionEvents: data.tensionEvents,
+          tensionClusters: data.tensionClusters,
+          tensionDiagnostics: data.tensionDiagnostics,
+        }
+        const guardedPayload = enforceEngine2NextActionInvariant({ payload, data, usage, adminEnabled })
+        if (diagnostics.enabled) {
+          guardedPayload.engine2Trace = {
+            traceId: `engine2-trace-${stableHash(`${data.trialId}:${data.turnId}:${startedAt}`)}`,
+            action: data.action,
+            pipelineStep: 'analyze_engine2_state',
+            semanticPath: 'canonical_state_analyzer',
+            ...data.canonicalRuntime,
+            canonicalAnalyzerFlagRaw,
+            canonicalAnalyzerEnabled,
+            canonicalSchemaVersion: ENGINE2_STATE_ANALYSIS_SCHEMA_VERSION,
+            legacyForced,
+            requestId: data.requestId,
+            turnId: data.turnId,
+            messageId: data.messageId,
+            responseOrigin: guardedPayload.responseOrigin,
+            cacheStatus: 'miss',
+            combinedTensionPanelDiagnostics: combinedDiagnostics,
+            questionGeneration: {
+              validation: stateAnalysis.validation,
+              attempts: stateAnalysis.attempts,
+              error: guardedPayload.questionGenerationError || null,
+            },
+            questionRefreshDiagnostics,
+            questionGenerationAttempted: true,
+            questionGenerationFailed: !hasThreeQuestions,
+            questionGenerationError: guardedPayload.questionGenerationError || null,
+            retryableQuestionGeneration: !hasThreeQuestions,
+            decisionEvents,
+            explorationCandidatesRaw: stateAnalysis.attempts?.at(-1)?.parsedOutput?.explorationCandidates || [],
+            questionCandidatesRaw: (stateAnalysis.attempts?.at(-1)?.parsedOutput?.explorationCandidates || []).filter((candidate) => candidate?.question != null),
+            questionCandidatesApplied: guardedPayload.panelQuestions || guardedPayload.openQuestions || [],
+            panelQuestionCount: (guardedPayload.panelQuestions || guardedPayload.openQuestions || []).length,
+            rawTensionCandidates: [
+              ...(stateAnalysis.output?.tensionChanges || []),
+              ...(stateAnalysis.output?.explorationCandidates || [])
+                .filter((candidate) => candidate?.tension?.mode === 'create')
+                .map((candidate) => ({ operation: 'create', ...candidate.tension, groundedInFindingIds: candidate.groundedInFindingIds })),
+            ],
+            appliedTensionCandidates: appliedState.appliedTensionChanges || [],
+            rejectedTensionCandidates: appliedState.rejectedTensionChanges || [],
+            remainingUncertainties: appliedState.remainingUncertainties || [],
+            deadEndInvariantResult: (guardedPayload.backendInvariantResults || []).find((entry) => entry?.invariant === 'dead_end_next_action') || null,
+            chatQuestion: null,
+            skippedReadinessBecause: guardedPayload.skippedReadinessBecause,
+            skippedContradictionsBecause: guardedPayload.skippedContradictionsBecause,
+            questionsRenderedBeforeReadiness: hasThreeQuestions,
+            timings: {
+              requestReceivedAt: requestReceivedAt.iso,
+              llmStartedAt: new Date(stateAnalysis.meta?.startedAt || startedAt).toISOString(),
+              llmResponseReceivedAt: new Date(stateAnalysis.meta?.finishedAt || now()).toISOString(),
+              parsingCompletedAt: new Date().toISOString(),
+              validationCompletedAt: new Date().toISOString(),
+              deltaAppliedAt: new Date().toISOString(),
+              apiResponseSentAt: null,
+            },
+            telemetry: {
+              model: stateAnalysis.meta?.modelUsed || null,
+              providerRequestId: stateAnalysis.meta?.providerRequestIds?.[0] || null,
+              providerRequestIds: stateAnalysis.meta?.providerRequestIds || [],
+              inputTokens: Number(stateAnalysis.meta?.tokens?.input || 0),
+              outputTokens: Number(stateAnalysis.meta?.tokens?.output || 0),
+              llmLatencyMs: Number(stateAnalysis.meta?.durationMs || 0),
+              totalBackendMs: now() - requestReceivedAt.ms,
+              generationFallbackUsed: false,
+              successfulTrialTurns: usage.successfulTrialTurns,
+              providerCalls: usage.providerCalls,
+              repairCalls: 0,
+              remainingSuccessfulTurns: Math.max(0, ENGINE2_LIMITS.maxSuccessfulTrialTurns - usage.successfulTrialTurns),
+            },
+          }
+          attachApiResponseToTrace(guardedPayload)
+        }
+        if (!diagnostics.dryRun) completedTurns.set(turnKey, { createdAt: now(), payload: cacheablePayload(guardedPayload) })
+        return sendJson(res, 200, guardedPayload)
+      }
+      const localTensionApplication = applyLocalConfirmedTensionContradictions({
+        data,
+        findings: continuation.findings,
+        contradictions: data.contradictions,
+        questions: continuation.questions,
+        questionEvents: continuation.questionEvents,
+        messageId: data.turnId,
+        activeQuestionId: null,
+      })
+      data.contradictions = localTensionApplication.contradictions
+      continuation.questions = localTensionApplication.questions
+      continuation.questionEvents = localTensionApplication.questionEvents
+      if (localTensionApplication.appliedContradictionChanges.length > 0) {
+        data.contradictionExtractionStatus = 'evaluated'
+        data.detectedRawContradictionCount = localTensionApplication.detectedContradictionCandidates.length
+        data.rejectedContradictionCandidateCount = 0
+        data.appliedContradictionCount = localTensionApplication.appliedContradictionChanges.length
+      }
+
+      const combinedInput = {
+        ...buildReadinessEvaluationInput(data, {
+          findings: continuation.findings,
+          contradictions: data.contradictions,
+          questions: continuation.questions,
+        }),
+        contradictions: data.contradictions,
+        activeContradictions: data.contradictions.filter((contradiction) =>
+          ENGINE2_OPEN_CONTRADICTION_STATUSES.includes(contradiction?.status)
+        ),
+        tensions: data.tensions,
+        tensionClusters: data.tensionClusters,
+        questions: continuation.questions,
+        history: data.history,
+        guidanceForNextQuestions: data.guidanceForNextQuestions || null,
+        readinessGuidance: buildReadinessGuidanceForQuestions(data.readiness),
+      }
+      const combinedGeneration = await generateEngine2TensionPanelQuestions({
+        input: combinedInput,
+        apiKey: process.env.OPENAI_API_KEY,
+        aiSupportEnabled: true,
+        rateLimiter: limiterByTrial,
+        rateLimitKey: `${ip}:${data.trialId}:tension_panel_questions`,
+      })
+      usage = await accumulateUsage(usage, combinedGeneration.meta, {
+        operation: 'generate_tension_panel_questions',
+        userMessageId: data.rootUserMessageId,
+        turnId: data.turnId,
+        trialId: data.trialId,
+      })
+      trialUsage.set(usageKey, { ...usage, updatedAt: now() })
+
+      const appliedTensions = applyEngine2TensionCandidates({
+        candidates: combinedGeneration.tensionCandidates || [],
+        existingTensions: data.tensions || [],
+        existingClusters: data.tensionClusters || [],
+        findings: continuation.findings,
+        history: data.history,
+        questions: continuation.questions,
+        trialId: data.trialId,
+      })
+      data.tensions = appliedTensions.tensions
+      data.tensionClusters = appliedTensions.tensionClusters
+      data.tensionDiagnostics = appliedTensions.tensionDiagnostics
+
+      const mappedQuestionCandidates = mapEngine2QuestionTensionReferences({
+        questionCandidates: combinedGeneration.questionCandidates || [],
+        appliedTensionCandidates: appliedTensions.appliedTensionCandidates,
+        existingTensions: data.tensions,
+      })
+      const candidateLedger = applyQuestionCandidatesToLedger({
+        questions: continuation.questions,
+        questionEvents: continuation.questionEvents,
+        candidates: mappedQuestionCandidates,
+        contradictions: [...data.contradictions, ...data.tensions.map((tension) => ({
+          id: tension.id,
+          semanticKey: tension.semanticKey,
+          status: tension.lifecycleStatus === 'active' ? 'active' : 'suspected',
+          lifecycleStatus: tension.lifecycleStatus || null,
+          relevanceStatus: tension.relevanceStatus || null,
+          evidenceStatus: tension.evidenceStatus || null,
+          relevanceEvidence: tension.relevanceEvidence || null,
+          source: tension.source || 'v6',
+          description: tension.description,
+          sideA: tension.sideA,
+          sideB: tension.sideB,
+          sourceFindingIds: tension.sourceFindingIds || tension.supportingFindingIds || [],
+        }))],
+        coveredSemanticKeys: [],
+        fillFromExisting: true,
+        trialId: data.trialId,
+        turnId: data.turnId,
+      })
+      data.questions = candidateLedger.questions
+      data.questionEvents = candidateLedger.questionEvents
+      data.activeQuestionId = null
+      data.findings = continuation.findings
+      data.findingEvents = continuation.findingEvents
+      data.rejectedFingerprints = continuation.rejectedFingerprints
+      data.pendingDecisionPackageId = null
+      data.pendingQuestionTransition = null
+
+      const decisionEvents = explicitDecisionEventsForPackage({
+        findingEvents: continuation.findingEvents,
+        packageId: continuation.packageId || data.pendingDecisionPackageId,
+      })
+      const lifecycleInvariants = evaluateDecisionLifecycleInvariants({
+        findings: continuation.findings,
+        findingEvents: continuation.findingEvents,
+        packageId: continuation.packageId || data.pendingDecisionPackageId,
+        finalDecision: Boolean(continuationDecisionState?.allPackageItemsDecided),
+        nextQuestionGenerationTriggered: true,
+      })
+      const questionInvariantResults = evaluateQuestionInvariants({
+        questions: candidateLedger.questions,
+        activeQuestionId: null,
+        conversation: data.history,
+        pendingQuestionTransition: null,
+        turnKind: null,
+        effectiveReplyToGapId: null,
+      })
+      const questionRefreshDiagnostics = {
+        latestFindingCoverageCount: countLatestFindingCoverage({
+          candidates: mappedQuestionCandidates,
+          findings: continuation.findings,
+        }),
+        keptExistingQuestionCount: Number(candidateLedger.diagnostics?.keptExistingQuestionCount || 0),
+        replacedQuestionCount: Number(candidateLedger.diagnostics?.replacedQuestionCount || 0),
+        invalidCandidateCount: Number(combinedGeneration.partialValidation?.questions?.invalidCandidateCount || 0),
+        panelFilledFromExistingCount: Number(candidateLedger.diagnostics?.panelFilledFromExistingCount || 0),
+      }
+      const combinedDiagnostics = {
+        providerLatencyMs: Number(combinedGeneration.meta?.durationMs || 0),
+        inputTokens: Number(combinedGeneration.meta?.tokens?.input || 0),
+        outputTokens: Number(combinedGeneration.meta?.tokens?.output || 0),
+        rawTensionCandidateCount: Number(appliedTensions.tensionDiagnostics?.rawCandidateCount || combinedGeneration.meta?.rawTensionCandidateCount || 0),
+        appliedTensionCandidateCount: Number(appliedTensions.appliedTensionCandidates?.length || 0),
+        rejectedTensionCandidateCount: Number(appliedTensions.rejectedTensionCandidates?.length || 0),
+        questionCandidateCount: Number(combinedGeneration.meta?.questionCandidateCount || 0),
+        appliedQuestionCount: Number(candidateLedger.openQuestions?.length || 0),
+        validationFailuresBySection: combinedGeneration.meta?.validationFailuresBySection || {},
+        broadDiscoveryCandidateCount: Number(combinedGeneration.meta?.broadDiscoveryCandidateCount || 0),
+        selectedQuestionTargetCount: Number(combinedGeneration.meta?.selectedQuestionTargetCount || 0),
+        questionSelectionDidNotTruncateDiscovery: Boolean(combinedGeneration.meta?.questionSelectionDidNotTruncateDiscovery),
+      }
+      const hasThreeQuestions = candidateLedger.openQuestions.length === 3
+      const payload = {
+        ...buildResponse({
+          data, usage, findings: data.findings, findingEvents: data.findingEvents,
+          contradictions: data.contradictions, questions: candidateLedger.questions, questionEvents: candidateLedger.questionEvents,
+          readiness: data.readiness, reportAvailable: false, adminEnabled,
+        }),
+        conversationStatus: hasThreeQuestions ? 'continue' : 'question_generation_failed',
+        diagnosticCode: hasThreeQuestions ? null : 'ENGINE2_TENSION_PANEL_QUESTION_GENERATION_FAILED',
+        notice: hasThreeQuestions ? null : continueErrorNotice(data.language),
+        guideNotice: hasThreeQuestions ? null : continueErrorNotice(data.language),
+        retryable: !hasThreeQuestions,
+        retryMessageId: hasThreeQuestions ? null : data.turnId,
+        decisionApplied: Boolean(continuationDecisionState && Array.isArray(data.decisions) && data.decisions.length > 0),
+        decisionEvents,
+        decisionState: {
+          packageId: continuation.packageId || null,
+          allPackageItemsDecided: true,
+          decisionEventsCount: decisionEvents.length,
+          pendingDecisionPackageId: null,
+          stagedTransitionApplied: continuation.stagedTransitionApplied,
+        },
+        continueApplied: hasThreeQuestions,
+        continueError: hasThreeQuestions ? null : {
+          diagnosticCode: 'ENGINE2_TENSION_PANEL_QUESTION_GENERATION_FAILED',
+          message: continueErrorNotice(data.language),
+          retryable: true,
+          validation: combinedGeneration.validation || null,
+          errorCategory: combinedGeneration.meta?.errorCategory || null,
+        },
+        retryableContinueError: !hasThreeQuestions,
+        retryableQuestionGeneration: !hasThreeQuestions,
+        retryableReadinessError: false,
+        questionGenerationAttempted: true,
+        questionGenerationFailed: !hasThreeQuestions,
+        questionGenerationError: hasThreeQuestions ? null : {
+          diagnosticCode: 'ENGINE2_TENSION_PANEL_QUESTION_GENERATION_FAILED',
+          errorCategory: combinedGeneration.meta?.errorCategory || null,
+          validation: combinedGeneration.validation || null,
+        },
+        questionCandidates: mappedQuestionCandidates,
+        rawTensionCandidates: appliedTensions.rawTensionCandidates,
+        appliedTensionCandidates: appliedTensions.appliedTensionCandidates,
+        rejectedTensionCandidates: appliedTensions.rejectedTensionCandidates,
+        combinedTensionPanelDiagnostics: combinedDiagnostics,
+        questionRefreshDiagnostics,
+        ...questionRefreshDiagnostics,
+        skippedReadinessBecause: 'combined_tension_panel_questions_returned_first',
+        skippedContradictionsBecause: 'combined_tension_panel_questions_includes_tension_discovery',
+        questionsRenderedBeforeReadiness: hasThreeQuestions,
+        pipelineStep: 'generate_tension_panel_questions',
+        semanticPath: 'legacy_tension_panel_generator',
+        canonicalAnalyzerFlagRaw,
+        canonicalAnalyzerEnabled,
+        legacyForced,
+        pendingDecisionPackageId: null,
+        pendingQuestionTransition: null,
+        backendInvariantResults: [...(decisionPackageInvariant ? [decisionPackageInvariant] : []), ...lifecycleInvariants, ...questionInvariantResults],
+        responseOrigin: 'tension_panel_question_generator',
+        cacheStatus: 'miss',
+        turnApplied: hasThreeQuestions || appliedTensions.appliedTensionCandidates.length > 0,
+        analysisStatus: hasThreeQuestions ? 'applied' : 'retryable_error',
+      }
+      payload.sessionSnapshot = {
+        ...payload.sessionSnapshot,
+        pendingDecisionPackageId: null,
+        pendingQuestionTransition: null,
+        tensions: data.tensions,
+        tensionClusters: data.tensionClusters,
+        tensionDiagnostics: data.tensionDiagnostics,
+      }
+      const guardedPayload = enforceEngine2NextActionInvariant({ payload, data, usage, adminEnabled })
+      if (diagnostics.enabled) {
+        guardedPayload.engine2Trace = {
+          traceId: `engine2-trace-${stableHash(`${data.trialId}:${data.turnId}:${startedAt}`)}`,
+          action: data.action,
+          pipelineStep: 'generate_tension_panel_questions',
+          semanticPath: 'legacy_tension_panel_generator',
+          canonicalAnalyzerFlagRaw,
+          canonicalAnalyzerEnabled,
+          legacyForced,
+          requestId: data.requestId,
+          turnId: data.turnId,
+          messageId: data.messageId,
+          responseOrigin: guardedPayload.responseOrigin,
+          cacheStatus: 'miss',
+          combinedTensionPanelDiagnostics: combinedDiagnostics,
+          questionGeneration: {
+            validation: combinedGeneration.validation,
+            partialValidation: combinedGeneration.partialValidation,
+            attempts: combinedGeneration.attempts,
+            error: guardedPayload.questionGenerationError || null,
+          },
+          questionRefreshDiagnostics,
+          questionGenerationAttempted: true,
+          questionGenerationFailed: !hasThreeQuestions,
+          questionGenerationError: guardedPayload.questionGenerationError || null,
+          retryableQuestionGeneration: !hasThreeQuestions,
+          decisionEvents,
+          questionCandidatesRaw: combinedGeneration.attempts?.at(-1)?.parsedOutput?.questionCandidates || [],
+          questionCandidatesApplied: guardedPayload.panelQuestions || guardedPayload.openQuestions || [],
+          panelQuestionCount: (guardedPayload.panelQuestions || guardedPayload.openQuestions || []).length,
+          rawTensionCandidates: appliedTensions.rawTensionCandidates,
+          appliedTensionCandidates: appliedTensions.appliedTensionCandidates,
+          rejectedTensionCandidates: appliedTensions.rejectedTensionCandidates,
+          deadEndInvariantResult: (guardedPayload.backendInvariantResults || []).find((entry) => entry?.invariant === 'dead_end_next_action') || null,
+          chatQuestion: null,
+          skippedReadinessBecause: guardedPayload.skippedReadinessBecause,
+          skippedContradictionsBecause: guardedPayload.skippedContradictionsBecause,
+          questionsRenderedBeforeReadiness: hasThreeQuestions,
+          timings: {
+            requestReceivedAt: requestReceivedAt.iso,
+            llmStartedAt: new Date(combinedGeneration.meta?.startedAt || startedAt).toISOString(),
+            llmResponseReceivedAt: new Date(combinedGeneration.meta?.finishedAt || now()).toISOString(),
+            parsingCompletedAt: new Date().toISOString(),
+            validationCompletedAt: new Date().toISOString(),
+            deltaAppliedAt: new Date().toISOString(),
+            apiResponseSentAt: null,
+          },
+          telemetry: {
+            model: combinedGeneration.meta?.modelUsed || null,
+            providerRequestId: combinedGeneration.meta?.providerRequestIds?.[0] || null,
+            providerRequestIds: combinedGeneration.meta?.providerRequestIds || [],
+            inputTokens: Number(combinedGeneration.meta?.tokens?.input || 0),
+            outputTokens: Number(combinedGeneration.meta?.tokens?.output || 0),
+            llmLatencyMs: Number(combinedGeneration.meta?.durationMs || 0),
+            totalBackendMs: now() - requestReceivedAt.ms,
+            generationFallbackUsed: false,
+            successfulTrialTurns: usage.successfulTrialTurns,
+            providerCalls: usage.providerCalls,
+            repairCalls: 0,
+            remainingSuccessfulTurns: Math.max(0, ENGINE2_LIMITS.maxSuccessfulTrialTurns - usage.successfulTrialTurns),
+          },
+        }
+        attachApiResponseToTrace(guardedPayload)
+      }
+      if (!diagnostics.dryRun) completedTurns.set(turnKey, { createdAt: now(), payload: cacheablePayload(guardedPayload) })
+      return sendJson(res, 200, guardedPayload)
+    }
     if (data.action === 'generate_panel_questions') {
       const continuation = continuationDecisionState || {
         findings: data.findings,
@@ -2864,7 +4020,12 @@ export const handleEngine2Public = async (req, res) => {
         rateLimiter: limiterByTrial,
         rateLimitKey: `${ip}:${data.trialId}:panel_questions`,
       })
-      usage = await accumulateUsage(usage, questionGeneration.meta)
+      usage = await accumulateUsage(usage, questionGeneration.meta, {
+        operation: 'generate_panel_questions',
+        userMessageId: data.rootUserMessageId,
+        turnId: data.turnId,
+        trialId: data.trialId,
+      })
       trialUsage.set(usageKey, { ...usage, updatedAt: now() })
       const decisionEvents = explicitDecisionEventsForPackage({
         findingEvents: continuation.findingEvents,
@@ -3327,7 +4488,12 @@ export const handleEngine2Public = async (req, res) => {
       rateLimiter: limiterByTrial,
       rateLimitKey: `${ip}:${data.trialId}:llm`,
     })
-    usage = await accumulateUsage(usage, planner.meta)
+    usage = await accumulateUsage(usage, planner.meta, {
+      operation: 'analyze_message',
+      userMessageId: data.rootUserMessageId,
+      turnId: data.turnId,
+      trialId: data.trialId,
+    })
     trialUsage.set(usageKey, { ...usage, updatedAt: now() })
 
     if (!planner.ok) {

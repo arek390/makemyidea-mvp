@@ -1,0 +1,9 @@
+{
+  "status": "blocked-before-provider",
+  "providerCalls": 0,
+  "plannedCalls": 9,
+  "reason": "ENOTFOUND",
+  "message": "getaddrinfo ENOTFOUND api.openai.com",
+  "diagnosis": "INCONCLUSIVE",
+  "outputDir": "/Users/arkadiuszlupierz/dev/makemyideawork/artifacts/engine2-canonical-prompt-diagnostic-2026-09-10"
+}

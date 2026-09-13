@@ -1,0 +1,141 @@
+{
+  "providerCalls": 0,
+  "schemaUnchanged": true,
+  "transportUnchanged": true,
+  "inputUnchanged": true,
+  "analyzerNonPromptCodeUnchanged": true,
+  "unchangedFiles": [
+    {
+      "path": "llm/llmRouter.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/openaiClient.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/engine2ReadinessEvaluator.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/engine2ContradictionDetector.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/lib/server/handlers/engine2Public.js",
+      "unchanged": true
+    },
+    {
+      "path": "src/engine2/sessionState.ts",
+      "unchanged": true
+    },
+    {
+      "path": "src/engine2/requestPayload.ts",
+      "unchanged": true
+    },
+    {
+      "path": "src/engine2/responseState.ts",
+      "unchanged": true
+    }
+  ],
+  "schemaVersion": "engine2.state_analysis.v2",
+  "systemStages": [
+    {
+      "stage": "Question selection:",
+      "characterOffset": 232,
+      "line": 4
+    },
+    {
+      "stage": "Tension admission:",
+      "characterOffset": 1592,
+      "line": 27
+    },
+    {
+      "stage": "Tension justification:",
+      "characterOffset": 4139,
+      "line": 69
+    },
+    {
+      "stage": "Output formatting:",
+      "characterOffset": 5473,
+      "line": 79
+    }
+  ],
+  "taskStages": [
+    {
+      "stage": "Question selection:",
+      "characterOffset": 5037,
+      "line": 9
+    },
+    {
+      "stage": "Tension admission:",
+      "characterOffset": 5260,
+      "line": 9
+    },
+    {
+      "stage": "Tension justification:",
+      "characterOffset": 5461,
+      "line": 9
+    },
+    {
+      "stage": "Output formatting:",
+      "characterOffset": 5589,
+      "line": 9
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "src/lib/server/engine2StateAnalyzer.js",
+      "before": "cfbd22e694dc534afa10691b545ecf6b9288e09690c7c1487b5f5ee1f208de53",
+      "after": "807fa961cf03c681bdc7ca1f2613afc9bab9aa8d5338b20f1bb928db81c630a8"
+    },
+    {
+      "path": "llm/llmRouter.mjs",
+      "before": "7703e0ee6dc3ac0665757c0e3b998b603b8e555c3361bf08a05b7bb087310baa",
+      "after": "7703e0ee6dc3ac0665757c0e3b998b603b8e555c3361bf08a05b7bb087310baa"
+    },
+    {
+      "path": "src/lib/server/openaiClient.js",
+      "before": "bcd5e560129da0962a560bc295c9649b959d7fc93703495922b6ccd925acf9b7",
+      "after": "bcd5e560129da0962a560bc295c9649b959d7fc93703495922b6ccd925acf9b7"
+    },
+    {
+      "path": "src/lib/server/engine2ReadinessEvaluator.js",
+      "before": "da95f627730b954822f27337ba4bc767746127ee16c42ac79f8dc33f2276ddd8",
+      "after": "da95f627730b954822f27337ba4bc767746127ee16c42ac79f8dc33f2276ddd8"
+    },
+    {
+      "path": "src/lib/server/engine2ContradictionDetector.js",
+      "before": "465a674da2729221696d2e0e3bb87599beae3b2b3be7e9683fd71c201b7049bd",
+      "after": "465a674da2729221696d2e0e3bb87599beae3b2b3be7e9683fd71c201b7049bd"
+    },
+    {
+      "path": "src/lib/server/handlers/engine2Public.js",
+      "before": "59e692cc4b877436306006ff81af506ef29e2d0ad41e8b8c5c6c23bae5f1db60",
+      "after": "59e692cc4b877436306006ff81af506ef29e2d0ad41e8b8c5c6c23bae5f1db60"
+    },
+    {
+      "path": "src/engine2/sessionState.ts",
+      "before": "c0af1c3c37f621889cf28e944c5e7840ce08208f82b8bad112c1e4600d81d0dc",
+      "after": "c0af1c3c37f621889cf28e944c5e7840ce08208f82b8bad112c1e4600d81d0dc"
+    },
+    {
+      "path": "src/engine2/requestPayload.ts",
+      "before": "55c0c013942285e0424c141b0639291e06e2f00f07ea7f5238b9a53f5a6bfd45",
+      "after": "55c0c013942285e0424c141b0639291e06e2f00f07ea7f5238b9a53f5a6bfd45"
+    },
+    {
+      "path": "src/engine2/responseState.ts",
+      "before": "3c6e44e331e8e26165d55fb602ebbd51e115cc11a82eb2f9016afa4aa798c88a",
+      "after": "3c6e44e331e8e26165d55fb602ebbd51e115cc11a82eb2f9016afa4aa798c88a"
+    }
+  ],
+  "tests": {
+    "command": "npm run test:unit",
+    "filesPassed": 30,
+    "testsPassed": 386,
+    "failed": 0,
+    "durationSeconds": 4.83
+  }
+}
+

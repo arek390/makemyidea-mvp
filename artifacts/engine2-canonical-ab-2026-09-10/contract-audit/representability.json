@@ -1,0 +1,967 @@
+{
+  "providerCalls": 0,
+  "networkGuard": "global fetch throws AUDIT_NETWORK_FORBIDDEN",
+  "note": "Audit-only in-memory examples. Synthetic collision evidence is not part of frozen benchmark states. Isolated checks use requirePanel=false; panelExamples use requirePanel=true and pass the ledger.",
+  "counterfactualSyntheticContext": {
+    "trialId": "engine2-canonical-ab-frozen-v1",
+    "language": "pl",
+    "findings": [
+      {
+        "id": "engine2-finding-efe4931c8e3bb220be66",
+        "text": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-cfbe327664c2373de001",
+        "text": "Produkt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point).",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-017726f86f7ffc933859",
+        "text": "Produkt powinien mieć niską wagę.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-be8275963bb3a21d3791",
+        "text": "Nie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-44cf22a2e1cdf5764e96",
+        "text": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-0595c5bdde71ff1f0633",
+        "text": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-c8d673a39b7fe306e825",
+        "text": "Produkt musi mieć gwarancję niezawodności.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "text": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-7c2fbeb4f8c84a7c173b",
+        "text": "Produkt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-2fff3df7be77cef754ec",
+        "text": "Produkt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-d90481f29500da29745f",
+        "text": "Produkt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej.",
+        "status": "confirmed",
+        "sourceMessageIds": [
+          "u-ab-requirements"
+        ]
+      },
+      {
+        "id": "engine2-finding-audit-explicit-collision",
+        "status": "confirmed",
+        "text": "W tym projekcie wymagany wyróżnik to zmiana najwazniejszego interfejsu X, natomiast zastepowalnosc wymaga zachowania interfejsu X bez zmian.",
+        "sourceMessageIds": [
+          "u-audit-explicit-collision"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "id": "u-ab-requirements",
+        "role": "user",
+        "content": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.\nProdukt powinien rozwiązywać przynajmniej jeden istotny problem klienta (pain point).\nProdukt powinien mieć niską wagę.\nNie jest wymagana zmiana istniejącego wyposażenia linii produkcyjnej po stronie klienta.\nProjekt powinien wymagać niskich nakładów inwestycyjnych.\nProdukt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.\nProdukt musi mieć gwarancję niezawodności.\nProdukt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.\nProdukt powinien umożliwiać łatwe dołożenie funkcjonalnych opcji, jeśli takie istnieją u konkurencji lub są na liście życzeń klienta.\nProdukt powinien mieć przystępną cenę sprzedaży, co oznacza niskie koszty wytworzenia.\nProdukt powinien mieć krótki czas rozwoju oraz uruchomienia produkcji seryjnej."
+      },
+      {
+        "id": "u-audit-explicit-collision",
+        "role": "user",
+        "content": "W tym projekcie wymagany wyróżnik to zmiana najwazniejszego interfejsu X, natomiast zastepowalnosc wymaga zachowania interfejsu X bez zmian."
+      }
+    ],
+    "tensions": [],
+    "questions": [],
+    "latestAcceptedFindingIds": [
+      "engine2-finding-efe4931c8e3bb220be66",
+      "engine2-finding-cfbe327664c2373de001",
+      "engine2-finding-017726f86f7ffc933859",
+      "engine2-finding-be8275963bb3a21d3791",
+      "engine2-finding-44cf22a2e1cdf5764e96",
+      "engine2-finding-0595c5bdde71ff1f0633",
+      "engine2-finding-c8d673a39b7fe306e825",
+      "engine2-finding-ac8517d03af5c1b5e2f0",
+      "engine2-finding-7c2fbeb4f8c84a7c173b",
+      "engine2-finding-2fff3df7be77cef754ec",
+      "engine2-finding-d90481f29500da29745f"
+    ]
+  },
+  "checks": [
+    {
+      "name": "C1 grounded create, SYNTHETIC ADDITIONAL EVIDENCE, not frozen STATE1",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 1,
+      "questionCandidateCount": 0,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-audit-explicit-collision"
+            ],
+            "tension": {
+              "mode": "create",
+              "targetTensionId": null,
+              "status": "hypothesis",
+              "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+              "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+              "mechanism": "Zachowanie interfejsu X bez zmian wyklucza wymagany w tym projekcie wyróżnik polegajacy na zmianie tego samego interfejsu.",
+              "reason": "Uzytkownik wprost potwierdzil sprzeczne wymagania dotyczace tego samego interfejsu X.",
+              "hypothesisStrength": "strong",
+              "whySpecificToThisPair": "Wymog zastepowalnosci i konkretny wyróżnik innowacji dotycza tego samego interfejsu X.",
+              "missingEvidence": null
+            },
+            "uncertainty": {
+              "key": "collision_priority",
+              "description": "Ktory z dwoch wymogow moze zostac zmieniony?"
+            },
+            "question": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "C2 explicit refinement frozen STATE2",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 2,
+      "questionCandidateCount": 0,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-ab-interface-boundary"
+            ],
+            "tension": {
+              "mode": "refine",
+              "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+              "mechanism": "Zakaz zmian najwazniejszych interfejsow ogranicza dopuszczalne innowacje tylko wtedy, gdy oczekiwany wyróżnik wymaga zmiany takiego interfejsu; tego jeszcze nie ustalono.",
+              "hypothesisStrength": "plausible",
+              "whySpecificToThisPair": "Nowy finding ustala granice zmian interfejsow; nadal brak faktu, ze oczekiwana innowacja przekracza te granice.",
+              "missingEvidence": "Czy konkretny oczekiwany wyróżnik wymaga zmiany jednego z najwazniejszych interfejsow?",
+              "reason": "Doprecyzowanie znanej granicy, bez nieuzasadnionego wzmocnienia hipotezy."
+            },
+            "uncertainty": {
+              "key": "remaining_innovation_dependency",
+              "description": "Brakuje zaleznosci oczekiwanego wyróżnika od chronionych interfejsow."
+            },
+            "question": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "C3 single finding gap frozen STATE1",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 0,
+      "questionCandidateCount": 1,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-017726f86f7ffc933859"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "mass_limit",
+              "description": "Jaka maksymalna masa produktu jest dopuszczalna w docelowym zastosowaniu?"
+            },
+            "question": {
+              "text": "Jaka maksymalna masa produktu jest dopuszczalna w docelowym zastosowaniu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "maximum_value",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-017726f86f7ffc933859"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "C4 suspected A-B without durable tension frozen STATE1",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 0,
+      "questionCandidateCount": 1,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "pair_sub_innovation",
+              "description": "Czy oczekiwane odroznienie produktu dotyczy cech, ktore musza pozostac niezmienione dla zastepowalnosci?"
+            },
+            "question": {
+              "text": "Czy oczekiwane odroznienie produktu dotyczy cech, ktore musza pozostac niezmienione dla zastepowalnosci?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "test_tension",
+              "facetKind": "existence",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "G zero durable tensions and three questions frozen STATE1",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 0,
+      "questionCandidateCount": 3,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "replacement_innovation_boundary",
+              "description": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?"
+            },
+            "question": {
+              "text": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "boundary",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "C1b lifecycle confirmation in subsequent delta, SYNTHETIC EVIDENCE",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": true,
+      "errors": [],
+      "applied": true,
+      "durableTensionCount": 1,
+      "questionCandidateCount": 0,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [
+          {
+            "operation": "update",
+            "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+            "status": "confirmed",
+            "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+            "mechanism": "Zachowanie interfejsu X bez zmian wyklucza wymagany w tym projekcie wyróżnik polegajacy na zmianie tego samego interfejsu.",
+            "sourceFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-audit-explicit-collision"
+            ],
+            "evidenceMessageIds": [
+              "u-audit-explicit-collision"
+            ],
+            "evidenceQuestionIds": [],
+            "reason": "Potwierdzona przez uzytkownika kolizja tego samego interfejsu X."
+          }
+        ],
+        "explorationCandidates": []
+      }
+    },
+    {
+      "name": "Unselected suspected relation with no question",
+      "schemaValid": true,
+      "schemaErrors": null,
+      "backendValid": false,
+      "errors": [
+        "explorationCandidates[0] requires tension or question"
+      ],
+      "applied": false,
+      "durableTensionCount": 0,
+      "questionCandidateCount": 0,
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "pair_sub_innovation",
+              "description": "Czy oczekiwane odroznienie produktu dotyczy cech, ktore musza pozostac niezmienione dla zastepowalnosci?"
+            },
+            "question": null
+          }
+        ]
+      }
+    }
+  ],
+  "panelExamples": [
+    {
+      "name": "C1 grounded create, SYNTHETIC ADDITIONAL EVIDENCE, not frozen STATE1",
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-audit-explicit-collision"
+            ],
+            "tension": {
+              "mode": "create",
+              "targetTensionId": null,
+              "status": "hypothesis",
+              "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+              "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+              "mechanism": "Zachowanie interfejsu X bez zmian wyklucza wymagany w tym projekcie wyróżnik polegajacy na zmianie tego samego interfejsu.",
+              "reason": "Uzytkownik wprost potwierdzil sprzeczne wymagania dotyczace tego samego interfejsu X.",
+              "hypothesisStrength": "strong",
+              "whySpecificToThisPair": "Wymog zastepowalnosci i konkretny wyróżnik innowacji dotycza tego samego interfejsu X.",
+              "missingEvidence": null
+            },
+            "uncertainty": {
+              "key": "collision_priority",
+              "description": "Ktory z dwoch wymogow moze zostac zmieniony?"
+            },
+            "question": null
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "replacement_innovation_boundary",
+              "description": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?"
+            },
+            "question": {
+              "text": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "boundary",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          }
+        ]
+      },
+      "schemaValid": true,
+      "backendValid": true,
+      "errors": [],
+      "visibleLedgerQuestions": 3
+    },
+    {
+      "name": "C2 explicit refinement frozen STATE2",
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-ab-interface-boundary"
+            ],
+            "tension": {
+              "mode": "refine",
+              "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+              "mechanism": "Zakaz zmian najwazniejszych interfejsow ogranicza dopuszczalne innowacje tylko wtedy, gdy oczekiwany wyróżnik wymaga zmiany takiego interfejsu; tego jeszcze nie ustalono.",
+              "hypothesisStrength": "plausible",
+              "whySpecificToThisPair": "Nowy finding ustala granice zmian interfejsow; nadal brak faktu, ze oczekiwana innowacja przekracza te granice.",
+              "missingEvidence": "Czy konkretny oczekiwany wyróżnik wymaga zmiany jednego z najwazniejszych interfejsow?",
+              "reason": "Doprecyzowanie znanej granicy, bez nieuzasadnionego wzmocnienia hipotezy."
+            },
+            "uncertainty": {
+              "key": "remaining_innovation_dependency",
+              "description": "Brakuje zaleznosci oczekiwanego wyróżnika od chronionych interfejsow."
+            },
+            "question": null
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "replacement_innovation_boundary",
+              "description": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?"
+            },
+            "question": {
+              "text": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "boundary",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          }
+        ]
+      },
+      "schemaValid": true,
+      "backendValid": true,
+      "errors": [],
+      "visibleLedgerQuestions": 3
+    },
+    {
+      "name": "C3 single finding gap frozen STATE1",
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-017726f86f7ffc933859"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "mass_limit",
+              "description": "Jaka maksymalna masa produktu jest dopuszczalna w docelowym zastosowaniu?"
+            },
+            "question": {
+              "text": "Jaka maksymalna masa produktu jest dopuszczalna w docelowym zastosowaniu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "maximum_value",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-017726f86f7ffc933859"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          }
+        ]
+      },
+      "schemaValid": true,
+      "backendValid": true,
+      "errors": [],
+      "visibleLedgerQuestions": 3
+    },
+    {
+      "name": "C4 suspected A-B without durable tension frozen STATE1",
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "pair_sub_innovation",
+              "description": "Czy oczekiwane odroznienie produktu dotyczy cech, ktore musza pozostac niezmienione dla zastepowalnosci?"
+            },
+            "question": {
+              "text": "Czy oczekiwane odroznienie produktu dotyczy cech, ktore musza pozostac niezmienione dla zastepowalnosci?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "test_tension",
+              "facetKind": "existence",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          }
+        ]
+      },
+      "schemaValid": true,
+      "backendValid": true,
+      "errors": [],
+      "visibleLedgerQuestions": 3
+    },
+    {
+      "name": "C1b lifecycle confirmation in subsequent delta, SYNTHETIC EVIDENCE",
+      "output": {
+        "schemaVersion": "engine2.state_analysis.v2",
+        "tensionChanges": [
+          {
+            "operation": "update",
+            "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21",
+            "status": "confirmed",
+            "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+            "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+            "mechanism": "Zachowanie interfejsu X bez zmian wyklucza wymagany w tym projekcie wyróżnik polegajacy na zmianie tego samego interfejsu.",
+            "sourceFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633",
+              "engine2-finding-audit-explicit-collision"
+            ],
+            "evidenceMessageIds": [
+              "u-audit-explicit-collision"
+            ],
+            "evidenceQuestionIds": [],
+            "reason": "Potwierdzona przez uzytkownika kolizja tego samego interfejsu X."
+          }
+        ],
+        "explorationCandidates": [
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "product_application",
+              "description": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?"
+            },
+            "question": {
+              "text": "Jaki produkt ma byc zastepowany, w jakim zastosowaniu i z czym musi wspolpracowac?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "usage_condition",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-cfbe327664c2373de001"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "customer_observed_problem",
+              "description": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?"
+            },
+            "question": {
+              "text": "Jaki konkretny problem klienta ma rozwiazywac produkt i w jakiej sytuacji ten problem wystepuje?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "describe_context",
+              "facetKind": "observed_result",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-cfbe327664c2373de001"
+              }
+            }
+          },
+          {
+            "groundedInFindingIds": [
+              "engine2-finding-efe4931c8e3bb220be66",
+              "engine2-finding-0595c5bdde71ff1f0633"
+            ],
+            "tension": null,
+            "uncertainty": {
+              "key": "replacement_innovation_boundary",
+              "description": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?"
+            },
+            "question": {
+              "text": "Ktore cechy obecnego produktu musza zostac zachowane, a w czym oczekiwane jest odroznienie nowego produktu?",
+              "reason": "Ustalenie brakujacego faktu bez zalozenia istnienia konfliktu.",
+              "intentKind": "specify_constraint",
+              "facetKind": "boundary",
+              "subjectRef": {
+                "kind": "finding",
+                "side": null,
+                "findingId": "engine2-finding-efe4931c8e3bb220be66"
+              }
+            }
+          }
+        ]
+      },
+      "schemaValid": true,
+      "backendValid": true,
+      "errors": [],
+      "visibleLedgerQuestions": 3
+    }
+  ],
+  "proof": {
+    "idealPanelOpenQuestions": 3,
+    "idealQuestionIdentities": [
+      {
+        "id": "engine2-question-468bc4119efd5fd069a7",
+        "identityKey": "[null,\"describe_context\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"usage_condition\"]"
+      },
+      {
+        "id": "engine2-question-fcf1ff3fc9f78f3a23cc",
+        "identityKey": "[null,\"describe_context\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-cfbe327664c2373de001\"},\"observed_result\"]"
+      },
+      {
+        "id": "engine2-question-d3ea4d2078d631180f4c",
+        "identityKey": "[null,\"specify_constraint\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"boundary\"]"
+      }
+    ],
+    "identityAB": "[null,\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"existence\"]",
+    "identityAC": "[null,\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"existence\"]",
+    "identityBA": "[null,\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-0595c5bdde71ff1f0633\"},\"existence\"]",
+    "identityParaphrase": "[null,\"test_tension\",{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-efe4931c8e3bb220be66\"},\"existence\"]",
+    "abEqualsAc": true,
+    "abEqualsBa": false,
+    "paraphraseEquals": true,
+    "collisionPanel": {
+      "schemaValid": true,
+      "backendValid": true,
+      "visibleLedgerQuestions": 2,
+      "productionHandlerWouldCommit": false
+    },
+    "answeredABSuppressesAC": {
+      "visibleQuestions": 0,
+      "diagnostics": {
+        "keptExistingQuestionCount": 0,
+        "replacedQuestionCount": 0,
+        "addedQuestionCount": 0,
+        "skippedCandidateCount": 0,
+        "panelFilledFromExistingCount": 0,
+        "reusedQuestionIdentityCount": 0,
+        "answeredQuestionIdentitySkippedCount": 1,
+        "deterministicFallbackInjected": false,
+        "semanticDiversificationApplied": false
+      }
+    },
+    "refine": {
+      "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+      "pairKeyUnchanged": true,
+      "status": "hypothesis",
+      "strength": "plausible"
+    }
+  },
+  "badSemanticAcceptance": {
+    "schemaValid": true,
+    "backendValid": true,
+    "applied": true,
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-017726f86f7ffc933859",
+            "engine2-finding-2fff3df7be77cef754ec"
+          ],
+          "tension": {
+            "mode": "create",
+            "targetTensionId": null,
+            "status": "hypothesis",
+            "coreSideAFindingId": "engine2-finding-017726f86f7ffc933859",
+            "coreSideBFindingId": "engine2-finding-2fff3df7be77cef754ec",
+            "mechanism": "Niska masa wymaga drogich materialow lekkich, ktore zwiekszaja koszt wytworzenia.",
+            "reason": "Celowo niepoprawna semantyka do sprawdzenia zakresu walidacji.",
+            "hypothesisStrength": "strong",
+            "whySpecificToThisPair": "Masa jest obnizana przez drogi material, co zwieksza koszt.",
+            "missingEvidence": null
+          },
+          "uncertainty": {
+            "key": "collision_priority",
+            "description": "Ktory z dwoch wymogow moze zostac zmieniony?"
+          },
+          "question": null
+        }
+      ]
+    }
+  }
+}
+

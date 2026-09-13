@@ -1,7 +1,8 @@
-import type { SiteId } from './siteConfig'
-import { siteConfigs } from './siteConfig'
-import { makeMyProblemHomePages } from './makemyproblem/landing'
-import { makeMyProblemUseCasePages } from './makemyproblem/useCasePages'
+import type { SiteId } from './siteConfig.js'
+import { siteConfigs } from './siteConfig.js'
+import { makeMyProblemHomePages } from './makemyproblem/landing.js'
+import { makeMyProblemUseCasePages } from './makemyproblem/useCasePages.js'
+import { blogArticleSeo, blogArticleSlugs, type BlogId } from '../content/blogMetadata.js'
 
 type PublicPageBase = {
   siteId: SiteId
@@ -37,6 +38,52 @@ const makeMyIdeaAlternateLinks = [
   { hreflang: 'pl', href: `${siteConfigs.makeMyIdea.canonicalUrl}/pl` },
   { hreflang: 'de', href: `${siteConfigs.makeMyIdea.canonicalUrl}/de` },
   { hreflang: 'x-default', href: `${siteConfigs.makeMyIdea.canonicalUrl}/en` },
+] as const
+
+const makeMyIdeaBlogCta = {
+  label: 'Open Engine 1',
+  href: siteConfigs.makeMyIdea.primaryAppRoute,
+} as const
+
+const makeMyIdeaBlogArticleAlternateLinks = (blogId: BlogId) =>
+  [
+    {
+      hreflang: 'en',
+      href: `${siteConfigs.makeMyIdea.canonicalUrl}/blog/${blogArticleSlugs.English[blogId]}`,
+    },
+    {
+      hreflang: 'pl',
+      href: `${siteConfigs.makeMyIdea.canonicalUrl}/blog/${blogArticleSlugs.Polish[blogId]}`,
+    },
+  ] as const
+
+const makeMyIdeaBlogPages: readonly PublicPageDefinition[] = [
+  {
+    siteId: siteConfigs.makeMyIdea.id,
+    pathname: '/blog',
+    lang: 'en',
+    title: 'MakeMyIdea.Work Blog - Better questions, clearer action plans',
+    description:
+      'Articles about using facilitation and AI to turn uncertain product ideas, customer needs and technical constraints into clearer action plans.',
+    indexable: true,
+    heading: 'MakeMyIdea.Work Blog',
+    body: [
+      'Articles about practical ways to move from uncertainty to clearer decisions and action plans.',
+    ],
+    cta: makeMyIdeaBlogCta,
+  },
+  ...blogArticleSeo.map((article): PublicPageDefinition => ({
+    siteId: siteConfigs.makeMyIdea.id,
+    pathname: `/blog/${article.slug}`,
+    lang: article.lang,
+    title: `${article.title} | MakeMyIdea.Work`,
+    description: article.description,
+    indexable: true,
+    alternateLinks: makeMyIdeaBlogArticleAlternateLinks(article.id),
+    heading: article.title,
+    body: [article.description],
+    cta: makeMyIdeaBlogCta,
+  })),
 ] as const
 
 export const publicPages: readonly PublicPageDefinition[] = [
@@ -94,6 +141,7 @@ export const publicPages: readonly PublicPageDefinition[] = [
       href: siteConfigs.makeMyIdea.primaryAppRoute,
     },
   },
+  ...makeMyIdeaBlogPages,
   ...makeMyProblemHomePages,
   ...makeMyProblemUseCasePages,
 ] as const

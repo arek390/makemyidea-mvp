@@ -17,14 +17,22 @@ const MAX_INPUT_CHARS = 10_000
 const DEFAULT_TIMEOUT_MS = 18_000
 
 const estimateTokens = (value) => Math.ceil(String(value || '').length / 4)
-const buildEmptyUsage = () => ({ input: 0, output: 0, total: 0 })
-const mergeUsage = (current, usage) => {
+const buildEmptyUsage = () => ({ input: 0, cachedInput: 0, output: 0, total: 0 })
+export const mergeUsage = (current, usage) => {
   if (!usage) return current
   const input = Number(usage.prompt_tokens ?? 0)
+  const cachedInput = Number(
+    usage.cached_input_tokens ??
+      usage.tokens_cached_input ??
+      usage.input_token_details?.cached_tokens ??
+      usage.prompt_tokens_details?.cached_tokens ??
+      0
+  )
   const output = Number(usage.completion_tokens ?? 0)
   const total = Number(usage.total_tokens ?? input + output)
   return {
     input: current.input + input,
+    cachedInput: Number(current.cachedInput || 0) + cachedInput,
     output: current.output + output,
     total: current.total + total,
   }
@@ -102,6 +110,9 @@ const flattenProviderDiagnostics = (diagnostics = {}) => ({
   providerModel: diagnostics.model ?? null,
   responseFormatName: diagnostics.responseFormatName ?? null,
   providerRequestId: diagnostics.providerRequestId ?? null,
+  finishReason: diagnostics.finishReason ?? null,
+  outputTokenLimit: diagnostics.outputTokenLimit ?? null,
+  responseTruncated: diagnostics.responseTruncated === true,
 })
 
 export const classifyLlmErrorCategory = (error) => {
@@ -439,6 +450,7 @@ export const runLlmTask = async ({
       error.providerRequestId = result.providerRequestId ?? null
       error.latencyMs = result.latencyMs ?? null
       error.providerDiagnostics = providerDiagnostics
+      error.finishReason = providerDiagnostics.finishReason ?? result.finishReason ?? null
       throw error
     }
     return {
@@ -447,6 +459,7 @@ export const runLlmTask = async ({
       model,
       providerRequestId: result.providerRequestId ?? null,
       latencyMs: result.latencyMs ?? null,
+      finishReason: result.finishReason ?? result.providerDiagnostics?.finishReason ?? null,
       providerDiagnostics,
     }
   }

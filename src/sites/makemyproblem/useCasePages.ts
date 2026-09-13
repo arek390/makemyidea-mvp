@@ -1,12 +1,12 @@
-import type { HtmlPublicPageDefinition } from '../publicPages'
-import { siteConfigs } from '../siteConfig'
+import type { HtmlPublicPageDefinition } from '../publicPages.js'
+import { siteConfigs } from '../siteConfig.js'
 import {
   makeMyProblemStyles,
   renderMakeMyProblemAppLink,
   renderMakeMyProblemFooter,
   renderMakeMyProblemHeader,
   type MakeMyProblemLandingLang,
-} from './landing'
+} from './landing.js'
 
 type UseCasePageSection = {
   heading: string

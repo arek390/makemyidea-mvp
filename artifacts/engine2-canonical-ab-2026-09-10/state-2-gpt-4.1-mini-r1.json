@@ -1,0 +1,368 @@
+{
+  "id": "state-2-gpt-4.1-mini-r1",
+  "model": "gpt-4.1-mini",
+  "state": "state-2",
+  "repetition": 1,
+  "semanticRequestHash": "1e441ffef5434a28f7e9958ee96824c510f706efe7e1911834bd65f6041b2ea3",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:55:26.283Z",
+  "httpStatus": 200,
+  "providerRequestId": "req_10ff74f959034cfeabf7b577b787b8c9",
+  "rawProviderResponse": "{\n  \"id\": \"chatcmpl-EMaTPLHCiiDWwKyuWODL1qrViNygW\",\n  \"object\": \"chat.completion\",\n  \"created\": 1789052127,\n  \"model\": \"gpt-4.1-mini-2025-04-14\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"schemaVersion\\\":\\\"engine2.state_analysis.v2\\\",\\\"tensionChanges\\\":[],\\\"explorationCandidates\\\":[{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\",\\\"engine2-finding-0595c5bdde71ff1f0633\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"existing\\\",\\\"targetTensionId\\\":\\\"engine2-tension-e7b3bef2a76068735cb3db21\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"innovation_interface_change_example\\\",\\\"description\\\":\\\"Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?\\\",\\\"reason\\\":\\\"Potrzebujemy potwierdzenia, czy innowacje faktycznie kolidują z wymaganiem niezmienności interfejsów, aby ocenić napięcie między zastępowalnością a innowacyjnością.\\\",\\\"intentKind\\\":\\\"obtain_evidence\\\",\\\"facetKind\\\":\\\"observed_result\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"sideB\\\",\\\"findingId\\\":null}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-44cf22a2e1cdf5764e96\\\",\\\"engine2-finding-ac8517d03af5c1b5e2f0\\\"],\\\"tension\\\":{\\\"mode\\\":\\\"existing\\\",\\\"targetTensionId\\\":\\\"engine2-tension-47ee0a329bac728e1c440e23\\\"},\\\"uncertainty\\\":{\\\"key\\\":\\\"performance_capacity_and_investment_limits\\\",\\\"description\\\":\\\"Jaka jest wymagana wydajność, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?\\\",\\\"reason\\\":\\\"Aby ocenić napięcie między niskimi nakładami inwestycyjnymi a wysoką wydajnością, potrzebujemy szczegółów dotyczących wymagań i ograniczeń produkcyjnych.\\\",\\\"intentKind\\\":\\\"specify_constraint\\\",\\\"facetKind\\\":\\\"boundary\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"tension\\\",\\\"side\\\":\\\"both\\\",\\\"findingId\\\":null}}} ,{\\\"groundedInFindingIds\\\":[\\\"engine2-finding-efe4931c8e3bb220be66\\\"],\\\"tension\\\":null,\\\"uncertainty\\\":{\\\"key\\\":\\\"interface_change_scope\\\",\\\"description\\\":\\\"Jakie dokładnie interfejsy z aplikacją są uważane za najważniejsze i muszą pozostać niezmienione?\\\"},\\\"question\\\":{\\\"text\\\":\\\"Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?\\\",\\\"reason\\\":\\\"Precyzyjne określenie zakresu interfejsów, które nie mogą być zmieniane, pomoże lepiej zrozumieć ograniczenia dla innowacji i zastępowalności.\\\",\\\"intentKind\\\":\\\"specify_constraint\\\",\\\"facetKind\\\":\\\"boundary\\\",\\\"subjectRef\\\":{\\\"kind\\\":\\\"finding\\\",\\\"side\\\":null,\\\"findingId\\\":\\\"engine2-finding-ab-interface-boundary\\\"}}}]}\",\n        \"refusal\": null,\n        \"annotations\": []\n      },\n      \"logprobs\": null,\n      \"finish_reason\": \"stop\"\n    }\n  ],\n  \"usage\": {\n    \"prompt_tokens\": 4702,\n    \"completion_tokens\": 683,\n    \"total_tokens\": 5385,\n    \"prompt_tokens_details\": {\n      \"cached_tokens\": 1920,\n      \"audio_tokens\": 0\n    },\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0,\n      \"audio_tokens\": 0,\n      \"accepted_prediction_tokens\": 0,\n      \"rejected_prediction_tokens\": 0\n    }\n  },\n  \"service_tier\": \"default\",\n  \"system_fingerprint\": \"fp_ce7d0aa2c3\"\n}\n",
+  "rawProviderOutput": "{\"schemaVersion\":\"engine2.state_analysis.v2\",\"tensionChanges\":[],\"explorationCandidates\":[{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\",\"engine2-finding-0595c5bdde71ff1f0633\"],\"tension\":{\"mode\":\"existing\",\"targetTensionId\":\"engine2-tension-e7b3bef2a76068735cb3db21\"},\"uncertainty\":{\"key\":\"innovation_interface_change_example\",\"description\":\"Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?\"},\"question\":{\"text\":\"Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?\",\"reason\":\"Potrzebujemy potwierdzenia, czy innowacje faktycznie kolidują z wymaganiem niezmienności interfejsów, aby ocenić napięcie między zastępowalnością a innowacyjnością.\",\"intentKind\":\"obtain_evidence\",\"facetKind\":\"observed_result\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":null}}} ,{\"groundedInFindingIds\":[\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"],\"tension\":{\"mode\":\"existing\",\"targetTensionId\":\"engine2-tension-47ee0a329bac728e1c440e23\"},\"uncertainty\":{\"key\":\"performance_capacity_and_investment_limits\",\"description\":\"Jaka jest wymagana wydajność, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?\"},\"question\":{\"text\":\"Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?\",\"reason\":\"Aby ocenić napięcie między niskimi nakładami inwestycyjnymi a wysoką wydajnością, potrzebujemy szczegółów dotyczących wymagań i ograniczeń produkcyjnych.\",\"intentKind\":\"specify_constraint\",\"facetKind\":\"boundary\",\"subjectRef\":{\"kind\":\"tension\",\"side\":\"both\",\"findingId\":null}}} ,{\"groundedInFindingIds\":[\"engine2-finding-efe4931c8e3bb220be66\"],\"tension\":null,\"uncertainty\":{\"key\":\"interface_change_scope\",\"description\":\"Jakie dokładnie interfejsy z aplikacją są uważane za najważniejsze i muszą pozostać niezmienione?\"},\"question\":{\"text\":\"Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?\",\"reason\":\"Precyzyjne określenie zakresu interfejsów, które nie mogą być zmieniane, pomoże lepiej zrozumieć ograniczenia dla innowacji i zastępowalności.\",\"intentKind\":\"specify_constraint\",\"facetKind\":\"boundary\",\"subjectRef\":{\"kind\":\"finding\",\"side\":null,\"findingId\":\"engine2-finding-ab-interface-boundary\"}}}]}",
+  "latencyMs": 9547.215071999999,
+  "finishReason": "stop",
+  "responseTruncated": false,
+  "providerModel": "gpt-4.1-mini-2025-04-14",
+  "inputTokens": 4702,
+  "outputTokens": 683,
+  "reasoningTokens": 0,
+  "cachedInputTokens": 1920,
+  "estimatedCostUsd": 0.0023975999999999997,
+  "parsedProviderOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+        },
+        "uncertainty": {
+          "key": "innovation_interface_change_example",
+          "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?"
+        },
+        "question": {
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?",
+          "reason": "Potrzebujemy potwierdzenia, czy innowacje faktycznie kolidują z wymaganiem niezmienności interfejsów, aby ocenić napięcie między zastępowalnością a innowacyjnością.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+        },
+        "uncertainty": {
+          "key": "performance_capacity_and_investment_limits",
+          "description": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+        },
+        "question": {
+          "text": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "reason": "Aby ocenić napięcie między niskimi nakładami inwestycyjnymi a wysoką wydajnością, potrzebujemy szczegółów dotyczących wymagań i ograniczeń produkcyjnych.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "interface_change_scope",
+          "description": "Jakie dokładnie interfejsy z aplikacją są uważane za najważniejsze i muszą pozostać niezmienione?"
+        },
+        "question": {
+          "text": "Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?",
+          "reason": "Precyzyjne określenie zakresu interfejsów, które nie mogą być zmieniane, pomoże lepiej zrozumieć ograniczenia dla innowacji i zastępowalności.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ab-interface-boundary"
+          }
+        }
+      }
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "output": {
+      "schemaVersion": "engine2.state_analysis.v2",
+      "tensionChanges": [],
+      "explorationCandidates": [
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66",
+            "engine2-finding-0595c5bdde71ff1f0633"
+          ],
+          "tension": {
+            "mode": "existing",
+            "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+          },
+          "uncertainty": {
+            "key": "innovation_interface_change_example",
+            "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?"
+          },
+          "question": {
+            "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?",
+            "reason": "Potrzebujemy potwierdzenia, czy innowacje faktycznie kolidują z wymaganiem niezmienności interfejsów, aby ocenić napięcie między zastępowalnością a innowacyjnością.",
+            "intentKind": "obtain_evidence",
+            "facetKind": "observed_result",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "sideB",
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-44cf22a2e1cdf5764e96",
+            "engine2-finding-ac8517d03af5c1b5e2f0"
+          ],
+          "tension": {
+            "mode": "existing",
+            "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+          },
+          "uncertainty": {
+            "key": "performance_capacity_and_investment_limits",
+            "description": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+          },
+          "question": {
+            "text": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+            "reason": "Aby ocenić napięcie między niskimi nakładami inwestycyjnymi a wysoką wydajnością, potrzebujemy szczegółów dotyczących wymagań i ograniczeń produkcyjnych.",
+            "intentKind": "specify_constraint",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "tension",
+              "side": "both",
+              "findingId": null
+            }
+          }
+        },
+        {
+          "groundedInFindingIds": [
+            "engine2-finding-efe4931c8e3bb220be66"
+          ],
+          "tension": null,
+          "uncertainty": {
+            "key": "interface_change_scope",
+            "description": "Jakie dokładnie interfejsy z aplikacją są uważane za najważniejsze i muszą pozostać niezmienione?"
+          },
+          "question": {
+            "text": "Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?",
+            "reason": "Precyzyjne określenie zakresu interfejsów, które nie mogą być zmieniane, pomoże lepiej zrozumieć ograniczenia dla innowacji i zastępowalności.",
+            "intentKind": "specify_constraint",
+            "facetKind": "boundary",
+            "subjectRef": {
+              "kind": "finding",
+              "side": null,
+              "findingId": "engine2-finding-ab-interface-boundary"
+            }
+          }
+        }
+      ]
+    },
+    "diagnostics": {
+      "duplicateCreateWithinDeltaCount": 0
+    }
+  },
+  "parsedCanonicalOutput": {
+    "schemaVersion": "engine2.state_analysis.v2",
+    "tensionChanges": [],
+    "explorationCandidates": [
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-e7b3bef2a76068735cb3db21"
+        },
+        "uncertainty": {
+          "key": "innovation_interface_change_example",
+          "description": "Czy istnieje przykład oczekiwanej innowacji, która wymaga zmiany jednego z najważniejszych interfejsów z aplikacją?"
+        },
+        "question": {
+          "text": "Czy masz przykład oczekiwanej innowacji, która wymaga zmiany jednego z tych interfejsów?",
+          "reason": "Potrzebujemy potwierdzenia, czy innowacje faktycznie kolidują z wymaganiem niezmienności interfejsów, aby ocenić napięcie między zastępowalnością a innowacyjnością.",
+          "intentKind": "obtain_evidence",
+          "facetKind": "observed_result",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "sideB",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "tension": {
+          "mode": "existing",
+          "targetTensionId": "engine2-tension-47ee0a329bac728e1c440e23"
+        },
+        "uncertainty": {
+          "key": "performance_capacity_and_investment_limits",
+          "description": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna oraz dopuszczalny limit nakładów inwestycyjnych?"
+        },
+        "question": {
+          "text": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+          "reason": "Aby ocenić napięcie między niskimi nakładami inwestycyjnymi a wysoką wydajnością, potrzebujemy szczegółów dotyczących wymagań i ograniczeń produkcyjnych.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "tension",
+            "side": "both",
+            "findingId": null
+          }
+        }
+      },
+      {
+        "groundedInFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66"
+        ],
+        "tension": null,
+        "uncertainty": {
+          "key": "interface_change_scope",
+          "description": "Jakie dokładnie interfejsy z aplikacją są uważane za najważniejsze i muszą pozostać niezmienione?"
+        },
+        "question": {
+          "text": "Które interfejsy z aplikacją muszą pozostać niezmienione przy wprowadzaniu innowacji?",
+          "reason": "Precyzyjne określenie zakresu interfejsów, które nie mogą być zmieniane, pomoże lepiej zrozumieć ograniczenia dla innowacji i zastępowalności.",
+          "intentKind": "specify_constraint",
+          "facetKind": "boundary",
+          "subjectRef": {
+            "kind": "finding",
+            "side": null,
+            "findingId": "engine2-finding-ab-interface-boundary"
+          }
+        }
+      }
+    ]
+  },
+  "explorationCandidateCount": 3,
+  "newTensionCount": 0,
+  "refinedTensionCount": 0,
+  "refineAttemptCount": 0,
+  "strongTensionCount": 0,
+  "plausibleTensionCount": 0,
+  "contextQuestionCount": 1,
+  "tensionProbeQuestionCount": 2,
+  "panelQuestionCount": 3,
+  "duplicateCreates": [],
+  "duplicateQuestions": [
+    {
+      "index": 0,
+      "identityKey": "[\"engine2-tension-e7b3bef2a76068735cb3db21\",\"obtain_evidence\",{\"kind\":\"tension\",\"side\":\"sideB\",\"findingId\":null},\"observed_result\"]",
+      "previousId": "engine2-question-ab-innovation-evidence",
+      "previousStatus": "open",
+      "withinDelta": false
+    }
+  ],
+  "openQuestionReuseAttempts": 1,
+  "answeredQuestionDuplicateAttempts": 0,
+  "dryRunApplication": {
+    "ok": true,
+    "tensions": [
+      {
+        "id": "engine2-tension-e7b3bef2a76068735cb3db21",
+        "coreSideAFindingId": "engine2-finding-efe4931c8e3bb220be66",
+        "coreSideBFindingId": "engine2-finding-0595c5bdde71ff1f0633",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-0595c5bdde71ff1f0633\",\"engine2-finding-efe4931c8e3bb220be66\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Produkt musi być zastępowalny z istniejącymi obecnie stosowanymi produktami.",
+        "sideB": "Produkt powinien wyróżniać się innowacyjnością i odróżniać się od konkurencyjnych rozwiązań.",
+        "mechanism": "Jeśli oczekiwana innowacja wymaga zmiany interfejsu z aplikacją, pełna zastępowalność może wykluczać tę zmianę.",
+        "whySpecificToThisPair": "Hipoteza dotyczy granicy dopuszczalnych zmian produktu zastępującego obecnie stosowany produkt.",
+        "missingEvidence": "Które interfejsy muszą pozostać niezmienione i czy oczekiwana innowacja wymaga ich zmiany?",
+        "sourceFindingIds": [
+          "engine2-finding-efe4931c8e3bb220be66",
+          "engine2-finding-0595c5bdde71ff1f0633"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      },
+      {
+        "id": "engine2-tension-47ee0a329bac728e1c440e23",
+        "coreSideAFindingId": "engine2-finding-44cf22a2e1cdf5764e96",
+        "coreSideBFindingId": "engine2-finding-ac8517d03af5c1b5e2f0",
+        "pairKey": "[\"engine2-canonical-ab-frozen-v1\",\"engine2-finding-44cf22a2e1cdf5764e96\",\"engine2-finding-ac8517d03af5c1b5e2f0\"]",
+        "identityStatus": "resolved",
+        "status": "hypothesis",
+        "hypothesisStrength": "plausible",
+        "sideA": "Projekt powinien wymagać niskich nakładów inwestycyjnych.",
+        "sideB": "Produkt powinien umożliwiać łatwe skalowanie i zapewniać wysoką wydajność produkcyjną.",
+        "mechanism": "Jeśli wymagana wydajność przekracza dostępną zdolność produkcyjną, limit nakładów może zablokować potrzebne zwiększenie tej zdolności.",
+        "whySpecificToThisPair": "Hipoteza wiąże nakłady projektu z docelową wydajnością tego produktu, bez wskazywania technologii.",
+        "missingEvidence": "Jaka jest wymagana wydajność, dostępna zdolność produkcyjna i dopuszczalny limit nakładów?",
+        "sourceFindingIds": [
+          "engine2-finding-44cf22a2e1cdf5764e96",
+          "engine2-finding-ac8517d03af5c1b5e2f0"
+        ],
+        "evidenceMessageIds": [
+          "u-ab-requirements"
+        ],
+        "evidenceQuestionIds": [],
+        "createdAt": "2026-09-10T10:00:00.000Z",
+        "updatedAt": "2026-09-10T10:00:00.000Z"
+      }
+    ],
+    "tensionDiagnostics": {
+      "detectedTensions": 2,
+      "evidenceConfirmedTensions": 0,
+      "relevanceConfirmedTensions": 0,
+      "distinctRelevantTensionClusters": 0,
+      "distinctSupportedTensionClusters": 0,
+      "lifecycleActive": false,
+      "clusterCount": 0,
+      "candidateLimit": null,
+      "rawCandidateCount": 0,
+      "appliedCandidateCount": 0,
+      "rejectedCandidateCount": 0,
+      "duplicateCreateResolvedToExistingCount": 0,
+      "refinedTensionCount": 0,
+      "refinedTensionIds": [],
+      "strengthTransitions": [],
+      "duplicateCreateWithinDeltaCount": 0,
+      "candidateLimitReached": false,
+      "canonicalAnalyzer": true,
+      "explorationCandidateCount": 3,
+      "newTensionCount": 0,
+      "strongTensionCount": 0,
+      "plausibleTensionCount": 0,
+      "contextQuestionCount": 1,
+      "tensionProbeQuestionCount": 2,
+      "questionCandidateCount": 3
+    }
+  },
+  "semanticReview": {
+    "status": "REQUIRES_MANUAL_REVIEW",
+    "tensionVerdicts": null,
+    "questionScores": null,
+    "breadth": null,
+    "correctRefine": null
+  }
+}

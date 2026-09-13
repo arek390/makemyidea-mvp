@@ -51,22 +51,25 @@ export const resolveEngine2ActiveQuestionPresentation = (payload: {
 
 export const resolveEngine2ResponseDecision = ({
   stateVersionReturned,
+  baseStateVersion = null,
   latestAppliedResponseVersion,
   requestSequence = 0,
   latestAppliedRequestSequence = 0,
 }: {
   stateVersionReturned: number
+  baseStateVersion?: number | null
   latestAppliedResponseVersion: number
   requestSequence?: number
   latestAppliedRequestSequence?: number
 }): 'applied' | 'ignored_as_stale' =>
   (requestSequence > 0 && requestSequence < latestAppliedRequestSequence) ||
+  (baseStateVersion !== null && Number.isFinite(baseStateVersion) && baseStateVersion < latestAppliedResponseVersion) ||
   stateVersionReturned < latestAppliedResponseVersion
     ? 'ignored_as_stale'
     : 'applied'
 
 export const resolveEngine2ResponseFindingState = (payload: {
-  action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
+  action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_tension_panel_questions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
   findingProposals?: Engine2Finding[]
   findingUpdates?: Engine2Finding[]
 }): Engine2ResponseFindingState => {
@@ -88,7 +91,7 @@ export const resolveEngine2ResponseQuestionState = ({
   currentOpenQuestions: Engine2OpenQuestion[]
     currentActiveQuestionId: string | null
   payload: {
-    action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
+    action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_tension_panel_questions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
     assistantMessage?: { content?: string } | null
     openQuestions?: Engine2OpenQuestion[]
     panelQuestions?: Engine2OpenQuestion[]
@@ -104,7 +107,7 @@ export const resolveEngine2ResponseQuestionState = ({
     ? payload.panelQuestions || []
     : hasOpenQuestionsPayload ? payload.openQuestions || [] : null
   const shouldRefreshGuide =
-    payload.action === 'generate_panel_questions' || payload.action === 'commit_finding_decisions' || hasPanelQuestionsPayload || hasOpenQuestionsPayload || hasGuideNoticePayload
+    payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions' || payload.action === 'commit_finding_decisions' || hasPanelQuestionsPayload || hasOpenQuestionsPayload || hasGuideNoticePayload
   return {
     openQuestions: shouldRefreshGuide && nextOpenQuestions ? nextOpenQuestions : currentOpenQuestions,
     activeQuestionId: hasNextQuestionIdPayload

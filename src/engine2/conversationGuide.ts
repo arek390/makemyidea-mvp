@@ -8,9 +8,20 @@ export type Engine2KnowledgeSummaryItem = {
   text: string
 }
 
+export type Engine2QuestionSubjectRef =
+  | { kind: 'finding'; findingId: string; side?: null }
+  | { kind: 'finding_pair'; findingIds: string[] }
+  | { kind: 'tension'; side: 'sideA' | 'sideB' | 'both' | null; findingId: null }
+
 export type Engine2OpenQuestion = {
   id: string
   semanticKey?: string
+  identityKey?: string | null
+  targetRef?: string | null
+  targetTensionId?: string | null
+  intentKind?: string | null
+  facetKind?: string | null
+  subjectRef?: Engine2QuestionSubjectRef | null
   question: string
   text?: string
   intent?: string

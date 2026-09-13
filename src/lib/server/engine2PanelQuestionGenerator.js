@@ -128,14 +128,15 @@ export const diversifyEngine2PanelQuestionCandidates = (candidates, context = {}
   }
 }
 
-const questionCandidateSchema = {
+export const engine2QuestionCandidateSchema = {
   type: 'object',
   additionalProperties: false,
   required: [
     'clientRef', 'semanticKey', 'question', 'intent', 'presentation', 'reason',
     'groundedInFindingIds', 'concreteAnchorText', 'uncertaintyToResolve',
     'userCanAnswerFromExperience', 'forbiddenGenericCategoryQuestion',
-    'targetType', 'targetContradictionId', 'explorationArea',
+    'targetType', 'targetContradictionId', 'targetTensionCandidateId',
+    'targetTensionId', 'nonTensionExplorationTarget', 'explorationArea',
     'semanticExplorationKey', 'contradictionHypothesis', 'matrixInspiration',
     'matrixInspirationIsHypothesis', 'noveltyReason', 'diversityReason',
     'whyNotDuplicate', 'questionPurpose',
@@ -154,6 +155,9 @@ const questionCandidateSchema = {
     forbiddenGenericCategoryQuestion: { type: 'boolean' },
     targetType: { type: 'string', minLength: 1, maxLength: 80 },
     targetContradictionId: { type: ['string', 'null'] },
+    targetTensionCandidateId: { type: ['string', 'null'], maxLength: 120 },
+    targetTensionId: { type: ['string', 'null'], maxLength: 120 },
+    nonTensionExplorationTarget: { type: ['string', 'null'], maxLength: 160 },
     explorationArea: { type: 'string', minLength: 1, maxLength: 160 },
     semanticExplorationKey: { type: 'string', minLength: 1, maxLength: 120 },
     contradictionHypothesis: { type: ['string', 'null'], maxLength: 360 },
@@ -177,7 +181,7 @@ export const ENGINE2_PANEL_QUESTION_RESPONSE_FORMAT = {
       required: ['schemaVersion', 'questionCandidates'],
       properties: {
         schemaVersion: { type: 'string', const: ENGINE2_PANEL_QUESTION_SCHEMA_VERSION },
-        questionCandidates: { type: 'array', minItems: 3, maxItems: 3, items: questionCandidateSchema },
+        questionCandidates: { type: 'array', minItems: 3, maxItems: 3, items: engine2QuestionCandidateSchema },
       },
     },
   },
@@ -197,14 +201,14 @@ Avoid category prompts asking for features, functions, risks, decisions, success
 Use the confirmed findings, question history, contradictions and guidanceForNextQuestions to avoid asking about uncertainties already covered by accepted findings.
 If there is a suspected/open/confirmed/active contradiction without a current open panel question targeting it, the first question must target that contradiction with targetContradictionId.
 If any active tension exists, at least one of the three questions must probe a contradiction or trade-off. Phrase it as a design decision that would resolve the tension, not as a generic preference survey.
-Each candidate must include internal metadata: explorationArea, semanticExplorationKey, contradictionHypothesis, matrixInspiration, matrixInspirationIsHypothesis, noveltyReason, diversityReason, whyNotDuplicate and questionPurpose. The three semanticExplorationKey values must be meaningfully different exploration areas, not three variants of mobility, cost, size, light level, or another single axis.
+Each candidate must include internal metadata: explorationArea, semanticExplorationKey, contradictionHypothesis, matrixInspiration, matrixInspirationIsHypothesis, noveltyReason, diversityReason, whyNotDuplicate and questionPurpose. Also include targetTensionCandidateId=null, targetTensionId=null and nonTensionExplorationTarget=null unless a combined tension/question operation explicitly supplies those references. The three semanticExplorationKey values must be meaningfully different exploration areas, not three variants of mobility, cost, size, light level, or another single axis.
 Before returning, self-check: will answers to the three questions provide three different kinds of information? If not, replace one.
 Do not return questions from the same semantic area. Treat semanticKey prefixes such as lamp_light_intensity_zone_count, lamp_light_intensity_range_preference and lamp_light_intensity_zone_size_preference as one cluster: lamp_light_intensity.
 If the recent question history already contains two questions from one cluster, move to another area unless the new question directly targets an active contradiction. Cover usage context, constraints, ergonomics, success tests, risks or trade-offs instead of only tuning the same feature parameter.
 Treat confirmed findings as settled. Do not ask whether, when or how often the user wants a confirmed feature just because it is present. Ask about a confirmed feature only when guidanceForNextQuestions or a stored contradiction points to a concrete unresolved boundary, feasibility test, risk, measurable limit or tension.
 If the user already confirmed a range or mode, do not ask which endpoint they prefer. Explore implementation facts, usage context, limits, failure modes or stability instead.
 Do not expose TRIZ, Contradiction Matrix, matrix parameter names, principle numbers, or matrix terminology in user-facing questions unless the user used those terms first.
-When language=Polish, every user-facing field must be Polish and direct-address. Use "Chcesz...", "Potrzebujesz..." or "Warto ustalić..." style where natural. Do not write "Użytkownik chce...".
+When language=Polish, every user-facing field must be Polish, concise, natural and technical. Do not address the user with Wy, Wasz, Wasza, Wasze, w Waszym projekcie, Czy możecie opisać, or Jakie są Wasze doświadczenia. Ask directly about the product, project, constraint or relationship, for example: Czy X wpływa na Y? Jeśli tak, z czego to wynika? Co ogranicza możliwość X? Na czym polega problem z X? Czy w tym przypadku X rzeczywiście utrudnia Y? Use "w tym projekcie" only when project context must be explicit. Do not write "Użytkownik chce...".
 Output only strict JSON.`
 
 export const canonicalizeEngine2PanelQuestions = (value) => {
@@ -224,7 +228,16 @@ export const canonicalizeEngine2PanelQuestions = (value) => {
       userCanAnswerFromExperience: typeof candidate?.userCanAnswerFromExperience === 'boolean' ? candidate.userCanAnswerFromExperience : false,
       forbiddenGenericCategoryQuestion: typeof candidate?.forbiddenGenericCategoryQuestion === 'boolean' ? candidate.forbiddenGenericCategoryQuestion : false,
 	      targetType: normalizeEngine2QuestionTargetType(candidate?.targetType, candidate) || 'observation',
-      targetContradictionId: text(candidate?.targetContradictionId ?? candidate?.targetContradictionRef, 120) || null,
+      targetContradictionId: text(
+        candidate?.targetContradictionId ??
+        candidate?.targetContradictionRef ??
+        candidate?.targetTensionId ??
+        candidate?.targetTensionCandidateId,
+        120
+      ) || null,
+      targetTensionCandidateId: text(candidate?.targetTensionCandidateId, 120) || null,
+      targetTensionId: text(candidate?.targetTensionId, 120) || null,
+      nonTensionExplorationTarget: text(candidate?.nonTensionExplorationTarget, 160) || null,
       explorationArea: text(candidate?.explorationArea, 160) || text(candidate?.semanticKey || candidate?.gapKey, 160),
       semanticExplorationKey: engine2QuestionExplorationKey(candidate),
       contradictionHypothesis: text(candidate?.contradictionHypothesis, 360) || null,
@@ -587,11 +600,13 @@ export const generateEngine2PanelQuestions = async ({
       providerCalls: attempts.filter((attempt) => attempt?.meta?.providerCalled !== false).length,
       tokens: attempts.reduce((sum, attempt) => ({
         input: sum.input + Number(attempt?.meta?.tokens?.input || 0),
+        cachedInput: sum.cachedInput + Number(attempt?.meta?.tokens?.cachedInput || attempt?.meta?.tokens?.cached_input || attempt?.meta?.tokens?.cached_input_tokens || 0),
         output: sum.output + Number(attempt?.meta?.tokens?.output || 0),
         total: sum.total + Number(attempt?.meta?.tokens?.total || 0),
-      }), { input: 0, output: 0, total: 0 }),
+      }), { input: 0, cachedInput: 0, output: 0, total: 0 }),
       modelUsed: final?.meta?.modelUsed || final?.meta?.attemptedModel || null,
       providerRequestIds: attempts.map((attempt) => attempt?.meta?.providerRequestId).filter(Boolean),
+      providerAttemptUsage: attempts.map((attempt) => attempt?.meta || {}),
       providerDiagnostics: final?.meta?.providerDiagnostics || null,
       providerCallStartedAt: final?.meta?.providerCallStartedAt || null,
       providerCallResolvedAt: final?.meta?.providerCallResolvedAt || null,

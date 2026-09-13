@@ -128,6 +128,16 @@ describe('engine2 response state', () => {
       requestSequence: 1,
       latestAppliedRequestSequence: 2,
     })).toBe('ignored_as_stale')
+    expect(resolveEngine2ResponseDecision({
+      baseStateVersion: 10,
+      stateVersionReturned: 11,
+      latestAppliedResponseVersion: 11,
+    })).toBe('ignored_as_stale')
+    expect(resolveEngine2ResponseDecision({
+      baseStateVersion: 11,
+      stateVersionReturned: 12,
+      latestAppliedResponseVersion: 11,
+    })).toBe('applied')
   })
 
   it('keeps analyze_message proposals instead of clearing them with empty findingUpdates', () => {

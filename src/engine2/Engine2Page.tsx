@@ -36,8 +36,14 @@ import {
   type Engine2PersistedState,
   type Engine2Readiness,
   type Engine2Contradiction,
+  type Engine2Tension,
   type Engine2LedgerEvent,
 } from './sessionState'
+import {
+  formatEngine2SessionAiUsageSummary,
+  type Engine2SessionAiUsage,
+} from './aiUsage'
+import { engine2V6Copy } from './engine2Copy'
 import {
   canUseEngine2Diagnostics,
   captureEngine2DomSnapshot,
@@ -68,14 +74,6 @@ type Engine2Message = Engine2RequestMessage
 
 type Engine2MetaState = Omit<Engine2PersistedState, 'messages' | 'findings'>
 
-type Engine2VisibleTension = {
-  id: string
-  description: string
-  sideA?: string
-  sideB?: string
-  source: 'formal' | 'soft'
-}
-
 type Engine2FindingDecision = {
   findingId: string
   type: 'confirm' | 'edit' | 'reject'
@@ -85,7 +83,7 @@ type Engine2FindingDecision = {
 type Engine2ApiResponse = {
   ok?: boolean
   error?: string
-  action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
+  action?: 'analyze_message' | 'commit_finding_decisions' | 'generate_tension_panel_questions' | 'generate_panel_questions' | 'detect_contradictions' | 'evaluate_readiness'
   turnId?: string | null
   turnKind?: string | null
   assistantMessage?: { id?: string; content?: string; questionId?: string | null }
@@ -97,6 +95,10 @@ type Engine2ApiResponse = {
   findingUpdates?: Engine2Finding[]
   findingEvents?: Engine2LedgerEvent[]
   contradictions?: Engine2Contradiction[]
+  tensions?: Engine2MetaState['tensions']
+  tensionEvents?: Engine2MetaState['tensionEvents']
+  tensionClusters?: Engine2MetaState['tensionClusters']
+  tensionDiagnostics?: Engine2MetaState['tensionDiagnostics']
   rejectedFingerprints?: string[]
   openQuestions?: Engine2OpenQuestion[]
   panelQuestions?: Engine2OpenQuestion[]
@@ -143,6 +145,7 @@ type Engine2ApiResponse = {
     successfulTurnMessageIds?: string[]
     providerCalls?: number
   }
+  aiUsage?: Engine2SessionAiUsage
   admin?: Engine2AdminUsage
   diagnosticCode?: string | null
   notice?: string | null
@@ -155,6 +158,7 @@ type Engine2ApiResponse = {
   replyTargetSource?: Engine2ReplyTargetSource
   engine2Trace?: Engine2BackendTrace
   requestId?: string | null
+  baseStateVersion?: number
   stateVersionReturned?: number
   turnApplied?: boolean
   analysisStatus?: 'applied' | 'retryable_error' | 'fatal_error'
@@ -196,11 +200,21 @@ type Engine2ApiResponse = {
     appliedContradictionCount?: number | null
     lastContradictionEvaluationTraceId?: string | null
     lastContradictionEvaluationAt?: string | null
+    tensions?: Engine2MetaState['tensions']
+    tensionEvents?: Engine2MetaState['tensionEvents']
+    tensionClusters?: Engine2MetaState['tensionClusters']
+    tensionDiagnostics?: Engine2MetaState['tensionDiagnostics']
+    facilitation?: Engine2MetaState['facilitation']
+    quality?: Engine2MetaState['quality']
+    actionPlanSeed?: Engine2MetaState['actionPlanSeed']
+    aiUsage?: Engine2SessionAiUsage
   }
 }
 
 type Engine2ApplySnapshot = {
   stateVersionBeforeApply: number
+  baseStateVersion: number
+  stateVersionReturned: number
   responseDecision: 'applied' | 'ignored_as_stale' | 'not_applied' | 'partial_applied' | 'decision_applied_continue_failed'
   responseStartedAt: string | null
   responseFinishedAt: string | null
@@ -226,6 +240,8 @@ type Engine2ApplySnapshot = {
     packageResolvedCount: number
     isHydrated: boolean
   }
+  stateSliceCountsBefore?: Record<string, number>
+  stateSliceCountsAfter?: Record<string, number>
 }
 
 type Engine2RetryTarget = {
@@ -313,6 +329,15 @@ const formatNumber = (value: number, language: Engine2Language, fractionDigits =
   }).format(Math.max(0, Number(value) || 0))
 
 const ENGINE2_ACTIVE_CONTRADICTION_STATUSES = new Set(['suspected', 'open', 'confirmed', 'active'])
+const ENGINE2_USER_FRIENDLY_TENSION_STATUSES = new Set(['detected', 'active'])
+
+export const buildEngine2UserFriendlyTensionList = (
+  tensions: Array<Pick<Engine2Tension, 'description' | 'title' | 'lifecycleStatus'>>,
+) =>
+  tensions
+    .filter((tension) => ENGINE2_USER_FRIENDLY_TENSION_STATUSES.has(tension.lifecycleStatus || 'detected'))
+    .map((tension) => tension.description?.trim() || tension.title?.trim() || '')
+    .filter(Boolean)
 
 const countEngine2Contradictions = (contradictions: Engine2Contradiction[]) => {
   return {
@@ -321,22 +346,6 @@ const countEngine2Contradictions = (contradictions: Engine2Contradiction[]) => {
     resolved: contradictions.filter((entry) => entry.status === 'resolved').length,
     dismissed: contradictions.filter((entry) => entry.status === 'dismissed').length,
   }
-}
-
-const buildEngine2VisibleTensions = (
-  contradictions: Engine2Contradiction[],
-): Engine2VisibleTension[] => {
-  const activeFormalContradictions = contradictions
-    .filter((entry) => ENGINE2_ACTIVE_CONTRADICTION_STATUSES.has(entry.status))
-
-  return activeFormalContradictions
-    .map((entry) => ({
-      id: entry.id,
-      description: entry.description,
-      sideA: entry.sideA,
-      sideB: entry.sideB,
-      source: 'formal' as const,
-    }))
 }
 
 const resolveContradictionExtractionStatus = (
@@ -412,6 +421,14 @@ export function Engine2Page({
     lastContradictionEvaluationTraceId: initialState.lastContradictionEvaluationTraceId,
     lastContradictionEvaluationAt: initialState.lastContradictionEvaluationAt,
     adminUsage: initialState.adminUsage,
+    tensions: initialState.tensions,
+    tensionEvents: initialState.tensionEvents,
+    tensionClusters: initialState.tensionClusters,
+    tensionDiagnostics: initialState.tensionDiagnostics,
+    facilitation: initialState.facilitation,
+    quality: initialState.quality,
+    actionPlanSeed: initialState.actionPlanSeed,
+    aiUsage: initialState.aiUsage,
   })
   const [findingState, dispatchFinding] = useReducer(
     engine2FindingReducer,
@@ -642,6 +659,7 @@ export function Engine2Page({
         body: JSON.stringify({
           ...body,
           requestId,
+          baseStateVersion: stateVersionSent,
           stateVersionSent,
           requestStartedAt,
         }),
@@ -656,6 +674,7 @@ export function Engine2Page({
           turnId: String(body.turnId || ''),
           action: body.action,
           stateVersionReturned: stateVersionSent,
+          baseStateVersion: stateVersionSent,
           retryable: true,
           turnApplied: false,
           analysisStatus: 'retryable_error',
@@ -707,6 +726,7 @@ export function Engine2Page({
           requestId,
           turnId: String(body.turnId || ''),
           stateVersionReturned: stateVersionSent,
+          baseStateVersion: stateVersionSent,
         }
         const baseTrace = createFrontendTraceFromApi({
           payload: errorPayload,
@@ -745,6 +765,7 @@ export function Engine2Page({
       ...payload,
       requestId: payload.requestId || requestId,
       stateVersionReturned: Number(payload.stateVersionReturned ?? stateVersionSent),
+      baseStateVersion: Number(payload.baseStateVersion ?? stateVersionSent),
       __frontendRequestStartedAt: requestStartedAt,
       __frontendRequestFinishedAt: new Date().toISOString(),
     } as Engine2ApiResponse & {
@@ -888,8 +909,12 @@ export function Engine2Page({
       __frontendRequestFinishedAt?: string
     }
     const stateVersionReturned = Number(payload.stateVersionReturned ?? 0) || 0
+    const baseStateVersion = Number.isFinite(Number(payload.baseStateVersion))
+      ? Number(payload.baseStateVersion)
+      : stateVersionReturned > 0 ? stateVersionReturned - 1 : 0
     const staleDecision = resolveEngine2ResponseDecision({
         stateVersionReturned,
+        baseStateVersion,
         latestAppliedResponseVersion: latestAppliedResponseVersionRef.current,
         requestSequence: requestMessage?.requestSequence || 0,
         latestAppliedRequestSequence: latestAppliedRequestSequenceRef.current,
@@ -903,6 +928,8 @@ export function Engine2Page({
           : payload.turnApplied === false ? 'not_applied' : 'applied'
     const applySnapshot: Engine2ApplySnapshot = {
       stateVersionBeforeApply: stateVersionRef.current,
+      baseStateVersion,
+      stateVersionReturned,
       responseDecision,
       responseStartedAt: responseWithTiming.__frontendRequestStartedAt || null,
       responseFinishedAt: responseWithTiming.__frontendRequestFinishedAt || null,
@@ -920,10 +947,10 @@ export function Engine2Page({
       retryReplyToQuestionId: payload.retryable && requestMessage ? requestMessage.replyToGapId : null,
       replyTargetSource: requestMessage?.replyTargetSource || 'none',
       isAnalyzingFalseAt: options.isAnalyzingFalseAt || null,
-      acceptClickedAt: payload.action === 'generate_panel_questions'
+      acceptClickedAt: payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions'
         ? acceptCriticalPathRef.current?.acceptClickedAt || null
         : null,
-      criticalPathProviderCallsBefore: payload.action === 'generate_panel_questions'
+      criticalPathProviderCallsBefore: payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions'
         ? acceptCriticalPathRef.current?.providerCallsBefore ?? null
         : null,
       decisionPackageBefore: {
@@ -933,6 +960,13 @@ export function Engine2Page({
         packagePendingCount: activePackageStats.packagePendingCount,
         packageResolvedCount: activePackageStats.packageResolvedCount,
         isHydrated: activePackageStats.isHydrated,
+      },
+      stateSliceCountsBefore: {
+        tensions: meta.tensions.length,
+        tensionClusters: meta.tensionClusters.length,
+        findings: findingState.findings.length,
+        questions: meta.questions.length,
+        contradictions: meta.contradictions.length,
       },
     }
     if (diagEnabled && payload.engine2Trace) {
@@ -1014,10 +1048,11 @@ export function Engine2Page({
     if (payload.action === 'analyze_message') {
       lastAnalyzeNavigationSkipRef.current = payload.turnKind === 'navigation' ||
         (payload.questionTransition?.type === 'close' && payload.questionTransition?.outcome === 'skipped')
-    } else if (payload.action === 'generate_panel_questions') {
+    } else if (payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions') {
       lastAnalyzeNavigationSkipRef.current = false
     }
     latestAppliedResponseVersionRef.current = Math.max(latestAppliedResponseVersionRef.current, stateVersionReturned)
+    stateVersionRef.current = Math.max(stateVersionRef.current, stateVersionReturned)
     latestAppliedRequestSequenceRef.current = Math.max(
       latestAppliedRequestSequenceRef.current,
       requestMessage?.requestSequence || 0,
@@ -1111,7 +1146,24 @@ export function Engine2Page({
         : Array.isArray(payload.contradictionChangesApplied)
           ? payload.contradictionChangesApplied.length
           : current.appliedContradictionCount
-      return {
+      const ownsTensionSlice = payload.action === 'detect_contradictions' ||
+        payload.action === 'generate_tension_panel_questions' ||
+        Array.isArray((payload as Record<string, unknown>).rawTensionCandidates) ||
+        Array.isArray((payload as Record<string, unknown>).appliedTensionCandidates) ||
+        Array.isArray((payload as Record<string, unknown>).rejectedTensionCandidates)
+      const nextTensions = ownsTensionSlice
+        ? payload.sessionSnapshot?.tensions ?? current.tensions
+        : current.tensions
+      const nextTensionEvents = ownsTensionSlice
+        ? payload.sessionSnapshot?.tensionEvents ?? current.tensionEvents
+        : current.tensionEvents
+      const nextTensionClusters = ownsTensionSlice
+        ? payload.sessionSnapshot?.tensionClusters ?? current.tensionClusters
+        : current.tensionClusters
+      const nextTensionDiagnostics = ownsTensionSlice
+        ? payload.sessionSnapshot?.tensionDiagnostics ?? current.tensionDiagnostics
+        : current.tensionDiagnostics
+      const nextMeta = {
         ...current,
         conversation: payload.sessionSnapshot?.conversation || current.conversation,
         findingEvents: payload.sessionSnapshot?.findingEvents || payload.findingEvents || current.findingEvents,
@@ -1130,23 +1182,31 @@ export function Engine2Page({
           current.providerCalls,
           Number(payload.trialCounters?.providerCalls ?? payload.limits?.providerCalls ?? 0)
         ),
+        aiUsage: payload.aiUsage ?? payload.sessionSnapshot?.aiUsage ?? current.aiUsage,
+        tensions: nextTensions,
+        tensionEvents: nextTensionEvents,
+        tensionClusters: nextTensionClusters,
+        tensionDiagnostics: nextTensionDiagnostics,
+        facilitation: payload.sessionSnapshot?.facilitation ?? current.facilitation,
+        quality: payload.sessionSnapshot?.quality ?? current.quality,
+        actionPlanSeed: payload.sessionSnapshot?.actionPlanSeed ?? current.actionPlanSeed,
         pendingPackageId:
           proposals.length
             ? current.pendingPackageId
-            : payload.action === 'generate_panel_questions' || payload.action === 'commit_finding_decisions'
+            : payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions' || payload.action === 'commit_finding_decisions'
               ? null
               : current.pendingPackageId,
         pendingPackageExpectedCount:
           proposals.length
             ? current.pendingPackageExpectedCount
-            : payload.action === 'generate_panel_questions' || payload.action === 'commit_finding_decisions'
+            : payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions' || payload.action === 'commit_finding_decisions'
               ? 0
               : current.pendingPackageExpectedCount,
         pendingDecisionPackageId: payload.pendingDecisionPackageId ?? payload.sessionSnapshot?.pendingDecisionPackageId ?? (
-          payload.action === 'generate_panel_questions' || payload.action === 'commit_finding_decisions' ? null : current.pendingDecisionPackageId
+          payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions' || payload.action === 'commit_finding_decisions' ? null : current.pendingDecisionPackageId
         ),
         pendingQuestionTransition: payload.pendingQuestionTransition ?? payload.sessionSnapshot?.pendingQuestionTransition ?? (
-          payload.action === 'generate_panel_questions' || payload.action === 'commit_finding_decisions' ? null : current.pendingQuestionTransition
+          payload.action === 'generate_panel_questions' || payload.action === 'generate_tension_panel_questions' || payload.action === 'commit_finding_decisions' ? null : current.pendingQuestionTransition
         ),
         guidanceForNextQuestions: payload.sessionSnapshot?.guidanceForNextQuestions ?? current.guidanceForNextQuestions ?? null,
         openQuestions: questionState.openQuestions,
@@ -1204,6 +1264,14 @@ export function Engine2Page({
           : current.lastContradictionEvaluationAt,
         adminUsage: payload.admin ?? current.adminUsage,
       }
+      applySnapshot.stateSliceCountsAfter = {
+        tensions: nextMeta.tensions.length,
+        tensionClusters: nextMeta.tensionClusters.length,
+        findings: findingState.findings.length,
+        questions: nextMeta.questions.length,
+        contradictions: nextMeta.contradictions.length,
+      }
+      return nextMeta
     })
   }
 
@@ -1278,6 +1346,14 @@ export function Engine2Page({
       lastContradictionEvaluationTraceId: emptyState.lastContradictionEvaluationTraceId,
       lastContradictionEvaluationAt: emptyState.lastContradictionEvaluationAt,
       adminUsage: emptyState.adminUsage,
+      tensions: emptyState.tensions,
+      tensionEvents: emptyState.tensionEvents,
+      tensionClusters: emptyState.tensionClusters,
+      tensionDiagnostics: emptyState.tensionDiagnostics,
+      facilitation: emptyState.facilitation,
+      quality: emptyState.quality,
+      actionPlanSeed: emptyState.actionPlanSeed,
+      aiUsage: emptyState.aiUsage,
     })
     if (typeof window !== 'undefined') {
       window.sessionStorage.setItem(storageKey(language), JSON.stringify(emptyState))
@@ -1505,11 +1581,15 @@ export function Engine2Page({
         reportAvailable: meta.reportAvailable,
         rejectedFingerprints: meta.rejectedFingerprints,
         sessionSnapshot: {
-          schemaVersion: 'engine2.session.v5',
+          schemaVersion: 'engine2.session.v6',
           conversation: toEngine2HistoryPayload(messages),
           findings: findingState.findings,
           findingEvents: meta.findingEvents,
           contradictions: meta.contradictions,
+          tensions: meta.tensions,
+          tensionEvents: meta.tensionEvents,
+          tensionClusters: meta.tensionClusters,
+          tensionDiagnostics: meta.tensionDiagnostics,
           questions: meta.questions,
           questionEvents: meta.questionEvents,
           rejectedFingerprints: meta.rejectedFingerprints,
@@ -1548,150 +1628,6 @@ export function Engine2Page({
     } finally {
       continuePackageRef.current = null
       setContinuing(false)
-    }
-  })
-
-  const runEvaluateReadiness = useEffectEvent(async (sourcePayload: Engine2ApiResponse | null = null) => {
-    const snapshot = sourcePayload?.sessionSnapshot
-    const turnId = nextTurnId('engine2-evaluate-readiness')
-    const requestId = nextTurnId('engine2-evaluate-readiness-request')
-    const history = snapshot?.conversation || toEngine2HistoryPayload(messages)
-    const findings = snapshot?.findings || findingState.findings
-    const findingEvents = snapshot?.findingEvents || sourcePayload?.findingEvents || meta.findingEvents
-    const questions = snapshot?.questions || sourcePayload?.questions || meta.questions
-    const questionEvents = snapshot?.questionEvents || sourcePayload?.questionEvents || meta.questionEvents
-    setMeta((current) => ({
-      ...current,
-      readiness: { ...(current.readiness || { score: 0, materialScore: 0, reportScore: 0, reportAvailable: false }), status: 'evaluating' },
-      materialReadiness: { ...(current.materialReadiness || { score: 0, materialScore: 0, reportScore: 0, reportAvailable: false }), status: 'evaluating' },
-      reportReadiness: { ...(current.reportReadiness || { score: 0, materialScore: 0, reportScore: 0, reportAvailable: false }), status: 'evaluating' },
-    }))
-    try {
-      const payload = await sendEngine2Request({
-        version: ENGINE2_API_CONTRACT_VERSION,
-        action: 'evaluate_readiness',
-        trialId: meta.trialId,
-        turnId,
-        language,
-        history,
-        findings,
-        pendingPackageId: null,
-        pendingPackageExpectedCount: 0,
-        pendingDecisionPackageId: null,
-        decisions: [],
-        openQuestions: sourcePayload?.openQuestions || meta.openQuestions,
-        questionHistory: questions,
-        readiness: snapshot?.readiness || meta.readiness,
-        materialReadiness: meta.materialReadiness,
-        reportReadiness: meta.reportReadiness,
-        reportAvailable: meta.reportAvailable,
-        rejectedFingerprints: meta.rejectedFingerprints,
-        sessionSnapshot: {
-          schemaVersion: 'engine2.session.v5',
-          conversation: history,
-          findings,
-          findingEvents,
-          contradictions: snapshot?.contradictions || sourcePayload?.contradictions || meta.contradictions,
-          questions,
-          questionEvents,
-          rejectedFingerprints: meta.rejectedFingerprints,
-          readiness: snapshot?.readiness || meta.reportReadiness || meta.readiness,
-          activeQuestionId: null,
-          questionLedgerMigrationVersion: meta.questionLedgerMigrationVersion,
-          pendingDecisionPackageId: null,
-          pendingQuestionTransition: null,
-          guidanceForNextQuestions: snapshot?.guidanceForNextQuestions ?? meta.guidanceForNextQuestions,
-          trialCounters: {
-            successfulTrialTurns: meta.successfulTrialTurns,
-            successfulTurnMessageIds: meta.successfulTurnMessageIds,
-            providerCalls: meta.providerCalls,
-          },
-        },
-        trialCounters: {
-          successfulTrialTurns: meta.successfulTrialTurns,
-          successfulTurnMessageIds: meta.successfulTurnMessageIds,
-          providerCalls: meta.providerCalls,
-        },
-        requestId,
-      })
-      updateFromResponse(payload)
-    } catch (error) {
-      setMeta((current) => ({
-        ...current,
-        readiness: {
-          ...(current.readiness || { score: 0, materialScore: 0, reportScore: 0, reportAvailable: false }),
-          status: 'failed',
-          error: error instanceof Error ? error.message : String(error),
-        },
-      }))
-    }
-  })
-
-  const runDetectContradictions = useEffectEvent(async (sourcePayload: Engine2ApiResponse | null = null) => {
-    const snapshot = sourcePayload?.sessionSnapshot
-    const turnId = nextTurnId('engine2-detect-contradictions')
-    const requestId = nextTurnId('engine2-detect-contradictions-request')
-    const history = snapshot?.conversation || toEngine2HistoryPayload(messages)
-    const findings = snapshot?.findings || findingState.findings
-    const findingEvents = snapshot?.findingEvents || sourcePayload?.findingEvents || meta.findingEvents
-    const questions = snapshot?.questions || sourcePayload?.questions || meta.questions
-    const questionEvents = snapshot?.questionEvents || sourcePayload?.questionEvents || meta.questionEvents
-    try {
-      const payload = await sendEngine2Request({
-        version: ENGINE2_API_CONTRACT_VERSION,
-        action: 'detect_contradictions',
-        trialId: meta.trialId,
-        turnId,
-        language,
-        history,
-        findings,
-        pendingPackageId: null,
-        pendingPackageExpectedCount: 0,
-        pendingDecisionPackageId: null,
-        decisions: [],
-        openQuestions: sourcePayload?.openQuestions || meta.openQuestions,
-        questionHistory: questions,
-        readiness: snapshot?.readiness || meta.readiness,
-        materialReadiness: meta.materialReadiness,
-        reportReadiness: meta.reportReadiness,
-        reportAvailable: meta.reportAvailable,
-        rejectedFingerprints: meta.rejectedFingerprints,
-        sessionSnapshot: {
-          schemaVersion: 'engine2.session.v5',
-          conversation: history,
-          findings,
-          findingEvents,
-          contradictions: snapshot?.contradictions || sourcePayload?.contradictions || meta.contradictions,
-          questions,
-          questionEvents,
-          rejectedFingerprints: meta.rejectedFingerprints,
-          readiness: snapshot?.readiness || meta.reportReadiness || meta.readiness,
-          activeQuestionId: null,
-          questionLedgerMigrationVersion: meta.questionLedgerMigrationVersion,
-          pendingDecisionPackageId: null,
-          pendingQuestionTransition: null,
-          guidanceForNextQuestions: snapshot?.guidanceForNextQuestions ?? meta.guidanceForNextQuestions,
-          trialCounters: {
-            successfulTrialTurns: meta.successfulTrialTurns,
-            successfulTurnMessageIds: meta.successfulTurnMessageIds,
-            providerCalls: meta.providerCalls,
-          },
-        },
-        trialCounters: {
-          successfulTrialTurns: meta.successfulTrialTurns,
-          successfulTurnMessageIds: meta.successfulTurnMessageIds,
-          providerCalls: meta.providerCalls,
-        },
-        requestId,
-      })
-      updateFromResponse(payload)
-      return payload
-    } catch {
-      setMeta((current) => ({
-        ...current,
-        contradictionExtractionStatus: 'failed',
-      }))
-      return null
     }
   })
 
@@ -1858,7 +1794,7 @@ export function Engine2Page({
     try {
       const payload = await sendEngine2Request({
         version: ENGINE2_API_CONTRACT_VERSION,
-        action: 'generate_panel_questions',
+        action: 'generate_tension_panel_questions',
         trialId: meta.trialId,
         turnId,
         language,
@@ -1876,11 +1812,15 @@ export function Engine2Page({
         reportAvailable: meta.reportAvailable,
         rejectedFingerprints: meta.rejectedFingerprints,
         sessionSnapshot: {
-          schemaVersion: 'engine2.session.v5',
+          schemaVersion: 'engine2.session.v6',
           conversation: history,
           findings,
           findingEvents,
           contradictions: snapshot?.contradictions || meta.contradictions,
+          tensions: snapshot?.tensions || meta.tensions,
+          tensionEvents: snapshot?.tensionEvents || meta.tensionEvents,
+          tensionClusters: snapshot?.tensionClusters || meta.tensionClusters,
+          tensionDiagnostics: snapshot?.tensionDiagnostics || meta.tensionDiagnostics,
           questions,
           questionEvents,
           rejectedFingerprints: meta.rejectedFingerprints,
@@ -1906,10 +1846,7 @@ export function Engine2Page({
       updateFromResponse(payload)
       if (payload.analysisStatus === 'applied' && payload.retryable !== true && Array.isArray(payload.panelQuestions) && payload.panelQuestions.length === 3) {
         if (acceptCriticalPathRef.current) {
-          acceptCriticalPathRef.current = {
-            ...acceptCriticalPathRef.current,
-            sourcePayload: payload,
-          }
+          acceptCriticalPathRef.current = null
         }
       }
     } catch (error) {
@@ -1922,25 +1859,6 @@ export function Engine2Page({
       if (ownsContinuingState) setContinuing(false)
     }
   })
-
-  useEffect(() => {
-    const criticalPath = acceptCriticalPathRef.current
-    if (!criticalPath || criticalPath.backgroundStarted) return
-    if (meta.openQuestions.length !== 3) return
-    if (loading || continuing || retrying || meta.pendingDecisionPackageId) return
-    acceptCriticalPathRef.current = { ...criticalPath, backgroundStarted: true }
-    void (async () => {
-      const detectionPayload = await runDetectContradictions(criticalPath.sourcePayload)
-      await runEvaluateReadiness(detectionPayload || criticalPath.sourcePayload)
-      acceptCriticalPathRef.current = null
-    })()
-  }, [
-    continuing,
-    loading,
-    meta.openQuestions.length,
-    meta.pendingDecisionPackageId,
-    retrying,
-  ])
 
   const retryContinueAfterDecisions = () => {
     if (!continueRetryTarget || loading || continuing || retrying || meta.trialEnded) return
@@ -1985,40 +1903,14 @@ export function Engine2Page({
     runContinueAfterDecisions,
   ])
 
-  const readinessStatus = meta.reportReadiness?.status ?? meta.readiness?.status ?? 'not_evaluated'
-  const readinessEvaluated = readinessStatus === 'evaluated'
-  const reportReadinessPercent = readinessEvaluated ? meta.reportReadiness?.score ?? meta.readiness?.score ?? 0 : null
-  const readinessLabel = readinessStatus === 'evaluating'
-    ? 'Oceniam...'
-    : readinessStatus === 'failed'
-      ? 'Błąd oceny'
-      : readinessEvaluated && reportReadinessPercent !== null
-        ? `${formatNumber(reportReadinessPercent, language)}%`
-        : 'Jeszcze nie oceniono'
-  const contradictionHadUnsavedCandidates = Number(meta.detectedRawContradictionCount || 0) > 0 &&
-    (meta.contradictionExtractionStatus === 'failed' || Number(meta.rejectedContradictionCandidateCount || 0) > 0) &&
-    Number(meta.appliedContradictionCount || 0) === 0
-  const visibleTensions = buildEngine2VisibleTensions(meta.contradictions)
-  const savedTensionCount = Math.max(
-    Number(meta.activeContradictionCount || 0),
-    Number(meta.formalActiveContradictionCount || 0),
-  )
-  const contradictionCounterText = contradictionHadUnsavedCandidates
-    ? (language === 'en' ? 'detected, not saved' : 'wykryto, nie zapisano')
-    : meta.contradictionExtractionStatus === 'failed'
-      ? (language === 'en' ? 'error' : 'błąd')
-      : savedTensionCount > 0
-        ? formatNumber(savedTensionCount, language)
-        : meta.contradictionExtractionStatus === 'evaluated'
-        ? formatNumber(meta.extractedContradictionCount ?? 0, language)
-        : (language === 'en' ? 'not evaluated' : 'nie oceniono')
-  const tensionEmptyText = contradictionHadUnsavedCandidates
-    ? 'Wykryto kandydaty na napięcia, ale nie zostały jeszcze zapisane w mapie.'
-    : meta.contradictionExtractionStatus === 'failed'
-      ? 'Nie udało się teraz odczytać napięć z rozmowy.'
-      : meta.contradictionExtractionStatus === 'evaluated'
-        ? 'Brak zapisanych aktywnych napięć lub sprzeczności.'
-        : 'Napięcia nie zostały jeszcze ocenione.'
+  const v6Copy = engine2V6Copy[language]
+  const aiUsage = meta.aiUsage
+  const sessionAiUsageSummary = formatEngine2SessionAiUsageSummary(aiUsage, language)
+  const userFriendlyTensions = buildEngine2UserFriendlyTensionList(meta.tensions)
+  const formatAiCost = (value: number | null | undefined) =>
+    typeof value === 'number' && Number.isFinite(value)
+      ? `$${formatNumber(value, language, 4)}`
+      : `${v6Copy.diagnostics.cost}: ${v6Copy.diagnostics.costUnknown}`
   const canRetryAnalysis = Boolean(retryTarget) && !loading && !continuing && !retrying && !meta.trialEnded
   const canRetryContinue = Boolean(continueRetryTarget) && !loading && !continuing && !retrying && !meta.trialEnded
   const canSend =
@@ -2240,36 +2132,10 @@ export function Engine2Page({
       </section>
 
       <aside className="engine2-panel engine2-findings-panel" aria-labelledby="engine2-findings-title">
-        <header className="engine2-panel-header">
-          <h2 id="engine2-findings-title">{copy.findingsTitle}</h2>
-          <div className="engine2-progress" aria-label={copy.progressLabel}>
-            <span>{copy.progressLabel}</span>
-            <strong>{readinessLabel}</strong>
-          </div>
-        </header>
-        <section className="engine2-findings-section engine2-tensions-section" aria-label="Napięcia/sprzeczności">
-          <div className="engine2-findings-section-header">
-            <h3>Napięcia/sprzeczności</h3>
-            <span className="engine2-counter-pill">{contradictionCounterText}</span>
-          </div>
-          {visibleTensions.length > 0 ? (
-            <ul className="engine2-map-list">
-              {visibleTensions.map((entry) => (
-                <li className="engine2-map-list-item engine2-map-list-item--tension" key={entry.id}>
-                  <p><strong>{entry.description}</strong></p>
-                  {(entry.sideA || entry.sideB) && (
-                    <p className="engine2-tension-sides">
-                      {[entry.sideA, entry.sideB].filter(Boolean).join(' ↔ ')}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="engine2-findings-empty">{tensionEmptyText}</p>
-          )}
-        </section>
-        <div className="engine2-findings-list" aria-label={copy.findingsTitle}>
+	        <header className="engine2-panel-header">
+	          <h2 id="engine2-findings-title">{copy.findingsTitle}</h2>
+	        </header>
+	        <div className="engine2-findings-list" aria-label={copy.findingsTitle}>
           <section className="engine2-findings-section" aria-label={copy.knowledgeTitle}>
             <div className="engine2-findings-section-header">
               <h3>{copy.knowledgeTitle}</h3>
@@ -2343,9 +2209,13 @@ export function Engine2Page({
             ) : panelQuestionDisplayState === 'empty' ? (
               <p className="engine2-findings-empty">{copy.openQuestionsEmpty}</p>
             ) : null}
-          </section>
-        </div>
-        {meta.reportAvailable && (
+	          </section>
+	        </div>
+	        <section className="engine2-session-ai-usage" data-testid="engine2-session-ai-usage" aria-label="AI usage">
+	          <h3>AI usage</h3>
+	          <p>{sessionAiUsageSummary}</p>
+	        </section>
+	        {meta.reportAvailable && (
           <section className="engine2-result-note" aria-live="polite">
             <h3>{copy.reportReadyTitle}</h3>
             <p>{copy.reportReadyBody}</p>
@@ -2364,16 +2234,48 @@ export function Engine2Page({
           <section className="engine2-admin-usage" aria-label={copy.adminUsageTitle}>
             <h3>{copy.adminUsageTitle}</h3>
             <p>
-              {copy.adminTotal}: {formatNumber(meta.adminUsage.totals.totalTokens, language)} tok · $
-              {formatNumber(meta.adminUsage.totals.costUsd, language, 4)}
+              {copy.adminTotal}: {formatNumber(meta.adminUsage.totals.totalTokens, language)} tok ·{' '}
+              {formatAiCost(meta.adminUsage.totals.aiUsage?.estimatedCostUsd ?? meta.adminUsage.totals.costUsd)}
             </p>
             {meta.adminUsage.lastCall && (
               <p>
                 {copy.adminLastCall}: {copy.adminModel} {meta.adminUsage.lastCall.model} · {copy.adminTokens}{' '}
                 {formatNumber(meta.adminUsage.lastCall.inputTokens, language)}/
-                {formatNumber(meta.adminUsage.lastCall.outputTokens, language)} · {copy.adminCost} $
-                {formatNumber(meta.adminUsage.lastCall.costUsd, language, 4)}
+                {formatNumber(meta.adminUsage.lastCall.cachedInputTokens || 0, language)}/
+                {formatNumber(meta.adminUsage.lastCall.outputTokens, language)} · {copy.adminCost}{' '}
+                {formatAiCost(meta.adminUsage.lastCall.costUsd)}
               </p>
+            )}
+            {aiUsage && (
+              <div className="engine2-ai-usage" data-testid="engine2-ai-usage">
+                <h4>{v6Copy.diagnostics.aiUsageTitle}</h4>
+                <p className="engine2-ai-usage__subhead">{v6Copy.diagnostics.sessionTitle}</p>
+                <dl className="engine2-ai-usage__grid">
+                  <div><dt>{v6Copy.diagnostics.calls}</dt><dd>{formatNumber(aiUsage.providerCalls, language)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.input}</dt><dd>{formatNumber(aiUsage.inputTokens, language)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.cachedInput}</dt><dd>{formatNumber(aiUsage.cachedInputTokens, language)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.output}</dt><dd>{formatNumber(aiUsage.outputTokens, language)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.total}</dt><dd>{formatNumber(aiUsage.totalTokens, language)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.cost}</dt><dd>{formatAiCost(aiUsage.estimatedCostUsd)}</dd></div>
+                  <div><dt>{v6Copy.diagnostics.pricingStatus}</dt><dd>{aiUsage.pricingIncomplete ? v6Copy.diagnostics.pricingIncomplete : aiUsage.pricingStatus}</dd></div>
+                </dl>
+                <details>
+                  <summary>{v6Copy.diagnostics.byOperation}</summary>
+                  <pre>{JSON.stringify(aiUsage.byOperation, null, 2)}</pre>
+                </details>
+                <details>
+                  <summary>{v6Copy.diagnostics.byUserTurn}</summary>
+                  <pre>{JSON.stringify(aiUsage.byUserTurn, null, 2)}</pre>
+                </details>
+                <details>
+                  <summary>{v6Copy.diagnostics.byModel}</summary>
+                  <pre>{JSON.stringify(aiUsage.byModel, null, 2)}</pre>
+                </details>
+                <details>
+                  <summary>{v6Copy.diagnostics.providerCalls}</summary>
+                  <pre>{JSON.stringify(aiUsage.providerCallLedger, null, 2)}</pre>
+                </details>
+              </div>
             )}
           </section>
         )}
@@ -2407,6 +2309,32 @@ export function Engine2Page({
                 <pre>{JSON.stringify(diagSessionState, null, 2)}</pre>
               </details>
             )}
+            <details className="engine2-diagnostics-trace" data-testid="engine2-tension-diagnostics">
+              <summary>TENSION DIAGNOSTICS</summary>
+              <dl className="engine2-ai-usage__grid">
+                <div><dt>Detected tensions</dt><dd>{formatNumber(meta.tensionDiagnostics.detectedTensions, language)}</dd></div>
+                <div><dt>Evidence-confirmed tensions</dt><dd>{formatNumber(meta.tensionDiagnostics.evidenceConfirmedTensions, language)}</dd></div>
+                <div><dt>Relevance-confirmed tensions</dt><dd>{formatNumber(meta.tensionDiagnostics.relevanceConfirmedTensions, language)}</dd></div>
+                <div><dt>Distinct relevant tension clusters</dt><dd>{formatNumber(meta.tensionDiagnostics.distinctRelevantTensionClusters, language)}</dd></div>
+                <div><dt>Distinct supported tension clusters</dt><dd>{formatNumber(meta.tensionDiagnostics.distinctSupportedTensionClusters || 0, language)}</dd></div>
+              </dl>
+              <details>
+                <summary>TENSION LIST</summary>
+                <ol className="engine2-tension-list">
+                  {userFriendlyTensions.map((text, index) => (
+                    <li key={`${index}-${text}`}>{text}</li>
+                  ))}
+                </ol>
+              </details>
+              {diagTraces.some((trace) => Array.isArray((trace as Record<string, unknown>).rawTensionCandidates)) && (
+                <details>
+                  <summary>LAST TENSION DETECTION RAW/APPLIED/REJECTED</summary>
+                  <pre>{JSON.stringify([...diagTraces].reverse().find((trace) =>
+                    Array.isArray((trace as Record<string, unknown>).rawTensionCandidates)
+                  ), null, 2)}</pre>
+                </details>
+              )}
+            </details>
             {diagTraces.map((trace) => (
               <details className="engine2-diagnostics-trace" key={trace.traceId}>
                 <summary>

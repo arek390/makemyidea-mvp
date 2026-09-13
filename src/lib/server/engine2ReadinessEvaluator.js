@@ -506,11 +506,13 @@ export const evaluateEngine2ReportReadiness = async ({
       providerCalls: attempts.filter((attempt) => attempt?.meta?.providerCalled !== false).length,
       tokens: attempts.reduce((sum, attempt) => ({
         input: sum.input + Number(attempt?.meta?.tokens?.input || 0),
+        cachedInput: sum.cachedInput + Number(attempt?.meta?.tokens?.cachedInput || attempt?.meta?.tokens?.cached_input || attempt?.meta?.tokens?.cached_input_tokens || 0),
         output: sum.output + Number(attempt?.meta?.tokens?.output || 0),
         total: sum.total + Number(attempt?.meta?.tokens?.total || 0),
-      }), { input: 0, output: 0, total: 0 }),
+      }), { input: 0, cachedInput: 0, output: 0, total: 0 }),
       modelUsed: final?.meta?.modelUsed || final?.meta?.attemptedModel || null,
       providerRequestIds: attempts.map((attempt) => attempt?.meta?.providerRequestId).filter(Boolean),
+      providerAttemptUsage: attempts.map((attempt) => attempt?.meta || {}),
       repairRetry: attempts.length > 1,
     },
   }

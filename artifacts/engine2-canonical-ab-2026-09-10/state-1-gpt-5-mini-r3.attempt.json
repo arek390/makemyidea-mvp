@@ -1,0 +1,9 @@
+{
+  "id": "state-1-gpt-5-mini-r3",
+  "model": "gpt-5-mini",
+  "state": "state-1",
+  "repetition": 3,
+  "semanticRequestHash": "ff90e50c3f8c429dae9071913800eaedaf83babc8201552299343c8083fe85a0",
+  "providerCalls": 1,
+  "startedAt": "2026-09-10T14:58:04.074Z"
+}
