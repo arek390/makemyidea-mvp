@@ -44,8 +44,10 @@ export type CompiledSemanticDecision = {
 export type CompilationFailureTrace = { bindings: CompiledBinding[]; dependencyGraph: DependencyEdge[]; graphComplete: boolean }
 export class SemanticCompilationError extends SemanticContractError {
   readonly trace: CompilationFailureTrace
-  constructor(error: SemanticContractError, readonly baseRevision: number, readonly snapshotHash: string, trace: CompilationFailureTrace) {
-    super(error.code, error.path, error.detail); this.name = 'SemanticCompilationError'; this.trace = structuredClone(trace)
+  readonly baseRevision: number
+  readonly snapshotHash: string
+  constructor(error: SemanticContractError, baseRevision: number, snapshotHash: string, trace: CompilationFailureTrace) {
+    super(error.code, error.path, error.detail); this.baseRevision = baseRevision; this.snapshotHash = snapshotHash; this.name = 'SemanticCompilationError'; this.trace = structuredClone(trace)
   }
 }
 const entityKey = (kind: EntityKind, id: string) => JSON.stringify([kind, id])

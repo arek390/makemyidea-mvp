@@ -42,8 +42,11 @@ export type SemanticDecision = {
 }
 
 export class SemanticContractError extends Error {
-  constructor(readonly code: string, readonly path: string, readonly detail: string) {
-    super(`${code} at ${path || '/'}: ${detail}`); this.name = 'SemanticContractError'
+  readonly code: string
+  readonly path: string
+  readonly detail: string
+  constructor(code: string, path: string, detail: string) {
+    super(`${code} at ${path || '/'}: ${detail}`); this.code = code; this.path = path; this.detail = detail; this.name = 'SemanticContractError'
   }
 }
 export function semanticDemand(value: unknown, code: string, path: string, detail: string): asserts value {

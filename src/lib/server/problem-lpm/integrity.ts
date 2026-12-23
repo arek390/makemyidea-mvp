@@ -15,8 +15,10 @@ export function semanticReview(kind: 'claim' | 'goal', before: Entity, data: Ent
 }
 
 export class FinalIntegrityError extends IntegrityError {
-  constructor(code: string, readonly entityKind: EntityKind, readonly entityId: string) {
-    super(code); this.name = 'FinalIntegrityError'
+  readonly entityKind: EntityKind
+  readonly entityId: string
+  constructor(code: string, entityKind: EntityKind, entityId: string) {
+    super(code); this.entityKind = entityKind; this.entityId = entityId; this.name = 'FinalIntegrityError'
   }
 }
 
