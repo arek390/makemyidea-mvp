@@ -1,0 +1,43 @@
+{
+  "id": "resp_0c937a606eb9cb25016ae50bb66ae487d285e10533656780b0",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5146,
+    "input_tokens_details": {
+      "cache_write_tokens": 1883,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 264,
+    "output_tokens_details": {
+      "reasoning_tokens": 166
+    },
+    "total_tokens": 5410
+  },
+  "output": [
+    {
+      "id": "rs_0c937a606eb9cb25016ae50bba2a9c87d2a4dc564e949cc2f9",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5Qu8gZxVHV_cre0Vsr3NLV6tOacZ0NqP7Wwfjg2Y0b4KexKZ8W1tDikgXCpr6YyDeXIvqi7XJfXgiW2Zg9JPYcHQkAVC8iYlganQ0Xa4xHmOnpRSpUF5H78G5LfGZeoCp9Jjctq1bOai68V74uuUkPxXSK-TAE_11gFw8ZKFP7iG71HYtRhku9HvqFcLqsEdicZXocb5ngBOXzM6ywrAhggu9w1jzandLzw2uAcvu3niJaNOKh20uQDWphgiwSfF-55Udb-1xbI2Mx-kfu_ORRWAi4UkuxevqHbBXQZv5v8-AAnbSfKF_gskIpihA9QitdaLsei0gTANgkqac1tSR5-EPnOrJg0QlkBmF05u4xGmiOqFThhIdenYAU44mHctgAxYrtB8JL_3cvAMwfZpdlNJe-gLe3hQUFTQ81WW73uv_gHvaCHd5ZPf1m_vhP9z6hIb79GirJHIWODKSP8aOPV5pXLPaLDztwL6rXrF0xFuH1njD70v-SOLkviPieCAzmekOmw3E9LiAqSeGX7S060XRZRyu4Ms4aiQQcgTNDzMgpqPBidmNxE6Poy4EQThtv8nEsebUujVFIPq0fbQtXflRc6vBUykBPC7byqgr7jTABRe9p82ngR8U97g4haoCAgpGtDEWBjirkSLmUUnWPc0j984Fd7P4gxb5TWvTRJZLTGDmc2I6ds-kbGtX8dO99Xp1GH4fMmYTG4MsNeF26ZoI6KDoRHSGZWV6htWQy1tyhs2khC-KJxm7W2S6Nz9hK0YKd55KJIdEqZ61SPRwYyyujypdrPOSS96lIqamnS_PgSgDFcHp-IG-w6fCCyeweajBOo2HSi7ftO87fYV-iCDnkezmLWJo_EJlb4A4GpKXoQq3Lk6d9EE-YxzxXCvuwG5m-T9zrShvNVHS-KdgNdSEXMejMNP_-M8BZEDM6920aFuxuZGhLOdgH52O9H8vHX6K3uI47pGADNByyWTKV818YhaCWOgzZm8pfJ_A5VDuam-9a6cezMWMX0jp4MMchsNz_p6TD7CDfBRk1FDrKgd-qFI-Qobdv92gpIhXP5WP92_RDieDiKBIzLV0EdovHwKHhlMoRzPU87lDlQ85sJbQHo6C6UfMop22pIxa9OOmpV5R3edcKOHqfKdSu_zNSt4yqJrsr1Xq8pmbIZjIuT-k7dePqrhG9s7S4ZK6kspnpMgC79xhPQv_cnB1MC26YDRYKCumQCB5jXJ_Yxl-jc8rtX8jSbkDSSrYOCCGN6UM3Q3GazJQK8A4PxIVKcn6LOC6tIj1JddnpIvisOx1w9-9wdv4HgC9B7MEpedwhv5-mTKRBLCmcUWaS9Y3tADzDj9yMUA8vVfsiS7qCHUHlROm1tAvyaJwg9issiWbvjRlkLR50f1yoGHMMtpzK14cVmoCbTMVEsrIp5T6jV7ifHjADTfALYgQ1tDJX_lHCerCdk2T15x4iQWzqWqtwqhdb-eU5SrASymxIjk7KspWRr8Lg4Eb4cw7P41eo_-eb_9DkYSZ5hN7WYMfY5kywNyDU53xLAJUF3rynZ3c5G4ppHp-svadfC2AeSkvA_gxMYYLfzLOveizgTQecahZe6cCI3IE3hSOcatTotZoJmBavdCXqwCJuvyQVNYvhkuAU7d1h1THvdELDrGNg-EB9ZFLHiGJt2kxBMqRe-1K21VWWSmNMiPmRaXtiZiJ1Oz-rWnhEpeVbGosnB-Co4NmAwUTj_ifG4DDOsU8kxXoUkwNl-GVeDl14y-pmKq-Tc8TM5YTmcvfbMut1sWPZA3-oVtINkfQ5kfftNyqXqUVZ9lRVPZwS4wD0jNcFtj6mXRRV1mse4lWVENpYMA6krJEAzMAwHdIQn15x4wlFFHFf8abmO8uudyiJnd4wbu7OKAjx6G6HJJQDq65jAgyafqKe7Mg3Q9mI_cPHrKB9sXb7f2iy_QpM2HcsTszP_9wv45bZxL4QwJvD3570xpejzRnmCdupftMZDx0flfdk2ZVgSmyALMSKH5UIC-_0luR0qCcmNgSyr7CRW5fWKmUOsLTXDTT3t1qXifBekmU_Iyskg9tBf7PHgVE52UuF3_N7gYWIf1Z_pJ44W72BPX3c6AT67ujgrxrLWHmIeBvBbfxtcV0Hqxi2WxSKJB3u1exONVupYgC5f2T-OXIvY7GdbXTZFVmrAtWDoCdobZusI5HunCjViuVfAbMVfUIPwiRc7ID6-1CDQsLqgbLqSwrhr7GG8c1U1eZASdOERjq5yXaIyvs4K7LL03e-O8r8Mxz6hIMo6KcyV6H-BKlDbaKew871HVIrKugfoSJmk85WnFFSp2qP7_t3jnMow-vdemgKX9672OyquGvQDRQx_MUOiAeuYwx4byTb-PPkL5onY7m6dyiAboy7LwDD7wySGYYTUDrQIoEDYAn-pZiQZgolbXObFDHFqeGOcFHj0nesc_hGimVgtAGWEGzrhYVln9h8q4r4lMlhGOxeWbY8jrr-ZyJFcJR1z00tXGA_MhF43-wvxusOKzzbrB2gwcZlh_w52ZcfDTf9ndf2J6c3X0ll5dC52YhT2JqgGWIdWLvUJOqYvlfvNPcPECWq7yPtIGgj6pwEf98nsSmvoBKOXuQ1v1svOncxurH_HaQ-EyYlTRySAnIpYZwhbqOFGddz_4-0o1Cbe2oxECHo-gAcTCUL5pKQtPVn1zIBEK2XO3HEmdTtm-TuNkmIrHgnBYceeXHVtlRWSItEu6woxNxg8Uy76fHjWsofmI66tfvLJWV_BOhKqZwn_URqUEun66seLSmFQl6i0Kb7916oqlAR4Z--buW1LVEmq5bxbJ5FjWrR2QVEZvXqqS4WcrzAprioCc0NVR758lztkIP_yZZWE38WxiUwLQz1q05CwaVRj8e03gNWQvVrqIFw7owusmYb0unHF5vyqcCGirhUV16AMIueiEuNAdllrdfmh7dc_HvXS-coJHPAhMuMrfO2vHA_4MzZztsOITu9x1aa0Flg-QQTDEMP6SunSi0ZjDpAws_OPGj9-qi3itDAQ7DdYnyL54C52rybU46rkK2WUzmFP1hTX5rXvEBXT2LL2bRtJmzODEgZHi1Ix7ZTK7LCQRCy7lbUAF42n3e7qvMHIdReUsYaOFv_aSGQuOW9UdTiGIIcAxJvcaKOnNYYIiRxT2pUxoE3amz9ao7pFzDAlrZS6NTq6P_zX7N8DoCq0aGWj35r891WHP8jSVM4ZEJaHmvJ_30_vLeg1Y2W9HhKSAogpx11U2v6AzlO7_TX3VDfmmJq_03ru0FCGICXEezOj0GJcKFiKqxg6FKT_hUatewtaXOMBRRRX-EqkjNCzZwb7h-X465R2Yx6coeFt4DhEIZLRo_V0d0mXvqLrlU6XZZgeDyFEr_J-W0QQ_nVrX1E3EYiePH1raWaTzjPgQ7oKMh4DxCThZCOPNDQ1fmzS9SnDUEj48qgdP6ARCSWf3l_KUpHK0J-ZY34HYh8VdzBX041GN_OfeaFF0S9epvsuBLfBGfXvfWE2jFc1-rcJtn6gDN_qrU_mvqn4HBU-eA8jU_Jm-SvcRNC0Z1-23ThgA_mD9GrGvl5JwvSfWHiDmdZcL45e-vQfYCoiUXTR1y_zDqypYnE7EfCkW_4AMwiWGvpez9OpjRFCoAsiD",
+      "summary": []
+    },
+    {
+      "id": "msg_0c937a606eb9cb25016ae50bbc2dfc87d284a59cf905982144",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik ma do dyspozycji tylko moment dokręcania śruby; nie ma innego punktu odniesienia do pomiaru siły osiowej.\",\"category\":\"asIs\",\"context\":\"Dostępne wielkości do weryfikacji pomiaru podczas skręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

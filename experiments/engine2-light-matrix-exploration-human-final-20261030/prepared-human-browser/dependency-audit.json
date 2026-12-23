@@ -1,0 +1,473 @@
+{
+  "scopeHash": "9a4c95c8cb26b4487c2e4659f5228944de6c984021742530c4cf541c560c4a9c",
+  "approved": false,
+  "status": "passed_static_preflight",
+  "entryPoint": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-matrix-exploration-human-final-20261030/data/human-chat-browser",
+  "sourceSha256": {
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/audit.mjs": "053d356cf28f66c7b3e40df00a4009468f1b6c36acc81b8f270437974f042732",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs": "bb147f65e7abc72bf7e3def44b5c4a7016836ad4b8b43a5b2ecef70dfd40096c",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs": "9387413ca16f82da998e2ea1aeacf7fb7baa233c85206637c838058be505c139",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs": "da32a037b2abb3ab78dac643b6e317bb505546b78cf295f71fff91e337363fa5",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/prepare.mjs": "0f9eb0de9a4ab2b0304d894049f07d0de6ac78d4fbf6b26ac2a1f3b04f2c211f",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/public/app.js": "cc7889b296960dac29bdbf35a9a24bad50cd0d1592e462ef8fdbcad75962ebc9",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/public/index.html": "6610a51b8ed2a49a5cd56baf0d3256af6a90f0a017eb79d6b31ad7891503eabc",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/public/style.css": "ef6a9694da4401bc15081d3d4e8ea4d97b9eb4e4a12697a1451573b3fed9922d",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs": "11ddd01fe389c9cce2b6f19661c431af5df7bfd8904b531fa2cea5b7a6a399e7",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/run-live.sh": "33e410aec550f8f8c135e2777c6dd3b3c169291eddf83d40181c1c92c7325480",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/server.mjs": "2e203854deb9f6aef3fd51054411dd6931ccc49f5ae970c49d9c986988208f71",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/TESTER-GUIDE.txt": "90162d07910b97e1b6c9a81ba5da05e125d52d6755bea41ae1adf1259f8999a8",
+    "experiments/engine2-light-model-ab/config.mjs": "206ce3ea8b3c1273b547c8428544decadc7e0d9729c9eb4deefc2f8a68e5436a",
+    "experiments/engine2-light-model-ab/evaluation.mjs": "857e0728efe6b7abb8a5ab06c18159a3ce9dcd28273af4f4197d6f69a7e97445",
+    "experiments/engine2-light-model-ab/transport.mjs": "0beaa7043057bb5d79c22a424eb70fa628fdd29717d52390be1b219964206f0f",
+    "experiments/engine2-light-phase2b/accounting.mjs": "7d3c970439c2587ad2e7808d755a0c8e60d004d379a0abc89c116a12d3fab0c6",
+    "experiments/engine2-light-phase2b/config.mjs": "67417504bc658bd7cdeb71519e0b351fd126a3a0388acb7cbf456348f6291b6d",
+    "experiments/engine2-light-phase2b/engine.mjs": "b870e3a247b0d076af7bac9b3a0b1e0371a76d1c210ad6a740e3a2af34d53549",
+    "experiments/engine2-light-phase2b/facilitator.mjs": "daff8d3e69a793eda39cb35de21ff66e25b3deaeae3e35db823d80cfc843a8fc",
+    "experiments/engine2-light-phase2b/perspectives.mjs": "e2590f72a580ccef85a8d2df9db704310ebbb068fc4c7d08a46079085724c65b",
+    "experiments/engine2-light-phase2b/problems.mjs": "a856cae40dfd9398cd723401138b231243274e60e8645685651465a9f2844c1d",
+    "experiments/engine2-light-phase2b/transport.mjs": "a0e610bbeea2071b68abbce9ee1de9688cd4b0d27d78a6f2a9ef4b918d94c9f7",
+    "src/engine2-light/classifier.mjs": "dc2735160ec577576554830bc2a185a31905f45646a27bfb5c29df9ec622ad4a",
+    "src/engine2-light/contract.mjs": "4ea4fc18663db4495b17a1b8e4fa6ec6b246cbce9941a28e0eba11270c470aea",
+    "src/engine2-light/memory.mjs": "ef18400257e01c4ca1d9a07d888b15abe27caa2919d3d4d3499f01a061c5f03a",
+    "src/engine2-light/service.mjs": "cd585af0c1a1435b4a8c5641c302710d163bf11ec671ee172aad4a298db406e4",
+    "src/engine2-light/store.mjs": "fac2d4a81c62518a1717cae6c06a6fc720604254912a547ca0e77b5bb2b14199"
+  },
+  "dependencyEdges": [
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "../../src/engine2-light/store.mjs",
+      "resolved": "src/engine2-light/store.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "../engine2-light-phase2b/accounting.mjs",
+      "resolved": "experiments/engine2-light-phase2b/accounting.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "../engine2-light-phase2b/transport.mjs",
+      "resolved": "experiments/engine2-light-phase2b/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "./human.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "./report.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+      "specifier": "./server.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/server.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs",
+      "specifier": "../engine2-light-model-ab/config.mjs",
+      "resolved": "experiments/engine2-light-model-ab/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs",
+      "specifier": "../engine2-light-model-ab/transport.mjs",
+      "resolved": "experiments/engine2-light-model-ab/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs",
+      "specifier": "../engine2-light-phase2b/config.mjs",
+      "resolved": "experiments/engine2-light-phase2b/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs",
+      "specifier": "./audit.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/audit.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs",
+      "specifier": "../engine2-light-phase2b/engine.mjs",
+      "resolved": "experiments/engine2-light-phase2b/engine.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs",
+      "specifier": "./report.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs",
+      "specifier": "../engine2-light-model-ab/evaluation.mjs",
+      "resolved": "experiments/engine2-light-model-ab/evaluation.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs",
+      "specifier": "../engine2-light-model-ab/transport.mjs",
+      "resolved": "experiments/engine2-light-model-ab/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-matrix-exploration-human-final-20261030/server.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/config.mjs",
+      "specifier": "../engine2-light-phase2b/config.mjs",
+      "resolved": "experiments/engine2-light-phase2b/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/evaluation.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-model-ab/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/evaluation.mjs",
+      "specifier": "./transport.mjs",
+      "resolved": "experiments/engine2-light-model-ab/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/transport.mjs",
+      "specifier": "../engine2-light-phase2b/config.mjs",
+      "resolved": "experiments/engine2-light-phase2b/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/transport.mjs",
+      "specifier": "../engine2-light-phase2b/transport.mjs",
+      "resolved": "experiments/engine2-light-phase2b/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-model-ab/transport.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-model-ab/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/config.mjs",
+      "specifier": "../../src/engine2-light/contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/config.mjs",
+      "specifier": "./facilitator.mjs",
+      "resolved": "experiments/engine2-light-phase2b/facilitator.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/config.mjs",
+      "specifier": "./perspectives.mjs",
+      "resolved": "experiments/engine2-light-phase2b/perspectives.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/config.mjs",
+      "specifier": "./problems.mjs",
+      "resolved": "experiments/engine2-light-phase2b/problems.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "../../src/engine2-light/classifier.mjs",
+      "resolved": "src/engine2-light/classifier.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "../../src/engine2-light/service.mjs",
+      "resolved": "src/engine2-light/service.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "../../src/engine2-light/store.mjs",
+      "resolved": "src/engine2-light/store.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./accounting.mjs",
+      "resolved": "experiments/engine2-light-phase2b/accounting.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-phase2b/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./facilitator.mjs",
+      "resolved": "experiments/engine2-light-phase2b/facilitator.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./perspectives.mjs",
+      "resolved": "experiments/engine2-light-phase2b/perspectives.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./problems.mjs",
+      "resolved": "experiments/engine2-light-phase2b/problems.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/engine.mjs",
+      "specifier": "./transport.mjs",
+      "resolved": "experiments/engine2-light-phase2b/transport.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/facilitator.mjs",
+      "specifier": "../../src/engine2-light/classifier.mjs",
+      "resolved": "src/engine2-light/classifier.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/facilitator.mjs",
+      "specifier": "./perspectives.mjs",
+      "resolved": "experiments/engine2-light-phase2b/perspectives.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/facilitator.mjs",
+      "specifier": "./problems.mjs",
+      "resolved": "experiments/engine2-light-phase2b/problems.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/perspectives.mjs",
+      "specifier": "../../src/engine2-light/contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/perspectives.mjs",
+      "specifier": "./problems.mjs",
+      "resolved": "experiments/engine2-light-phase2b/problems.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/problems.mjs",
+      "specifier": "../../src/engine2-light/contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/transport.mjs",
+      "specifier": "../../src/engine2-light/contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/transport.mjs",
+      "specifier": "./config.mjs",
+      "resolved": "experiments/engine2-light-phase2b/config.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/transport.mjs",
+      "specifier": "./facilitator.mjs",
+      "resolved": "experiments/engine2-light-phase2b/facilitator.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/transport.mjs",
+      "specifier": "./perspectives.mjs",
+      "resolved": "experiments/engine2-light-phase2b/perspectives.mjs"
+    },
+    {
+      "from": "experiments/engine2-light-phase2b/transport.mjs",
+      "specifier": "./problems.mjs",
+      "resolved": "experiments/engine2-light-phase2b/problems.mjs"
+    },
+    {
+      "from": "src/engine2-light/classifier.mjs",
+      "specifier": "./contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "src/engine2-light/classifier.mjs",
+      "specifier": "./store.mjs",
+      "resolved": "src/engine2-light/store.mjs"
+    },
+    {
+      "from": "src/engine2-light/memory.mjs",
+      "specifier": "./contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "src/engine2-light/service.mjs",
+      "specifier": "./classifier.mjs",
+      "resolved": "src/engine2-light/classifier.mjs"
+    },
+    {
+      "from": "src/engine2-light/service.mjs",
+      "specifier": "./contract.mjs",
+      "resolved": "src/engine2-light/contract.mjs"
+    },
+    {
+      "from": "src/engine2-light/service.mjs",
+      "specifier": "./memory.mjs",
+      "resolved": "src/engine2-light/memory.mjs"
+    },
+    {
+      "from": "src/engine2-light/service.mjs",
+      "specifier": "./store.mjs",
+      "resolved": "src/engine2-light/store.mjs"
+    }
+  ],
+  "runtimeModules": [
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/audit.mjs",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/browser.mjs",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/config.mjs",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/human.mjs",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/report.mjs",
+    "experiments/engine2-light-matrix-exploration-human-final-20261030/server.mjs",
+    "experiments/engine2-light-model-ab/config.mjs",
+    "experiments/engine2-light-model-ab/evaluation.mjs",
+    "experiments/engine2-light-model-ab/transport.mjs",
+    "experiments/engine2-light-phase2b/accounting.mjs",
+    "experiments/engine2-light-phase2b/config.mjs",
+    "experiments/engine2-light-phase2b/engine.mjs",
+    "experiments/engine2-light-phase2b/facilitator.mjs",
+    "experiments/engine2-light-phase2b/perspectives.mjs",
+    "experiments/engine2-light-phase2b/problems.mjs",
+    "experiments/engine2-light-phase2b/transport.mjs",
+    "src/engine2-light/classifier.mjs",
+    "src/engine2-light/contract.mjs",
+    "src/engine2-light/memory.mjs",
+    "src/engine2-light/service.mjs",
+    "src/engine2-light/store.mjs"
+  ],
+  "budgetStatement": {
+    "amountsAcceptedByUser": true,
+    "scopeAuthorizationPending": true
+  },
+  "technicalValidation": {
+    "passedTests": 55,
+    "failedTests": 0,
+    "modelCalls": 0,
+    "excluded": [
+      "conversation simulations",
+      "BrowserPilot",
+      "Playwright",
+      "replay",
+      "LIVE",
+      "preflight-writing tests"
+    ]
+  },
+  "checks": {
+    "classifierPrompt4Current": true,
+    "exploreRequiresQuestion": true,
+    "noNewUserMessageOnControl": true,
+    "independentCounters": true,
+    "hard26CallLimit": true,
+    "knownAndReservedRoleCostsBound": true,
+    "sameNodeProcessOwnsOpenAIRequests": true,
+    "matrixPromptCurrent": true,
+    "questionTextRequired": true,
+    "canonicalAssistantTextStored": true,
+    "uiUsesCanonicalText": true,
+    "rawContractAndDisplayedTextExported": true,
+    "questionNullPreserved": true,
+    "exactDuplicateQuestionNotAppended": true,
+    "normalTurnCalls": 2,
+    "perspectiveControlCalls": 1,
+    "noActiveReadinessV3": true,
+    "noReportOrActionPlanGenerator": true,
+    "historyAndAcceptedMatrixPassedToModels": true,
+    "perspectiveAndUserDirectionQuotePreserved": true,
+    "envFileKeyPresent": true,
+    "envFile": ".env.local",
+    "envLoader": "node --env-file",
+    "noPriorLiveRuntimeImports": true,
+    "exclusiveNewDataRoot": true,
+    "previousQuestionBlockerResolved": true
+  },
+  "limits": {
+    "totalUsd": 1.24,
+    "sessionUsd": 1.24,
+    "classifierUsd": 0.14,
+    "facilitatorUsd": 1.1,
+    "totalCalls": 26,
+    "sessionCalls": 26,
+    "maxOutputTokens": 6000,
+    "maxRequestBytes": 64000,
+    "maxResponseBytes": 250000,
+    "timeoutMs": 180000,
+    "messageBytes": 16000
+  },
+  "bounds": {
+    "classifier": {
+      "model": "gpt-6-luna",
+      "profile": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.1,
+          "cached": 0.01,
+          "write": 0.125,
+          "output": 0.5
+        }
+      },
+      "budgetRole": "classifier",
+      "maxCalls": 12,
+      "maxOutputTokens": 6000,
+      "perCallUsd": 0.011512,
+      "totalUsd": 0.138144
+    },
+    "facilitator": {
+      "model": "gpt-5.4-mini",
+      "profile": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.75,
+          "cached": 0.075,
+          "write": 0.75,
+          "output": 4.5
+        }
+      },
+      "budgetRole": "facilitator",
+      "maxCalls": 14,
+      "maxOutputTokens": 6000,
+      "perCallUsd": 0.078072,
+      "totalUsd": 1.093008
+    }
+  },
+  "reservationSumUsd": 1.231152,
+  "reservationMarginUsd": 0.008847999999999967,
+  "operationCoverage": {
+    "normal": [
+      "classifier",
+      "facilitator"
+    ],
+    "continue": [
+      "facilitator"
+    ],
+    "explore": [
+      "facilitator"
+    ],
+    "start": [],
+    "getOrReload": [],
+    "diagnostics": [],
+    "export": [],
+    "finish": [],
+    "duplicateAcknowledgement": []
+  },
+  "turnAccounting": "Only new user messages consume maxTurns: n<=12. Controls count separately; a completed normal message uses 2 calls, control uses 1 call, 2n+c<=26. The 1.231152 USD reservation covers 12 messages and 2 controls. All operations obey role, session and total budgets.",
+  "diagnostics": [
+    "matrix records and changes with original user references",
+    "classifier and problem/perspective admissions",
+    "raw requests/responses and provider usage",
+    "canonical assistant messages and question contract",
+    "perspective offers, decisions and userDirectionQuote",
+    "per-call costs, reservations and latency",
+    "per-turn snapshots and final summary/transcript/export/stop"
+  ],
+  "limitations": [
+    "Static/source and authorization checks only; no DOM, provider or conversation execution.",
+    "Provider billing is recorded from actual usage with the fixed pricing registry bound into this scope.",
+    "Observation/export failures remain explicit. Browser lifecycle is authoritative for final exportSaved.",
+    "Exact text deduplication does not infer semantic equivalence between differently worded questions.",
+    "12 messages plus 2 controls is a reservation scenario, not a forced control quota. More controls may stop earlier at the unchanged scope limits."
+  ],
+  "serverStarted": false,
+  "modelCalls": 0,
+  "browserPilotExecuted": false,
+  "replayExecuted": false,
+  "automaticConversationsExecuted": false,
+  "blockers": []
+}

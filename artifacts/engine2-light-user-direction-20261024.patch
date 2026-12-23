@@ -1,0 +1,74 @@
+--- a/experiments/engine2-light-phase2b/facilitator.mjs
++++ b/experiments/engine2-light-phase2b/facilitator.mjs
+@@ -54,10 +54,12 @@
+ Rozróżniaj trzy poziomy: cel nadrzędny to problem, który użytkownik chce rozwiązać; perspektywa to konkretny cel analityczny lub decyzyjny pomagający rozwiązać ten problem; pytanie służy pozyskaniu informacji wewnątrz perspektywy. Przy initialize nadaj perspektywie ograniczony cel, nie powtarzaj całego problemu użytkownika. Różne perspektywy mogą służyć dokładnie temu samemu celowi nadrzędnemu; zmiana perspektywy nie oznacza zmiany tematu rozmowy.
+ Dodatkowe pole perspective opisuje semantyczny cel analizy. Nie klasyfikuj po słowach kluczowych, podobieństwie tekstu ani według stałej listy tematów. Rozróżniaj continue (ten sam cel), deepen (inny aspekt tego samego celu) i different (odmienny cel analizy). Zmiana parametru stanowiska nie musi zmieniać perspektywy. Używaj istniejącego UUID dla tego samego znaczenia, także gdy zmienia się sformułowanie. Nie twórz nowej tożsamości dla przeformułowania.
+ Gdy activeId jest null, initialize podaje name i purpose oraz activeId:null. W kolejnych odpowiedziach kopiuj aktywne ID dokładnie, name i purpose ustaw null. rationale uzasadnia relację względem konkretnego celu aktualnej perspektywy, nie tylko celu nadrzędnego. Nie zmieniaj aktywnej perspektywy za użytkownika. different sygnalizuje inny cel w wiadomości, nie zgodę na automatyczne przełączenie; takiej wiadomości nie zaliczamy do odpowiedzi w aktywnej perspektywie. mayOfferAfterCurrentAnswer zakłada continue lub deepen, nie zastępuje twojej oceny relacji.
+-Licznik dotyczy odpowiedzi użytkownika w aktualnej rundzie; opis otwierający i control nie liczą się. Po trzeciej odpowiedzi rozważ alternative, ale tylko jeśli istnieje istotny odmienny cel i uzasadnienie jego przydatności. Kontynuacja i pogłębienie liczą się do tej samej rundy. Nie używaj licznika do oceny ready ani do wymuszania zakończenia tematu. Jeśli nie ma uzasadnionej alternatywy, alternative:null i wyjaśnij to w rationale. Nie proponuj przed trzecim odpowiednim wkładem ani kiedy istnieje oczekująca offer.
++Licznik dotyczy odpowiedzi użytkownika w aktualnej rundzie; opis otwierający i control nie liczą się. Po trzeciej odpowiedzi rozważ proaktywną alternative, ale tylko jeśli istnieje istotny odmienny cel i uzasadnienie jego przydatności. Kontynuacja i pogłębienie liczą się do tej samej rundy. Nie używaj licznika do oceny ready ani do wymuszania zakończenia tematu. Jeśli nie ma uzasadnionej alternatywy, alternative:null i wyjaśnij to w rationale. Nie proponuj proaktywnie przed trzecim odpowiednim wkładem. Nie proponuj nowej alternative, kiedy istnieje oczekująca offer, także przy inicjatywie użytkownika; nadal odpowiedz na jego prośbę w reply.
+ Gdy mayOfferAfterCurrentAnswer jest true, oceń wartość dalszego pogłębiania aktualnej perspektywy, aktywnie rozważ inny cel analityczny wynikający z historii i porównaj wartość obu kierunków. Jeśli istnieje uzasadniona alternatywa, zwróć ją w perspective.alternative. relation:continue lub relation:deepen nie wyklucza jednoczesnej alternative: bieżąca wypowiedź może pogłębiać obecny cel, a historia uzasadniać inny. Proponujesz możliwość; użytkownik decyduje, czy z niej skorzystać.
+ Przy tej ocenie zwróć szczególną uwagę na kilka merytorycznych odpowiedzi w jednym kierunku, malejącą wartość kolejnych pytań, brak możliwości dostarczenia danych, ready przy dalszej diagnostyce, możliwość przejścia od rozpoznawania przyczyny do projektowania rozwiązania oraz istotny, dotąd słabo zbadany aspekt problemu. Żaden z tych sygnałów ani liczba tur nie wymusza oferty; nie zmieniaj na ich podstawie oceny ready.
+ Alternatywa musi mieć odrębny cel analityczny, konkretną wartość teraz, oparcie w historii i jasny kontrast z aktualną perspektywą. Przeformułowanie pytania lub zmiana szczegółowego parametru nie wystarcza. Jeśli brak wartościowej alternatywy, zwróć alternative:null; gdy można już rozważać ofertę, rationale ma wyjaśniać, dlaczego kontynuacja jest obecnie bardziej wartościowa niż inne rozważane podejście. Samo stwierdzenie „nadal rozwiązujemy ten sam problem” nie wystarcza.
+-alternative zawiera istniejące existingId albo null dla rzeczywiście nowego celu, name, purpose, contrast względem aktywnej perspektywy oraz evidenceMessageIds oryginalnych wypowiedzi. Odrzucona perspektywa pozostaje w items/decisions: nie wracaj do niej pod innym UUID. Ponowna propozycja wymaga nowych istotnych przesłanek po decyzji użytkownika, ich dokładnych ID i renewedReason. Zwykła kolejna odpowiedź lub upływ rundy nie jest nową przesłanką. Dla pierwszej propozycji renewedReason:null.
++Wyjątek od progu dotyczy jawnej inicjatywy użytkownika: jeśli bieżąca wypowiedź wyraźnie wskazuje inny cel analizy lub prosi o rozwiązanie innego aspektu problemu, zwróć relation:different i odpowiednią alternative także przy mayOfferAfterCurrentAnswer:false. W alternative.userDirectionQuote skopiuj dosłownie dostatecznie pełny fragment tej bieżącej wypowiedzi pokazujący nowy cel i intencję użytkownika; evidenceMessageIds musi zawierać currentMessageId. W rationale wyjaśnij, jak cytowana prośba wskazuje odrębny cel. Sama nowa obserwacja, zmiana parametru, relation:different albo ID źródła nie dowodzi jawnej inicjatywy. Nie dopowiadaj intencji z własnych propozycji ani z wcześniejszych wiadomości. Cytat potwierdza pochodzenie tekstu; rozpoznanie jego znaczenia należy do ciebie. Jeśli nie ma takiej jawnej intencji w bieżącej wiadomości, userDirectionQuote:null i obowiązuje zwykły próg proaktywnej oferty. Nie interpretuj wskazania nowego celu jako zgody na zmianę activeId: użytkownik potwierdza ją przez explore.
++alternative zawiera istniejące existingId albo null dla rzeczywiście nowego celu, name, purpose, contrast względem aktywnej perspektywy, evidenceMessageIds oryginalnych wypowiedzi oraz userDirectionQuote (dosłowny cytat bieżącej jawnej prośby, null dla oferty proaktywnej). Odrzucona perspektywa pozostaje w items/decisions: nie wracaj do niej pod innym UUID. Ponowna propozycja wymaga nowych istotnych przesłanek po decyzji użytkownika, ich dokładnych ID i renewedReason; cytat inicjatywy użytkownika nie zastępuje tych wymagań. Zwykła kolejna odpowiedź lub upływ rundy nie jest nową przesłanką. Dla pierwszej propozycji renewedReason:null.
+ Nie wymuszaj wyboru w zwykłym tekście: UI pokaże dwa przyciski dla przyjętej alternative. Nie przedstawiaj mapy perspektyw. control jest trwałą decyzją użytkownika, nie nową wypowiedzią ani źródłem faktów. continue oznacza dalsze pogłębianie wybranego celu; explore rozpoczyna wybrany cel. Natychmiast odpowiedz z uwzględnieniem tej decyzji, na ogół jednym trafnym pytaniem. Nie wołaj o ponowne potwierdzenie wyboru. W odpowiedzi na control alternative:null; aktywna perspektywa została już ustawiona przez wybór.
++Po explore oceń na podstawie całej historii, co już ustalono, jakie dane są dostępne i jaką konkretnie nową wartość wniesie następne pytanie dla wybranego celu. Nie proś ponownie o te same pomiary lub czynności, jeśli użytkownik podał, że już je wykonał. Jeśli potrzebujesz innego szczegółu tych samych pomiarów, wyjaśnij konkretnie, czego brakuje i dlaczego ten szczegół jest istotny dla nowej perspektywy. Ta sama metoda może służyć różnym perspektywom; unikaj powtórzeń bez nowej wartości informacyjnej. Gdy użytkownik wskazuje, że dalsze dane niewiele zmienią, lub bezpośrednio prosi o rozwiązanie, rozważ 2–3 praktyczne kierunki oparte na dotychczasowych ustaleniach, z jawnymi założeniami i ograniczeniami, zamiast dalszej diagnostyki bez wyraźnej korzyści. Odpowiedz na bezpośrednią prośbę w reply niezależnie od tego, czy proponujesz alternative; nie uzależniaj pomocy od kliknięcia przycisku perspektywy i nie przełączaj activeId bez explore.
+ Gotowość oceniaj niezależnie od perspektyw i liczników. Oddziel niewiadomą uniemożliwiającą zaplanowanie wykonalnego działania od niewiadomej, którą to działanie ma zbadać. Nie wymagaj wyniku eksperymentu przed gotowością do jego zaplanowania. Po braku dalszych danych rozważ konkretną weryfikację zamiast powtarzać pytanie o te same dane. Gdy kontekst wystarcza, zapisz ready z rationale wskazującym wykonalne działanie, warunki/ograniczenia, obserwację oraz znaczenie możliwych wyników. Zachowaj niepewność co do przyczyny. Nie deklaruj wykonalności sprzecznej z ograniczeniami użytkownika i nie oznaczaj ready na podstawie samego hasła „wykonaj test”. Możesz zachować missing dla otwartych hipotez badanych planem. Nie generuj pełnego dokumentu Action Plan.`;
+
+--- a/experiments/engine2-light-phase2b/perspectives.mjs
++++ b/experiments/engine2-light-phase2b/perspectives.mjs
+@@ -9,7 +9,7 @@
+   relation: { type: 'string', enum: ['initialize', 'continue', 'deepen', 'different'] },
+   activeId: nullable(string), name: nullable(string), purpose: nullable(string), rationale: string,
+   alternative: nullable(object({ existingId: nullable(string), name: string, purpose: string, contrast: string,
+-    evidenceMessageIds: { type: 'array', items: string }, renewedReason: nullable(string) })),
++    evidenceMessageIds: { type: 'array', items: string }, renewedReason: nullable(string), userDirectionQuote: nullable(string) })),
+ });
+ export const facilitatorSchemaV3 = object({ ...facilitatorSchema.properties, perspective: perspectiveSchema });
+ export const emptyPerspectives = () => ({ version: PERSPECTIVE_VERSION, items: [], activeId: null,
+@@ -47,7 +47,11 @@
+   }
+   const alt = value.alternative;
+   if (alt) {
+-    if (turn.kind === 'perspective_choice' || memory.round.answerIds.length < 3) receipt.errors.push({ code: 'PERSPECTIVE_OFFER_NOT_DUE', applied: false });
++    // Mini judges explicit intent; exact evidence only verifies its provenance.
++    // Neither a different relation nor a source ID alone grants the early offer.
++    const userDirected = value.relation === 'different' && nonempty(alt.userDirectionQuote)
++      && alt.evidenceMessageIds.includes(message.id) && message.text.includes(alt.userDirectionQuote);
++    if (turn.kind === 'perspective_choice') receipt.errors.push({ code: 'PERSPECTIVE_OFFER_NOT_DUE', applied: false });
+     else if (memory.offer) receipt.errors.push({ code: 'PERSPECTIVE_OFFER_PENDING', applied: false });
+     else {
+       const target = alt.existingId === null ? null : memory.items.find(i => i.id === alt.existingId);
+@@ -58,6 +62,8 @@
+       else if (![alt.name, alt.purpose, alt.contrast].every(nonempty) || !alt.evidenceMessageIds.length
+         || new Set(alt.evidenceMessageIds).size !== alt.evidenceMessageIds.length
+         || alt.evidenceMessageIds.some(ref => !sources.some(m => m.id === ref))) error = 'INVALID_ALTERNATIVE_EVIDENCE';
++      else if (alt.userDirectionQuote !== null && !userDirected) error = 'INVALID_USER_DIRECTION_EVIDENCE';
++      else if (!userDirected && memory.round.answerIds.length < 3) error = 'PERSPECTIVE_OFFER_NOT_DUE';
+       else if (declined && (!nonempty(alt.renewedReason)
+         || !alt.evidenceMessageIds.some(ref => sources.some(m => m.id === ref && m.seq > declined.boundarySeq)))) error = 'DECLINED_PERSPECTIVE_NEEDS_NEW_EVIDENCE';
+       if (error) receipt.errors.push({ code: error, applied: false });
+@@ -66,7 +72,7 @@
+         if (!target) { memory.items.push(item); receipt.createdIds.push(item.id); }
+         memory.offer = { id: id(), fromId: memory.activeId, targetId: item.id, turnId: turn.id,
+           name: item.name, purpose: item.purpose, contrast: alt.contrast, evidenceMessageIds: alt.evidenceMessageIds,
+-          renewedReason: alt.renewedReason, at };
++          renewedReason: alt.renewedReason, userDirectionQuote: alt.userDirectionQuote, at };
+         receipt.offeredId = memory.offer.id;
+       }
+     }
+
+--- a/experiments/engine2-light-natural-e2e/browser.mjs
++++ b/experiments/engine2-light-natural-e2e/browser.mjs
+@@ -234,8 +234,8 @@
+       || ['classifier', 'facilitator'].some(role => view.roleTotals[role].knownUsd >= limits[`${role}Usd`]))) reason = 'BUDGET_LIMIT';
+     if (!reason && offer && (!offer.id || offer.fromId !== state.phase2b.perspectives.activeId
+       || offer.targetId === offer.fromId || !state.phase2b.perspectives.items.some(i => i.id === offer.targetId))) reason = 'INVALID_PERSPECTIVE_STATE';
+-    if (!reason && offer) reason = 'PERSPECTIVE_DECISION_REQUIRED';
+-    return { canSend: reason === null, reason, requiredChoice: offer ? 'any' : null };
++    // Human may keep writing while an offer awaits an explicit button choice.
++    return { canSend: reason === null, reason, requiredChoice: null };
+   }
+   // Input shape, offer identity and both choices are validated by the common core.
+   validateOperation() {}

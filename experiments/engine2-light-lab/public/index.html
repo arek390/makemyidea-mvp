@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light"><title>Engine 2 Light Lab</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead"><div><span class="eyebrow">ENGINE 2 LIGHT · LOKALNY LAB</span><h1>Odkryjmy różne strony problemu.</h1></div>
+      <button id="export" type="button" class="quiet">Eksport JSON</button></header>
+    <section class="lab-bar" aria-label="Rozmowy i budżet Lab">
+      <div class="lab-actions"><button id="new-session" type="button">Nowa rozmowa</button><label for="sessions">Historia rozmów</label><select id="sessions"><option value="">Wybierz rozmowę</option></select></div>
+      <p id="lab-cost" role="status">Ładowanie kosztów…</p><p id="lab-versions" class="fine"></p>
+    </section>
+    <div class="perspective-bar" aria-label="Aktualna perspektywa">
+      <div><strong id="active-name">Wybierz kierunek analizy</strong><span id="progress">Wybór wątku</span></div>
+      <button id="threads" type="button" aria-haspopup="dialog" aria-controls="thread-sheet" aria-expanded="false">Wątki</button>
+    </div>
+    <main>
+      <section class="chat" aria-label="Rozmowa o problemie">
+        <div id="messages" role="log" aria-label="Historia rozmowy" aria-live="polite" aria-relevant="additions">
+          <p id="empty" class="empty">Opisz sytuację, którą chcesz zmienić. Mini zaproponuje różne kierunki analizy. Ty wybierzesz wątek.</p>
+        </div>
+        <div class="feedback">
+          <p id="cycle-status" role="status" aria-live="polite">Łączenie…</p><p id="finding-note" class="fine"></p>
+          <div id="decisions" class="decisions" hidden>
+            <button id="continue" type="button" class="primary">Kontynuuj ten wątek</button>
+            <button id="choose-new" type="button">Wybierz nowy wątek</button>
+            <small>Zakończenie cyklu nie oznacza rozwiązania problemu.</small>
+          </div>
+          <p id="failure" role="alert"></p><p id="notice" role="status" aria-live="polite"></p>
+          <button id="retry" type="button" hidden>Potwierdź zapis tego samego żądania</button>
+        </div>
+        <form id="composer">
+          <label for="message">Twoja wiadomość</label>
+          <div class="composer-row"><textarea id="message" rows="2" placeholder="Co nie działa lub jak powinno być?" aria-describedby="draft-note" readonly></textarea>
+            <button id="send" type="submit" class="primary" disabled>Wyślij</button></div>
+          <p id="draft-note" class="fine">Szkic pozostaje zapisany przy otwieraniu listy wątków.</p>
+          <p id="storage-warning" role="status" class="warning"></p>
+        </form>
+      </section>
+      <details id="experiment"><summary>Rozmowa, pamięć i szkice</summary>
+        <div class="details-body"><p id="experiment-status" class="fine"></p>
+          <p class="fine">Limity rozmowy: 12 wiadomości i 26 wywołań. Wszystkie rozmowy korzystają ze wspólnego, trwałego budżetu Lab. Nowa rozmowa nie resetuje kosztu.</p>
+          <div class="experiment-actions"><button id="start" type="button" class="primary">Rozpocznij rozmowę</button><button id="finish" type="button">Zakończ rozmowę</button></div>
+          <p id="observation-warning" role="status" class="warning"></p>
+          <label for="drafts">Zachowane szkice</label><div class="draft-actions"><select id="drafts"></select><button id="restore-draft" type="button">Wstaw szkic</button></div>
+          <p class="fine">Wstawienie szkicu nie wysyła wiadomości.</p>
+          <h2>Matryca ustaleń</h2><div id="matrix" class="matrix"></div>
+          <h3>Nierozstrzygnięte niepewności</h3><p id="uncertainties" class="preserved"></p>
+          <h3>Przerwane cykle</h3><p id="interruptions" class="preserved"></p>
+        </div>
+      </details>
+    </main>
+  </div>
+  <dialog id="thread-sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head"><div><span class="sheet-handle" aria-hidden="true"></span><h2 id="sheet-title" tabindex="-1">Wątki do zbadania</h2></div>
+      <button id="close-sheet" type="button" aria-label="Zamknij listę wątków">Zamknij</button></div>
+    <p class="sheet-help">Wybierz cel analizy. Możesz wracać do zbadanych wątków i otwierać kolejne cykle.</p>
+    <p id="thread-empty">Lista pojawi się po opisie problemu. Jeśli Mini poprosi o doprecyzowanie, odpowiedz w rozmowie.</p>
+    <div id="thread-list" class="thread-list" aria-label="Perspektywy analityczne"></div>
+  </dialog>
+</body>
+</html>

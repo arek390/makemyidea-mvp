@@ -1,0 +1,33 @@
+{
+  "id": "v-clamp-1",
+  "source": "experiments/engine2-light-phase1b/runs/phase1c-smoke-first-live/v-clamp-single/001.before.json",
+  "sourceSha256": "b78ed020d8926816f58e31d19937ff4f9df0d1c499a369959cdaea00820f0b66",
+  "position": "before",
+  "reanalyzeCurrentMessage": false,
+  "state": {
+    "id": "light_39043b1c852415e3aedbcbfd585fc943f10aee593a44dbd1ac877436469ac5c3",
+    "ownerId": "phase1b-synthetic-fixture",
+    "version": "engine2-light-classifier-2",
+    "createdAt": "2026-10-11T18:14:29.821Z",
+    "messages": [
+      {
+        "id": "4d5469ad-d6e1-4c29-8e7d-4debe8392bf2",
+        "sessionId": "light_39043b1c852415e3aedbcbfd585fc943f10aee593a44dbd1ac877436469ac5c3",
+        "role": "user",
+        "text": "Chcę mierzyć siłę osiową w prototypie V-Clamp, a nie sam moment dokręcania. Stanowisko ma trzy czujniki siły rozmieszczone co 120 stopni i napęd ręczną śrubą, bez silnika ani sterowania automatycznego. Każdy kanał zapisuję oddzielnie z czasem próbkowania; częstotliwość wynosi 100 Hz i nie analizuję uderzeń. Sumy odczytów różnią się po ponownym zaciśnięciu tego samego detalu. Projektowy górny zakres całego stanowiska ma wynosić 1000 N; to wymaganie, nie zmierzony wynik. Nie wolno wiercić w korpusie ani zmieniać jego geometrii. Każdą próbkę badamy dwa razy i archiwizujemy wyniki codziennie. Instrukcja stanowiska ma być po polsku.",
+        "seq": 1,
+        "createdAt": "2026-10-11T18:14:29.862Z"
+      }
+    ],
+    "records": [],
+    "changes": [],
+    "tensions": [],
+    "classifications": {},
+    "messageKeys": {
+      "5d08e7295b38b57c9e0f0e6419fce3b76289467d2304922603dcfb566f11be21": {
+        "fingerprint": "ec91076eb0cbab28f1fca8950737e6d574558d818e53c113efefc7c9d6ffe27e",
+        "messageId": "4d5469ad-d6e1-4c29-8e7d-4debe8392bf2"
+      }
+    }
+  }
+}

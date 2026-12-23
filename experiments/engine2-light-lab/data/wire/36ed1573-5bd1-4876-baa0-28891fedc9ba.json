@@ -1,0 +1,43 @@
+{
+  "id": "resp_0a3f0c32cc7beed9016ae72e47277c87d28730951a5ac44ce1",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8081,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 4352
+    },
+    "output_tokens": 271,
+    "output_tokens_details": {
+      "reasoning_tokens": 127
+    },
+    "total_tokens": 8352
+  },
+  "output": [
+    {
+      "id": "rs_0a3f0c32cc7beed9016ae72e47817087d2b836e01dc28885ef",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y5Id40JriIt_oX0hjWqinL0X1Je3sDBXR_3TqvCrO7l74BJY3SrYV8FUZI9-i5AP_RwDJpUuZG1ZmVITIo71HZ-jCUMQMAjn0LLRmgDXPJitl_no1UkdVIMVNnroe3S5ZPEnUeZF7ahztHQGQaW_9ZE8P70soUs5kF2pWPQwJLU2eXLjmAGtnzn-LBIRVwzo_Z4-YJVIA2gjWBtxSn0a6Ulfy5PyjrXFNfG4yrtY_L77fj5uD4oLzkfgMb8bFb6UTxDU4yLO8SKy8q9RFbCqlQvskkG3yRUZQeNhX6I0zmU3IGuQZ1amq899pTNj4tP9hTeWc0zxGScefY6JC5mQE0GWr7ZiQcVSArpvMRywCI9NPSGKkBa1eK6QhEhVrn-Zp_2tlacZ9hP2i4ATCd8KGGJp21a5S6u6kf-7vo8OCm5lgRZrDbwY7EfKIUu7MOxgg_D6iqH4u9XjyLV_czDp9ijrCMxrBB4Qh7SHyYcO4FIkg48z4Lk0v7WX7f0QWWodebU0HYGJ-Pki9DkKDV-dUoPQbzfd6uLIJrSGLWHsj-nRd4P4cXkhco7VvHhxdw372IGR_8CDiVT1Nd9_CSf0XN_u1Kg9fbWfQRuPE4PV_s3_NHzpMlDX8v5jVHjWK61_w6mr0JxLypLIPG9QURjFp4_bX3LfgGXdEeqqYg8lU8GzE1K16ds1F_Pjp1JaDjJe3w0QV9IRw9jWnwNdvC2NJgwLXjwwaxvtURIR0OywZ95nLBAY6C3J9gVguUVVlwG0Y-wEvEWXlhpeSrqMzm_GDcEZ2v4L_BGuZFHtMqDS1Xel-rBCyd3yX3o7VshK8TyF2ermQvPhrCVwHnDnryWT8QHwF7tBoVptcErg-C6rzofj00SEjHYyun6LMarMquDQyd74TUsKvfkPiDRsWir-STdnZvJq5BWykdcp7ZLc1AkvpPU36b08ApEcNH3fxZcCHCWEG16Ne3aAUU-31hvG8GwqBCvuSXXh3Q5_TCcuVh1mefoW2sOMCdCJOV8Zi7HahzoLC2ivgwCT_fIk-uRhqz7mY4W3Y2w2EtllZdGpujpXiSVAlgOfnezjrLUrADIAvM7pVPoY0hk-FsVXzssFJt6zYTuzHJsFxeRkfGJTjkwIyr4Wn9zBqI1FYWvN2lVh_xUTa6k-7tr7b-FQzxXhA5ydYDrDpJ9_ht4CzfuuUqwez-NJYVWZb2fvxtVnDIfihZujGJMJZ9dBBgX1sY_nXCpKk5nUHGyeYEgrKf-WJLtWSkRYxbuvLCn6JAJSCG7YMTLgs1x3Ei1mD2I5wkRtbbiZZElLosRYLYHQoAaG3Y6KMhiak2yFWy0CskqlhfOUr3h7lG8sWYqN-cmuAF_D4vt1gMug6b8WO3TP35zYr3MGmKay9n8Jf7UCRim-9LBvXkdrN0edk5t-67HRvxSNokqsw7FIe6cBY3hVZxYx066OJaYmHepJ3iCMgX27rlFAb4njjwn26-35rpkhp6SiNhVEvBqC3Z7tht92IKmGKjgEMfWtnVhsKLS0nha_R8BfheqoPpv3mGHy6dafyouKqinO8epYUM4HhYmmvUU3vB9fBnCWq1DeKphLArx5CBqHBC3LdjHBjemJTOItyc-rmNGF3QQHVEjP2Mg1-gEDg9pHZFNDb41WFmpC5oOLKM0OnZUAvYpS2LbxEzOYopzYqGz6YeMY-0Rtx1MHlf9VRAn6ui8agi6NHvJnUsUH2E9tz8dBB_f8LcfIG1c1ny2Aa3fd3WqApaberasEPwKE365IRcQRK9X0vwBb-wSEXBNR13Q4_Xtf8eIkyuA_BrwuAWytor9QYF1x_1EG7S4Kg_RFbiUS7hQDulzt8OuXBIwLtY44AUvAO8jd14mAMt-R6hietgqSg0qXCNCraaLCTutBGiQ-e9q-z_JgZam8adhgowrOwBbBXku0t3Gn5fpoBjaLnwA6ie2xhQnUEECb4G1Vj5wOSkF_2tjOTjXE7eX78GiMdcwGI_aueiaWKSZAX7MKwaBgQmdwwvbSVFO-KMfp5677xnOg6j-LK1is3vO1GpseW1_x7qxpB8QtMJQyY9kwo2uOIKUCLIJvQturVGWbLxkHUuEeQC1Ay19l7YxfNY0jLcu8O5cr5qLinSSTv7oWPWzpT-SSDFt9aWThCAwrXwOGASI_kZsQpNe2-QD8Ow3ON6Q9JxY-OyIQhMD-hwzeP7m-ys0WldYViv_k-nBX3s36BBHuLprZIVlF8eLFjmabYq8gwOLTSfMN53gZM06ojzGBK3CDZT50EKW2dqfJwifx18HKtIogGdJLFSqJskV3U53A9NNBvC7ffR4GNI3SU97w5Rhf1rV2YuAEmIO03FhUEqLhjuzYJvMA1lmYXJ073PjwuaODPjOklqio_vxo2qCDdlRhUN2a-UbTKNUXSa6_B_4UgoKjEamdgyG2AwF1G_SeThxz3KXOW62zBCp5QILzKoPbrgewXDHfS6a9MEhZ5A0ig-IZNBIx3c9hw45pMZkSPe88ly8gN9CJaxRRmu9Yl70W-S_QVsgALfaGD_OC0Chbp4r_4Xf3yK70ZPs_Gr4MJWgLZl64tD1TgqaaVZ7UvPXpYvgJnG3nDdjT1UUBWYfnMb859avgFv4kfJZCb7rx92_0qejXGlsphvDJ_x-R3T5Z8ft6ROYpxw_vN0Q-buPm6VPTq-4MYg5KCBY4IhSek4ftNBVDPgCfkEO2HD51z_FofsrZipVtJ0Wx_Qissviz-eNqboLRDJAsCvjA5n-fcJL65d2fG-CzIUnM58dA-N2UoImYcKxs7x_VhCDb0lIal4kkBkoLbGcjOiG_82oBDPIMmBkw5cvc2byVbBjqK3TL8TTnGKLTEcTbQjrPeGmpyv1FyPd9QiPVQB23C0TD1-s_gVj7mdMcozj3MXmeXUchEx-k1Z0_f6MHfCtmcB-LJAXy5b3vTK6xq20TnRiXb7TaySDE4z8ucxSbBZfuwgwiP15aPhLFcY7CCXezRx3aJkU_yjWj1XMqU4aMD6P9lPIS07G0q22pVPeRY0Kur61k2_JOHMnSJGrt17e6GQAs3EvNv7-qjE155ovFbVI_rgkkL38SFX5Yc1fcDtk0YmjTXhEnJnNtq9fmuKvhJLnwSoKTxP1P9ktonksZ3NQmhPAcVvtAoRYwgVOvdnW5S56JsJzG7RdXePUgMaohEP0685vv7QVVvR5xVbdYVEVgUBD-HMy9csljzOo_w==",
+      "summary": []
+    },
+    {
+      "id": "msg_0a3f0c32cc7beed9016ae72e481ffc87d2ae8177c15567e69d",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"To zamyka ten wyjątek: skoro ten urlop nie jest okolicznościowy, nie ma podstaw, by dopuścić przeniesienie 7 dni w ramach opisanej reguły. Jeśli chcesz, mogę teraz pomóc ułożyć krótką odpowiedź do pracownika albo przejść do tego, jak zakomunikować utrzymanie limitu.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"89ba167c-0a6b-40b7-812c-8625ae93bbef\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_0a85706d2fb68866016ae4b09c060887d282e615ee6d78378c",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4698,
+    "input_tokens_details": {
+      "cache_write_tokens": 1872,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 107,
+    "output_tokens_details": {
+      "reasoning_tokens": 46
+    },
+    "total_tokens": 4805
+  },
+  "output": [
+    {
+      "id": "rs_0a85706d2fb68866016ae4b09e5c3087d29cfd4c1b97faf173",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5LCfnxedyBND_l1Bn3BuyvMGP3kVveGOpSC9aW0B6X7ImVyPep8Ym5io8FV_ciNnsMI9_c4BxccyNXbebOINgzMB6-u6_Sf5cghnLduZxEneh-Lwbk8jbaJ2eVtPegEO2J3ULB3NUtc0-gMZhaK0i84RDz27LHpGT9lAUl4HSl3uPd57XI0HATds6B2H2n4Lju3zU1c2YcSl6raVpIVzRq1kWY5cJ5QVdjF1uOHG-UTB5ZLV24jDIInDfH9o0sL4yvaX7jhttXe0KFQK9i4kP9GG1FmuKIPUWZFES_ic7Ot0-OX8xWuznpVTLwABDJlgv2zTTuReR0xOvimi53ZpDRP5NyJ1752jbJRBNZQ6LT8pq_MSvFbjQDZUISRZnig8XzEjrP-X30qbLcBwB1_VjEMyImDcWHxsDsaAwccL9Ol_Zmq8A9LL2VASLkkDqagYWl_-t0fHOWQysIHjzeIkyJ7cMRwi0Q-CiZOM0QkHPBvW61F9Ur8m_18ft_QOdSeFBBlz3n6ottEKVNiXYR3MUy68hdTmu7F_UWGrEIwpdDMR4lBCu3wiPkNY5mX66usKHvXz6r6P4T_5TI69vKHplnc7tJcA5ku3oNt9REvpe5UP5PxvVzVsJ1-C8y5GhK_y_XKZ9t_sTeOVDfBdbyfGYydxmFfuouhfnnrE_Dt-HEmhV4IAGMMsyzWmlyPych1wfNeihQQ8XxbyeFBpOWRTdazDHgydr3ej1xbVNxWr21zn9RHnnFVPMotCQ0XYmYTNFNQzVS5QWCIGSPX9g-qggUzZ1xuCjTCv0Uxs4wo909afKqzT-2iwLFpgB47An39uBUGkL4Nnm9S0cXfUgMLBFRk6n-KLt21djIE1Ch_UsQcpQw3L-Oy8AqbB9LslzUi90sjuOi1PRGDx-eUCn0k9Rgv8-TRcj3Px6-pCp8SkHJwHgYTtKYJCmt0PjaAGqD6b8DyaKpcsh39YuZ834ehx3QDCJ8bS9prcbXn3ACBXYRD0cdF--oj2dr6QYgQM8cUA1vGcMANpqW1mAEZ4NLy8kkcjVFjOfVrH-koSpkjM4iEBg-C5JVFfTRUB54unTWa-CYXpKEq2YYeqLRXmMIIJQ91OtSoIlzxfJ7J9AkCwqiywUeY-R--IUARvTvz3bhchr9gykMwxUqmSgvjlCwHO582_yW9E2EFAwZM94DWVjJlGeeyAGdKScoCYxYQdTxe8yZhnleJW4tQeebLmTNZ74fiDPncSv4-V89Vtp8oIY7xlVLh3MxgDHxplU1Rfg5d_jkNcNj_dCjStDJHlaTUVUm6akk4swS277llPXeuHzB2PxTEA8G3naYaBgmofaOb3V5HVducPv5TdFCSEbNwf5pnzwcg8yANYz9j3ZLSLbEDiVzhASNKReMZp3qyB3HreTJdsMORm8TnsM9j2h9wwMMMg9OTqYZhzkQR_3Q847xvjyx7bTmMg_nuJ8-Hw4gkg8ifCFmrEZIXOm2e5OSgxjHkJptq0NqfUvQvF7VpQwTvd4MOTrUTXSkQCMLZ48bfVZCa4rsuRWGQPdv-ugQ7id8kXEONS8h4D8V6McC73a_uIVzv9_JaFL1SuPbovo8CWuJGET8sZ5x4znB-g6zlkE0um6I7dX6YRSgBtbtCOYjBmZsZfS1iYLc7oXkjF1GHPlspKSu_IhJdikVumm9fIHkPd45w8ZTs3iNfgfzqd1iY0HtNgoGC44JOjqvEu6g0AgADhieUH8Ucw5pniAxLB0SpIji1sYiY_SJ70DLoC5SrcaUVQd6tL8PbiSOmbLx43JKwBgVF6Kg4cs1VBnJjcGbqDVVPuNLG4URKqwl-O9TLfGFBS2JTIfuVBp-L6GKuT1SSMriA6bg39Lmvc9mryjKDS3lRLY8pNlAayUbX2F9QWCPtnBD2Of4hr5Jw0NbEO-dEoFQA43rshZ8ZulrtBaCaXaw5BCWJuw030WQgGOfDP-x1I8_0pu4KsRsETRWe7O1UA",
+      "summary": []
+    },
+    {
+      "id": "msg_0a85706d2fb68866016ae4b09f033087d289398b4b74191979",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"no i...?\",\"reason\":\"Ponaglenie do kontynuowania odpowiedzi; nie stanowi nowego ustalenia do matrycy.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

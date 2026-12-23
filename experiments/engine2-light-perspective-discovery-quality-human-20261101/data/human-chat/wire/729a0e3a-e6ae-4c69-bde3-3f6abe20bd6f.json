@@ -1,0 +1,43 @@
+{
+  "id": "resp_0e1ca8cb596a5b44016ae71252ef0887d2b317f237fea98e91",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9983,
+    "input_tokens_details": {
+      "cache_write_tokens": 6470,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 216,
+    "output_tokens_details": {
+      "reasoning_tokens": 102
+    },
+    "total_tokens": 10199
+  },
+  "output": [
+    {
+      "id": "rs_0e1ca8cb596a5b44016ae712536ab487d2878fa3d1c5ce92e6",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xJVVzdufOabYN6W1IafW4B-oHlzdWsRFwgIkgu1PJr_LTj1hwsREsRtLmpFBQ8GlwRmMTK0yA_yKs3uF7RfVP9qqnW5j1tIrIXtM-dKclTPSoLmN2ZRyjhGZx2-qLMieHbgVkvohAAgxzQqES2luokWPdPZ_cdJyyiBKMaoPeaEVpW5BSWTOpOBH6aCuiD2uEkgWoDdgVCK5HrdyVBVo-GjfSCjT5kFLwT4XWbftZp3bSOZfWI7NUFgOwHTBztjUujWWPiVXtftvCp2JhS6I-HC6EF1niUsbeVg6wLNVIpC_5Md7cx7r4vGEsG4IBkbtQlnrjyRwePdzInqD-CR7eaLnE1l3VZTz2CFfnc7-qVrEPhFbMk-W0_Q3_zzKsJq6EaMhTo-JwED1OSs4beb5c41PMKYUgQT-WknQlwqxnYuYdBn3H7b7JGUx414WJaa-2i1ndfRtYknr80pyCziLozD8mxb9xDB90Jq3r6kCoTvTspc87tn9MVls_B9j-HpHOU7sa7WafmZehTovjVvV7EwgO_WbyAA1j2va9lGY52G78Xp2RtFowJFJDPux7PZ7jxN4_Iqaev0p5fn8eUBWD3mwx54t9AgoDqe-g0fQxmWOv9g4DrDrsAz85fFZOFHEApCyOJncuudYH6JKc2GEB0vrxt1_YiBy26gTTwRwr_eFjR_QCU6iMqjW5z8DKrt6wbgzxSzIZQHSa6UXT7qZ5dtrQdmgClx-nNbmLqIQ-y-aEqYZaKqrxNSqNPvaxL8s-DCHnl3aze29vRSw1_B54fyIokVw-S3E84rklWHI989A9DdXtPnJ2PeK-s0abeLN9XYNUsgh5bNR6t57Be0Zifexe_Ylbbh-Yjal9dfM7zl3Bq9XEeVggY3nApWve5oVygyT0J7V-3CSfAwB812UGr8UFsKF5RuETiAOpxK-KY8rPsdaqIc3OcjzMzczO43-vQBBq0AaoVt0Zgc_iLrZrX-klshfLZkGD95DeA21Jwz88Goj1DlhO5m_GLI8JfqIe5SB_xxtArfVgVyVWqz7gF6nisWAg7XhhaZyCT4vzU3IreRZTD_KSB2o2MlTxvrT6SOYQPgM6prnZc35YMrL3U3S0S67wbiaF6zw064jvO9ShOTpy3YKM3Lzg30nh266VUrMGM69CCNDOhkvmVZMaWSEYwZRM6ca5bB7p89328_t1jYNObUpmTeXrJNKBKAgSx5qv3biSFbEbM5HH9vhSVAbWG4OLa79G3HUSeIUF8pYl80Ehy1S4EVPK6rqRJ49eixUvvWD89BvOr9hNB4-IJcMyzUzm8auj8AitWt11zD7fYy-wu_wtufzA62a8bavhO3cm7AXwjSjo14XRE6WfwaWRie7q3rzX-9lqjNdeaadcxB_lZzlUBXLnjV378DZQVZFxYMWqsAcwL1Lb5P6mqCcgfwrNk6zfJTlKji5yuwm-4Pq7J6ypkrPpdBDqfOIKFfVLgfBx0P1kw9_MgMAMTE6LSsqkBZsbdLXtoxjaK7EtLrVYZ9A64mwUB1ZOubP_rqPEK6fJxT1H2_JF4mp2vu0EEfnFPdsrUFspSNGjKzWHplNnciW9w70SYkUbwi6bS7k17ZPULIgDtGUkuAlNEVNInVlRJH-avBVDetf6w3Ug1YjNASc5vI2WFVLktuqCejtcCZ4l2t9ypz1ol21IL3IihNIhzJdTA9lchD0y4MJa3o9RKCZ-QzpxSvl_LIKbsV37E2IatGcvA4Fnn_jgdRSW-N_pCwCciizzXtsV8YcjGyhVcxAMcfJ3cX2pQ0k2qfQ1BBUvMlTAq5L1iKHIOR4HYBPebR5vHoSi62joEa6TbjwPmoIi5ZwnpKjrmLFASbjLIuZ9PtoXd0EVFwZSfdUR6lYKj-ECD0-vjq6gwn546xRWq4ZY-HhQkLyLStsVg_iEHIp5YSRv5DXHbF45_pBXMrHl5doOncLe2PDjoUQGsBn1EH03nZUvXITeKx_fkAeSmyLzE61qEWDgH_7Ev4EHjelX5-34W534FdE75XwOUKZA5SOKJ-t_mdLBhDZBM7J3_108125AYg3Yz5p-ofsy51F__VEmj5d4XiFdM2VtqJHcUXrQC_W3DIVnAfQR_wtQu2aJWYKmNiUabn9flwnLnGQ27eAokDOd805lpD9pxEEi9ScjZ6i6QTMAeZnMUGpkjWM6Pw1vbaaYljGXV9DYuM_ZnbHb0DH251YK11px-yq5UeSb81dCX_w8EhDKZXnbGRR7pgzvtsvfxyIE0ToJWWgD2vhlin8-feQJzHLqBLLk_di0PG2eR-QPks8lhy_ChDnihKeH8lmN8VylZF7EJP0Gg5WUhXeJ1W56kBcPkupNU1RdDZxUdGhjbXkjTd7EIhJyybgLomif2ZsjXSW3F8zyG1NriYUSqr5NsJfDtf0bYT9iajxLrB39yTq6-_97eZlthERYj3MqT79bfn76JuLmy9MCdzKagvaF6s_nJxIFIFcMqmp62yChOaC6gjgnK65GPMZR0JKKYLsfskdt3iX79GHh6uh3z8U3FHpgUgDiwdlM_QZ_asYJe5bnWmY7Epy1-v7r9TtWp0x2uL3w7lb7jnsWKS0Myl6YPLbNo_rGDk1076uxxk4Wmu-hjPV6RtA90xrbhVA_rItnnNQ04dwiRcILdRPXUIr34byWkYu7kv5ozeXqfHiEwz4jYtAkjqtDG6u3Vq7nD1fNXSATtPZENYc6Y9xqLW415xP0DFl-fwEZbYR9k6FpVbrVRhq45gFqiIRI8rHXDH7K7B86rmkkiIY74giO-G80wn8ludtXvIK9GzUC3kC4neGkin",
+      "summary": []
+    },
+    {
+      "id": "msg_0e1ca8cb596a5b44016ae71254624887d2b58f6ace671049b4",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Podczas dokręcania dwa pozostałe czujniki pokazują liniowy przyrost siły; użytkownik nie obserwuje skoku ich wskazań, gdy trzeci czujnik traci kontakt.\",\"category\":\"asIs\",\"context\":\"Przebieg wskazań pozostałych czujników w chwili utraty kontaktu przez czujnik po przeciwnej stronie śruby.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_0c6506e3fa8c7fec016ae72eb5d01c87d2bf96059888e692c3",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6381,
+    "input_tokens_details": {
+      "cache_write_tokens": 2868,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 445,
+    "output_tokens_details": {
+      "reasoning_tokens": 280
+    },
+    "total_tokens": 6826
+  },
+  "output": [
+    {
+      "id": "rs_0c6506e3fa8c7fec016ae72eb6b41c87d2b8f058c7013260ff",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y66TJeSlFG0uHl7vY7vnPiKnh1JoRIIB4YY3WPsPwmB7qYwdYFNCwGnbdaZ4NCW9t71b2y5RPtQAlJcOB51FYzpqUS_mu5xFzoUhDt4wALnZBNV_jNs6DAmXF8nbGgBVoVv-bu1vUBkCizMYGpLl87h16RvLSufveZLRIH_Pay6coq4e0A__7vWMv6WFe4sFyPTX8W0YT4lGZRk-yr9m4WhhCPtlVWTRzGD1u9--rVGxNGpvomV5yfvqCxuFL-qhhEaxmGJNEeDWJH60hpk0X7YntqZNnBF1AgitP8xnLCwXUHGbKstn-T8FtO6-pvF73DlJYg-SlQQnDLpvw2zsqNJHHc168QIkJxcZcQcsqfRwiKK-CFtM5PRwpg3DxFU5MFGmX1humOFgyZQgxG91hJhqF2KZR2pEW3atzpSumlHgI21dal7-lSja_rxsybo3N6mOpzJq-FZktwvAOej_lDZ-hdj6347fKuU4EtT2UD5-7MlKpyan6UEhAte8iV_NohgTL4Wds-Q9LcLWLLDRc6vnyi7WdnzNfKmi1_fl_OHTav5yes0f7Ixm4zhwY2LbeOUPVMBMhNWwJzQB3gFxTMLgM8fvZQMP6DOx6t-H_qYiy6HjtjKpazRRM2Mdo2K7hqCVKCbZpaZpfA4Jys9kypyaGsGekwuPYH56Rs4bIjZQIHPJ6nwHy1LeJ7IX1DAw6UsiizB78tdRVQ_SIA_1vdGU3ZQxWBPesnmorcPFWF5Ge5ojGz6cGGf3JTq2HrvdlPu7ERVNCLSDQurIzoaRDwZsPwLeNf8QM5nYKWR2qbnthZCpboTvNxFn8SqgWislG6C49K5UADKV1fkehhu7ZNb1NqXe6-x0wnmZJaNH0NvCJiA9gytHPMEp3zuR6XOJ2WQw4ju0kC1q4ZP-S0U9eCs9Fqbq9aIfAImv0ZZf6QM9rPCXhDQNND18B4-2mcX55rNWGkj1JmCErhIN9XwMbtHeNqb-b-P4soCP7_8SNWaW9NIBZJb77fWecfWPjO0XzNWq1ZTREAGRelTishOwy2Rry2-_nBUwsljrT2GetXDnBYblZTjMwXS65G2rP6pVpSZEUuODZ-UY2Nql7rqpXbnTYbH2YTrDTdq-KFGXqxytZEx_LbOKc66T0Sm_ieVGmgbPzGJrmcW8FJ5yJNFEbfve4b4khiUx1vTAXv5x0fDIDbSeH4EzWCh6AUmx68wEE1SUPsz04Se18ggA_Jeo8LRWOnUSJXcbid1FSolc42LTy89t9Uck4ekSVbQxA3WtPRkFSo0fbT4IOFepVAI_x1e5Trn2Ul-e658yvZ9vnGKwlkLq7kxwYHUFHzkKivWLnTUeHOI0Mbph-dOEBh8kSg8iLuvQIsDNXLszN7VedZHeiU8Fum8tU7YDTfdtquzfP-IVc5w4fcx0CF1nWNn0K2T54XhPIes59f8vD_BuvivgNnVnZWn7nrWieyKu6QCMK09ooX5HnLaMliaNWyCaYdBVpu_5SKCW_QIqWcfu5c_BjcgwNfBhkQrjQAAQq40kaCN8L6e78cV6qAUPvq0-fZELMEjxF5oMCcq0FVZFXU90521kFn_ZcDRpqtwHJ3trIaBkM8Ie2QblfRmXKAz5qJ4CNMUUCJbciYIsphPd_33WbRRyd3aT67HEaz_Sma3bk6wWyOEwiF5j8si05zjKLaYUXKgyDXXntwgHMOPLgw8R3HIdCFzeo22oJVG2JHC8O0rKap3gAZ2elMl9DEIY3ZsDWMR5LQMcJusUTpTLtu5QoVdw8y2TkwlePp2hhzOUIFt4HMMPZScBzUCVjBTD4nNs1aC4tfgTbQ65ajzMHtlqToLtXUEyjdR7vQe5BL_9crsLFTgYntAW3zaHmZuTs19EoXA_oS8ofTMhhEihOkdSSxPKbaTsX2XjqTfJsszOiA3CDTQO6U_c9I0OolBCJWAe_5TUcVKXdv6Bz53JRhy2sCWb3St2Oi_7sHvJBNWHfpgaJcLgZvDEmhXBwV5DnNR2C3_PtGr3or5WECAPXnEW6PLJ_vksVduSLsza1CvtSBcT7PuB1vVY7WzBUIjRsiCHPTdtR26VWUg1bG5Z9jAVsCVIiPJoI6PdtJ5fgvukxBIj8Ex255mqJdmDSybxaVUT6HCkQEsTz8zZe4C_5-Yxv5p75Eu9Wensffaz5ZLCKXnU3-J8t8E_Il1O3OxVXwE2bzXu0pIQdZAc4_NRxp1QU44phPiCEcyIUyLaSsqpWPPvdDuCTAe1l19qYG_ZZgpgOT8pwCC_Euv58u5crL9yco2Bku-yaaqRHZgqjQyrEIxiDWKipRPFBSB1g_OAGelx8UeW6TDevvOT88bqFVkmXrzOP2ktE6-3HToey0r1VSqtiw-UVOJh-V_Ptx9gekTwFmiH_sJurwQkU9Ia9Bk-1q0W3F2o0sYHHuWdmp93iZ_UWjCiFF0TXCHCJlg9x92WfBCxYsoVWfA6j_LAbw1lHFpOi9Z1-2bLs-JBKNFaaqjFhTIbNki5ueWfTyaIxKb49xI2fML17-ZXMrjPQSoICOb8E6wisV-jJUGFa-H8P8yeYDiNLok6KU0aGYZGcr1RFfF2p3cutlliEj2nliuFNK7EMZ-m903HWZYdvpQezMNbSLgp1tyc6vFPRznXJ3dEuQD1rz4nzagnS4m6pmTxc1mLMBjl8SnyWT2XtDMpuDZUVUfY-RFsFBQGx211D-CqoUaJCaqJaFUL4KOtUlzhB43raXiIP1GQ9ZIxrJT_BNGCU-L9dLUzR3tSNTixf5y3xmPqdTZVWnyXcuj88qoMhsxLXNWhYRDQyF1_SjqLRvZ4YNea3VGluaNPjz2qyb0jBpzvB8PTz7DVHQzWVa5qxG0hXLjT2RVt5fCboJ5Ag67XUeCW-Dok25S9RJf4SnVlk4i-zoEQh_mu5E-iHKp32bRV6ZEeV_HGC3bmzttMKoPBH8jvrsSAMDsBALaB4Ker_eRZYNmmRMEJp-reBCh0OeB45_S9-5ZeSpm2ef_WiTB434V6QAOMXS0VY9OfcL9XH61ll3nv1a1Z2bMx72BIF8QVlZf9-_9ypxbECSxN3UN9cdq5UdUfivyXDcVB1IPNEzqc2Kr_5YidQJHF0ADGBsdB_OeQ3rCA8alokYLkp3T1Cas-XIpRpmGfPk88bDrFPjdUqloYSnYIhhT5n-mPTuMuYp_6gULcptTsBfaj1oF--39yAYqz9Mmu1AfMhoYoD9SHOpvXOKjrHo-ehvylsa6LOJn8U-Z172Fe_bTbWtPoDFr_i7T295iI3k5JAg0kHKWMZLjfzXcDupk6GIAciN2fEPFsA9yQphZvdliqIOjKNtTQ2QneD89oJjqtTLcIQSpbcRzZdu6B6q9whkupXDNds0N0OuitNlSHvGDKf6_G_obASZgVDeIIP9LPgZYxgzz1QXbMBo-yo2Ulsz2EAJersvjmPhsjc06lmHVaDb-ITxbQ5LFmlelxX8TZzZw44UwxOZW42-jNeBW589sA_kbToJju150FHztcbaEJOYctwSdhAOZhKymwPoJhyvGwyJI8M8RjoyaLwkMqaRyC2foq9S98oI6hz2zE25jUt5XxlhIm5ckg7loQVKHTWvEJ--jrF5Ux7YLxr2Mxxy6SCPm7y6wSv4yN0cWkry6-vm8hs4LlUU5JUGG2Vc8MmpdnLTqe5vPwwEIzKQqF1iqbduFlHl-Ijhd4nHFshjURlbkfYJcZKiKutBosNPsPI7_fNNf7EcVK9Vx6XrVQ2WBUirXAw5GqYeb-V_4-zOrvCOncJjjPC0vTSga7_Xmpyy1SFnjCM_e_YIdWEJPCa4JmNEnB98T3kTjNXH8gbnNgXVMan8OdLJKgosZZjC90iNvsLoDxyg9f_QkgabkaZetNN7bEx6aKCYWt5JmmrmVL9SLEU3pQTsZEXWIT3TqKpj1otWpIolLV7x6CIDenfSB-u_XXi9Shgu2ObAnA7ZQdTyU3IGFDvIL8QN8N4yrVHT5rYSeBuaKljrSM03pEudZJdHUEas09qNw8rhF7QBSUa9dCzxroUg5XhRTQZHTj6aVhMmy1M-LcVZSeRqrRZ9ur2scJC0UxKoiDcbKgrwqloJJZCddix1Uk6IPOqEx2jSyIkTwMijhPAaZTsDGLPbtT190FGYY_oUQ8fqIKilS-GMVlykksx3OBykNHi3uIW0Kfm5YmYUwn4lBNNJSuv9O5qwJK_1WWEiiNHNzwRmCMcq6M-gtmwM2Gm3cxASImOZcbBq3OLPJy1tQ3minHcXSl79S40CgXP_mG8BWctQL52iqx2hzjHD3gBvhxFPyGztzmFetmfr4y5i_kJXZXP1pbusbYmxhLNey_rZ4hYNu2xmJ2CZCs3SlvnEDOgCHYmcgA30q7cNcKgBizTi6qo28YThqx2HcA3gaCT3-tqR4_cQa9pF2t_COrjtvCQIfm6z0onwoC_SR8pliBaIOS7yf4B3rMpEeYAuuNwm3GlHNCL7AX3IZvbXTiIYAUjV7Dj2OfiYwKGoxXPKOKA-MsgnowAu5XjSOB70-k8W6zaOpzV4qKr-mY5iJBX4AzI_v4ACm6K6qvfEyOf5Pws2cwyycBarD9Tw0qFCfvf3qQX4x_bkzHJaIvlLTzXlbBmJYVAHfyAMbg-NLJtTI94V7LHskSXXZzFVodiDcf1w8e-MYJDo1gd3YHD1U_YWUsP_j5JpLBoa6RHQIdAVjFAMYY7YAM6EsVSP65F4s70DUFua6R5DCqiLs5E9ds5acpTQb3LXzScSJ2US7DpJFrS93-hSbCl4sXv-9Je0Yqs4xRm0pcUmHx6E0hcD0W9e0YRiV3qE74xCny6Zd0ndL8u7moIY4IS9gYoMYtL16KqFxgNkAnDQL5uFUOLgGhTLIbDhWQzvObrQUi7GpsC-pejt4seMOMKChcI4H9S828ollrMWzxMj_grUaVs2U0kNxHHLlbl5ebD97dh6tZoOL5uUj5Fq1p2ZcCf32NeteDkb13T-i8tJjHyQStuYomMFNTX_bxhwZpLETMu5n_6dQWkvv-Bu0N9e3IJ_xlEoUT1G7ZKlXtmWkOksAmvca_k1luBKwmmNl8Q97JsoCfI0DQWukd-dO6rv1TXVTgVj_ZMVr9_xv_Z6FDxufKSUNwU5d2kR3oCvpBg==",
+      "summary": []
+    },
+    {
+      "id": "msg_0c6506e3fa8c7fec016ae72eb92ee887d2981f1416ec41d05f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik nie wie, czy prośba pracownika o przeniesienie 7 dni urlopu to próba przeciągania liny, czy może kryje się za nią coś więcej.\",\"category\":\"notWorking\",\"context\":\"Użytkownik wyraża niepewność co do motywów pracownika i znaczenia jego komunikatu.\"},{\"kind\":\"add\",\"text\":\"Użytkownik chce zacząć od głębszego zrozumienia pracownika i jego komunikatu.\",\"category\":\"shouldBe\",\"context\":\"Preferowany pierwszy krok w podejściu do prośby o przeniesienie 7 dni urlopu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

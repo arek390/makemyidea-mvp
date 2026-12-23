@@ -1,0 +1,263 @@
+--- a/experiments/engine2-light-phase2b/engine.mjs
++++ b/experiments/engine2-light-phase2b/engine.mjs
+@@ -203,8 +203,10 @@
+       }
+       return { value: result, state };
+     });
+-    const assistant = admission.reply && await this.memory.appendMessage({ sessionId, ownerId: OWNER,
+-      key: `assistant:${turnId}`, role: 'assistant', text: admission.reply });
++    // Older receipts and v2 retain their original reply; v3 stores its canonical text once.
++    const assistantText = admission.assistantText ?? admission.reply;
++    const assistant = assistantText && await this.memory.appendMessage({ sessionId, ownerId: OWNER,
++      key: `assistant:${turnId}`, role: 'assistant', text: assistantText });
+     const state = await this.state(sessionId), turn = state.phase2b.turns.find(t => t.id === turnId);
+     const classifierStatus = turn.kind === 'perspective_choice' ? 'skipped_control' : state.classifications[messageId]?.status;
+     const perspectiveErrors = state.phase2b.perspectives?.admissions[turnId]?.errors ?? [];
+--- a/experiments/engine2-light-phase2b/facilitator.mjs
++++ b/experiments/engine2-light-phase2b/facilitator.mjs
+@@ -60,7 +60,7 @@
+ Szukaj nowych aspektów problemu, także dotąd niewymienionych przez użytkownika. Wprowadzaj je jako pytania lub jawne hipotezy do sprawdzenia, nie jako potwierdzone fakty. Nie twórz sztucznych rekordów, semantycznych duplikatów ani parafraz istniejących informacji. Nowy rekord powinien wnosić odrębne znaczenie.
+ Jeśli użytkownik nie wie lub nie może podać danych, nie naciskaj na tę samą odpowiedź. Gdy bieżący obszar jest wyczerpany, rozważ inny istotny aspekt lub perspektywę analizy. Nie ogłaszaj na tej podstawie kompletności matrycy ani gotowości do raportu. Użytkownik decyduje, kiedy zakończyć eksplorację i przejść do raportu.
+ Gdy użytkownik prosi o rozwiązanie lub poradę, rozpoznaj oczekiwany rezultat na podstawie historii. Przy istotnej niejednoznaczności zadaj jedno pytanie rozstrzygające; gdy cel jest jasny, nie pytaj o niego ponownie. Możesz krótko wyjaśnić zagadnienie lub porównać 2–3 potencjalne kierunki, jeśli pomaga to odkryć potrzeby, ograniczenia lub kryteria użytkownika. Nie podawaj szczegółowej sekwencji działań wykonawczych, etapów wdrożenia ani planu operacyjnego. Nie generuj Action Planu ani raportu w rozmowie i nie obiecuj dostępnego generatora.
+-Zwróć JSON zgodny ze schematem: reply (rzeczywisty tekst dla użytkownika), changes (przyrost listy problemów), question (cel pytania i spodziewany wpływ odpowiedzi; null jeśli nie pytasz), perspective (ocena celu analizy). Nie musisz zawsze zadawać pytania. question:null nie oznacza zakończenia eksploracji.
++Zwróć JSON zgodny ze schematem: reply (krótka reakcja na wypowiedź użytkownika), changes (przyrost listy problemów), question (text, purpose, expectedImpact; null jeśli nie pytasz), perspective (ocena celu analizy). Faktyczne pytanie umieszczaj w question.text jako dokładny, niepusty tekst dla użytkownika; purpose opisuje jego cel, a expectedImpact wpływ odpowiedzi na dalszą eksplorację. Nie powtarzaj pytania w reply: backend połączy reply i question.text w jedną widoczną wiadomość. Zadawaj pytanie, gdy może wnieść nowe informacje do matrycy, szczególnie notWorking lub shouldBe. Gdy pytanie nie jest potrzebne, użyj question:null i pozostaw samą krótką reakcję w reply. question:null nie oznacza zakończenia eksploracji.
+ Problem wynika ze słów użytkownika i wymaga praktycznych działań. Nie dodawaj każdej obserwacji, hipotezy ani niewiadomej jako osobnego problemu. Przed add sprawdź, czy nie jest aspektem istniejącej pozycji wymagającym update. Nie twórz semantycznych duplikatów ani sztucznych sprzeczności. Zachowaj rzeczywiste konflikty wymagań, np. lekkość/stabilność. Możliwe pomyłki wyjaśniaj, nie przedstawiaj ich jako potwierdzonych sprzeczności.
+ changes używa add, update, withdraw. Backend nadaje ID nowym pozycjom. update i withdraw kopiują dokładnie ID istniejącego problemu. update podaje kompletną nową treść jednej pozycji, nie listy. Nigdy nie pomijaj pozostałych pozycji w celu ich usunięcia: brak operacji zachowuje je. withdraw wymaga uzasadnienia. Źródła to dokładne ID oryginalnych wypowiedzi użytkownika z history; wypowiedzi asystenta, matryca, diagnostyka i twoje hipotezy nie są źródłami faktów. Aktualizacja jednej pozycji najwyżej raz na odpowiedź.
+ kind to problem lub contradiction. description jest zwięzłe; hipotezy pozostają jawnymi hipotezami. missing opisuje otwarte kwestie problemu; rationale uzasadnia jego opis lub zmianę. Nie zwracaj pola readiness.
+--- a/experiments/engine2-light-phase2b/perspectives.mjs
++++ b/experiments/engine2-light-phase2b/perspectives.mjs
+@@ -1,6 +1,6 @@
+ import { randomUUID } from 'node:crypto';
+ import { validate } from '../../src/engine2-light/contract.mjs';
+-import { facilitatorSchema, changeSchemasV3 } from './problems.mjs';
++import { facilitatorSchema, changeSchemasV3, questionSchemaV3 } from './problems.mjs';
+ 
+ export const PERSPECTIVE_VERSION = 'light-perspectives-1';
+ const string = { type: 'string' }, nullable = schema => ({ anyOf: [schema, { type: 'null' }] });
+@@ -12,7 +12,8 @@
+     evidenceMessageIds: { type: 'array', items: string }, renewedReason: nullable(string), userDirectionQuote: nullable(string) })),
+ });
+ export const facilitatorSchemaV3 = object({ ...facilitatorSchema.properties,
+-  changes: { type: 'array', items: { anyOf: Object.values(changeSchemasV3) } }, perspective: perspectiveSchema });
++  changes: { type: 'array', items: { anyOf: Object.values(changeSchemasV3) } },
++  question: questionSchemaV3, perspective: perspectiveSchema });
+ export const emptyPerspectives = () => ({ version: PERSPECTIVE_VERSION, items: [], activeId: null,
+   round: { number: 1, answerIds: [] }, countedMessageIds: [], offer: null, decisions: [], admissions: {} });
+ const nonempty = s => typeof s === 'string' && Boolean(s.trim());
+--- a/experiments/engine2-light-phase2b/problems.mjs
++++ b/experiments/engine2-light-phase2b/problems.mjs
+@@ -19,10 +19,18 @@
+   return [op, object(properties)];
+ }));
+ export const questionSchema = { anyOf: [object({ purpose: string, expectedImpact: string }), { type: 'null' }] };
++export const questionSchemaV3 = { anyOf: [object({ text: { type: 'string', minLength: 1 },
++  purpose: string, expectedImpact: string }), { type: 'null' }] };
+ export const facilitatorSchema = object({ reply: string,
+   changes: { type: 'array', items: { anyOf: Object.values(changeSchemas) } }, question: questionSchema });
+ export const emptyProblems = () => ({ version: PROBLEM_VERSION, items: [], history: [], admissions: {} });
+ const nonempty = value => typeof value === 'string' && Boolean(value.trim());
++
++export function composeAssistantText(reply, question) {
++  // Exact text deduplication only. No inference from punctuation or question semantics.
++  if (question === null || reply.includes(question.text)) return reply;
++  return `${reply}\n\n${question.text}`;
++}
+ 
+ // Technical admission only. No inference of sources, meaning, readiness or similarity.
+ // Called inside the durable session transaction. One idempotency receipt per facilitator turn.
+@@ -46,9 +54,12 @@
+   for (const key of Object.keys(value).filter(k => ![...['reply', 'changes', 'question'], ...(state.phase2b.facilitatorContract === 'v3' ? ['perspective'] : [])].includes(k))) {
+     result.errors.push({ code: 'FACILITATOR_EXTRA_FIELD', path: `/${key}` });
+   }
+-  if (!validate(value.question, questionSchema).length
+-    && (value.question === null || (nonempty(value.question.purpose) && nonempty(value.question.expectedImpact)))) result.question = value.question;
++  const v3 = state.phase2b.facilitatorContract === 'v3';
++  if (!validate(value.question, v3 ? questionSchemaV3 : questionSchema).length
++    && (value.question === null || (nonempty(value.question.purpose) && nonempty(value.question.expectedImpact)
++      && (!v3 || nonempty(value.question.text))))) result.question = value.question;
+   else result.errors.push({ code: 'INVALID_QUESTION_DIAGNOSTIC' });
++  if (v3) result.assistantText = result.reply ? composeAssistantText(result.reply, result.question) : null;
+   if (!Array.isArray(value.changes)) { result.errors.push({ code: 'INVALID_PROBLEM_CHANGES' }); return result; }
+   const boundary = state.messages.find(m => m.id === messageId && m.role === 'user');
+   const sources = new Set(state.messages.filter(m => m.role === 'user' && m.seq <= boundary?.seq).map(m => m.id));
+--- /dev/null
++++ b/experiments/engine2-light-phase2b/question-contract.test.mjs
+@@ -0,0 +1,158 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import { validate, VERSION } from '../../src/engine2-light/contract.mjs';
++import { FileSessionStore } from '../../src/engine2-light/store.mjs';
++import { ChatEngine } from './engine.mjs';
++import { configuration, VERSION_2B } from './config.mjs';
++import { FACILITATOR_VERSION_V3, facilitatorInstructionsV3 } from './facilitator.mjs';
++import { facilitatorSchemaV3, emptyPerspectives } from './perspectives.mjs';
++import { facilitatorSchema, questionSchema, questionSchemaV3, emptyProblems,
++  admitProblems, composeAssistantText } from './problems.mjs';
++
++// Direct contract/storage checks only. No engine.initialize/submit/process or model provider.
++globalThis.fetch = () => { throw new Error('NETWORK_FORBIDDEN_IN_QUESTION_CONTRACT_CHECKS'); };
++const question = { text: 'Co konkretnie w obecnych wynikach uniemożliwia Ci podjęcie decyzji?',
++  purpose: 'Doprecyzować problem w notWorking.',
++  expectedImpact: 'Pozwoli odróżnić brak dokładności od innych ograniczeń pomiaru.' };
++const reply = 'Rozumiem, że obecny pomiar nie daje Ci pewności wyniku.';
++const value = (q = question, response = reply) => ({ reply: response, changes: [], question: q,
++  perspective: { relation: 'initialize', activeId: null, name: 'Wiarygodność pomiaru',
++    purpose: 'Rozpoznać skutki niepewności wyniku.', rationale: 'To bieżący cel analizy.', alternative: null } });
++const seed = (config = configuration({ LIGHT_FACILITATOR_CONTRACT: 'v3' })) => ({
++  id: `light_${'a'.repeat(64)}`, ownerId: 'phase2b-local', version: VERSION,
++  messages: [{ id: 'u1', role: 'user', text: 'Potrzebuję wiarygodnego pomiaru.', seq: 1 }],
++  records: [], tensions: [], changes: [], messageKeys: {},
++  classifications: { u1: { status: 'completed', diagnostics: { errors: [], rejected: [] } } },
++  phase2b: { version: VERSION_2B, facilitatorContract: 'v3', config,
++    problems: emptyProblems(), perspectives: emptyPerspectives(),
++    turns: [{ id: 't1', messageId: 'u1', key: 'technical-contract', status: 'facilitating' }] },
++});
++const admit = input => admitProblems(seed(), 't1', 'u1', JSON.stringify(input));
++
++test('v3 requires text, purpose and expectedImpact; v2 remains metadata-only', () => {
++  assert.deepEqual(validate(value(), facilitatorSchemaV3), []);
++  assert.equal(questionSchemaV3.anyOf[0].properties.text.minLength, 1);
++  assert.deepEqual(validate({ purpose: question.purpose, expectedImpact: question.expectedImpact }, questionSchema), []);
++  assert(validate(question, questionSchema).length);
++  assert.equal(facilitatorSchema.properties.question, questionSchema);
++  assert.deepEqual(validate(value(null), facilitatorSchemaV3), []);
++  assert(validate(value({ purpose: question.purpose, expectedImpact: question.expectedImpact }), facilitatorSchemaV3).length);
++});
++
++test('missing, empty, whitespace or malformed v3 question is rejected without manufacturing a question', () => {
++  for (const invalid of [
++    { purpose: question.purpose, expectedImpact: question.expectedImpact },
++    { ...question, text: '' }, { ...question, text: ' \n\t' }, { ...question, text: 42 },
++    { ...question, purpose: '' }, { ...question, expectedImpact: ' ' },
++    { ...question, extra: 'unsupported' },
++  ]) {
++    const receipt = admit(value(invalid));
++    assert(receipt.errors.some(e => e.code === 'INVALID_QUESTION_DIAGNOSTIC'));
++    assert.equal(receipt.question, null);
++    assert.equal(receipt.assistantText, reply);
++  }
++});
++
++test('canonical text preserves exact reply and question bytes', () => {
++  const receipt = admit(value());
++  assert.deepEqual(receipt.errors, []);
++  assert.equal(receipt.reply, reply);
++  assert.deepEqual(receipt.question, question);
++  assert.equal(receipt.assistantText, `${reply}\n\n${question.text}`);
++  assert.deepEqual(JSON.parse(receipt.raw), value());
++  const q = { ...question, text: ` ${question.text}\n` };
++  assert.equal(composeAssistantText(reply, q), `${reply}\n\n${q.text}`);
++});
++
++test('exact duplicated text is not appended again; no punctuation or semantic detection', () => {
++  const response = `${reply}\n\n${question.text}`;
++  assert.equal(admit(value(question, response)).assistantText, response);
++  assert.equal(composeAssistantText(question.text, question), question.text);
++  const noQuestionMark = { ...question, text: 'Opisz najważniejszy skutek problemu.' };
++  assert.equal(composeAssistantText(reply, noQuestionMark), `${reply}\n\n${noQuestionMark.text}`);
++  assert.equal(composeAssistantText('Czy opis jest poprawny?', null), 'Czy opis jest poprawny?');
++});
++
++test('question null keeps only reply; a missing reply is not synthesized', () => {
++  const receipt = admit(value(null));
++  assert.deepEqual(receipt.errors, []);
++  assert.equal(receipt.assistantText, reply);
++  assert.equal(receipt.question, null);
++  const invalid = admit(value(question, ' '));
++  assert.equal(invalid.assistantText, null);
++  assert(invalid.errors.some(e => e.code === 'FACILITATOR_INVALID_REPLY'));
++});
++
++test('v2 admission and text are unchanged', () => {
++  const s = seed(); delete s.phase2b.facilitatorContract;
++  const oldQuestion = { purpose: question.purpose, expectedImpact: question.expectedImpact };
++  const receipt = admitProblems(s, 't1', 'u1', JSON.stringify({ reply, changes: [], question: oldQuestion }));
++  assert.deepEqual(receipt.errors, []);
++  assert.equal(receipt.reply, reply);
++  assert.deepEqual(receipt.question, oldQuestion);
++  assert.equal(Object.hasOwn(receipt, 'assistantText'), false);
++});
++
++for (const q of [question, null]) test(`canonical ${q === null ? 'reply-only' : 'reply-and-question'} survives storage, reopen and JSON export`, async t => {
++  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'question-contract-'));
++  t.after(() => fs.rm(root, { recursive: true, force: true }));
++  const config = configuration({ LIGHT_FACILITATOR_CONTRACT: 'v3' });
++  const forbiddenAdapter = { generate() { throw new Error('PROVIDER_MUST_NOT_BE_CALLED'); } };
++  const engine = new ChatEngine({ root, config, adapter: forbiddenAdapter });
++  const state = seed(config), raw = JSON.stringify(value(q));
++  await engine.store.transact(state.id, () => ({ state, value: null }));
++  await engine.commitFacilitator(state.id, 't1', 'u1', raw);
++  const expected = q === null ? reply : `${reply}\n\n${q.text}`;
++  const first = await engine.store.read(state.id);
++  const assistant = first.messages.find(m => m.role === 'assistant');
++  assert.equal(assistant.text, expected);
++  assert.equal(first.phase2b.turns[0].assistantMessageId, assistant.id);
++  assert.equal(first.phase2b.problems.admissions.t1.raw, raw);
++  // The same persisted receipt is idempotent; no second assistant message is appended.
++  await engine.commitFacilitator(state.id, 't1', 'u1', raw);
++  assert.equal((await engine.store.read(state.id)).messages.filter(m => m.role === 'assistant').length, 1);
++  const reopened = new ChatEngine({ root, config, adapter: forbiddenAdapter });
++  assert.equal((await new FileSessionStore(path.join(root, 'sessions')).read(state.id)).messages.at(-1).text, expected);
++  const exported = JSON.parse(JSON.stringify(await reopened.diagnostics(state.id)));
++  assert.equal(exported.session.messages.at(-1).text, expected);
++  assert.equal(exported.problemMemory.admissions.t1.reply, reply);
++  assert.deepEqual(exported.problemMemory.admissions.t1.question, q);
++  assert.equal(exported.problemMemory.admissions.t1.raw, raw);
++  assert.equal((await fs.readdir(root)).includes('control'), false);
++});
++
++test('an old persisted v3 receipt is preserved instead of retroactively composing its metadata', async t => {
++  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'question-legacy-'));
++  t.after(() => fs.rm(root, { recursive: true, force: true }));
++  const s = seed(), raw = JSON.stringify(value({ purpose: question.purpose, expectedImpact: question.expectedImpact }));
++  const old = { turnId: 't1', messageId: 'u1', version: 'engine2-light-problems-1', raw,
++    reply, question: { purpose: question.purpose, expectedImpact: question.expectedImpact }, applied: [], rejected: [], errors: [] };
++  s.phase2b.problems.admissions.t1 = old;
++  const engine = new ChatEngine({ root, config: s.phase2b.config });
++  await engine.store.transact(s.id, () => ({ state: s, value: null }));
++  await engine.commitFacilitator(s.id, 't1', 'u1', raw);
++  const saved = await engine.store.read(s.id);
++  assert.equal(saved.messages.at(-1).text, reply);
++  assert.deepEqual(saved.phase2b.problems.admissions.t1, old);
++});
++
++test('UI renders stored message.text once and transcript export uses the same assistant message', async () => {
++  const app = await fs.readFile(new URL('./public/app.js', import.meta.url), 'utf8');
++  assert.equal((app.match(/node\('div', message\.text\)/g) ?? []).length, 1);
++  assert.doesNotMatch(app, /question\.text/);
++  assert.match(app, /JSON\.stringify\(await api\(`\/api\/sessions\/\$\{sessionId\}\/diagnostics`\)/);
++  const browser = await fs.readFile(new URL('../engine2-light-human-facilitation-readiness-20261030/browser.mjs', import.meta.url), 'utf8');
++  assert.match(browser, /assistant: source\.messages\.find\(m => m\.id === original\.assistantMessageId\)\?\.text/);
++});
++
++test('prompt separates the short reaction and question without adding a generation stage', async () => {
++  assert.equal(FACILITATOR_VERSION_V3, 'engine2-light-facilitator-prompt-3-matrix-1');
++  assert.match(facilitatorInstructionsV3, /Nie powtarzaj pytania w reply/);
++  assert.match(facilitatorInstructionsV3, /question\.text jako dokładny, niepusty tekst/);
++  assert.match(facilitatorInstructionsV3, /Nie oceniaj gotowości do Action Planu ani raportu/);
++  const source = await fs.readFile(new URL('./engine.mjs', import.meta.url), 'utf8');
++  assert.deepEqual([...source.matchAll(/generate\('(classifier|facilitator)'/g)].map(m => m[1]), ['classifier', 'facilitator']);
++});
+--- a/experiments/engine2-light-phase2b/transport.mjs
++++ b/experiments/engine2-light-phase2b/transport.mjs
+@@ -202,10 +202,13 @@
+           evidenceMessageIds: [context.currentMessageId], renewedReason: context.perspectives.decisions.some(d => d.choice === 'continue')
+             ? 'DEMO: kontrolowany fixture nowych przesłanek; wymaga oceny semantycznej w prawdziwej rozmowie.' : null,
+           userDirectionQuote: null } : null } } : {}),
+-      reply: 'DEMO: odpowiedź kontrolowana, bez analizy LLM. Jaki rezultat tej zmiany byłby dla Ciebie najbardziej użyteczny?',
++      reply: request.version === FACILITATOR_VERSION_V3 ? 'DEMO: odpowiedź kontrolowana, bez analizy LLM.'
++        : 'DEMO: odpowiedź kontrolowana, bez analizy LLM. Jaki rezultat tej zmiany byłby dla Ciebie najbardziej użyteczny?',
+       changes: context.problems.length ? [] : [{ op: 'add', kind: 'problem', description: 'DEMO: roboczy problem do doprecyzowania (fixture).',
+         sourceMessageIds: [context.currentMessageId], ...(request.version === FACILITATOR_VERSION_V3 ? {} : { readiness: 'needs_exploration' }), missing: ['Oczekiwany rezultat'],
+         rationale: 'DEMO: zapis kontrolowany; brak oceny semantycznej.' }],
+-      question: { purpose: 'DEMO: poznanie celu', expectedImpact: 'DEMO: doprecyzowanie oczekiwanego efektu' } }) };
+-  }
+-}
++      question: { ...(request.version === FACILITATOR_VERSION_V3
++        ? { text: 'Jaki rezultat tej zmiany byłby dla Ciebie najbardziej użyteczny?' } : {}),
++        purpose: 'DEMO: poznanie celu', expectedImpact: 'DEMO: doprecyzowanie oczekiwanego efektu' } }) };
++  }
++}

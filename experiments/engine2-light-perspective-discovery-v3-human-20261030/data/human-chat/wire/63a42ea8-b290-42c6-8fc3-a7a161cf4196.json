@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b7f6453514d5c18016ae50c4d69a487d2b862235a239606b0",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7339,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 236,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "total_tokens": 7575
+  },
+  "output": [
+    {
+      "id": "rs_0b7f6453514d5c18016ae50c4e407887d2a61dbf56203ed28d",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5QxPurB9S1b4n_aKheJ4p30WnAjJnOyShPyu2Dbw8tCyFlcpGuxyXOnWe2AZ_5zcbIT7KfKiTC1Ag9vfokOBdoPGKJJnTi7evxH_Xo-CYUxBXyf1SRA2CSotfy7uMTdghD5gj-CUZ4Kl3sIkvl8N4JdHoHpPg2_1J8OTwPi-R_VRkw9-fBkO2cM5R-jM-y88HAyVc5cBSEdq28RW_-RiJ3J9QS01H2OkuQmPO00hrilPJX5lpjeZnPtaT6I-z2ut7eH6wCIknqqU6C7Dp4seWZLeeeOvA1Qg9LYMQdwFwzDN5Co-Zdu6YiE0vJ-NHm_PjDv1lrVbp6yMnCScVxP5EjyxIIqCH8HBuBw_p7S9LBMLxT8k8UWKZabNi9fJl1eBjvsYbbtUpG9Ram_UkUYCA5c9flq4WTBBW5UtP7nHbtaYXeiEq64b1BohSAqXuGPSK5n3DMvuztnLiMP5SO6ptoqIuWRiWZAfBYSmgJXj0KVQ9E-19s8gETtVzW-XAEVmgi9IZiJgLM-lBxtyo-x1wdspNvpKLLnN7iuJka2UeJOo2R7d7EKb4rBOEsxfJV8OmjOsj68kkua4TliK7PBhhyqJnOHI_nqBKKhTz1w3qXxe9GHBtFUjEZ72pgUjbjsGKsOdxFOjdwOFmIaSxlouxd-zgud5YFHZpnBf5Amg0W0BKTYJ4l9KP2VHdsgrtTi0ovfR1NusO7XLqwzByWAZBLnVchgfoxvw_TL0lKy7C3nPcuzMJZZTttcWCePmB14EA8Mlni1RpKkKtJLE0AK0i78wWs2fWnbQjJdXWP7be-DgtvAqBfJJxvEmokupOiXjK6x3KpNYfZB7swlrrYqj4F1uVwS9a6f5OSz2NOa1nGIKpG9E06gom-hnhApygO4uEGczC9FFDZTQq5UcMhlLQNqYwl_7w9g7heROnDbOMCjXQWODZjGWkNAhCQomnDoiLBW-oB4nA5AEfziPSDj0KDEozF3c4U-per6toz_rHxmayTBdbw3qcIYU1nVMqEux8G3mWZ4ZsOQ9s_IKmvU9LyVQNqnsrxhrHTTwVut5SYokTQNFM_eTYdKmaDbD5wjo-2Gg7V_gELP7MZCpmyemPjezXsvN67iaA29fdoq8BkFNVh_ADNeHgXp4gy68-k3qPypxFfarQwfwLtuk8E3b7Kk7Z0hrauul62pPKQ2mu51YCjNQQX_mp6I8se6KSgz3Q4X2_pRtpHV0S7oCBhJvqi7Ck-yergjk__Idq2wU9YMH2KbUmMEiWTrkSP401TuQbuQ70pSqYfv2wGPezz7Jr729rvv-Fea-7MkW4ay2Xn-sZPxztknlanfNWKER3PnJH_A-r3U0HJAK4vjEkncoLMHdcI6VYvuQswNGvY0kI3tMr5Qk5L4-wzoIpIJKF-l-KfRjkZTxxUHWQqzxt61qPKTaPVy5r3r06R2NJOOCtUhCa1cdR2qA6C8Ddyc3DckTqGk4zL72P8D9FCcqMxyCS7-QhiTbqmLxO9Ec9R85NUoKrBkQTptWJfd7Wo3xI3gOLuWn107f2_W39t6RdlzI_xjmCuo141gYdqpv0LyaJLFGEkyC4GrIY7DgQr5JU3yTQR964l-lGsLU24J3Y4q8BQgxnCqm2GYAlt4wSTGdWBxLuLAIS15Q3b_9JY1V9iOlOGXv11CXSBtz3StvGfYd_s4L8h6XdcsIQZ-48fIndE--n1nbiou3NQ56lf2jA5eHnKx0vPZ-nkUmhe-EwjqdoBbnVAa3KeiiP0Y-8Pd6-6kp8tHXwWPvbWNNwTRzDgLu13HpY-JnKMkHlgTz4cOWqC5suwajWiuqjClyXawxxJPPkkivm5umeQbrEvqm6gTSVLwcfWeSV0bsfpnRhH4GJIS3sc1pvShmKOZiRVrNvq6N3wXHVWobo1zVC0Ini_3mrartEE8pgoytLG2ONnpOoSDd-1h5-bCmi4GjZw18YLVsmbOj3c3Butk9Z5l1k3_EWGAD5zRiEEmPWJ1zgwIh-6c-VFbxFGSL9k1_kWTqzlJ39IQegxqVQNPqIoXR64OgzHhAXZUcS1ozETteBz_w0FfDvNEJ9CxJ2PXKcEOgCwwOa9nwM2txQMWBirG5OJtUzuHNZ50JlTV-KW8xKL67Di09sKf-ffkM5cohtdC9dBv5x9GBeYkulwqmtMDQeYDY8tihwANvea2UuCBVk8AjY8tKIgV0KqLsglWG13u5kv58ny_SIqugKq0_KT-OhbJadat6JnMab1Fe9GP30D6ZG8eeJ2a7J6MOd3FtOfXqvCVFFaXiR7ghkj7_DUS-KWkgI3xA4ByJQIGyo99FZ7YkAklkXNFgp6VJ6nKEEvyLA0UO1nIu8GFHuA0RokfjFLy9aFeE7XbYARelnmDSWMtrlxCMyVEjY1KZ0gALHJb2benwt-13qS070gQoK_mTBPPf8gD3vWQsKHedojrLNc32-nMuHUXfxL8whjndrBVlIgHr_nJa0iEBZHrL_3GSJXZhmuylLmn2u-No_1O_xZCwv3L6N6a3WwhBKOeMxmt94HTOafn-zfR_9J5_fALIhugogflsuIdlQYH-7-B3_OTmHHyRUHauT7e166u_cfH4tSGCT09PDoVQtP4kf_7WZgwaDcLDqVcq_wtRgFGuqTrYEWoaTmJyxqaxJKwxEDS-AI6V19il91rjy-0SuGUwGKj2IT0Wmkr2QlVrMNY7485u-ZNkZGCIQ7v8Wka7L3_5nO7dTQ7gDqnkWbhKkwPtsOgiFMBg8kfUDE0uNps-nNoFJdapp-fE1M3k8EUGDgg_Iiy2G72g7rkjID1Fr_Shitsz4OSBfnR9KxVO0unZXnonhemDyckM6_4FCOOOAaG7NPx13VYAuE_7cE1hLQsTOAHAJ04d4UmQxrK_-8JFQto5tf0mYylX4sYn7OtdqDnnCFwQt9pUGi-pjI1al6FvjR-xgwbN43RCd6zSoun2rhHAoGaqY0pGRZQbVP8D8g8P9_tXXU5As_Qak7v19SxcJFwJerv5oLCIb4TaPdFoyUAoIAl1qYGKnZouydmhC3Mktz4jvLNrjF46fje6qkmwYyysVe6PgAp5q4ME7oErb2RX-sqlcN_VghJ7UccqjyqPIYNjdczn8jhXljunc_RuSoTG84GztzCuY4lIh4QNNQre1BdF73JJ9b86vhFkDmssnRZf2TgtDDRinty1Mw9xSlXlDbW1XrGaEBJhOn6iUTMpTZI1c4bO2dU3rwC7wRsMfr4gl5xk87YHZ4m1UKDt2Gd-jSrIRMI7WO1rgT1Q73hNxPw6cZRwZ1HhCD93rxrJk7yATDk=",
+      "summary": []
+    },
+    {
+      "id": "msg_0b7f6453514d5c18016ae50c4f097487d2b8f6f8c770eb8f13",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"To wystarczy — mamy ciągły przebieg siły i momentu, więc można analizować kształt odpowiedzi w czasie dokręcania.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"e7f295be-7fbb-4961-a494-9f8b70cd317c\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

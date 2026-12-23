@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ee25e638-fddb-47f6-af32-88abad748a0c",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "user",
+    "text": "mam w dziale zasadę, przenosimy maksymalnie 5 dniu urlopu na następny rok, resztę planujemy i wykorzystujemy. jeden pracownik w tym roku nie chce się do tej umowy zastosować.",
+    "seq": 1,
+    "createdAt": "2026-11-01T11:48:21.545Z"
+  },
+  {
+    "id": "2507d4e8-2313-4b7b-b1cb-ec04102bafcc",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Widzę tu kilka odrębnych celów analitycznych: ustalenie, jaki rezultat wobec pracownika jest akceptowalny; sprawdzenie granic ewentualnego wyjątku od zasady; oraz wybranie sposobu rozmowy i eskalacji, jeśli trzeba utrzymać regułę. To daje różne kierunki działania, nie tylko opis samego problemu.",
+    "seq": 2,
+    "createdAt": "2026-11-01T11:48:34.791Z"
+  },
+  {
+    "id": "2c0fc123-5c5c-4efd-819e-3aae206e8643",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Skupmy się na granicach wyjątku: to pomoże odróżnić, czy można dopuścić odstępstwo bez naruszania spójności zasad, czy lepiej trzymać się reguły. \n\nCzy w tej sytuacji istnieje formalna podstawa albo wcześniejszy precedens, który pozwala na wyjątek od zasady 5 dni urlopu?",
+    "seq": 3,
+    "createdAt": "2026-11-01T11:48:51.174Z"
+  },
+  {
+    "id": "db37584e-58c5-4ff4-991c-362623d681a2",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "user",
+    "text": "formalnie można przenieść więcej niż 5 dni zgodnie z kodeksem pracy, to ustalenie jest wewnętrzne. wyjątkiem są dodatkowe dni urlopu jubileuszowego - ale to nie jest ten case",
+    "seq": 4,
+    "createdAt": "2026-11-01T11:49:53.632Z"
+  },
+  {
+    "id": "d498bf28-3cb3-4c21-a3c9-4aa639efad14",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "To ważne rozróżnienie: formalnie limit 5 dni jest zasadą wewnętrzną, a nie ograniczeniem z kodeksu, więc sama możliwość wyjątku nie wynika tu z prawa pracy. Kluczowe będzie teraz ustalenie, czy mówimy o odstępstwie jednorazowym, czy o sytuacji, która miałaby znaczenie także dla podobnych przypadków w przyszłości.\n\nCzy ten przypadek ma być jednorazowym odstępstwem, czy ma otworzyć możliwość podobnych wyjątków w przyszłości?",
+    "seq": 5,
+    "createdAt": "2026-11-01T11:50:05.201Z"
+  },
+  {
+    "id": "adc2a70a-d609-4ae1-a7d3-c6d27d6cff24",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "user",
+    "text": "nie rozmawiałem jeszcze o tym z pracownikiem. ale jak będzie jeden wyjątek to za chwile może być następny...",
+    "seq": 6,
+    "createdAt": "2026-11-01T11:50:57.537Z"
+  },
+  {
+    "id": "dc9a6e84-33fd-40e8-81bf-d6726659865c",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "To dobrze wyjaśnia ryzyko: nawet jeśli pojedynczy wyjątek byłby możliwy, problemem jest precedens i spójność zasad. W tej chwili najbardziej użyteczne są już nie dalsze pytania o wyjątek, tylko wybór kierunku: utrzymać regułę bez odstępstwa albo przygotować sposób rozmowy tak, by nie otwierać furtki na kolejne wyjątki.",
+    "seq": 7,
+    "createdAt": "2026-11-01T11:51:04.062Z"
+  },
+  {
+    "id": "2b479602-a044-48c1-b585-128d7b7d5c38",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Skupmy się teraz na docelowym rozstrzygnięciu — to ustawi dalsze działanie wobec tej osoby.\n\nKtóre rozstrzygnięcie wobec pracownika byłoby dla Ciebie akceptowalne: utrzymanie zasady bez wyjątku, jednorazowy wyjątek, czy jakiś kompromis pośredni?",
+    "seq": 8,
+    "createdAt": "2026-11-01T11:51:19.811Z"
+  },
+  {
+    "id": "7fd22ca1-581d-4f1f-99bb-e1b348b8cb3d",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "user",
+    "text": "1 najlepsze, drugie niechętnie, 3 - nie wiem jak mógłby wyglądać",
+    "seq": 9,
+    "createdAt": "2026-11-01T11:52:06.823Z"
+  },
+  {
+    "id": "14112a34-28b1-4803-8030-c012c96c4878",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Jasne — najbardziej zależy Ci na utrzymaniu zasady bez wyjątku; jednorazowy wyjątek jest możliwy co najwyżej niechętnie, a kompromis nie jest jeszcze określony. To wystarczająco porządkuje cel i zamyka ten wątek rozstrzygnięcia.",
+    "seq": 10,
+    "createdAt": "2026-11-01T11:52:14.768Z"
+  },
+  {
+    "id": "982322e4-d2f7-4e25-b03d-9206d5867795",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Mogę pomóc ułożyć to na trzy praktyczne sposoby: spokojna rozmowa 1:1, rozmowa z jasnym odwołaniem do zasady, albo przygotowanie ścieżki eskalacji, jeśli pracownik będzie spierał się dalej. Najbardziej zmienia dalsze działania to, czy chcesz najpierw rozwiązać to sam, czy od razu włączyć przełożonego/HR.\n\nCzy chcesz prowadzić tę sprawę najpierw samodzielnie w rozmowie z pracownikiem, czy od razu przygotować wariant z włączeniem przełożonego albo HR?",
+    "seq": 11,
+    "createdAt": "2026-11-01T11:52:27.054Z"
+  },
+  {
+    "id": "ea61d423-f1af-4abf-b8f0-4913b4c917b2",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "user",
+    "text": "preferuje rozmowę 1:1",
+    "seq": 12,
+    "createdAt": "2026-11-01T11:56:05.788Z"
+  },
+  {
+    "id": "da82003b-6c15-4e5c-ae9a-c7e3b5d8655a",
+    "sessionId": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+    "role": "assistant",
+    "text": "Rozumiem — kierunek jest już jasny: najpierw rozmowa 1:1 z pracownikiem. To dobry wybór, jeśli chcesz utrzymać zasadę bez otwierania od razu ścieżki eskalacji. W następnym kroku można przejść do przygotowania krótkiej, stanowczej formuły rozmowy.",
+    "seq": 13,
+    "createdAt": "2026-11-01T11:56:11.354Z"
+  }
+]

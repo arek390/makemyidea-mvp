@@ -1,0 +1,241 @@
+{
+  "manifest": {
+    "version": "phase1e-frozen-1",
+    "phase1Version": "engine2-light-classifier-2",
+    "promptVersion": "engine2-light-classifier-prompt-3",
+    "promptHash": "62dce7e871df77446a32ce5a781c75248cd0e59cd3824af2ff451ec4ead9a762",
+    "schemaHash": "17acb7c2647bab422c5d71803dff1042beb34c4fb02aa2905ee2a781004188e2",
+    "sources": {
+      "phase1/contract": "9c6b7a3a0c651e333e3b38c4260277a26aa6e520dcc7e72c982298abb75169ab",
+      "phase1/classifier": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+      "phase1/memory": "39623943fd5ec8b9f620329740a7bdddfa8ca8fa10bdc74d171e3e58b82f8f26",
+      "phase1/service": "944d7629f352e849ea4887bd4b3521d6f2a238649baa577d3f80789d12236aef",
+      "phase1/store": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb",
+      "config.mjs": "73db7a1c96b5ebb25e74659f5dbf65a228097eabade55b760519bb01d471bd0d",
+      "provider.mjs": "30aeede8656db7436c59252fc7122380a44ef9b6c571d46d687a2305fe6d88b3",
+      "harness.mjs": "e3c83394a13b8eb62750799e977524bea67c453ea4fbb5f2faa7ac723c384df9",
+      "cli.mjs": "714f30381e88125d0f87d288eb90ee984ef09a4e701a13f557614a07457b4bfb",
+      "references.json": "8cba0e0944c347f30d90dbe1417a9f5211f3760a7983f02e0d0ce9909a8c4472"
+    },
+    "cases": [
+      {
+        "id": "sensor-7",
+        "fixtureHash": "ad2595dbfaa0c8940bfa72e1ed2ea4ec0db24e4e3ebd62c98e85ad89cc783e39",
+        "stateHash": "e2f68ddb9d98c0f8007e9e1e58b288b3911bfa156bd36369c0309749657605ae",
+        "messageId": "91d77a3f-5669-4720-9d4d-7c03ba96fc64"
+      },
+      {
+        "id": "sensor-8",
+        "fixtureHash": "558900bc28b45037d8da6563b339efa04ee5fb406d5673ff5d881d550d865b22",
+        "stateHash": "a0a22fa3c75736dbeab19620687fad409e5083bb1674f1f33e183a43558ebc17",
+        "messageId": "e653ff1d-3424-4f6d-afbf-37e9dd925594"
+      },
+      {
+        "id": "multi-3",
+        "fixtureHash": "10c716094069fc8fc969f5d9996965183bae07369f019a8a805531a9bfb6bb75",
+        "stateHash": "530f4aea574b451893f29fc2a40c38248dc8df6303872b566b10078beab658f3",
+        "messageId": "68387a44-141c-4222-83ff-88b1a3e07d4e"
+      },
+      {
+        "id": "v-clamp-1",
+        "fixtureHash": "0a673835a6cc3722697191eed268b0f31bbb2ebffeb4b279274569e36a4bb324",
+        "stateHash": "abb326cb2a324d8f6a147347a1e8ed343c2493c623ed890086376b14b391f94f",
+        "messageId": "4d5469ad-d6e1-4c29-8e7d-4debe8392bf2"
+      },
+      {
+        "id": "budget-4",
+        "fixtureHash": "01ce89e8d0d21933fc1cb3ad35f05a8022d4de3c31f4543e712fbbc917ce1bfb",
+        "stateHash": "2827e2425993d61b0b8e31468a2c78235e751e13c59eebaa4f1ebf0dad3fe814",
+        "messageId": "3bdf7eca-7719-420b-b6be-1e61fcf0fe0c"
+      }
+    ],
+    "models": [
+      {
+        "id": "gpt-4.1-mini-2025-04-14",
+        "reasoningEffort": null,
+        "pricing": {
+          "input": 0.4,
+          "cached": 0.1,
+          "cacheWrite": 0.4,
+          "output": 1.6
+        }
+      },
+      {
+        "id": "gpt-6-astra",
+        "reasoningEffort": "medium",
+        "pricing": {
+          "input": 10,
+          "cached": 1,
+          "cacheWrite": 12.5,
+          "output": 50
+        }
+      }
+    ],
+    "endpoint": "https://api.openai.com/v1/responses",
+    "limits": {
+      "maxContextBytes": 300000,
+      "maxResponseBytes": 250000,
+      "maxRequestBytes": 40000,
+      "maxOutputTokens": 25000,
+      "timeoutMs": 190000,
+      "transportTimeoutMs": 180000,
+      "accessTimeoutMs": 15000
+    },
+    "docs": {
+      "checkedOn": "2026-10-11",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-astra",
+        "https://developers.openai.com/api/docs/models/gpt-4.1-mini",
+        "https://developers.openai.com/api/docs/guides/latest-model",
+        "https://developers.openai.com/api/docs/guides/reasoning",
+        "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "https://developers.openai.com/api/docs/guides/prompt-caching"
+      ]
+    },
+    "maxCalls": 10,
+    "repetitions": 1,
+    "order": "case-major; baseline then Astra",
+    "policy": "independent frozen states; no retry/fallback; stop entire run on transport/protocol/budget failure"
+  },
+  "scopeHash": "0069fcd54ac7d8e3b6416f16f325dcecdd45406c50e4c30c8ba0944460ff8e2e",
+  "calls": 10,
+  "rows": [
+    {
+      "caseId": "sensor-7",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "requestHash": "bc1f4ad14de3482af6b4d792c370f3e4d9cc96b02a0204d24590241c47b2dc4c",
+      "requestBytes": 16088,
+      "inputEstimate": 5363,
+      "estimatesUsd": {
+        "1000": 0.0037452,
+        "4000": 0.008545200000000001,
+        "10000": 0.0181452
+      },
+      "reservedUsd": 0.0480736
+    },
+    {
+      "caseId": "sensor-7",
+      "model": "gpt-6-astra",
+      "requestHash": "bc1f4ad14de3482af6b4d792c370f3e4d9cc96b02a0204d24590241c47b2dc4c",
+      "requestBytes": 16092,
+      "inputEstimate": 5364,
+      "estimatesUsd": {
+        "1000": 0.11705,
+        "4000": 0.26705,
+        "10000": 0.56705
+      },
+      "reservedUsd": 1.50235
+    },
+    {
+      "caseId": "sensor-8",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "requestHash": "dbf33668979a4a5f8a66c5acb2e9d478c86c8dffe25a764cc3fcc143e6640e46",
+      "requestBytes": 16942,
+      "inputEstimate": 5648,
+      "estimatesUsd": {
+        "1000": 0.0038592,
+        "4000": 0.0086592,
+        "10000": 0.0182592
+      },
+      "reservedUsd": 0.0484152
+    },
+    {
+      "caseId": "sensor-8",
+      "model": "gpt-6-astra",
+      "requestHash": "dbf33668979a4a5f8a66c5acb2e9d478c86c8dffe25a764cc3fcc143e6640e46",
+      "requestBytes": 16946,
+      "inputEstimate": 5649,
+      "estimatesUsd": {
+        "1000": 0.1206125,
+        "4000": 0.2706125,
+        "10000": 0.5706125
+      },
+      "reservedUsd": 1.513025
+    },
+    {
+      "caseId": "multi-3",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "requestHash": "b8631f9c814054f7dd0656b01b52169707d937bd7aecce7685aa9a0c6c4bf84a",
+      "requestBytes": 16352,
+      "inputEstimate": 5451,
+      "estimatesUsd": {
+        "1000": 0.0037804,
+        "4000": 0.0085804,
+        "10000": 0.018180400000000003
+      },
+      "reservedUsd": 0.0481792
+    },
+    {
+      "caseId": "multi-3",
+      "model": "gpt-6-astra",
+      "requestHash": "b8631f9c814054f7dd0656b01b52169707d937bd7aecce7685aa9a0c6c4bf84a",
+      "requestBytes": 16356,
+      "inputEstimate": 5452,
+      "estimatesUsd": {
+        "1000": 0.11815,
+        "4000": 0.26815,
+        "10000": 0.56815
+      },
+      "reservedUsd": 1.50565
+    },
+    {
+      "caseId": "v-clamp-1",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "requestHash": "fa96204c074a3a7016a40a66e6aa7dcbb81de922dd1ee0011ccf12e159abab92",
+      "requestBytes": 12182,
+      "inputEstimate": 4061,
+      "estimatesUsd": {
+        "1000": 0.0032244,
+        "4000": 0.0080244,
+        "10000": 0.017624400000000002
+      },
+      "reservedUsd": 0.046511199999999996
+    },
+    {
+      "caseId": "v-clamp-1",
+      "model": "gpt-6-astra",
+      "requestHash": "fa96204c074a3a7016a40a66e6aa7dcbb81de922dd1ee0011ccf12e159abab92",
+      "requestBytes": 12186,
+      "inputEstimate": 4062,
+      "estimatesUsd": {
+        "1000": 0.100775,
+        "4000": 0.250775,
+        "10000": 0.550775
+      },
+      "reservedUsd": 1.453525
+    },
+    {
+      "caseId": "budget-4",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "requestHash": "ccecafab645894555ea3058af14fb8722fd2cbcca3e9556c7132f7e457726b51",
+      "requestBytes": 14218,
+      "inputEstimate": 4740,
+      "estimatesUsd": {
+        "1000": 0.003496,
+        "4000": 0.008296,
+        "10000": 0.017896
+      },
+      "reservedUsd": 0.047325599999999995
+    },
+    {
+      "caseId": "budget-4",
+      "model": "gpt-6-astra",
+      "requestHash": "ccecafab645894555ea3058af14fb8722fd2cbcca3e9556c7132f7e457726b51",
+      "requestBytes": 14222,
+      "inputEstimate": 4741,
+      "estimatesUsd": {
+        "1000": 0.1092625,
+        "4000": 0.2592625,
+        "10000": 0.5592625
+      },
+      "reservedUsd": 1.478975
+    }
+  ],
+  "estimatesUsd": {
+    "1000": 0.5839552,
+    "4000": 1.3579552000000001,
+    "10000": 2.9059552
+  },
+  "reservationSumUsd": 7.6920298,
+  "accounting": "UTF-8 bytes/3 estimate; reservation bytes+4096; output includes reasoning once; no invoice guarantee"
+}

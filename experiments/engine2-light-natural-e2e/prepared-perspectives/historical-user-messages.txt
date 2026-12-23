@@ -1,0 +1,35 @@
+WIADOMOŚĆ 1
+chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.
+/send
+
+WIADOMOŚĆ 2
+Cała siła jest przenoszona przez powierzchnie trzech czujników, bez innej drogi.
+/send
+
+WIADOMOŚĆ 3
+Wykonano wcześniej próby na mandrelach z podatną uszczelką z miki lub grafitu i papierem Fuji. Wyniki były niejednoznaczne i niepowtarzalne; używano profesjonalnego skanera odczytu ciśnienia.
+/send
+
+WIADOMOŚĆ 4
+Papier zmienia kolor trwale pod naciskiem; skaner tylko odczytuje. Nie można użyć tego samego arkusza do dwóch prób obciążenia.
+/send
+
+WIADOMOŚĆ 5
+W każdej próbie była nowa uszczelka. Brak jednoznacznych wyników Fuji spowodował wybór uproszczonego stanowiska z trzema czujnikami.
+/send
+
+WIADOMOŚĆ 6
+Obroty obejmy 120° i 240° już wykonano: niskie wskazanie nadal występowało najdalej od aktualnej pozycji śruby.
+/send
+
+WIADOMOŚĆ 7
+Nie mam dodatkowych danych pozwalających odpowiedzieć na pozostałe pytania.
+/send
+
+WIADOMOŚĆ 8
+Przy średnicach mniej więcej powyżej 120 mm efektu zerowania nie było widać, przy około 90 mm występował; użyto tych samych czujników.
+/send
+
+WIADOMOŚĆ 9
+Czujniki rozsuwano maksymalnie na zewnątrz; nie znaleziono mniejszych na rynku.
+/send

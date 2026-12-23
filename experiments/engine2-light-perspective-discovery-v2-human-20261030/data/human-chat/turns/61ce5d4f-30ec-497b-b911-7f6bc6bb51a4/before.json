@@ -1,0 +1,67 @@
+{
+  "id": "light_85c34d3ee3eb2fd3121cf99838d61b1a669fee0f072cdc23a059dc9b72701790",
+  "ownerId": "phase2b-local",
+  "version": "engine2-light-classifier-2",
+  "createdAt": "2026-10-30T21:09:58.488Z",
+  "messages": [],
+  "records": [],
+  "changes": [],
+  "tensions": [],
+  "classifications": {},
+  "messageKeys": {},
+  "phase2b": {
+    "version": "engine2-light-natural-chat-2",
+    "config": {
+      "version": "human-perspective-discovery-1",
+      "mode": "live",
+      "facilitatorContract": "perspective-discovery-facilitator-1",
+      "models": {
+        "classifier": "gpt-6-luna",
+        "facilitator": "gpt-5.4-mini"
+      },
+      "maxTurns": 12,
+      "limits": {
+        "totalUsd": 1.24,
+        "sessionUsd": 1.24,
+        "classifierUsd": 0.14,
+        "facilitatorUsd": 1.1,
+        "totalCalls": 26,
+        "sessionCalls": 26,
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 64000,
+        "maxResponseBytes": 250000,
+        "timeoutMs": 180000,
+        "messageBytes": 16000
+      }
+    },
+    "turns": [],
+    "problems": {
+      "version": "engine2-light-problems-1",
+      "items": [],
+      "history": [],
+      "admissions": {}
+    },
+    "facilitatorContract": "perspective-discovery-facilitator-1",
+    "discovery": {
+      "version": "perspective-discovery-1",
+      "phase": "awaiting_selection",
+      "activeId": null,
+      "currentCycleId": null,
+      "items": [],
+      "cycles": [],
+      "questions": [],
+      "history": [],
+      "stop": null
+    },
+    "discoveryAdmissions": {}
+  },
+  "memoryDiagnostics": {
+    "latestUserMessageId": null,
+    "latestUserSeq": 0,
+    "lastProcessedUserSeq": 0,
+    "current": true,
+    "outstanding": [],
+    "needsClarification": 0,
+    "completenessVerified": false
+  }
+}

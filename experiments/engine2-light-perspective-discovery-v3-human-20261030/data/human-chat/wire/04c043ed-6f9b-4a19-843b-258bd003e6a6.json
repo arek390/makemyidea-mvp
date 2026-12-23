@@ -1,0 +1,43 @@
+{
+  "id": "resp_0564dfb2d425f415016ae50d0849fc87d2b7816b08a97a993c",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8359,
+    "input_tokens_details": {
+      "cache_write_tokens": 5096,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 224,
+    "output_tokens_details": {
+      "reasoning_tokens": 128
+    },
+    "total_tokens": 8583
+  },
+  "output": [
+    {
+      "id": "rs_0564dfb2d425f415016ae50d09f7f087d28d63fbb132ae7839",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5Q0MHj98zwlKe_GZD90A4rR-UinJpLaI3MTG4u1UJLhKGsInlBGRAqePecJ8FK4ZEG4lPIWt9SAQbBS7blfiv7YCIP7H0e6zuiYKMnEqegJypZZ___e0omZy7PtzJqYXVZGfY0sMVXD7cXdCOAygXp3l1_PpPoUQ3ZaI-6CepQy76IYvW2LXqhO7zRpbWPQaLer5RvxFLwbKuwhRqMWFgOKTwczbnQwI4NfrS4LLJPAybRnE0QZB6zfSD9DnSdIW4RNRsUwDyW0yVyt59EMXEiDlq7ZaHJmaiX1Hh6gnxFhex_7WrWyXLz4DlXvgFb8L4X_SYr7w-ZCoB3fJYUrVgRtdNSVwQApJiaNYOIsaO1me10UUxKfyij3r6MSTNZ0Ncor8Kyn6ypwGYNDQuiNFOyyfTALKeIqvBla_5V6pQHwC3DTnxK3gpRGs9yvAk9uDhBL5dZ6u19BjWjRrZgIFmGl3DwD5q9NJ8r6STIIvn5NDMk-jdG9_G6XUf2xqgfoj8idW1uhSzZMJVOv6BODsEmIbNTUDmngIAqUu-U1PQuYum3BxXdPjiV7z8-8rRXBePLBsvY9vBis1kEdQAimCivmiH9MGBsNgwe5pv02SL4f_zoLsTwoKJtLEu7is0f64lrLcYUbDAlTGZlzAAmFOknK4TVMa4zBvmoYMQSGWFEaIQ9U8TKJlrvRPiAvn2MS1uzcD4xBGjPCcztZbWeJ6-_Pqp39mOo294ixWmPNuFSSsF0pQmK8bR0zf4wSbpjayWQwYtUuJff4hLEdDjB2tIF_cq_gVUgrcDTGKfOOzKdITRb-HprsTBZm86Wkczwfs3VlqUIfGpYnkOZjjBbk8VNszBdWkCA5_DnrPFgVMn321ZOe49CFjL0SGhprmmSoJaq6BMXrlq-lT-hL2o-K5oseGNZX_8FBq5xuXv9LtOAYTV5ZmePrCmY28O8FBS-ZTkTpnU2XPbkncVOF4rpIYqrvONbO6__lGoUB2VxajPIBnCSlVLvkD1AlpaNi-W5vssptRDlgaxulUh3gp-JW1cx4XbqdRWhwcIflInblhSdcEJRWyb8ceMi-0z23N2_Q7xQD7H_AJnwD2dghhFNImZyFBnhH0nJivB7YPeYsfAUnvz8YHTc-y8PyMuLVhrLgtHuNPG67kXOcnOJtYHjhd1nHi4VAjTKaPVRx_2ldOxHqZCrK3suw9s_b_5TgMMOZ8tJ8LqXoJ4dpEpTVTmXJK7iOPOYcbMLk7fLid_y6joWRzlTaBpOBYPtjOwnQSnIaSYXWPkSOWk7yWVIrbaSG9qLtzJWN8VziVcsLnBTjmBUTqGGvGrECrqahw13uSSqQN3ryudV7a3NqgNWFV49q946lTYfBHo_ehbpUxw-xXkjaIw7L_yUN1IkKaaOtz0kK8hnUj99Zi3V1nWxqar2knnygS3NanG2TuUxwJvFC4qoFW4xmHTYgjch_1X6gFCKsggEI65dElz0HgGoS85Knhx8ws00z-vyYR3QRV9G-OwxpO7YazhgcQzsxq0ZNx_sikHEyctbbZK-PdwOc7EQtTTQ-AtAlPG9eq-BgFwPnpOeQFL_UrQbPqkHt_8a3f46nSlnkjz2X3sf8xm94rDUYdNYCfCnqKb369upJlpXicN-YY43Imcs-ivt2ygh3ppqvVZj2TCR8ZjkU8fcCiWIdYwnw2GLVC_dJuAKu5-opmcaoJZ8DIr2dYAhPmg-9ThKlCIzc7NEsUyKz2oul497dk80VXdx55Hoqz8z44WXk3cWJMo8SYwNcifBU57NJVX4q8zFEciivIuANwUss8tohtttANB8TnpNQWYHKTvVLldFvJraqLCG06WgJgIb_wd0SaSMVMTnRicRLKMvJyg9zlQwj9vPepxc6oUrgxa-PTrJyz5RQ2dqXEHClB0qXuV5FZIdaXZJwVMOKBf25PbvtoKlrEYhLvxg3oCzN375MMv5bXB8-2a_ek0vgDgYRWAyjM1B_ldY1F9ZzyI_GDAQ5mJm3doCJwiy9gd-OpSfBxzY7pJ79JVUKJ3TMeP3yXJl2F9zN3kjI8mDqynAvSIMKMmm83NJE35PVB9DtPPUpry-0_lzrqJYAc3sgoN1xx35_D2I0rqYBBlxSAp2XLfVp4nAdxJ_naX91vzpkc9-DUVcRlBem07GxFS9-hq_A25p23Xcn1wGcnrSFg8xIpmUWf_f4qKgOctZGP3eNKkI4smVALqdvuIeJAi9ZECGbTHyGnkJdLIaE-FICIAIY-K7HA22w7zPjTnVtKs5gp_UP2XW0maxq19wNRFJ8HFv_YL5t6Ke-hZaK4eJVBpfST4K4Bn00yaTFXbG9Z6gq4mSEIUh_8fQK-gHAkD1tMRU6T60LcFXC-oA-rkOsuTCChUB-10DATLUEmpb12Z-tACcAaH_Q8CQhIeH9EBI4FOcNKa3jCgv2CI---z4ZgoYIRpSsyV2NLh3uMtJcCEfmXhXT6Ij7EB4njtonTw4QXV_KEEVilNtnjZkCpunOi_u6o7ZrthgWtDMdPmQB5H7NArFYkd36lpwFDIvocc3CCdbV-dkLYXWFpz9cyB0bl9b6EJ3mS4D3kPfvd_mks_ZZSF560_kTXm_00Te_RLGFJP1AyfXPxGwgK5FnsqJGIWBkN1_si06UGe9BdPg-8MMhrR1cBts2s3E8ugGEA9dKpIZ4bIJjE_JUobO3veIYYLj1ulMzEqXvUO2UFyg1cXE9A6680jZqBJm_mbrDrKjftpvhXQd3PhTHEJaseBrIDUX4IBsvLbY7kum5rpUYZB6R3PsFKvH20Cm59NZoalUMHX9H0S1ctEaAn-8P7Nw4vl9IQSP_KFfbbp0HwI8oudHfukIzG4rvcoFwEAFIYdCuPPuI732zODWcaBGY7N8y2bHSDT99hcjNx69ohfv6TlwzVIHbAe985G2TAZ2zgr-b0HGgmoyLKFQ9Btaf6ob2NTteRQgwCz7WuhOl6AAqp3k4kjvPbtjS45-3nfqEQFvb37fRN2_1gEnhu9r7Wqk7Z6cW8gadbczlO2U2ugq3KoS5XwbZQrDKMhETGBD3uvR1qI5VMEl8yJPah",
+      "summary": []
+    },
+    {
+      "id": "msg_0564dfb2d425f415016ae50d0b8a8487d28bc34a2beab40a8b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"W końcowej fazie dokręcania obszar po przeciwnej stronie śruby traci kontakt.\",\"category\":\"asIs\",\"context\":\"Obserwacja kontaktu w obszarze odpowiadającym czujnikowi po przeciwnej stronie śruby podczas dokręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_05fa617a06367e5a016ae48c20f8f487d2b7fa1f7b90755a89",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5804,
+    "input_tokens_details": {
+      "cache_write_tokens": 2978,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 152,
+    "output_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "total_tokens": 5956
+  },
+  "output": [
+    {
+      "id": "rs_05fa617a06367e5a016ae48c22b54887d2b6ac937c7736fdf2",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5IwkoCBda8G4HdAO0Z--XBz5-XddagoR2eMaz1YEcH6T-mfiyOdm8P3FLafnaJs9I4kKxrQPij1QuCKUQkDvcVfl2pXiZ7MKOYbn2WvY8pwsStda-p_dbgy4u17FMBGfbqL3vlnj-IO1dcmoyeOyh4R3rCr2NcxKKGddztSvOur4aOFo_LozLsKuQl0B2N0PXYyeUttesp88xPyBXjrWavP-wvMiCWU_vxpKBQ8N3zUzTmnMLxA4K3zH37bVGi-e-LY7dChDjAwYSdP_KWD9ymOJ6sKFrEz_W8MvBhBwl3XTLxFryEePno6KakSJTVqBvegg8xgcE8_gW4iE9UQVs9JIz15uF_onSzNLEyWcAedauqr9PHVV4H7e9iEaJmiasFs3JO_-qsOdIZNhk0s4XhdLMgS31uNzP-xD3A_2e7WPdYqHYR3HjwYyQrPr-fi1uRGmH57GkCNmDnCOFo5twDtuCGty5gJmEp5DQCWidtOJpU4rL1fUGhtOgJh56RhzZxDQ2Wurh5vLFz_Sut1BOqYY8blLys_aG6a_3o-qKdfTiQU2ild5muXfOqX8fQyU02lbZQtXl2Z5jS0GmVvQg9yAXSjBhRmEx5tVxi7yXI_NUzQAvp4hY5IgMN9A3oxLFSoCtcHyxOyTWv7OfyDCygH1OED3i3Tp0h9dnfBEr4GSiBx2NCEy2nLm1HP904ImzcGbgQw71HMQEYENk1V9tFnzNQwO6vah3P_c-l2P3ZWu_IpuZpHDMq8JL75qLoQhC3Yq7-2HGJWNLIBog8lHqaiQk7-RLFT0TClMAK4_2donHFPX49IaK-skDlryzSZKT_3DIDqmDDUNvDt1wiHhcXZDQ6QXxafowuIJIHGW6wQcFs1QZw8yETbDf5rKlfjL56yl6Yfi5xI5nYUPAqIqNmZAXVeUpJYjJkL2IXLTfYx4FL9-67Y3JrJlgo0uGplCKdYq6-CmrriZJtedjKT9tcKw1qDbpxiM8O39nB5TM0U3s6kypjyBhdapR4BUYi7VuK0maF1XrG-gg49KRVSDmvOPT5Uq96nmtbZWWsZQZi7X1_VUzLoBJRsOs6pgREiTQAyL8LVEh0Vr-29HNYBJnT5KE-YNT7Qu-62S8BfybdHT0HAV1yar3_h2TS1SFE5QgCLfsmVWuiIu5pPZ24Px3Oua2Pnx66u1BYTIFw4B2ksm8xA6IwxqE_qL9jLHob46Q-UWmNSNMICzM8sNlYcwMkpKt8gcK9Vj6TEHNQ_hZ5kbAekUx5k0XOklHX_ZkDN0AwNpMcYy_YhF-THF6SRTr7nwZi7VxDqjFFzlevfSHuBjqTYtz7HBU3EQ9vCT0oky6KQi2pJ2jmaUzxkE5MDw9UpJQwjzx1fgK4x_wPTC7j1grHf5cZxHRvXQGGijQQq6L-DW16oGLc85vYLIW7PqBZoXUZD7l8arFsB8-xCn6rE2h_jXbvqj-4V2PMHOXripQdn3b9ZhGlnFd8PLuI3JL8pDylYR4X4phMJsXYMniBrsmrEwfFvZMzrVDxgLwPQOFaP1MsH3UpkTdWrNc2Fn35pIdmPPCPqBtY34ZxXB8LS517r3op_thWxjCscbWoO_OBENSYZKpKuHankTwn5OD3KBXbFeTnp8mkwz_xBH1TKWFs-WEiWqbrwTXlOUT_XbR6lhh7jd6aUAUfFqv-G2C1ufWB2zOamSF8iEUMJ1l9RadMGORFjlnIlOOd8xojH2QUuXx5RagVL1PLncP8Fuk_FsZ7_fIyOXNRfKo4ebJPGfrhOQRo6GZ9rzsOTqOu37-v0KWMQkjMs2-Env5MJvDD3WtdOeqdIC0ZUyGv8YOKyBH9lUgF9awWxjdPc8jDnH6GsYqlzU2D8a9HHtL2CGHxx2DBQjwH4aMhq0DwK3Q-HA8N7JdHNsrZJ5FSv9N2klIiGzP3zTxFjgZtsGdypFNzk5jlosGnQFMZtRbySzZ6K4CNY_HISNgKQH1xfuIwUUhcyfmuxFE4mPLOrvZE6kMc6WNf7JlvgQypqAL9LxOLtp26p0QWo7SweqFxCIk8YGZ5HwIfdhdBPgeNCzwbdijh_6_ap8lxjPmSF12jMQBeLWrivw7Q3gIPBqWwAVAIagDKx3wot7nt4lHQYoF-AiCme3wy9hkbcyK-lKkjFJsbJd0RkFvLQ0pb1P1GKVIdEc4-Ffg8ZGApa83Lm1YOB2GQ0PtRlzjvN6v1zUWNyxCFXl_Yk41cjfL10MT2V14KqTJfSdL33S2POTBe1umJErh4bcWvcqtheWaiEUqND8e8UJraBX9ZamF4rWa0T2IFUIP6vLgLesNDR55MjfolW68TbCwSNC25CpawMC9tXIl_-ChvkUO_ZliU8uAzLynLEuKvFCHmN0qnV80d-CAHSBEfyELLPnmF3ZLogTS_lkxXaRuOUsdQlxfqt2PpeixWomCHPJZuNpbfUI0eujQpkqjFkq0VGdwF0vn5c5Kn8UpWGKqxhfQkHv7NnGGrMGU5PkkB_U",
+      "summary": []
+    },
+    {
+      "id": "msg_05fa617a06367e5a016ae48c23b08887d29da4ab4c88162fab",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"skoro problemem jest asymetria to jak ja zlikwidować albo zminimalizować?\",\"reason\":\"Prośba o rozwiązania, bez nowych ustaleń do matrycy.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

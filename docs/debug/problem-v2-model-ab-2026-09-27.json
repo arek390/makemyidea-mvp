@@ -1,0 +1,126 @@
+{
+  "date": "2026-09-27",
+  "case": "v-clamp-synthesis-pivot",
+  "environment": "Codex sandbox; DNS api.openai.com unavailable",
+  "semanticVerdict": "PROVIDER_OR_CONTRACT_FAILURE",
+  "promptHash": "912e73afe5f17dc7d2fdf3ae60555d7e2aa2d339b62f4633373202165cf7aba2",
+  "schemaHash": "21c16733a6b6496d02a6fd6a8c5a3d21486e75c678acb840d5ef5ca8d0da3846",
+  "results": [
+    {
+      "requestedModel": "gpt-6-astra",
+      "success": false,
+      "initialContext": {
+        "beforeDeduplicationChars": 5355,
+        "afterDeduplicationChars": 4588,
+        "savedChars": 767,
+        "inputTokens": null,
+        "tokenMeasurement": "Provider usage required; characters are not token counts.",
+        "contextHash": "466d60833f42190ea881c6f6aee2e251d4f541693b0097d6b3df1726c1c84fa8"
+      },
+      "facilitatorCallAttempts": 1,
+      "successfulProviderCalls": 0,
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "estimatedCostUsd": null,
+      "calls": [
+        {
+          "id": "40e24ebf-5521-4fc7-b632-00fba5829c5c",
+          "operation": "problem_v2_facilitate",
+          "model": "gpt-6-astra",
+          "requestedModel": "gpt-6-astra",
+          "responseModel": null,
+          "inputTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "outputTokens": null,
+          "reasoningTokens": null,
+          "totalTokens": null,
+          "rawUsage": null,
+          "estimatedCostUsd": null,
+          "pricingStatus": "unavailable",
+          "pricingReason": "MISSING_USAGE",
+          "pricing": null,
+          "costUsd": null,
+          "serviceTier": null,
+          "providerRequestId": null,
+          "latencyMs": 169,
+          "success": false,
+          "error": "TRANSPORT_ERROR",
+          "providerError": {
+            "name": "Error",
+            "code": "OPENAI_TRANSPORT_ERROR",
+            "status": null,
+            "message": "OPENAI_TRANSPORT_ERROR detail=fetch failed",
+            "cause": {
+              "name": "Error",
+              "code": "ENOTFOUND",
+              "errno": "-3008",
+              "syscall": "getaddrinfo",
+              "hostname": "api.openai.com",
+              "message": "getaddrinfo ENOTFOUND api.openai.com"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "requestedModel": "gpt-6-sol",
+      "success": false,
+      "initialContext": {
+        "beforeDeduplicationChars": 5355,
+        "afterDeduplicationChars": 4588,
+        "savedChars": 767,
+        "inputTokens": null,
+        "tokenMeasurement": "Provider usage required; characters are not token counts.",
+        "contextHash": "466d60833f42190ea881c6f6aee2e251d4f541693b0097d6b3df1726c1c84fa8"
+      },
+      "facilitatorCallAttempts": 1,
+      "successfulProviderCalls": 0,
+      "inputTokens": null,
+      "cachedInputTokens": null,
+      "outputTokens": null,
+      "estimatedCostUsd": null,
+      "calls": [
+        {
+          "id": "7bbea34e-025f-4eaf-bed2-f1f4a584e67e",
+          "operation": "problem_v2_facilitate",
+          "model": "gpt-6-sol",
+          "requestedModel": "gpt-6-sol",
+          "responseModel": null,
+          "inputTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "outputTokens": null,
+          "reasoningTokens": null,
+          "totalTokens": null,
+          "rawUsage": null,
+          "estimatedCostUsd": null,
+          "pricingStatus": "unavailable",
+          "pricingReason": "MISSING_USAGE",
+          "pricing": null,
+          "costUsd": null,
+          "serviceTier": null,
+          "providerRequestId": null,
+          "latencyMs": 6,
+          "success": false,
+          "error": "TRANSPORT_ERROR",
+          "providerError": {
+            "name": "Error",
+            "code": "OPENAI_TRANSPORT_ERROR",
+            "status": null,
+            "message": "OPENAI_TRANSPORT_ERROR detail=fetch failed",
+            "cause": {
+              "name": "Error",
+              "code": "ENOTFOUND",
+              "errno": "-3008",
+              "syscall": "getaddrinfo",
+              "hostname": "api.openai.com",
+              "message": "getaddrinfo ENOTFOUND api.openai.com"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "manifest": {
+    "version": "phase1b-live-1",
+    "phase1Version": "engine2-light-classifier-1",
+    "scope": "pilot",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "limits": {
+      "maxContextBytes": 300000,
+      "maxResponseBytes": 200000,
+      "timeoutMs": 60000,
+      "transportTimeoutMs": 55000,
+      "maxOutputTokens": 6000,
+      "maxRequestBytes": 300000
+    },
+    "pricing": {
+      "input": 0.4,
+      "cached": 0.1,
+      "output": 1.6,
+      "perTokens": 1000000,
+      "checkedOn": "2026-10-11",
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+    },
+    "maxCalls": 45,
+    "repetitions": 1,
+    "context": "phase1-full-history",
+    "cases": [
+      {
+        "id": "v-clamp",
+        "turns": 8,
+        "usersHash": "b80ec1a40926e8e6297b34fe6dabbb413debf4f1c66f62bcb7d415f94b8927b1",
+        "referenceHash": "5805f0abfe041c0e9c6267f8310a05dc3052e2fbf7f798dd568a352ad6ab0456"
+      },
+      {
+        "id": "late-correction",
+        "turns": 26,
+        "usersHash": "9c7df4d870aea8c630d18452b4481db6ed9b8ce6360e71d36159d07fcef2d3c1",
+        "referenceHash": "f780a68b6f534c147cd7a988c7c20bb296152728114c6d00380024c5da493d06"
+      },
+      {
+        "id": "sensor-count",
+        "turns": 8,
+        "usersHash": "cfffa516175fea9d3b58d4d263ba3a9061923321bd6b70a813f4df4e486a726a",
+        "referenceHash": "2c290a290a737683f4635871b4cb84f31b2bc2966fd2dda58cb2607023e7a7bb"
+      },
+      {
+        "id": "multi-statement",
+        "turns": 3,
+        "usersHash": "f92d893522ed76eede7f625368dbc7bdf130d77d0d40ff88ba82da15b2e35eeb",
+        "referenceHash": "a0103fcbc321a8786ba423ca04959f0e4ff46736c17da9b2855c93323de0282a"
+      }
+    ],
+    "schemaHash": "15bcabdf52a9a784dd7086eaa5e3e88b8b86029daf2c4e4ddaf6f4d17dc730a9",
+    "promptHash": "79e5b1546de63a2bdce56b03f01c04574f62f275c7669c759ffb9885ee5fbd7e",
+    "sources": {
+      "phase1/contract.mjs": "e5dd6f24ba0191a376f877a463469e14ac6fc5c642bc2e969e46c578ecebdb66",
+      "phase1/classifier.mjs": "23048b5bef988270a96c60de32c5ee942976773a23c4ec418b6909aafc00cfe7",
+      "phase1/memory.mjs": "07a469454aba8ac3a561fd29a457f663c2c260f144a12f96b30cb6db7cc38fbf",
+      "phase1/service.mjs": "2924cf5b71b0abf7f8da2dbb4aa82ee956eb7391e71efc99601f136e611ab4e7",
+      "phase1/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb",
+      "experiment/config.mjs": "9c1c5ed566ec97078c2de6846bb55b206192a8c0c08ac0d77248848e17e978e9",
+      "experiment/scenarios.mjs": "fa4007ec96af6027eba3f26439c8866cbd19bb01cc96fd31525124807bed8aab",
+      "experiment/provider.mjs": "615ad8f49bb1efa092938fc0d530cacacd340ed7b547d87c0ec62892f4373585",
+      "experiment/harness.mjs": "93a1a37a1a8c22e7700b17a68056e46d3736064e2313ab4948e757ca3631b4aa",
+      "experiment/cli.mjs": "49849abb292fded2c4edfa6dc59877046ffd1ea813e82cc5f92ac76e53d3903f"
+    },
+    "policy": "stop-suite-on-transport-api-protocol-usage-or-budget-failure; continue-admission-errors-without-retry"
+  },
+  "scopeHash": "6db53ffa8dd95538fb729332cfc792bdb3b1744ed4376ac3facc754404ab9e01",
+  "calls": 45,
+  "pricing": {
+    "input": 0.4,
+    "cached": 0.1,
+    "output": 1.6,
+    "perTokens": 1000000,
+    "checkedOn": "2026-10-11",
+    "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+  },
+  "schemaBytes": 2027,
+  "method": "Offline Phase 1 + controlled interpretations; bytes/3 token approximation, no cached-input discount. Not a live forecast guarantee.",
+  "estimatedUsd": 0.0760204,
+  "expectedRangeUsd": {
+    "low": 0.0380102,
+    "high": 0.22806120000000002
+  },
+  "reservationSumForFixtureRequestsUsd": 0.7205280000000001,
+  "configuredWorstCaseUsd": 5.905728000000002,
+  "rows": [
+    {
+      "scenario": "v-clamp",
+      "turn": 1,
+      "requestBytes": 5988,
+      "inputEstimate": 1996,
+      "outputEstimate": 52,
+      "estimatedUsd": 0.0008816000000000002,
+      "reservedUpperUsd": 0.013633600000000001
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 2,
+      "requestBytes": 6729,
+      "inputEstimate": 2243,
+      "outputEstimate": 47,
+      "estimatedUsd": 0.0009724000000000001,
+      "reservedUpperUsd": 0.01393
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 3,
+      "requestBytes": 7467,
+      "inputEstimate": 2489,
+      "outputEstimate": 45,
+      "estimatedUsd": 0.0010676,
+      "reservedUpperUsd": 0.0142252
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 4,
+      "requestBytes": 8217,
+      "inputEstimate": 2739,
+      "outputEstimate": 62,
+      "estimatedUsd": 0.0011948000000000002,
+      "reservedUpperUsd": 0.0145252
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 5,
+      "requestBytes": 9012,
+      "inputEstimate": 3004,
+      "outputEstimate": 57,
+      "estimatedUsd": 0.0012928000000000002,
+      "reservedUpperUsd": 0.0148432
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 6,
+      "requestBytes": 9769,
+      "inputEstimate": 3257,
+      "outputEstimate": 51,
+      "estimatedUsd": 0.0013844,
+      "reservedUpperUsd": 0.015146
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 7,
+      "requestBytes": 10507,
+      "inputEstimate": 3503,
+      "outputEstimate": 50,
+      "estimatedUsd": 0.0014812,
+      "reservedUpperUsd": 0.0154412
+    },
+    {
+      "scenario": "v-clamp",
+      "turn": 8,
+      "requestBytes": 11238,
+      "inputEstimate": 3746,
+      "outputEstimate": 53,
+      "estimatedUsd": 0.0015832,
+      "reservedUpperUsd": 0.0157336
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 1,
+      "requestBytes": 5946,
+      "inputEstimate": 1982,
+      "outputEstimate": 45,
+      "estimatedUsd": 0.0008648000000000001,
+      "reservedUpperUsd": 0.0136168
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 2,
+      "requestBytes": 6674,
+      "inputEstimate": 2225,
+      "outputEstimate": 43,
+      "estimatedUsd": 0.0009588,
+      "reservedUpperUsd": 0.013908
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 3,
+      "requestBytes": 7384,
+      "inputEstimate": 2462,
+      "outputEstimate": 46,
+      "estimatedUsd": 0.0010584000000000001,
+      "reservedUpperUsd": 0.014192
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 4,
+      "requestBytes": 8068,
+      "inputEstimate": 2690,
+      "outputEstimate": 46,
+      "estimatedUsd": 0.0011496,
+      "reservedUpperUsd": 0.0144656
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 5,
+      "requestBytes": 8759,
+      "inputEstimate": 2920,
+      "outputEstimate": 47,
+      "estimatedUsd": 0.0012432,
+      "reservedUpperUsd": 0.014742
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 6,
+      "requestBytes": 9441,
+      "inputEstimate": 3147,
+      "outputEstimate": 50,
+      "estimatedUsd": 0.0013388000000000002,
+      "reservedUpperUsd": 0.0150148
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 7,
+      "requestBytes": 10145,
+      "inputEstimate": 3382,
+      "outputEstimate": 51,
+      "estimatedUsd": 0.0014344000000000002,
+      "reservedUpperUsd": 0.015296400000000002
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 8,
+      "requestBytes": 10836,
+      "inputEstimate": 3612,
+      "outputEstimate": 45,
+      "estimatedUsd": 0.0015168000000000002,
+      "reservedUpperUsd": 0.0155728
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 9,
+      "requestBytes": 11520,
+      "inputEstimate": 3840,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0016144,
+      "reservedUpperUsd": 0.0158464
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 10,
+      "requestBytes": 12212,
+      "inputEstimate": 4071,
+      "outputEstimate": 47,
+      "estimatedUsd": 0.0017036000000000002,
+      "reservedUpperUsd": 0.0161232
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 11,
+      "requestBytes": 12897,
+      "inputEstimate": 4299,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0017980000000000001,
+      "reservedUpperUsd": 0.0163972
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 12,
+      "requestBytes": 13599,
+      "inputEstimate": 4533,
+      "outputEstimate": 53,
+      "estimatedUsd": 0.001898,
+      "reservedUpperUsd": 0.016678
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 13,
+      "requestBytes": 14323,
+      "inputEstimate": 4775,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0019884,
+      "reservedUpperUsd": 0.0169676
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 14,
+      "requestBytes": 15022,
+      "inputEstimate": 5008,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0020816,
+      "reservedUpperUsd": 0.0172472
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 15,
+      "requestBytes": 15713,
+      "inputEstimate": 5238,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0021736000000000004,
+      "reservedUpperUsd": 0.017523599999999997
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 16,
+      "requestBytes": 16434,
+      "inputEstimate": 5478,
+      "outputEstimate": 53,
+      "estimatedUsd": 0.0022760000000000002,
+      "reservedUpperUsd": 0.017812
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 17,
+      "requestBytes": 17132,
+      "inputEstimate": 5711,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0023628,
+      "reservedUpperUsd": 0.0180912
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 18,
+      "requestBytes": 17839,
+      "inputEstimate": 5947,
+      "outputEstimate": 50,
+      "estimatedUsd": 0.0024588,
+      "reservedUpperUsd": 0.018374
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 19,
+      "requestBytes": 18548,
+      "inputEstimate": 6183,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0025516000000000002,
+      "reservedUpperUsd": 0.0186576
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 20,
+      "requestBytes": 19248,
+      "inputEstimate": 6416,
+      "outputEstimate": 50,
+      "estimatedUsd": 0.0026464,
+      "reservedUpperUsd": 0.0189376
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 21,
+      "requestBytes": 19982,
+      "inputEstimate": 6661,
+      "outputEstimate": 60,
+      "estimatedUsd": 0.0027604,
+      "reservedUpperUsd": 0.0192312
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 22,
+      "requestBytes": 20286,
+      "inputEstimate": 6762,
+      "outputEstimate": 52,
+      "estimatedUsd": 0.002788,
+      "reservedUpperUsd": 0.019352800000000003
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 23,
+      "requestBytes": 21030,
+      "inputEstimate": 7010,
+      "outputEstimate": 61,
+      "estimatedUsd": 0.0029016,
+      "reservedUpperUsd": 0.019650400000000002
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 24,
+      "requestBytes": 21408,
+      "inputEstimate": 7136,
+      "outputEstimate": 77,
+      "estimatedUsd": 0.0029776,
+      "reservedUpperUsd": 0.0198016
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 25,
+      "requestBytes": 21721,
+      "inputEstimate": 7241,
+      "outputEstimate": 88,
+      "estimatedUsd": 0.0030372000000000003,
+      "reservedUpperUsd": 0.0199268
+    },
+    {
+      "scenario": "late-correction",
+      "turn": 26,
+      "requestBytes": 22077,
+      "inputEstimate": 7359,
+      "outputEstimate": 69,
+      "estimatedUsd": 0.0030540000000000003,
+      "reservedUpperUsd": 0.020069200000000002
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 1,
+      "requestBytes": 5955,
+      "inputEstimate": 1985,
+      "outputEstimate": 48,
+      "estimatedUsd": 0.0008707999999999999,
+      "reservedUpperUsd": 0.0136204
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 2,
+      "requestBytes": 6674,
+      "inputEstimate": 2225,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0009684,
+      "reservedUpperUsd": 0.013908
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 3,
+      "requestBytes": 7437,
+      "inputEstimate": 2479,
+      "outputEstimate": 88,
+      "estimatedUsd": 0.0011324,
+      "reservedUpperUsd": 0.0142132
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 4,
+      "requestBytes": 8249,
+      "inputEstimate": 2750,
+      "outputEstimate": 67,
+      "estimatedUsd": 0.0012072,
+      "reservedUpperUsd": 0.014538
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 5,
+      "requestBytes": 8554,
+      "inputEstimate": 2852,
+      "outputEstimate": 101,
+      "estimatedUsd": 0.0013024,
+      "reservedUpperUsd": 0.01466
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 6,
+      "requestBytes": 8805,
+      "inputEstimate": 2935,
+      "outputEstimate": 64,
+      "estimatedUsd": 0.0012764,
+      "reservedUpperUsd": 0.014760400000000002
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 7,
+      "requestBytes": 9103,
+      "inputEstimate": 3035,
+      "outputEstimate": 53,
+      "estimatedUsd": 0.0012988,
+      "reservedUpperUsd": 0.0148796
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 8,
+      "requestBytes": 9860,
+      "inputEstimate": 3287,
+      "outputEstimate": 66,
+      "estimatedUsd": 0.0014204,
+      "reservedUpperUsd": 0.015182400000000002
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 1,
+      "requestBytes": 6107,
+      "inputEstimate": 2036,
+      "outputEstimate": 229,
+      "estimatedUsd": 0.0011808,
+      "reservedUpperUsd": 0.013681200000000001
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 2,
+      "requestBytes": 9102,
+      "inputEstimate": 3034,
+      "outputEstimate": 142,
+      "estimatedUsd": 0.0014408000000000001,
+      "reservedUpperUsd": 0.0148792
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 3,
+      "requestBytes": 9983,
+      "inputEstimate": 3328,
+      "outputEstimate": 60,
+      "estimatedUsd": 0.0014272,
+      "reservedUpperUsd": 0.0152316
+    }
+  ]
+}

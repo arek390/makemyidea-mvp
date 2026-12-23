@@ -1,0 +1,29 @@
+{
+  "approved": false,
+  "scopeHash": "0069fcd54ac7d8e3b6416f16f325dcecdd45406c50e4c30c8ba0944460ff8e2e",
+  "models": [
+    {
+      "id": "gpt-4.1-mini-2025-04-14",
+      "reasoningEffort": null,
+      "pricing": {
+        "input": 0.4,
+        "cached": 0.1,
+        "cacheWrite": 0.4,
+        "output": 1.6
+      }
+    },
+    {
+      "id": "gpt-6-astra",
+      "reasoningEffort": "medium",
+      "pricing": {
+        "input": 10,
+        "cached": 1,
+        "cacheWrite": 12.5,
+        "output": 50
+      }
+    }
+  ],
+  "maxCalls": 10,
+  "maxUsd": 10,
+  "runDirectory": null
+}

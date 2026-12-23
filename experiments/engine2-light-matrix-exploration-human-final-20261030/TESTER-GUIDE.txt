@@ -1,0 +1,34 @@
+Matrix Exploration Human LIVE FINAL — przygotowanie nie uruchamia eksperymentu.
+
+Po osobnej autoryzacji nowego scopeHash i utworzeniu approval.APPROVED.json:
+uruchom run-live.sh, otwórz Safari na http://127.0.0.1:5192/ i kliknij Rozpocznij LIVE.
+Pisz wyłącznie własne, naturalne wiadomości. Brak scenariusza i wymaganej pierwszej wypowiedzi.
+Nie używaj BrowserPilot, Playwright, replay ani automatycznych wiadomości.
+
+Classifier: gpt-6-luna, engine2-light-classifier-prompt-4.
+Facilitator: gpt-5.4-mini, engine2-light-facilitator-prompt-3-matrix-2.
+Limity: 12 nowych wiadomości użytkownika, 26 wywołań LLM, 1,24 USD na sesję.
+Limity cząstkowe: classifier 0,14 USD, facilitator 1,10 USD.
+Explore/Continue są osobnymi zdarzeniami i nie zużywają limitu wiadomości.
+Zwykła poprawna tura: classifier → facilitator (2 wywołania).
+Explore/Continue: tylko facilitator (1 wywołanie).
+
+Konserwatywna rezerwacja dla 12 wiadomości i 2 wyborów: 1,231152 USD.
+Podział: classifier 0,138144 USD, facilitator 1,093008 USD.
+Dwa wybory to scenariusz rezerwacji, nie narzucona liczba kliknięć. Dodatkowe
+wybory dzielą limit 26 wywołań i budżet; mogą spowodować wcześniejsze zatrzymanie.
+UI pokazuje osobno wiadomości, wybory, wywołania, koszt i rezerwacje.
+Zatrzymanie z powodu limitu jest ograniczeniem eksperymentu; nie rozstrzyga otwartych pytań.
+
+Mini wzbogaca matrycę, szczególnie notWorking i shouldBe. Użytkownik decyduje,
+kiedy zakończyć eksplorację. Brak readiness, Action Planu i generatora raportu.
+Pytanie jest zapisywane w question.text i kanonicznej wiadomości reply + question.text.
+Po Explore wymagane jest pytanie otwierające wybraną perspektywę. Kliknięcie nie
+jest odpowiedzią na wcześniejsze pytanie. W zwykłej turze/Continue question:null jest dopuszczalne.
+
+Zachowaj cały nowy katalog danych: sessions, control, wire, turns, browser,
+browser-finish. Eksport obejmuje historię matrycy, add/correct i admission,
+historię rozmowy i pytań, perspektywy i userDirectionQuote, osobne liczniki,
+oryginalne odpowiedzi modeli, rzeczywiste koszty, rezerwacje, błędy i latencje.
+Diagnostyczne podsumowanie eksperymentu nie jest raportem problemu ani Action Planem.
+Nie uruchamiaj ponownie zakończonej sesji ani nie przenoś zgody na inny zakres.

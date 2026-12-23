@@ -1,0 +1,43 @@
+{
+  "id": "resp_0694f94d5dea49ac016ae48d67574887d289e48cfecea99fe6",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7312,
+    "input_tokens_details": {
+      "cache_write_tokens": 4486,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 209,
+    "output_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "total_tokens": 7521
+  },
+  "output": [
+    {
+      "id": "rs_0694f94d5dea49ac016ae48d68469c87d29049b38567abaf2f",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5I1rMViOpcmT4aSLf5u7JbNev7JUHVJPyq8-h8pNfp8TKQD4Dd4xa5GEx5wxibEAc6yXha-NSlsXrXlIuVVsi921OzprLwMolJAtNHxDngKFv8MMzedKoPDBuKr9QVN2XdF8gEzJ-ogVCik2OhQLrDUsa4DFPhc497uXZ-wHlw0dKSbrlrtJHlE8zDNkIyYWnzQ8XaEk1z1MT8K6e2PiEOGe6S3CyRIagGrKScQl7LgJOotAOsSVAJ9HHknBM10M9338twjI-eAXxUJN4N_gJz44ZtkfPTHDGLxFG0ksLfiDO1ZqBtT2O5my74Ce5V6wiIUCHJ6pcvT5_pRdpyOFBIk8Jd5U-sVS7MVbVhMv0IW9mNH84wtobCfV-XXSXYNjOyrv3UfICQW1uVYwh8lixUVtlBYThzOX_uYcL73wDjKuv6JUSWLe-63KEvz-orL78fS_9XUOMmMY_MlAxO_Xu7UrOMAmCeFWQKBNGuwyRs_ZwlYFMspqnGw6VkbYFS0eMGYQAACKS_7bxRsyZWNLaCSCdOCGgteL566_wHygRt1-e_nUMP9cr2vBwosiajNZIngUEfCVoYQKkLkpHZI4BHDlLOD9UnMHwxEp1_peIxYUaB-pT90vPbUANA-juMdxqbNNzA8775dl2GH9tdGNBgCuY6kBwIdVvfzjDEJcLDEQGmO3gQ6vX9aDvF4qCpWsaf5yBxlZRzWwjRVbptzabfHIa0lVGaKgTOWnZg8nGLmrNTWy7vfPe1eYLQ1UIjqLgwptTl3Cb5bLc-LL_F8Lx23du8O6x_LgKm4ol1OQwE_Mh_7BRyIB5_4wmGCH4GmWdJUdNtN0GP05ra_7uyiwT686XjbuNpCbcL-b_lhMQau-oITn6lSq1XLjt6jryOHFMqRMUbaaKvsGIyONkOkHH4svEagnEwdkrrwsh5_MV3G6jxa035js654r_2WVT93Co6IIp0XbzOxn8c5PI11uQirE8E_xYzJlvPSreZI1gmDN75ihXSaZDzKzBLeFz9uBl99noLkeznE1_uA3HBNBbW197tGCitxJCCpDy_a_0SOQcnux_-zlqnynVuIGvb4fDXP8-A6Fb3ri3eBWrL3gHV7_uu42knGe58rkGg9OFTcGQe4mXT3HJ6cSJqd8k04QnD59_RxJ0r1CIicTBwmsVaNtCTLbsogT2vd6BaF_bxy65CK-krndkhWdZigzHMUZLW-jAArniDsdofEIb3OiAb8_cOsqS0aCr0Qxcwm1ntxsxxlouhPhkpVQHh6kZMvTnfm4mmshgZ056kTz1zeDNnr3-2viTeHCO9uFYYTf6DhE1DDq928gKN_ev-DeFD4rOkZeic3pkuwBbggmEaqEQfH6lYP5819aycId0JclvYLd2Ecmp81Xc3vBTzWO32F-1E1kopYdaRNTTKXU2h7cZymFiMkl8U3xjOg1adD_9Ra5O-Dsg0H8Vhk4Mt-lqVZtQ5u0mJYguDzSedjxDiYJQtuQoBZXfvkDnbzVN4-6hSk8C1J7ghETs2Z6XFI7s3YXgK6OQC76Sa1yRp1uDT5JtPe0Z1rL4IZcJ40WNMmASFgdQc2W01wRAfDSNZmbDYEROFSQgAV99g3B_JEzw9x_WiY--NhuNC19bzaMpNaqyMhxzBQ9QyVASxSZT3bRjvVj2LAsJCSBz5mb-p0w6OfrIYVASjeXwPbftEAmMJ__aVdw0yIGokRUQW2Dqaj5fMGrqB1ZbJOW83P1kU6MJPlNbzShkAqjJ9b_hvHgdQx-zgMefGAhPvLlHDIgW58IE2rMqyTsiNRzSdjOuIKq47j4w7IAQar5fiWbLgSetSlMeoX4vkmNwYHbgcKGtKs6Jt7est-jWjKxawMTrK_2qasr0Xxj3amg1ZOYQhAFAczdyZHdcuU2cHg4f36DPY-odwy6R-0AM7xYNHfu7KYjLySeUvtSSo7LWlMi2q6xztiRrCh5X3LkEHQ8A8PyWWIXfZGDF20VKe24aoSIHTlpMslIgFZJJsFFsB4DN2BW37h7qLIAgrJiY50ymT8l73XZXjXxcgSf9M9rCHiVuyRlRNs7yMIgj0sbTdhMGN6C4Tw88dNGwliuwG_sNlOVyAdLtBMu07B9dYoeSBOwwGuHTUFv5UDRH_5AS66rMlpOIMC0Q2ZBYBgMdz4XCcXOSV4Rmwx5BCeh66qR-pmwKP7f8XxlfFjDbWT8o5MoNSL5NIVfZnepmUFbbVh0xKYdc61bqdimqcXeHByuERzGFy9uvzlxk98ZiPIkEJVy-szAH5JC-5-J4J9JrwC0rsN9VfZ7aJHyfneyOCsPX77NtdAbuXWW7YFuNTa7N1Z_uWdu4ccJ9rhYp1XB2eQ_Q-ChQ9s-_BQd9hb0Mv70x-LBCkBtxnyHbUNIu71LQRfwJfG7UXlcpmElvjGdTZ5Y8hEElN9sb4SMBNcmcPd9s97Mzc4JQfW3hXDY5ozL499RNVfVp26K9JwNq_lDZ3_Rq9gEopd1JgaAHXYI21UxWM0xPYM1DxvwOjfehJHwlcGbury4fFWaPIvMAwLQpU8tHfvt7hnKZzObO7FWerZA7x3c0u7CZKq087xmkuaz_L40cKu9c7njCg_9TOjjhX0xOeJc-eVNSjfn8mVMSfjPaBo9mStfCD7_L6CT3YWd9K5Ztl5P86vYKpY9cjEEZxkhwx67a0ew_T0e4Ag-deFd-P6e_mvzugsjDdsDeKzEy0ueLFXIsb4pZe1v6HN6Hzb0mVISUvsXGc24t6jCGhT24Wm0_YZ-i-ha0zrE_WCSm_mBEn1BX9DnYKu7CTyOPrV1XJ6jxFFdBtCewjXL4FHWYaosM9GUPv-oN2tBxZ82cz1vWTcLu32u4xTDNjk=",
+      "summary": []
+    },
+    {
+      "id": "msg_0694f94d5dea49ac016ae48d69f38087d29215d0a2761bc684",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"czy nawet dla dużych średnic V-Vlampy powinienem oczekiwać równomiernego rozkładu siły osiowej i dlaczego?\",\"reason\":\"Prośba o wyjaśnienie oczekiwanego rozkładu siły; nie wprowadza nowego ustalenia do matrycy.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

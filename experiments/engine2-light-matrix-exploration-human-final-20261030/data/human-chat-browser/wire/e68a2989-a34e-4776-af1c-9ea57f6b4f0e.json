@@ -1,0 +1,43 @@
+{
+  "id": "resp_05eea00600f41b36016ae4d587e1d087d29e71f4e24b29b1d5",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7274,
+    "input_tokens_details": {
+      "cache_write_tokens": 4011,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 315,
+    "output_tokens_details": {
+      "reasoning_tokens": 161
+    },
+    "total_tokens": 7589
+  },
+  "output": [
+    {
+      "id": "rs_05eea00600f41b36016ae4d588add487d2a9453cac6081941c",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5NWMrpcwBQ9F_CO0hl-3w-lL27ZlP6N8Pu2SklcsowcyIFn7LP7Hp_OAA7ZkkzMxAVMgqhLAyKwOBhiJS9uZQ_w3N9pA9vnxPHBfd49lUEwn2QdzBJM1aPXn0V6_tjnG1t_SahedUIWs8aNOxizYxULe-VRMATWQkLPk7pOlzVMi8kw7eFpZ_paQIqVZGebAVVX04lLaQ2frpSBNqH7YS0QbzpI1FfzzCWd2fQC38phbfHPQGlNjZ1kXt9ZPMSk6iHBXh-TnJO-k1w02mVzdEe6j2ug2OXcQNhgQecc8aLsVOYS2VMQoHO-sTkLnoKwZagK3bIGm35GhczFjgANKyoN1Ucg5TSPHhqZUclkl2JX7n9eOK7A-PAcDV1bGDFLZCPjtsVSbl4xBNLJfBIBUWUlOE0mdjAg2VlivywsuCc8bw_wdVNZWEFw0w9Lo5IcZHbGodwT4JJmsLYSlfHGXUAp8Y68i6TuJSAGreHABBMnLV8x340NWzKnyHp-LLbGI5v4AICY0vhETOg8BfReQ1bypqv8zBQBdxKw9E9GzLTVCo-Mvpo--uFUBqDmcZM_BLM0Zu322MOWzHEi7gEd9CT6_kJNaqTKqE9GK8K7rt85hvSvhb4QkVylz_QWBSjH4tmyBn-V3-BbfhfMU5YCJozvZJuzgky7MobsI_7HMDWWoZRYQqCyg_FpitRfUu5m3cELnj2Imm52WXck9ygUsWlM5EQuVIprHxMAXXwTahV-4tHJw1jAydgpLCZilgeBpabx6ViNKZCuI_Xesr9APcDrJQ498IwUozNNVhrP4QjkMWrtSUppcZTD9Zi5vulp6Aw2hqp9w1lwql3RcGx5jYMoY7MpJbHsh84R5DXP5D64BkGfANfJxG6Sdgl-2xTqaYlVTJi7Wayas4pgpUSr4HAs63i5xzmodvUkY1bI0z0t61GtzwNpzUW9wZo4a5oDHxUpcEfB3PvO6_R052nNXdTeYaiLznYqW25g3MmxQ9CkYXlauu9tzmXtxzdAl5vvJAt9advuIzXeGFac-5-ILAbC9CMtSn4mE7B-gyhdSb0qHW4NkyDD2ZMYcEYAYtbnr5WKxIT0J5O8ep514txmUBhPkCD6vMG3yH01cM2UEnbhTLldCc9gMLAJAjerwbrZ7e91Fmx_aavm1Ra7FfCc1PMexWSqcBJ-4HzAUp6NMrd7b0wrlk-E0qmWQU9U0Xh_wNu51-YOju9oc7cp0grcoJPCRARd4Lo_jPN8geSJaPeLiMuS0AfL70Is_0MjBa1Y8YrFHCctSBX9Q8gVSC6wpUv9BlLSdokraBnEUehrcvdXstmJ1FJXmQNnRo7BolfhyW-cadQ9PpHOweCiqVCAoD-5GVR9TTg_6uNZI3mk-H9hAe4Gk_TvMHzRmqdVbBw7yS0Li_5gjfWaDEgYgd9yUQDj1QdOKucCokZ9h9FJ_r2xmhxWQ1pfdX4F6hA4G-PGlsiqXYnN6G_EJr_vfIskv4tIbUHVMfufSr2FWUGrmG4CNmRLMDbT9CipzO1IH0CXYYHP5sl5oxtkOWgak3hT1Fn5xH-nh1TKuhprF5RQzp-2mxykLOsr9DPQgtfwVuhas-H5_PvwG5o6Hk-yexFMGG0ScbcFwL7TCybXMI3b5RNwIo-NP6D01NabRt9F5N4qs-p6tDl0oFDkOpb1NzLBW-441tT6pli7xuwC3b8lilB5ZBK8zlOkDV8pa6xlp0VAwDl7vYU6GKfHaHVZo2uIPuc7atoEPaqUYnbBJcZY4nWZAMiJ8lTOEyhvyuORDlJPPMqI02A8Hw2Rft5TWfjPyvX7s3ilxmoxScqAmKuwHo8KNedzLjfqbSB0NozHuH1hndoYWIwuDNfTvbvRNpnX6MtipIRwCItIWPd10P2s-gfSCx3CHFTxJEzz9xvOYOGCDR6wm_CCiXf08vmUbwLLQVitBS0oPqCOGjL4SgmNVzNO15s1pQnJNicMUWLgzP1jIsLdBea-e7vyPqyUM9yToANreq7fVSFlevTGgo74VLpiaM4IZgByQXilqRPxrjDW8qbT73rmbw0E88nfq5zggaCb8TENkKouhnJZzsHw5llBe8tX1Zhg9rY_5LszfqU8ThZt6NFr9uLDY6BYirAVPHB2jZlKCXxdsBZv5oueT1iP7Jdc2z1kfboQ9Tmr_iZ5hIgTjR90Gb3aOusN4YMC6fwj5CoJcdZnBM8k4QebLLvOb0KgHTuOb65nNJpl346hnnm_CIITycmi9WWxKvQEq9zR0J8w5QlcO9TM865ETXlKjYFS4YcVczNyVIg8vniJmWDw0rkX_-lRIJYeTMFvzWkTRvKfQlDnEJXITJDSZi9DslxytCt1C3rqq48c4i2hQ4WH5Xvkm4WDs7uXbOUO8v5j-FBpJdORApxrdPU9LhbYLOI1BQKMdQfUIYfNADrIzyMBu7ffJaLmdOmqd_rCK06J6tWnfnLPiqE-XZlu-Jv0UsBM7RMgFtZfdTzvaRX5KIw6_XjFtUEfF2EWXUw5TpOj2zC_2YgnPIcT9YU42-5prX95kuhc2Eg7qD9szbXF13En9k6q0u7xOcTpjhv94i8hiM8uEybpQfqAVq0fbzZrZUTXeNi3JqfTScJ8S654m2hhRiYjvzlQJfC7w4P8gtxd7GALB9b8zElUe8Vy8MEYatuMrPs_ECyfCkqbLFPaWejNmsabUPuZdXfa1QToINIPQX3VHJxx7b95T1tZrvLM0AnW0vU2xLR5A8gJbmdbeA49zESE___EdrYRrBiAP7-TM-aRPuBMJ8ZmUQtfxEoCod4h0Nz2a2etGr5IG0TqMdi9n00QfO945n33CN6SR5KLvas6USm1_y1tNl_M14yrE_p_bptYtXvrGwsSKa6dPuv3VmU1JRVfmUiLh7uEabe2mA8pAHcS7WbuzDxcAy5encXXrhZNCl88gMey3uJkdBsQ5rr_ospp3g32FjXqy6shTkIq_R6LdATw_GTLuVTnq-zdzRbQUcu8JEiyu-ZbqOuUxI2lOvPPOm3kkYisDCWXfWHvZPFKxVZxzeJzmITMilyUIvals31S9R5cvBVX8Dd4o7qlLVw4IWUjM377OmjB-WtUARnOCrf5hg0c92gfv_IoQFO5ol3TSHv_U8SaHzCvoTo99mxyuVTfiGfL-HmN9O5bf7MKyiQH6lMCFAjO3M3U3_iPslbyBshI62lpdNTa6x4Ye0BJzn9eMNEbiyIDQPKuvgmOeVKx0BXfuHYBRcaVCQDrKnFE3KL0MgOns2V5jVvrMYzCRTYUc9ZFDPkj5LOsHH4dPDf9x8xY0shXCLeysuRrbjl-dRuJb4nQQu8JmPiew9Q864VYeZgOpaGqy_1L2RU_mkq4-w7JobKYJMwRiy08SuR90IdS9kbWEZu6E_dXk6Lvd16TxdT99LA5En2ab4lr3yRtt4tAJATH03oelGUJlpAyiXbjx_UeFtUhKkqf7Oz907M-QGCd1t7-3FpDf8cJoV3QeFT1KpkoY1efM4-wKHsSq2WyxQJ34Ie_i",
+      "summary": []
+    },
+    {
+      "id": "msg_05eea00600f41b36016ae4d58abf3c87d29b8cad05e4e40abb",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Analiza GRR ma obejmować różnych operatorów.\",\"category\":\"shouldBe\",\"context\":\"Zakres badania powtarzalności pomiaru siły osiowej podczas skręcania V-Clampa.\"},{\"kind\":\"unclassified\",\"text\":\"Jak mam rozwiązać zerowe wskazania jednego z czujników?\",\"reason\":\"Prośba o poradę; nie wnosi nowego ustalenia do matrycy.\"},{\"kind\":\"unclassified\",\"text\":\"Nie drążmy tego tematu.\",\"reason\":\"Prośba o zakończenie wątku dotyczącego operatorów.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

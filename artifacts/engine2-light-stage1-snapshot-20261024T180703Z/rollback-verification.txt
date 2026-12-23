@@ -1,0 +1,3 @@
+PASS: dry run against current worktree.
+PASS: actual rollback in an isolated temporary copy restored all 9 original files and removed all 5 additions; restored hashes match the pre-change source manifest.
+No rollback was applied to the actual worktree.

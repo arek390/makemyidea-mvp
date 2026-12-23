@@ -1,0 +1,43 @@
+{
+  "id": "resp_036bf1a0b34b85e3016ae719ae4e1c87d2a62cd2fef7ade9b5",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8890,
+    "input_tokens_details": {
+      "cache_write_tokens": 5377,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 239,
+    "output_tokens_details": {
+      "reasoning_tokens": 163
+    },
+    "total_tokens": 9129
+  },
+  "output": [
+    {
+      "id": "rs_036bf1a0b34b85e3016ae719aecae087d2a90901af94b8f0fe",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xmxorEIs3ZXTUjtDwIDZYxXc-isdNISR-cFPDLbqQSo0-2AYY8ITJP575RP7gloPl1ts70PLev-IJNh1YYRhWEcLo53svAm4r1ndVuk-qZF5KhsmIVeM_OXEfvItbGuPk6oUq2tDEwuLBNo2yCvHoKGxPyeMzoYcElbKhrIM6UN-KqfQlNc1NvSswYcHMMDzHvQcM4AnyZ1iK6CusXFEPvvPcte2LpiYry_EDYfDDi0z5ZaFmoubLVpkzBLgAgxN_4yfGDG84vH9Np2D29AYWz_qE3RubFiJvC1ubgEXhvjHdlLO9Zn4PJll52VXkwYK9NBP8sGniq1CeC0tcMnvCkH9oKj8MmxKCrzuf11OwEPwvhZmqSCgMh_bmZs6ciltvPkz5fRzIUs4NdmntQwO786xtr43nhjcRd8WvX7qBcE2OWGCjBatV4Ua4qwSKV_7RuWCqtvBgaWBXjVHIEQP7NIKy89raaBdzEFIOKGAvi8_PdvM-C3hDWCKTwZyTLV5Je-TWpCOpPgLsyutiuHWYwQ_qklfOuxps3iMXdz1_wpBfMowe6D9tfpdDRWhzVdjp3P0Zlo1GHBE4yGt-wGPZvdxmm4s7dDiqevvrC40aB-M08II-N_sSmko0ewPidouAhmcpRpuloCpFPMnjF_XzyCHVdLziFMMEq4n0WDEeRe3zEuPub1fRP_2lq_mEZIwnXUWIACgHMo8x7d2EUFbH71jaI4sDWdr8zmh4ZFzVh1ADT1NdCyiDBAefXsR9y0d3WRcX8IwRqoOfrHJBxbU9lZW178l50wVHKoitr-nVul508ESJ6OC8bku_HseZp8APTFgcA0I_iqwTaheaYdZiBk5ed0_fRXbJToiuu2iG2p7KuYSAqInKETH0i4tLmnRxgNHLhGNJI1ZS3PpY53iTXBYmUAy3XSf-U2Er1DsH4G_5xLtwBj0ce5yfdnzyKdnNckh29Tlp3xfw0KyrhyE8GEHaqt86ufRTJ1Tw2xlzMfCZ9T0WWKj5fCi_KkxQDtInrGZgtlCPhqylbltNd3yM6YytY5_YUKvIHjO8Fi9mJ9g2mJ33AFsGxpG4JsgylFwYIhUpOxz4oA92qHpd0AAlaUewVod8iXPFPFR1XNbsdunqLFGSWEnK6rfBxIh_PQUv9_uhNG8TfVSbk4fGGZYGMuQhfBWeRIK4JVk4O70_uadvFfccXY61yKgcvEnHMrx-n6ga83zkILSgN7RP30iH9u8LfTLZQRPsSU0436BopUPTa3xIKMmDZKEBRm8zqTzDAnpjICWNpdoLZ5NxnmzH4SskGylMEdSHFjR4gyXJmDy2ALrTWhtYpMJ2iPxBk9-r7mPzORQoJRxlssUFHd6d454208eSlldkg_tcpaKaAj8WRa9Aymt4RqG5VyNwY4Ld2g3Jp8e1ULGLLn1_o3JFRq4U4pmkL8KyL6TnFMG7H6mYmmSVu6azmCHoKzZD3UtcABtKPOS8N6OtVdT4KHhYfe0FskN37rkRE4G_nWYhJ88N1q6tWlyhtDavbhCLNGVdmXmdJd_rBrO4FwDVDCL7QOjVyAQu2Chf0O5wjgwqkl6-QPZKUBNNIAYYxTRdf7RcnwtMe0aOI41EnNEDr_HoTkY_Qv594K3fGCCdC4AZE4EaW_xj_lvuC8Ls_W39_SfiN2k4HjwfNq-3rhBsD42h_qJZ7OR7_RJbpIrsYyIy5WwSL5O4w-ilZSRv3sPMTl5ZhBjwdiq-Po7WWI7azMV6Klfyxqe8czM99QY4c2mBBp22cxRPDVxnkzsKrj0l8LWr7sRzqME61EKG6grKaQAFwbm31BgOuCBDJEVtd-mjUdNF6k9mHCL4n_-foZxPR4OtTZFVIN-O38RcDQa0lvYwU0GKsIc6B1pNu6il1ItKKqtUz1ttuerGd0LxA3Gby4ncm7jnPg1zkat3-eJ9yGDmhQ6f1GlNBc3yCK45V7AEHqc6i1Fg1rqU3yjlgP5p8ZL3DuFkxPTxV0oIxGNSkIWWM8Qnu_cx7difsNr7Frig8yjSt7D4EAquN2_PVc81Phs9jYI3fH-IuxzwvHanJw7TOQm0DFnWuwpI-h2U1gJw4P-VFjA5szWnP-8bs8J2_pwvWBGUmJffEJeJjZGI8Z-G5qT3XD0ZHnSJTqf7egDpZJPdoGL-ddD8Ky4xNnqC-cD0RUcF6mpUxzeBsWjdA5enye2QGMb7gGgsPTkCRmWeiVmvCx8J-496R0BGFXr1sZs8C5ts2E675UzZESXD4Et-zZ6cngv1OJP6iiB3UVOtMxT4OWetfTMmZZWPMiFCoYMCmUh6V3IdJI75nvh8mXk2YCdx_XHtIRxIoNN84eXfx4WtU-oFkXxkJMdpCjl5q_Homr-N7Mu35tFMpWYPOQ5piXf7QuEHcB0oT6KolU3oSL9ybR1mFhIsW9DTVMPdgNUDypTOTRfTysOC3eHQFVfPc2mYuHTj8eyqJHWeD9RoGiJebPZE2U_rG6nkUj4Ils3yb0GmmF_rZiGboP9_Xkb734PSdkLzPgHX5Nc4_fTcWjxW1KNUN-d4O2fadB1MKsGlg_O1VdC0sDuRqr_9C7PDsY3q5zEQG2ks78x-0zp492fCBMzYkpGfEm3wAioZpqVgwRa_zW-AHCrGLHzfMNs8FJSbe3ZoUO4oXC8q28eFQoun6mu1Mx4P-a4i-LsUVQDpyKhwEFvABfVNfgrgyengzf_4ZUukh4DAMiUeKscvpvCQJvouxCgbViF_BrJMZogtY0l5Sr7b34s1mVwHI4Xs-KYjCnJyXGDiOwrhg5opeAYtpr372p2OEJ7UvXp4Th311a-vBt-J7GrOmwGbS_AKi3Np4Sn__CH20rCN6qpcEnYPIyto3TBWKitHJOa-mPMlRwsnv0EFP81wTYBFpdtF-UrqpcpZpu1TLZ704Q-wdw-NOAKKE-3ci-JLlLJKPgbS309pZu56aIWJ3Pjo0Of_nPefZZXaGCZjImxJREbMcTs8-6zwHHZiVlBrQj6VW26GGdSxr6cjJHlVbJGma1K2q2eCBaC8LJdTaW3KFojYentcUMQsZkr4XRyNMXnByd_Wk7Hp5dnjsBZXklBaKvLqP7CG_hJilHNwq30pjz0Hzx8I9qMiCoPvVdAdWcZZgymEKGuBznkn103lHBGA9xR9K5ccxoHEuptb3AmqgTe2cTP_hP-nK0oZZ7wZdyut_sWhXxHU-TBVy_miWAw78G4mbABtbeKlxk7u4gORqdfDsQ3XS8cG3C9ONHCXckXvGaYrRj_bS1qysCwnhPM97Uc5k3CQefA6lANecsmwBxLO7LZbfcjjtBnPMw1kZJDWELqPfwjsOJE_oVQG9imekj5cfG_jhXXAOJgMpuBGK3IksPsfl1hEqKzOQgaLwwEfIqSMViDbvr5ZFkxBk_hEoUMA4wj2BxqH1cird_dBmFLGMsLRM9z1sAx3alIBCkMWXXpyLIa20Io2U661n8PKN4XuwaH-jUSkvk3mPYaL6CT6Yhq5c=",
+      "summary": []
+    },
+    {
+      "id": "msg_036bf1a0b34b85e3016ae719b08af887d280ed6b7c3078de6b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik może oszacować termin testu wspólnie z działem R&D.\",\"category\":\"asIs\",\"context\":\"Możliwość ustalenia przewidywanego terminu w związku z reklamacją.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

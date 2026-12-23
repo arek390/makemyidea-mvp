@@ -1,0 +1,43 @@
+{
+  "id": "resp_083469073bdf0e1d016ae4bc00018c87d2b68626abd1b00b1d",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4340,
+    "input_tokens_details": {
+      "cache_write_tokens": 1514,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 290,
+    "output_tokens_details": {
+      "reasoning_tokens": 182
+    },
+    "total_tokens": 4630
+  },
+  "output": [
+    {
+      "id": "rs_083469073bdf0e1d016ae4bc024b4c87d2905ef25132b49c5b",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5LwFuT4J8T39qIz6lWMO9cyeqiYYCivBg1BRwVFrUoT9S0ZNY9Ai8Om3XZdx02_sXvyV5FcBYT89qSkAoW7zNovyWlgr7wD_Qy0TVUdRMvIOl8kRd_VnzND0aVylaql3jOYcdI65o3pxmsb3UJfCG3f0ZCkGLeIJv3O55pEa-dy0qRlz5xOJ56hazx-EMGypXDyZIwodxhPk3MY7s11RpUW4s66W4KFAKWDp452EBflj8LqaRZAGQ7UjtS9wuzH2s5-Qi9qemw9qKaGQ5QakZEaibntM7lpE66_aw01YYaIuinlQ5fbvQR6C1bbrKyiFFTUCOmF38-qH4iBpfYZA_-VQdv5moWgEMVz3Xqv2RYz2vFmmFNoSOpAaYFIQk_xpWcE0-w45uSa0TyvxvMtWWgsw5yZaWq4DvwwjheHViTriIZJ6X8MLavswJxfZG77YVKNecnd3W0Ws818jz27c3Y6wFWJDb5nhc4EM6dmyerIA_TfyTDMjC0JBWYBPyqucg3BhxF0cDEt1UvLop8JEmfrO6cNZSYHHQZM4kFeVzj6AZyaybyN61aUIyFiCCFC6to7y_QegbVaaIx7qjgKixmMJXhGg4blObSlQlFEJrPjEoCVY4ffhC3fVrQOFUWBDFRvTtvQry7ou6PAAK8qJ4M8OAt90wMkj7V4J60vpczNiFszrDznU4klO4hihmgxfn8RkylajF_zjIHBKy-tYdtoI9xnMjoZBAbUsACOXq3sobideTsz4mtJu_mzoc0v1mmdQ6HStu7uliaGKLQ-_etcLD_sitoxlYx9c_FLzv4_COryUExWITx6yCch82YOONhXFolZlo6V6qmSXwQKMnE20TJ6HTVSwWZw7VwJeSn2KHCrnDIuwvXB9lRzCW3LhZ4IG1DpHHOzbUj1-SYTU5s5Zz8tYPNwgfwU3xBnmpmqLwg-jkSh45Cg9x0D5s3afbd62-3icQFzsMR-HiLypbIam255Nj0I92hRB8_YrL3IVLVH2GsY-9h0dCpTQazL96RSF9SKP9Br9_jK5os1N2-iegf-rAFm_hVV5INs7HyZ8wxfYijiFqG_WKMEvGHTya5jzFMheMKsobVc1aQKMUpbYuuRbSS1fW3qSghEXHdX9dBwcPU3yr2Iyb1karcWMHE1x3mjcMrJSHVt10vD9qAR1VfhfUJ67wPNHvh3NLXnsdifWt2Dcit9tVQf14n83zOWmS8JdNXk52u2cyKpJBqqP5JtzvoeCvjNTvOHiKC1ED8ZDeCtBpqf9gR_W9jvVgP-b9xLSvCr20R60-c-G8FzjlI0lQInuqK5QnZgraqeA0HOhh_xkF9TCyU_lhVDP6yrRmpARZdYJooxLeua-o1DKaZM3pctYYt2fDezlyU82EG_2YJIhaONOyyTkUO2Weccr1Oh9udIo7bSsvcRlZOGLv08K2ksdarqpuCm_eFUUjCDDEApWZERvljVnthyM9wB-NLAA85zq36O79W5fXTT4J3uqU2tifZ7r3wgCeuvnwNG4rHCNNrsqat6Sy_dAW3LlidTJ2CwdI6Gpbo3QABjy9mORWAxP5cHcGny0hiPt_jgR7E8zWEllwiuk89ZC--STONKym5Gw1W_w4d6685yH9sD697BQjCDeVxr_hPmObS90Bn4VvNAU7gtyth9xtcxWzY7bAOL0yabOkHHh0wMQ_gEYaMeadhJi2mmjbaEuq7hVh3rCWvohFC3jWiy7oN0amfWuTFHtR9dH7Lc0BEbzuTpAI5lvUidEL1HBwJ_7E7SzZn_lemgIYdtm3BXBJSUbBA5f6FfsZZUIOfJHncKbPDXZZ_rVXT4_sQEGDPq4QP-eKhVRzJHfKKGGDmhccH0Taqa8EIuHYjBZISDLpV36kystSdM099S_27cFnfSvqKqRyw4EN5VyErCekGnSAGCcQbvvyHPb4oRaSL-fJgRu7xmPW0Z9gciDdag1tX5Nsuw0A56pmLzFJd43zVorPMZiP1l0yegmutxbnsz4-pOvBd6i1SjD7AvvPCOM7d-6FEvETKI9f_Wz6OTCi4NQATe21KhHcARjLdVc6Xh_mvJdNllDbe6_rW2qeju4PfOc7Y7aDcWgbCgHRP5QGoPRG1YcrUr8wRlFpzdpAC3axwQpHZmcTv1FE4gpQf6kBQVjquJvJaLugxLNZogan_nJ-8MCV1PtdvSMqcH0Ztzbo4CSKUb5qUR0Y1DlkwnQPk58i4ANemvD60DjGeu5_rn4osyr9YNL4mASvKCFzIVIFmVLcFcn6fZHO6OaJb-rYrnui26TGNLPHtAwLoc-YUq_QXl0LNp3sNhy6hWJGRwXkUWFYWtPL4S_NGc9sYIe-Tg2A1-8bWLMrh2JjxhUCg0KGcCn0fguHpoFCYOoRbITtwnXP9UZmpYjQ5-wr5lAzjP4iEpufdHdhprZbLmRFu5g3cEF4ogVhzAuxtMaFQlxMoNoweiL6IB16YKyBm2VzK-IacFxCiRlEKvazn542k86PK_y5tcEzNStTHF7GmHnl2S14va1xhefHZkZDoszthWCXRCywMDeGBa9i3517XV6Zu8Xq-S-jO5Gwdn2aPrcONfCFKd527d6S5LlhXdj3R8iDaLIYLM8lT6KLHVyymlBL02rO5lEMaRhy3uDFHwkLll85707jsaKQBqPdui8fh5vxF7wNyFzY2dJE8tljG6u4-1IPBDbPuFACM7URyhnlLKogmj1ZkwCNt1T6O5jAWvgwnkrj1rePA4iqxfvVMoRp_yBychDroI1F2DyrOUdnbz5lBEhIgESL3ZwUpaCiig8a8b98NvscwbrO_BYVaRhtVAFRg2zeDfDHtdhBRB1seVWqsZs5_zGjU9GTCYzk9BVUj4mukj5hAWTymry7VfRmrXj3kTYFDdqBr7-cu5hB_nv7Id3qFsNH_U0Cng2d1PRxDPcWfqdYXcVXYw6dlbvah8jiZspgWUj08oYlRKR0W68Q-JgHEAykGKR_dINizP9EqsPGL6_tVhF3Ftvy348bmJJ_D7bkbhJugdC1Fqj8eB5R-796vIZwpOcsM4Lk5anZt0UoIpI3MGtfudciuH8nGtJ7bRQeF7kVCKaylJC6drz0-qyWZn6EmbAcfy8G-_Q5BsQTnQc9B_x_LKnQF4CiwHstFpBFREjax-WQcZxkvgeElZX7zyDL_z7uRJnpYG7AEafNzB63SMw6i7nYaoj2a1zTiQOybbxCjBslE-_4RIPFTbJJzXvWIU-WPjwdrLCw23HIqFuAinBKfYlRgMPdgOwPA2ecaTRaFutu48eASPIb3kDATtNwnl3HaEZYBfox6bXBLPidcPNGUVfavGaFtke17eG346gfDD5Ikf1I5plqASTNvbOR4Sg7ErMtOmZvhOlkkloZG1aOa5LGDlRuyRKz_LiQmdtpNNRzrc45egXK4E6xpCldNv3PalKyuQMZ6S36hl9NWnvL6ZMn4sPt0p32pkbGG1YN_4qiMpcGZ6Hmwk0ahOpY3k5ZbbTnpQoIq0_L1ZTnzzSQi2KGyOW0EsMOVEsMwUOc0oy_19hkejIItCr0J5fwdLe_SEypjDfWgTU3dZcm6bUOYwbh-tSbx7DDJ98AwcyrIfUA6EIWqVk6OD8FLopELyYDc5XVnSFYFucGdGSf03o3DetaZHXQqDgkqjp7zSXXdMw8M_MR8tdfjwwpPvgv1eGtvBU-RxQNzJR6BaSktUSA4BJwunFkDQxEML474VlcIoyFJ-6gD8gGkMuJHizmzO84upbWuHQ_FAjKOlzAQjLWWAPIIQfH4KWjw-9I_17DKtOTIH6lxGM3cOyUEwdTwZhEeCGOtZrfq8S8F-xvJ4hlNKHivScdZcuSW02V9_VYDefa1sBXvbIDUDJR_9svw_rJZeDry5x2dO140zq3MQsjNiIp7sG27CHuIt6eqqVcd6rriLyaZRTTQ==",
+      "summary": []
+    },
+    {
+      "id": "msg_083469073bdf0e1d016ae4bc04a30887d293cc87c3d4d7b91f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik nie ma dostępnego niezależnego punktu odniesienia do porównania pomiaru siły.\",\"category\":\"asIs\",\"context\":\"Odpowiedź na pytanie o możliwość porównania z niezależnym pomiarem, np. siłą wynikającą z momentu dokręcania lub pomiarem odkształceń.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

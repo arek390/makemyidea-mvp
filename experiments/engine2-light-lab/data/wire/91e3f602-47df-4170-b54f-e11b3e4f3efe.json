@@ -1,0 +1,43 @@
+{
+  "id": "resp_0524973336786d0a016ae721c8d2cc87d29a54283396c69cee",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7625,
+    "input_tokens_details": {
+      "cache_write_tokens": 4112,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 235,
+    "output_tokens_details": {
+      "reasoning_tokens": 154
+    },
+    "total_tokens": 7860
+  },
+  "output": [
+    {
+      "id": "rs_0524973336786d0a016ae721c930c087d29e84bc4cc43cc5cc",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yHLfM5h38ekND8jIesIbByfkJgrIOXfCfGNPNTyDZbbjbDWy-34NwQpmhTkByvPl5y0-7ROik2LCMWcMaaKh1Y8JwDayKsCgVcBRB4uKdtQR3EBkyYlCxO4lPzErrGsbWcXuhQJXxEYdNtymoONnmbi8iTA4ZKI-RIyjCl0Uc6S-_cQiyyB4SyfTkq2Prx9CdEN7a57BM3uGhmTD4wWUmRcCTqC1qXTw0-Br8rmtSjs2VBZ0lVJYXScobttGkD9EjSxa0W6uq5Fp7j5lwMd18vGHrJkDKOhSneZg8D_b39sB6MOi2qdSZYRLp3zPcdFs0KIXH8-QDpravBxFrB3jx0XXqnWU9pE6nd9vQ0znsx94Lz8OArFwOisLU2EzZrXU38wRXhC3V5q-W6yaVngNg_kvoWdEB6IjzeorzZWprS6Onmsdd9dEALXYZ2eVdP6Q-ll_R6WdJxbyl-I-eh1yZX-csf_37XsU2OFXYejtpCZ_nw3gfzeDPySgKYUPPJhApeZjcJgpLAPUx7SMMwQNzE8kXpaF--YDa0EsNtl3Y8KNzURGP82bSpgS1-M5bnlXMQDJJvjFGiRkdOSvn-rjJ1iStyMvuKfENdYmgdxOS1OtQp9mEYxJCl16LXNm6J30Y1wqcUVItIWPtBiFCOnTPZiLD1LXwF0CqJsqkkpANSThCdCi9IIS_kPKH24_ZwITYR0qIjxZeni0yMYlJtk8GOOw-jPoFFnK6_OTIRZL_45AodTSB58uG8JVTCcug7WcafxSk_UJsJb_flenNv9DhG-O7mxX0iWk4WedhLOGaYTsbGe2ceW41Dx_W_Sjwys49S7PMNC7sJ70chnYzTqlW3lYGVwLlDMFznuSNJhE_ZMwIXxmKWZBZNrThl0XaV4jdAA7unF-w0FD2JHgMKxRxTZEfzGIWphmN9rjyIkD-lnm3_N0UvdFiZUKFMco3v332TtydGl03VFwVDpKNzim2H3tl4QC73ftoGIYW5CkY2iUZUcTVWm1Ei-aGGbQOwHLrZGCbnnYv5yO895AuUnY7blmrBD4gyXBQfDEHt_-Nr4mv48Fuh6WSSVwLgpzkZ3OJ1gF3Qh7FD_DXbTtA04wABvufz6klxNkIWr4ZnGw9xhWqwb83qu69cL3R4ngnoptSndrCH3_t77zfHeVcNxG3XaeVzwaY1KNWeGBp_EECkf44ZbbTIiqQzOkv8yZtYso6kzG3wUs6AjfnGLcR-dglCNLgTI9gNyJSz7NK1HZlf-2tuQ5_1pE1OjbvxT9iGRhBNR2AP-K7dseKJzRUgYBJvxmoCvyAxFC4aCehs4Xwn_ROeQoih7Uj-lPX9sf-3zXJPmChwhMrGiha-gHTqcVxNgBgNqN6D86dc_vgL1tv6fCHumGE4GGyjoXANHwk_8_zr5Kbpp5U_W1NLQagtO7RNvtYoZM37wGTs3xveYKGxklJnlWnypTbG0DU_XBFp7MTz3coItG7wuPPSYlosqO8QGLdwZy7-1gL-2PQMgQmishAJm5mDUNWRjLvYKPrwPkil9GLzLcNIG4DFsjzSUuzP-dXymPJEDefnEmBxSbDoOxSfzfPwXkkiESYUxyjNiGeD2oXAeOHAHLqXzlWWkwRym_iDJeHMzBXEabMtFWKHMgicLiF9CWRwC2mSHAjUH4IJmXor6BlSVO-8FmeWq3_Oi-eOvkM2dnHEEovHaWSs-C_i3F96xoLCGx5XLryABkg0L_bSkOk8YBpQ8MrhbzoTw7SKDDe7wcBOcoC8tJY7EfOaZAc4pGxE63uIBIzYeRTdkC1Uogue_dVWp7WwpBfdutUD2HRXdyVxk2jSQXxxbTQ8QFaYzjTPDFfCm-WptlR7PCm1oqpn9GSnWEG7J-hI2yK1z0WQPAlyPxCGR_Qcdd1hAqPI9_PTQFStkxN8mMpAQnqG6KZ05gK4wgJ8ItoujEvVpghSHtx5wFXmucGdDfBa8J0Gacmr4I5ceFAhBxvcMzHs60Roo_iAvcxGNx1H4V-IFj0OGsXHnzOzIHh209QwpZi41lCHuoSAMQ9mMpjFM2mtNgTzyBXhOqxcRwat7da122VYniTEy8T_XjZBkKhdYTbjascr7xBOv_EwgNLSbZY4pF0wtfVEG2Zx3oKxmTR83GD1Cb3GvhGNgTFev9AdQRknbvGwRCGtxYVUeCurf0Ekuwo8wiP94_4EqL-M-OCAAmFP9_gGlUUGB_uXKu412_5ifdEXu-VUVvS--09q46x1LDz7S0AaQ70tQ2mpfVpYAKUBPDPALFRkJy-LpojLg5xOtoKP-ujceQfsE-933PM8iiL8JKVj_6gb0g64af92sJMgjYomq2Ct2PyD2m4-Ju0ZUYY4qj84gqOXp804tSBHgOXpozn5C2y3dbopA19FPTutkrnp71-EuHdzc8WC-FM75K2wfTECymhVg07g2AxUskB4XKCiOODYyGAT0jpRkjkvN5K5TJTuHl-HDI2GS3q6jntrd3iOO2-ZdSGvYocQMb4HjbuoxTZuCUkhTKy43dCHUs-JV_6OEikt5Ww4L-_oY5HVPmt-7LaQjmUgPZ24x41DMjXSMLvsL6nChZsEf6l_cOFZUG5O6PmOPE-u1btS1BVg0f3RZkiotSdSNtAXORMlsNSryyyEM6wWPuILgY6L7q0YCwT7PfF27CqV_BE22iNXYKS3quDJCtdD6A7h08XyyHh1Tiuf1OxuiKd-IZPKpxhhK9EP19cOnrKHcatYHP33m2nXFgfEJdUuyCX35Qrn51P3F6LfdXsl8prfmdSafPMO6O9okUNfQmfx1wEYKimnFg_WJy8CoYNl0QYmIQDc8gC1oDu6z4YFrimuqgEFAVbx9AsIqnJ5iUgFFmEB0xAJ71pSGF1oMmtc1rZa_vJXjkhSed_2Fgyi4kB7PZmmDk7DXxTKUPs-SyQxHyZzgXDqSzuB1pEB_z3mjQdIUiXRtwyI3YrVeYLiNWB5n-XnsovyH0USzkGJZU-ZRceJKJbQ0bZl1KnjsRMPlM3IHU5mcDObIWG1hHXtGymOFRfePDWl6tpL9W0My-a_DNGqEK6dQn7P1rwxuaCQXDgKOTF3XGD0pYEUBOeftXo0dEJ94b-IWXOMJ2nXtJpiJFnEESonHLzN6Tz7IG2wbokOoQns5Seoe_3xZjMXE_JCrY86ipUUG7QtdWTfwen3oEYZFk0YrEanfQLfWztvMiym1tgiox2uDPUIUdSLzIJ7vEauDdDj7O3vbimkq-mX2G6zBjIVt4vX1XwC3bDew6aWaO4_3jw78y76fTkWOkUC9dtR2L0dVgDUwqRErNIUkXIodT5BLUYkibnlUarffHme8QoNMZk7ifOPUiAdOQE2JKVLKtP0M7rEnp3uiolpJtqDZ_0kARbxjsAXwFKWSNzyOXF6ldpvwH97amh0vSNr1LBp6nyPsZ8TeCbeVPYLZluVIueyZAD8jvLLIa34Q",
+      "summary": []
+    },
+    {
+      "id": "msg_0524973336786d0a016ae721caa04487d291fe05c3771eca8c",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik chce mieć jasny plan działania na przyszłość na wypadek podobnych sytuacji.\",\"category\":\"shouldBe\",\"context\":\"Obecny przypadek jest pierwszy, ale użytkownik dopuszcza, że mogą wystąpić kolejne.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

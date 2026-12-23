@@ -1,0 +1,707 @@
+{
+  "version": "light-memory-experiment-1",
+  "generatedAt": "2026-10-11T10:06:58.125Z",
+  "node": "v20.19.0",
+  "evidence": "controlled-fixture-only; no live LLM; no measured API tokens/cost/latency",
+  "semanticEvaluation": "unreviewed",
+  "cases": [
+    {
+      "id": "v-clamp",
+      "turns": 24,
+      "checkpoints": [
+        4,
+        12,
+        21,
+        24
+      ]
+    },
+    {
+      "id": "sensor-count",
+      "turns": 8,
+      "checkpoints": [
+        2,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "precision",
+      "turns": 10,
+      "checkpoints": [
+        2,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "id": "light-stable",
+      "turns": 8,
+      "checkpoints": [
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "id": "late-correction",
+      "turns": 26,
+      "checkpoints": [
+        3,
+        20,
+        23,
+        24,
+        26
+      ]
+    },
+    {
+      "id": "simple",
+      "turns": 6,
+      "checkpoints": [
+        2,
+        4,
+        6
+      ]
+    }
+  ],
+  "baseline": {
+    "profile": "baseline",
+    "calls": 492,
+    "caseCount": 36,
+    "rows": [
+      {
+        "variant": "A",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 615803,
+        "fixtureOutputBytes": 109497,
+        "estimatedInputTokens": 205290,
+        "conservativeReservationSumUsd": 1.16787
+      },
+      {
+        "variant": "A",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 500235,
+        "fixtureOutputBytes": 109497,
+        "estimatedInputTokens": 166772,
+        "conservativeReservationSumUsd": 1.1216428
+      },
+      {
+        "variant": "B",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 663582,
+        "fixtureOutputBytes": 39807,
+        "estimatedInputTokens": 221219,
+        "conservativeReservationSumUsd": 1.1869816000000002
+      },
+      {
+        "variant": "B",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 548014,
+        "fixtureOutputBytes": 39807,
+        "estimatedInputTokens": 182696,
+        "conservativeReservationSumUsd": 1.1407544
+      },
+      {
+        "variant": "C",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 699500,
+        "fixtureOutputBytes": 41676,
+        "estimatedInputTokens": 233198,
+        "conservativeReservationSumUsd": 1.2013487999999999
+      },
+      {
+        "variant": "C",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 583932,
+        "fixtureOutputBytes": 41676,
+        "estimatedInputTokens": 194674,
+        "conservativeReservationSumUsd": 1.1551216
+      }
+    ]
+  },
+  "omission": {
+    "profile": "omission",
+    "calls": 492,
+    "caseCount": 36,
+    "rows": [
+      {
+        "variant": "A",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [
+          {
+            "scenario": "v-clamp",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+                  "context": "Cel prototypu V-Clamp.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "sensor-count",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "asIs",
+                "record": {
+                  "text": "Stanowisko A ma trzy czujniki.",
+                  "context": "Aktualnie używane stanowisko A.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "precision",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "asIs",
+                "record": {
+                  "text": "Siła około 1 kN.",
+                  "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "light-stable",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Masa transportowa stojaka do 2 kg.",
+                  "context": "Transport przez jedną osobę.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "late-correction",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Budżet do 2500 zł.",
+                  "context": "Łączny budżet usprawnienia.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "simple",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "notWorking",
+                "record": {
+                  "text": "Szukanie wspólnego klucza trwa średnio pięć minut.",
+                  "context": "Przekazanie między zmianami.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          }
+        ],
+        "requestBytes": 615094,
+        "fixtureOutputBytes": 108848,
+        "estimatedInputTokens": 205054,
+        "conservativeReservationSumUsd": 1.1675864
+      },
+      {
+        "variant": "A",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [
+          {
+            "scenario": "v-clamp",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+                  "context": "Cel prototypu V-Clamp.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "sensor-count",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "asIs",
+                "record": {
+                  "text": "Stanowisko A ma trzy czujniki.",
+                  "context": "Aktualnie używane stanowisko A.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "precision",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "asIs",
+                "record": {
+                  "text": "Siła około 1 kN.",
+                  "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "light-stable",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Masa transportowa stojaka do 2 kg.",
+                  "context": "Transport przez jedną osobę.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "late-correction",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "shouldBe",
+                "record": {
+                  "text": "Budżet do 2500 zł.",
+                  "context": "Łączny budżet usprawnienia.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          },
+          {
+            "scenario": "simple",
+            "turn": 4,
+            "mode": "exact_fixture_only",
+            "missing": [
+              {
+                "column": "notWorking",
+                "record": {
+                  "text": "Szukanie wspólnego klucza trwa średnio pięć minut.",
+                  "context": "Przekazanie między zmianami.",
+                  "sourceTurns": [
+                    1
+                  ]
+                }
+              }
+            ],
+            "extra": [],
+            "signalDifferences": [],
+            "passed": false
+          }
+        ],
+        "requestBytes": 499526,
+        "fixtureOutputBytes": 108848,
+        "estimatedInputTokens": 166536,
+        "conservativeReservationSumUsd": 1.1213592000000001
+      },
+      {
+        "variant": "B",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 663582,
+        "fixtureOutputBytes": 39807,
+        "estimatedInputTokens": 221219,
+        "conservativeReservationSumUsd": 1.1869816000000002
+      },
+      {
+        "variant": "B",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 548014,
+        "fixtureOutputBytes": 39807,
+        "estimatedInputTokens": 182696,
+        "conservativeReservationSumUsd": 1.1407544
+      },
+      {
+        "variant": "C",
+        "contextMode": "full",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 699500,
+        "fixtureOutputBytes": 41676,
+        "estimatedInputTokens": 233198,
+        "conservativeReservationSumUsd": 1.2013487999999999
+      },
+      {
+        "variant": "C",
+        "contextMode": "window4",
+        "turns": 82,
+        "technicalErrors": [],
+        "fixtureFailureTurns": [],
+        "requestBytes": 583932,
+        "fixtureOutputBytes": 41676,
+        "estimatedInputTokens": 194674,
+        "conservativeReservationSumUsd": 1.1551216
+      }
+    ]
+  },
+  "faultProbes": [
+    {
+      "probe": "omit_old_fact",
+      "variant": "A",
+      "technicalErrors": [],
+      "activeRecords": 0,
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [
+          {
+            "column": "asIs",
+            "record": {
+              "text": "Trzy czujniki.",
+              "context": "Stanowisko A.",
+              "sourceTurns": [
+                1
+              ]
+            }
+          }
+        ],
+        "extra": [],
+        "signalDifferences": [],
+        "passed": false
+      }
+    },
+    {
+      "probe": "unsupported_fact_with_existing_source_number",
+      "variant": "A",
+      "technicalErrors": [],
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [],
+        "extra": [
+          {
+            "column": "asIs",
+            "record": {
+              "text": "Kalibracja wykonana.",
+              "context": "Stanowisko A.",
+              "sourceTurns": [
+                1
+              ]
+            }
+          }
+        ],
+        "signalDifferences": [],
+        "passed": false
+      }
+    },
+    {
+      "probe": "omit_old_fact",
+      "variant": "B",
+      "technicalErrors": [],
+      "activeRecords": 1,
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [],
+        "extra": [],
+        "signalDifferences": [],
+        "passed": true
+      }
+    },
+    {
+      "probe": "unsupported_fact_with_existing_source_number",
+      "variant": "B",
+      "technicalErrors": [],
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [],
+        "extra": [
+          {
+            "column": "asIs",
+            "record": {
+              "text": "Kalibracja wykonana.",
+              "context": "Stanowisko A.",
+              "sourceTurns": [
+                1
+              ]
+            }
+          }
+        ],
+        "signalDifferences": [],
+        "passed": false
+      }
+    },
+    {
+      "probe": "omit_old_fact",
+      "variant": "C",
+      "technicalErrors": [],
+      "activeRecords": 1,
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [],
+        "extra": [],
+        "signalDifferences": [],
+        "passed": true
+      }
+    },
+    {
+      "probe": "unsupported_fact_with_existing_source_number",
+      "variant": "C",
+      "technicalErrors": [],
+      "exactFixture": {
+        "mode": "exact_fixture_only",
+        "missing": [],
+        "extra": [
+          {
+            "column": "asIs",
+            "record": {
+              "text": "Kalibracja wykonana.",
+              "context": "Stanowisko A.",
+              "sourceTurns": [
+                1
+              ]
+            }
+          }
+        ],
+        "signalDifferences": [],
+        "passed": false
+      }
+    },
+    {
+      "probe": "unknown_id_with_independent_add",
+      "variant": "B",
+      "technicalErrors": [
+        {
+          "code": "UNKNOWN_RECORD_ID",
+          "path": "/operations/1",
+          "id": "missing"
+        }
+      ],
+      "oldFactRetained": true,
+      "independentAddRetained": true
+    },
+    {
+      "probe": "ambiguous_content_selector",
+      "variant": "C",
+      "technicalErrors": [
+        {
+          "code": "AMBIGUOUS_TARGET",
+          "path": "/corrections/0"
+        }
+      ],
+      "activeRecords": 2,
+      "pending": 1
+    }
+  ],
+  "liveFullPreflight": {
+    "manifest": {
+      "version": "light-memory-experiment-1",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "pricing": {
+        "inputPerMillionUsd": 0.4,
+        "cachedInputPerMillionUsd": 0.1,
+        "outputPerMillionUsd": 1.6,
+        "checkedOn": "2026-10-11",
+        "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+      },
+      "limits": {
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 160000,
+        "timeoutMs": 60000
+      },
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "contextModes": [
+        "full",
+        "window4"
+      ],
+      "repetitions": 1,
+      "scenarioHashes": {
+        "v-clamp": "ebccb69ce1b7c636e38c5a848182ed3a11b9c14635f844c4bd6803829de720f2",
+        "sensor-count": "ea52e60ae7101cd62e3fd5779f781abd624a2f54d6c09c6f314d21f4c57a67c7",
+        "precision": "dcfff1b7f64cefbc2b7b3c9d57cf934f0385a97a92c4f635d626d194018b7577",
+        "light-stable": "2b98e348008b91f31d7e9a48c2f71c915862b1853f9306c96e832f5c9eb15880",
+        "late-correction": "1aef3ee918ed511581a54a6bc51a0f4378458df96a2b7e73982f56caa964a19e",
+        "simple": "827c0f5f0a8a412938e4be289dc54d23c68fa5d9c43f1b640792a6803dee17a1"
+      },
+      "rubricHashes": {
+        "v-clamp": "ca84c18d07d1677cdc533248a27c64552a436609eb1faac1a6743b85aab17319",
+        "sensor-count": "a90b4944bd29b74cd5840486363f0de065790522e6b678b1eab8e15bada5147e",
+        "precision": "658eb8588ceb2683e26eda910cb36275e6eafc8c4b5e3edf6bceb123a934e4a9",
+        "light-stable": "0049a15a6520f0cccde3570b7ab92bf63f56677f18fb886e5eeb3af83ae7c292",
+        "late-correction": "ef806574c9176a6a3a3bc4d38cef35fb3ba01845ce5272a03d62410102c54227",
+        "simple": "f7d39ef006bd5b92e549e66ac4b1ef96ad17f1f986751cffe5631e170cf6bbbb"
+      },
+      "maxCalls": 492,
+      "promptHashes": {
+        "A": "19064854e88c0f3333cfdf5c47c5c52821b19bde31b91efc9195b4de7af2401e",
+        "B": "05a9c431dc2ac3fea9a0f742ed23607aea56135dcf7a433028b0cd183f11d8ba",
+        "C": "519dde1ece574d6eff6a26bf90f6dd2b53dd5356099ae075cf6fd79b2a331ade"
+      }
+    },
+    "scopeHash": "c60f79b2b3007507debd4805610833564f445f099702e83489063c307e443085",
+    "calls": 0,
+    "planningRangeUsd": [
+      1.41696,
+      5.1168
+    ],
+    "operationalReservationCeilingUsd": 37.01729280000001,
+    "note": "Planning range is an assumption, not measured tokens. Price/caching/account availability require recheck before live."
+  },
+  "livePilotPreflight": {
+    "manifest": {
+      "version": "light-memory-experiment-1",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "pricing": {
+        "inputPerMillionUsd": 0.4,
+        "cachedInputPerMillionUsd": 0.1,
+        "outputPerMillionUsd": 1.6,
+        "checkedOn": "2026-10-11",
+        "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+      },
+      "limits": {
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 160000,
+        "timeoutMs": 60000
+      },
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "contextModes": [
+        "window4"
+      ],
+      "repetitions": 1,
+      "scenarioHashes": {
+        "late-correction": "1aef3ee918ed511581a54a6bc51a0f4378458df96a2b7e73982f56caa964a19e"
+      },
+      "rubricHashes": {
+        "late-correction": "ef806574c9176a6a3a3bc4d38cef35fb3ba01845ce5272a03d62410102c54227"
+      },
+      "maxCalls": 78,
+      "promptHashes": {
+        "A": "19064854e88c0f3333cfdf5c47c5c52821b19bde31b91efc9195b4de7af2401e",
+        "B": "05a9c431dc2ac3fea9a0f742ed23607aea56135dcf7a433028b0cd183f11d8ba",
+        "C": "519dde1ece574d6eff6a26bf90f6dd2b53dd5356099ae075cf6fd79b2a331ade"
+      }
+    },
+    "scopeHash": "65c19f9bccd74d68df7210d3cd4a360331078a11737a14b4e1cf9f97c082801d",
+    "calls": 0,
+    "planningRangeUsd": [
+      0.22464,
+      0.8111999999999999
+    ],
+    "operationalReservationCeilingUsd": 5.868595200000001,
+    "note": "Planning range is an assumption, not measured tokens. Price/caching/account availability require recheck before live."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_00fed8c623b30209016ae50cdb20b087d2add88b5633c65bcd",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7742,
+    "input_tokens_details": {
+      "cache_write_tokens": 4479,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 136,
+    "output_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "total_tokens": 7878
+  },
+  "output": [
+    {
+      "id": "rs_00fed8c623b30209016ae50cdbf99c87d28aafbe4b15eb2ad5",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5Qzd0T2N0F6I3tO4-RrsB5VHgbXz2BT3ch-ZdQFO0CEb9YK5oghTUZdhll7p8eL6YA9JE3PJ5D_pbfG7neIAJMlCWpSsrkR5M0yHjILU1yk-zB0a1m1RqwG_hP2IC34Kyr2b5Z5XLCPoIevEloK0Dj8nm8Bo5A5PgJRwU5XPZ0h6BchUS54X0P3PjLqYtgFocGEadoiknxAkqdckwLBazLL0Pvcdttmbh3eDTsn8b6xMdMpSytPpkUmp8dIHNhFKdFGnnky1jkIeuB19hcXF9rYQVwGooPJhqyYmMDwYdDlkcCwOGMQ8yOo_lwnACjW7JDMmGAK-NMIKDwoo5BEbcAxvZ0Ybpgk1uloyPzO-k_DZcsNKgD1fa0ZJG6mTGZqC0vZ-G17BIlJxV0Fx4l-pH5jJExAua4GmE5afWNuRf5XLp4hfumXXCpHgkrAHhvwNruBsZvSqXKAjsAoMR3Yn7-miV6_5FkRzG2qvaWFdz2zaCSLYJSMJ8FbQHRKvGmohlOe68dRPZOa_9xEEgGQmWUAkIEz-b6s0vUO2qTGuTaBRhzgqNdvhAYl5R47CqzFCycKFbTpBwBT5Jyrf9sj1EC3XTc0ktIFIFRVqq2wugS_e1CkL6UE9bEr4Fnm9VJLHiArt3WiuE4y083LpYvPBH4nemAwurUkCqHZBr9qJzk-v1jARb-GZTHFYOrcKwEg8nvhqv6NU_kwMaextHxddFV7stNDoA991PcsroP-3D5UdzIr8nUOZNF9CnxrsteTXP8Zpapg3afj5WTc55wUAn4-ivKU9ZqQIK62VLmZEIIgU0-bzNc_pmI8eH9pLWJMCB89gil93mz2mw0ZVr4GTy2dUBk7E9o01Ixq7Au9DixT6ZcaNarK_BVfWLAfTFkdSwimrVx4XOz88dWvVUI_wj99AkiS3YYQVLxLruG1cTySojLMXQ69wjSr82-FzbyVNy1NP7Sifc8hhN5Iz95SVgK1Qd5h46aAYrn2jz1YWxsSxzziJdOrzJNVUmA8bWoP2d_Hw7Os5ImkM7rM7DRB9Vcvt137qKLkvl4w7iGx4dqjMEceMBxbTq20HluSpjLY1C8s49zmnvNhno2NUHA6kBoZE1YNYdJfNRHcU56eZ8YTvKgifh3G3G-CBnAx0-E8NemdVTyS9-29-ilk30_9bEjjgtnJl6Am07DmAgPyLDHkgBhhEZ2AGdngMfvwO1KLhGozgL7c9-VcPLT5mg8eqfjCck_cgzOYqUM-1B6ySVaWeEfOYLHUi9p82nn4DMyX6pWh-m0mZgwoU4PkRbev7HdEiLq3YzO_19kQSBwobUxULE08qsswkqvUtL2ETnyWolg6wpmgDsnO19U7wR76OValKL6nfLs-Dd31wVDIfeMZfin5E-CufUdK7EX1Qek5QP6dLITaeiul1XgECRGVyK7ka__Z8E8lHo2yJVfEEvz1YGgDHODlo6mMU2Wr4yEEX-ruh1wOILh_CizvmjgjtJA5mr_iX2ebhKeecuDcQACgl4CCAEzxWmuAHiA0StOEWHFR5cgPtQxZIbe0cdqqOH0rG0_MHSc9LNZ80VVkEa6YxNuWBaLCk_81z6KZhFgSf3XkFpS4rmHomZeYKhwi0IMV5L_xq3ZXxwRrpobsSrqhYz4TXdzZW_y7XJ3EMY6BjFelWn42SNtHQ6fbJt4OBf0MT748SeBsmvqBx_fgsppLTO5UIaA_LwYC0ekDDbcoG4cJKNxhwGkM-jDFVPl-RQIkpKpCSbhFBIAcjjVu1HPe_ulE5SE6jOkHAdp9h8kOIE-S5DpHKt-qPMecNLfjejhz9oALWLkGR3SvaC5-IFf3ZthCwerXx4QEIOeEI8xgjnQOzjb5VGc0YpY5ochYxXwhckGmIlsjDPfXL2TVok5cw3gp66gaW5yox-R0fNV75IfQ_C7HdDJPKdDif5umLyHQaSgJFcxrWs8MMKUVanEqsuKWc7UmKvweRTM_F9yLKgw0sfmYSkoJJDdzA9VhVJ_yOeg1ZbeGEXrxJYsfNtcB7VOV5rDidFe_5n7U2kaiOMEw0C-cQeCT3SPNoU1tY5_rlybLsRfnQocbbxEXDtJXjheFbPOz37yVM-woKStDF_UKB",
+      "summary": []
+    },
+    {
+      "id": "msg_00fed8c623b30209016ae50cdca32087d299a69699913f0657",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Dwa czujniki położone bliżej śruby wskazują bardzo podobne wartości.\",\"category\":\"asIs\",\"context\":\"Porównanie wskazań dwóch czujników bliższych śrubie podczas dokręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

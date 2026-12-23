@@ -1,0 +1,274 @@
+{
+  "version": "perspective-discovery-quality-human-preflight-1",
+  "status": "PASS",
+  "preparedAt": "2026-11-01T10:07:17.115Z",
+  "scope": {
+    "manifest": {
+      "versions": {
+        "configuration": "human-perspective-discovery-1",
+        "memory": "perspective-discovery-1",
+        "contract": "perspective-discovery-facilitator-1",
+        "classifierPrompt": "engine2-light-classifier-prompt-5",
+        "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-4",
+        "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+        "schemaName": "engine2_light_discovery_facilitator_v3"
+      },
+      "config": {
+        "version": "human-perspective-discovery-1",
+        "mode": "live",
+        "facilitatorContract": "perspective-discovery-facilitator-1",
+        "models": {
+          "classifier": "gpt-6-luna",
+          "facilitator": "gpt-5.4-mini"
+        },
+        "maxTurns": 12,
+        "limits": {
+          "totalUsd": 1.24,
+          "sessionUsd": 1.24,
+          "classifierUsd": 0.14,
+          "facilitatorUsd": 1.1,
+          "totalCalls": 26,
+          "sessionCalls": 26,
+          "maxOutputTokens": 6000,
+          "maxRequestBytes": 64000,
+          "maxResponseBytes": 250000,
+          "timeoutMs": 180000,
+          "messageBytes": 16000
+        }
+      },
+      "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-perspective-discovery-quality-human-20261101/data/human-chat",
+      "pricing": {
+        "gpt-6-astra": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 10,
+            "cached": 1,
+            "write": 12.5,
+            "output": 50
+          }
+        },
+        "gpt-6.1-sol": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 2,
+            "cached": 0.1,
+            "write": 2.5,
+            "output": 10
+          }
+        },
+        "gpt-6-luna": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 0.1,
+            "cached": 0.01,
+            "write": 0.125,
+            "output": 0.5
+          }
+        },
+        "gpt-5.4-mini": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 0.75,
+            "cached": 0.075,
+            "write": 0.75,
+            "output": 4.5
+          }
+        }
+      },
+      "policy": {
+        "interaction": "human",
+        "sessions": 1,
+        "explicitStart": true,
+        "automaticMessages": false,
+        "retryModels": false,
+        "readiness": false,
+        "credits": "not implemented",
+        "maxTurnsAppliesTo": "user messages only"
+      },
+      "sources": {
+        "experiments/engine2-light-model-ab/config.mjs": "79b1caa709c660264c1265bdc61d0830901116b82c6fee13d309696188c1f6ec",
+        "experiments/engine2-light-model-ab/transport.mjs": "3844cd8476e10a842ba18a3eaf2b1aea75993b889ab6f4c7679536273368bcc7",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/browser.mjs": "9875040f320caea5dfefaac124db22780945ea6b0fdf0c09030b61b9dd642ec0",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/config.mjs": "39d0f74762bfe711f2b1307907d065f2757a8a5255146d9b8f9c09a4323dd6aa",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/human.mjs": "2f0a9df0f5599e76e1ae53433b77aecd3211281693752cc184a25e7d364cf765",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/app.js": "00e01e93372f16588c0b96aa0c8bf7c5af98bb894ac1e66128bc8c0cb85b441e",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/index.html": "de64f32b3e65ecb558f11c40d7a5f29df29422a934195ef9b0cd5734e8803534",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/style.css": "ecfb5e8d7dd66e57847a366a1d98ea5904e267fcaf8ceba2eb4c3afb8a16fccb",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/ui-state.mjs": "2dc0bb7c9f458777d5d6b9c95801904ac718c438ca4ffa3ab54bc281968d96a3",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/ui.mjs": "cb998e16ed31d0e4ab18499e41b914b74eab6b10655038a2dab4d6c35847b6a1",
+        "experiments/engine2-light-perspective-discovery-quality-human-20261101/server.mjs": "cfc6f95e361ab81b6bb634dcc60c7b6100a7197cad4a96a7be72f4a51d818433",
+        "experiments/engine2-light-phase2b/accounting.mjs": "fcc6ab0c4bea365c755727f025148c5ced42c28f4080a0d0672d1a7b3527eed1",
+        "experiments/engine2-light-phase2b/config.mjs": "796d86783d66e4604cc5f0f735e4ae5bc7601bed5d4f5f5f2043024972269e92",
+        "experiments/engine2-light-phase2b/discovery-facilitator.mjs": "b33d3e0b21a01aa715bd8117f949e0d4aef7e109f7705ec3b9b6a5db0e157ba0",
+        "experiments/engine2-light-phase2b/discovery-runtime.mjs": "11a292bdd88a40a0c4d2a4a7ed0dd9701b3ea89d01ea46568827a9873de84672",
+        "experiments/engine2-light-phase2b/discovery.mjs": "244271bf7d7bce388524babd806d8f1e6e695646b2baf8a51560c41b50a3b4cd",
+        "experiments/engine2-light-phase2b/engine.mjs": "fe8227a6d05f087ef65d49b443d09c9b071dccd39ac3f87de78c8dda3fe308c1",
+        "experiments/engine2-light-phase2b/facilitator.mjs": "9d1599542525e8c4d262af732b3f2a39164db1c0ea5660a599386fa09bf88512",
+        "experiments/engine2-light-phase2b/perspectives.mjs": "d1b0e74a9d75e96db2f815a034ae6e861d94f53eee88c1cf12b63e65e843fc36",
+        "experiments/engine2-light-phase2b/problems.mjs": "33d90d8d37603585e0c18c74825d3dbb4ef04b5ac014cbfa18af308f5d874837",
+        "experiments/engine2-light-phase2b/transport.mjs": "e5abc8fc6aabd07a326e5d98b7f990bc8e13579de48ba0c50ed5fe093900355c",
+        "src/engine2-light/classifier.mjs": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+        "src/engine2-light/contract.mjs": "e1438734921f730db9d1ac87a774fe95372e08ca15791324f79fcaca6598176c",
+        "src/engine2-light/memory.mjs": "690ad71e1cc7212dda3b1159ed3e74910a35c0d2f6dad8d650f6e4d6d0525800",
+        "src/engine2-light/service.mjs": "74324cfa941600ce2708c6cf13c0af3adaf991ce8b51468f6f8c29e60da1f901",
+        "src/engine2-light/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb"
+      }
+    },
+    "scopeHash": "51dd7c5f6cc0e3953fef8a9f34ff020023d83b9faab5bb532cfb3224fa1259b6"
+  },
+  "files": {
+    "experiments/engine2-light-model-ab/config.mjs": {
+      "sha256": "206ce3ea8b3c1273b547c8428544decadc7e0d9729c9eb4deefc2f8a68e5436a",
+      "scopeDigest": "79b1caa709c660264c1265bdc61d0830901116b82c6fee13d309696188c1f6ec"
+    },
+    "experiments/engine2-light-model-ab/transport.mjs": {
+      "sha256": "0beaa7043057bb5d79c22a424eb70fa628fdd29717d52390be1b219964206f0f",
+      "scopeDigest": "3844cd8476e10a842ba18a3eaf2b1aea75993b889ab6f4c7679536273368bcc7"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/browser.mjs": {
+      "sha256": "773c5d7de01c32fab02c63e5dcf9eace0249dfbdececf66bc07f864ec7e2e146",
+      "scopeDigest": "9875040f320caea5dfefaac124db22780945ea6b0fdf0c09030b61b9dd642ec0"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/config.mjs": {
+      "sha256": "e2c0191e3ad3db69a06a00f65ef8aed023ee5752e91422842a2f4a8ab0701706",
+      "scopeDigest": "39d0f74762bfe711f2b1307907d065f2757a8a5255146d9b8f9c09a4323dd6aa"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/human.mjs": {
+      "sha256": "a5d85d9b8f31d730e1a8a687907a89e8c6b2cb089cab989775db629ea53435e2",
+      "scopeDigest": "2f0a9df0f5599e76e1ae53433b77aecd3211281693752cc184a25e7d364cf765"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/app.js": {
+      "sha256": "b467dea607b2836da9e2402a5c3b94e25aba8a7276edc485cce9c4f512ce1493",
+      "scopeDigest": "00e01e93372f16588c0b96aa0c8bf7c5af98bb894ac1e66128bc8c0cb85b441e"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/index.html": {
+      "sha256": "0e8c640aad2a9139c4243b872568c5432065e7f1cce9880d7be784ea1d748975",
+      "scopeDigest": "de64f32b3e65ecb558f11c40d7a5f29df29422a934195ef9b0cd5734e8803534"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/style.css": {
+      "sha256": "ffac36c4556dce56bf8aa1f61fd61b338bfed5ed15456eaa022ead199e0c00c5",
+      "scopeDigest": "ecfb5e8d7dd66e57847a366a1d98ea5904e267fcaf8ceba2eb4c3afb8a16fccb"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/ui-state.mjs": {
+      "sha256": "ae3ad2e9db49fddb343fa45f094ff14108ac7d6c97b9a614488542a65ccbe837",
+      "scopeDigest": "2dc0bb7c9f458777d5d6b9c95801904ac718c438ca4ffa3ab54bc281968d96a3"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/public/ui.mjs": {
+      "sha256": "8f66bf102e944551b2cc15d756758bb747c7cefcb35b4fb0994a04d395785872",
+      "scopeDigest": "cb998e16ed31d0e4ab18499e41b914b74eab6b10655038a2dab4d6c35847b6a1"
+    },
+    "experiments/engine2-light-perspective-discovery-quality-human-20261101/server.mjs": {
+      "sha256": "393bfdfc807cb74e3ddc091289c2e1df13d9f48500f0f39efb114ac5fa419a7a",
+      "scopeDigest": "cfc6f95e361ab81b6bb634dcc60c7b6100a7197cad4a96a7be72f4a51d818433"
+    },
+    "experiments/engine2-light-phase2b/accounting.mjs": {
+      "sha256": "0eab58e56f24f230fe26757e6bb325d1e32f8d973fb6b0838e83058a4ee9b92e",
+      "scopeDigest": "fcc6ab0c4bea365c755727f025148c5ced42c28f4080a0d0672d1a7b3527eed1"
+    },
+    "experiments/engine2-light-phase2b/config.mjs": {
+      "sha256": "99e095773f078f2f67bcacd2adc59c43bbbc901f00702c071361678520ffea73",
+      "scopeDigest": "796d86783d66e4604cc5f0f735e4ae5bc7601bed5d4f5f5f2043024972269e92"
+    },
+    "experiments/engine2-light-phase2b/discovery-facilitator.mjs": {
+      "sha256": "2ff99691d675872d63b8bd1e4b6f8317e43fe37bf6f6ecac989b71c52a816e85",
+      "scopeDigest": "b33d3e0b21a01aa715bd8117f949e0d4aef7e109f7705ec3b9b6a5db0e157ba0"
+    },
+    "experiments/engine2-light-phase2b/discovery-runtime.mjs": {
+      "sha256": "4037aaef26eee5dd8e2247f98a23ff15def9cd42af7f108649eb2c71b16e7a6d",
+      "scopeDigest": "11a292bdd88a40a0c4d2a4a7ed0dd9701b3ea89d01ea46568827a9873de84672"
+    },
+    "experiments/engine2-light-phase2b/discovery.mjs": {
+      "sha256": "365347a47da5a95dfc212c4a7e8b04ed37b9a087418fdae06b501d318097a4cf",
+      "scopeDigest": "244271bf7d7bce388524babd806d8f1e6e695646b2baf8a51560c41b50a3b4cd"
+    },
+    "experiments/engine2-light-phase2b/engine.mjs": {
+      "sha256": "3edcab9ea97c2a2e2075f684b27fd2d8070c30ae59aaed6624103113dcee8b0d",
+      "scopeDigest": "fe8227a6d05f087ef65d49b443d09c9b071dccd39ac3f87de78c8dda3fe308c1"
+    },
+    "experiments/engine2-light-phase2b/facilitator.mjs": {
+      "sha256": "daff8d3e69a793eda39cb35de21ff66e25b3deaeae3e35db823d80cfc843a8fc",
+      "scopeDigest": "9d1599542525e8c4d262af732b3f2a39164db1c0ea5660a599386fa09bf88512"
+    },
+    "experiments/engine2-light-phase2b/perspectives.mjs": {
+      "sha256": "e2590f72a580ccef85a8d2df9db704310ebbb068fc4c7d08a46079085724c65b",
+      "scopeDigest": "d1b0e74a9d75e96db2f815a034ae6e861d94f53eee88c1cf12b63e65e843fc36"
+    },
+    "experiments/engine2-light-phase2b/problems.mjs": {
+      "sha256": "a856cae40dfd9398cd723401138b231243274e60e8645685651465a9f2844c1d",
+      "scopeDigest": "33d90d8d37603585e0c18c74825d3dbb4ef04b5ac014cbfa18af308f5d874837"
+    },
+    "experiments/engine2-light-phase2b/transport.mjs": {
+      "sha256": "e7beda69990311fd3f3e3db59c08639a537e31dbfbb0c07a17993071c8f3855c",
+      "scopeDigest": "e5abc8fc6aabd07a326e5d98b7f990bc8e13579de48ba0c50ed5fe093900355c"
+    },
+    "src/engine2-light/classifier.mjs": {
+      "sha256": "dc2735160ec577576554830bc2a185a31905f45646a27bfb5c29df9ec622ad4a",
+      "scopeDigest": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f"
+    },
+    "src/engine2-light/contract.mjs": {
+      "sha256": "1b09f58be2a7709a767adee6f7d3117324117267184882c83d363ae31c3db4fa",
+      "scopeDigest": "e1438734921f730db9d1ac87a774fe95372e08ca15791324f79fcaca6598176c"
+    },
+    "src/engine2-light/memory.mjs": {
+      "sha256": "259de9ca745db29e0afa8b5910b32b7387544e6d899659fdca34d1d541b01944",
+      "scopeDigest": "690ad71e1cc7212dda3b1159ed3e74910a35c0d2f6dad8d650f6e4d6d0525800"
+    },
+    "src/engine2-light/service.mjs": {
+      "sha256": "b6cc5052b348be3ec8fff6654e1803378c8935b4de239664ccf3db6e0ea36894",
+      "scopeDigest": "74324cfa941600ce2708c6cf13c0af3adaf991ce8b51468f6f8c29e60da1f901"
+    },
+    "src/engine2-light/store.mjs": {
+      "sha256": "fac2d4a81c62518a1717cae6c06a6fc720604254912a547ca0e77b5bb2b14199",
+      "scopeDigest": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb"
+    }
+  },
+  "reservations": {
+    "roles": {
+      "classifier": {
+        "count": 12,
+        "perCallUsd": 0.011512,
+        "totalUsd": 0.138144
+      },
+      "facilitator": {
+        "count": 14,
+        "perCallUsd": 0.078072,
+        "totalUsd": 1.093008
+      }
+    },
+    "totalUsd": 1.231152
+  },
+  "checks": {
+    "launcherAndUi": "Exact copies of the existing Human Discovery adapter; separate ROOT and HUMAN_DATA; no historical data or approval copied.",
+    "environment": {
+      "nodeVersion": "v24.20.0",
+      "envFile": ".env.local",
+      "OPENAI_API_KEY_present": true,
+      "secretLogged": false,
+      "apiCalls": 0
+    },
+    "pipeline": {
+      "userMessage": [
+        "classifier",
+        "facilitator"
+      ],
+      "newPerspectiveCycle": [
+        "facilitator"
+      ],
+      "openListOrRefresh": []
+    },
+    "cycles": "Unchanged: admitted new add in notWorking/shouldBe, or answer to question 3; rephrase retains logical question ID, count and versions.",
+    "schemas": "Classifier v2 / Discovery v3 unchanged; initialize add only; subsequent modes add/update.",
+    "limits": "12 new user messages; control events separate; 26 calls; hard global and role USD limits unchanged.",
+    "diagnostics": "Original raw contracts, canonical messages, matrix history/operations, question versions, perspectives, call ledger, reservations, costs, usage, latency, errors and final export via unchanged adapter.",
+    "offlineValidation": {
+      "priorSuitePassed": 225,
+      "fixtureAndMockOnly": true,
+      "noFunctionalChangesSinceValidation": true
+    },
+    "authorization": "Only approved:false is written. Existing verifyApproval rejects it. Separate authorization required."
+  },
+  "launch": {
+    "command": "node --env-file=.env.local experiments/engine2-light-perspective-discovery-quality-human-20261101/browser.mjs live --approval experiments/engine2-light-perspective-discovery-quality-human-20261101/approval.APPROVED.json --port 5193",
+    "url": "http://127.0.0.1:5193/"
+  }
+}

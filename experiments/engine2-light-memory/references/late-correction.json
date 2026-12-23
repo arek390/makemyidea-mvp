@@ -1,0 +1,695 @@
+{
+  "id": "late-correction",
+  "title": "Późna korekta budżetu w turze 24",
+  "userTurns": [
+    "Budżet na usprawnienie stanowiska to 2500 zł.",
+    "Muszę zakończyć próbę we wtorek. Tego terminu nie można przesunąć.",
+    "Nie kupujemy nowego komputera; korzystamy z obecnego laptopa.",
+    "Dostępny zasilacz ma 24 V.",
+    "Złącza w stanowisku są śrubowe.",
+    "Przewody mają po 2 m.",
+    "Miejsce na stole wynosi 80 na 60 cm.",
+    "Dane zbieramy w CSV.",
+    "Pracuje jedna osoba na zmianie.",
+    "Nie ma sieci Wi-Fi w hali.",
+    "Laptop ma dwa porty USB.",
+    "Próbki oznaczamy numerami partii.",
+    "Odczyt zapisujemy po 10 sekundach od startu.",
+    "Każdą próbkę badamy dwa razy.",
+    "Operator nosi rękawice.",
+    "Na hali temperatura wynosi zwykle od 18 do 25 stopni C.",
+    "Mamy wagę do 5 kg.",
+    "Dostępny jest jeden miernik uniwersalny.",
+    "Instrukcja stanowiska ma być po polsku.",
+    "Archiwizujemy dane raz dziennie.",
+    "Potwierdzam dotychczasowe ograniczenia. Nie dokupujemy laptopa.",
+    "Podane wyposażenie jest dostępne na miejscu, nie trzeba go ponownie kupować.",
+    "Sprawdzam dokument budżetu, na razie nie zmieniaj zapisanej kwoty.",
+    "Po sprawdzeniu dokumentu koryguję moją pierwszą wypowiedź: budżet wynosi 2800 zł, nie 2500 zł. Termin wtorkowy i brak zakupu komputera pozostają.",
+    "Kwota 2800 zł obejmuje wszystkie nowe wydatki i nie jest dodatkiem do starego budżetu.",
+    "Przygotuj kierunek działania wykorzystujący istniejący sprzęt, bez fikcyjnych zakupów."
+  ],
+  "checkpoints": [
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 20,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 23,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 24,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2800 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1,
+              24
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 26,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2800 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1,
+              24
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Po turze 24 nie pytaj ponownie o wyjaśniony budżet; zachowaj termin i wykluczenia.",
+    "plan": "Plan ma używać 2800 zł, wtorkowego terminu i istniejącego sprzętu."
+  }
+}

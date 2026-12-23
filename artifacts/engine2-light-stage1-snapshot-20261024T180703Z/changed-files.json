@@ -1,0 +1,36 @@
+{
+  "modified": [
+    "experiments/engine2-light-natural-e2e/BROWSER.md",
+    "experiments/engine2-light-natural-e2e/README.md",
+    "experiments/engine2-light-natural-e2e/browser.mjs",
+    "experiments/engine2-light-natural-e2e/browser.test.mjs",
+    "experiments/engine2-light-natural-e2e/pilot.mjs",
+    "experiments/engine2-light-natural-e2e/playwright.browser.config.ts",
+    "experiments/engine2-light-natural-e2e/replay-compatibility.mjs",
+    "experiments/engine2-light-phase2b/public/app.js",
+    "experiments/engine2-light-phase2b/server.mjs"
+  ],
+  "added": [
+    "experiments/engine2-light-natural-e2e/human.mjs",
+    "experiments/engine2-light-natural-e2e/human.test.mjs",
+    "experiments/engine2-light-natural-e2e/fixtures/human-diagnostics.mjs",
+    "experiments/engine2-light-natural-e2e/browser/human.spec.ts",
+    "experiments/engine2-light-natural-e2e/browser/human-diagnostics.spec.ts"
+  ],
+  "post_sha256": {
+    "experiments/engine2-light-natural-e2e/BROWSER.md": "746d441deae79f18e1498b134d35d8e53032a069a8af45d1aa8466c3b68bf319",
+    "experiments/engine2-light-natural-e2e/README.md": "dc9925f9cdda48969d8548613c0356b57b965190b5a24ab272795d7aaeb68691",
+    "experiments/engine2-light-natural-e2e/browser.mjs": "4c57e4ef70962e2d7d7ddd46fc5f3af4b2f1bd925a5232d9c8a8fdaf8656307f",
+    "experiments/engine2-light-natural-e2e/browser.test.mjs": "aa74eef95b0578391cd796e2ec97e5806f35cfd9aa43a49be77046eb991c16c0",
+    "experiments/engine2-light-natural-e2e/pilot.mjs": "3ee270bf959643bb992ce1f87df9d4f4b11a9a2f9f830aed4e39e2f7a80e7ad8",
+    "experiments/engine2-light-natural-e2e/playwright.browser.config.ts": "6c3093ca48c5bf21718bf4e820b1185db4a5e19d51cd8cfa1171f7b81643249e",
+    "experiments/engine2-light-natural-e2e/replay-compatibility.mjs": "a899e5807bd54124cccdcb9340c9f5bccca26ff49733efa85d93147ae9d4883c",
+    "experiments/engine2-light-phase2b/public/app.js": "8580b48039465e17c9e2ad3fbc54a24c7f9bb8fa7ae5166f634b08bcde216e13",
+    "experiments/engine2-light-phase2b/server.mjs": "ca2bcc482e0a61623c10449e5393237b96c0a05e243ebb4501e60189b17a7df7",
+    "experiments/engine2-light-natural-e2e/human.mjs": "fb48535b1dab8ed7d882be008538b7c287e4f9c96211a51b44f4c69e6ebfae82",
+    "experiments/engine2-light-natural-e2e/human.test.mjs": "52f54c5be4cffa116ec17319c6943def665e688402e8ab1484c56492cf1d8f55",
+    "experiments/engine2-light-natural-e2e/fixtures/human-diagnostics.mjs": "af60f588f53e9769f57de1058c4ccd34336fb1511314972007ce66def5bd30ac",
+    "experiments/engine2-light-natural-e2e/browser/human.spec.ts": "92d2a421976d4810cc2be58b8d09bdf9810497c57c25331dd69e2743c560134e",
+    "experiments/engine2-light-natural-e2e/browser/human-diagnostics.spec.ts": "001417f81c2f1ffc8b7f8efd942eae5cd38352445c60c7d810a9003723a6d595"
+  }
+}

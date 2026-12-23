@@ -1,0 +1,43 @@
+{
+  "id": "resp_0e430cc8b408c1c9016ae71135535887d2812e5142866b5b06",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8905,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 236,
+    "output_tokens_details": {
+      "reasoning_tokens": 160
+    },
+    "total_tokens": 9141
+  },
+  "output": [
+    {
+      "id": "rs_0e430cc8b408c1c9016ae7113606c487d2a80e2f6547ea2a10",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xE360OqD5lStIHGUFAHbRYmS41EveFOH_TmtZEbqiD-tL4WyN2iYHHUaw1Nq4FPj6GFTOO45wvFSCvZTDxgVi8anF1DuHzLL5AvHW8oi5tame_lbcghHZqZRZRudKNR0gBqIB2byi_RUCh8MxnPvNUclXp7aLVCZuLGN8NFbncSwPj7r-RleRFfawber6Z85M-x0wbHs1_dM_Gpvs9A4G05M9EAnUHJhuIhQ-JjoUWdXtUgzAjvSj4fwZRYG5txEH9Z2vakqm3QBWNw2U1r79Vkvgi6FatAm9CAZv1kRS1UrS5NSTxUFKOKVeNzHCSS33-RqHI5f8_QMwlxHdYlfxe9RWAt1gHM7qLz_Hr2zW-JI16aKQye2XB3VGEWn7cX9_laRJkYpaF0z5Ug4q0j0LfqsX0t-jhoM5CPS6wY5KAOknLrB2gf2MdCIs1wSZnoqyX_5m69EawXxrcu08KIT6iggkSNZgWkpKVmJqmoOul8PNCyFg86ZHtGdTAbwHOUYnnA3KCHDkymps2JimCynBVzx2kk6k-iQp3Alu2LEOTMRmtcEMqrku1qsVjLTnOEONvAabb_cTgCgTkNmMb_GVboA5mEa3P3NveTaZXCYiX81J86wQLa26Sc6nSxCx1WT8NMSvtgto2CBW2AanoVunXr6zH-wxmaH5rdSE4lO1G01wBheasVOsaPHf7djv37lTTS7c_sR8q2EAEmLvOcdWUPgFkk5LxXBOXI4hPh-ORf3ahGroeGHrk4DHIIYOU_2otRWLSeYoIbrfjHteKQgbJxqaE-DPcx8v2k_2n0-b_-O3QtXZ2VXXC03oxJl5_EjYLKYmh2SwdbUzd0YvtYgw8nm1Slil_VSOopZHuiuO-AzhjoSPzR3XNnDgT7GKiSmmiiW6w3xHhjHGWBUwfWYybNKVWd8zeQ3ClGY4yFQGEkYDfbvGXy9lUttbsvlQFNrmwk9qm_yViVRQii_20hkjL53jPGnvbeqAH9P09Vk9xpN6yueKY91l4axCoHyzr3rxjMvjPB8OozF9BckEIZ1VYoA5YdQV_Fai8EmeOmvpsOGTcIX2g8GJDyXh7zErA94Kakx1j8oDGJk2hV5xky2lf1C1Npd-oxst37a6VXMX074ePZc_6ruU0c4qmOmkmhds2Gakqy3nHqz7HjzBKrbtrSXmHIqOtp34Ef2C2RvgwbHG2uX_IFCXsXMEHnMFxkuFY86zpnXt2FsX36rrH3NHRf4nZoLpHFtFCFqD3LPefsk0yR09UTR08Qi8hn_ONNPPem1anSIGpwkRrLZG96owmcvuI8-v9qs9a7S36R5RuNsEg4IgRfY5GJhKSfe44h_Kyfi-JuyP44IWlwrF5zLODqE56YKGdEMQk6YKBmxsoaXZxipp_aDC8rPaw2MEzNbq_HEZGGrTHksXqfeXpEuQgWL2w66TVMmaUR4xMT-_FNVD47NHxmJK3fLonC0Bja1cACNsXphWnZ5NMpxSlSULF74wtKoER4fnLksFvdJMIeBtXizZuFtQFRPbBoDRPaSF7tuUjVKUXcSdVBQjyB3TLJkveAYpQj4YH6R0cwY4ldK9q_o-IOBqZYWejCRG87VjH687togd7Xy_bzxLueFDyq9pv7EOLr-dHFQfSYvmyUuQdgvYkhvUyRVidVd1WpMdNG52Yv82x36ZyKmwNycwkQi3I0JNqAEFnfOiOBLXMfSoJPwqwVNc-betKcJrMPdZNZVpMrChj3K3b_DktITsTbY-GGYOP5Ytx-o4W9XQOBPLJEuZaplDI8tQb7cq4d7JAysjzPOIEL4wTurbHYob2NMeBPaEr6S7oxJra7vjVekkUXpO9dIogHLoKokJHAhc8evT3FJvsIzA2H0Oejz5jLxSDg7N9M_nxgI3A20pYdLB1IiE11ZHu1JOUanMCWt4r_hkFL_hdnzyrwvmswK8ngD_Z3uNnXrbZT9xERdd5NAs5x-ySUmDIFEiMaJwViaee040i45ooBsgwspJcZ96-_otZNZPI9g4oL15a10enN9R_6DqAik_gBUmXHITNxi62BGqb29-ji43UvB0vFgTH-Zrvhc2xrUr1UqQlT7b4DfNqNUqQelQHx-jh0L0zf2Kx7H1swtbElrWrNEfFmW1lW5iI_XW0LwfJy2PH46moVNtbM-xDx8aHyDUFTU2id8FJtivLouuDDugZlpMpdQZKZrpjahQ8POWMEYGzUXB58zY--MVf9jvT3kvP_0IQ2jbBhZmr_dVHNypMwe9UivfE2AGr0ATyoVAm47x9zusYjzpWkEnvQydGPqmlsbe6sf5oDJt0pl7c1XezmdtXyFJCckoV9LOhI5517TY-sEYKqUgjUfObTM6UNT6wFaZpdMj-wDmeMYP-uWqTIyvkQ6zfJtZYu5CTH0gvmlrznjJ4B1zcSr3_rXGMD_Tup_ASG50RUx7SpK73SigrjjpylAE1JJzvB3GJtuJ0QXHjLB8bqo6iHMvYs7axVY6obSsIk7j9I2P4omosz1N-Qsq-5bxV53JmgR3SZMDCfuNNENS2fp4IfY8aOmBJRVSPvb4tWYVUTvz9x9NJAwfqGdHukIfyAhGhO-qlcbdSXEKoAXiYLhZjye6Rl0YfWt1_UzYTgxGr1ue5k4X8M6AJOtUegYNgUnrPORAVw0cTE6hw0CGBC-vwBr-qpnLdwn-VDnbP-GIA_H3ftTSKrjaCQ-bGGh3hMZ36f7ZRO0OyXwvVP23Ad4lA07787zpaZmCeflHvT7XaKD7-37LNiHHkg56pEE4rnPNfiNi7Z4wzzAX9K73gzmb3zUgW5XqwWzDyKIuSdxiYboQjNkGBRz0ZqJi-kc9qaqiPuehoEEMN7FEsZ06n6lc7tAjiywhsr_m4FgHJYcHHfNlGaTBBrAuUtGEpAFLYdjY1DT3P0tytAeYLoTBl3avWg9YRW3Mu8sLEIJRXs0J_Hx_boWIzWFzPghOtt89m9sJFgMSwOzf83PwjLZZV9_ng0VB8pRyv49PJSsVh1rcOTeXI47NCSV8CQdTQaleBIcfhRJa_vyKkfTM6PuHp4SwBkeVjBjjaGyRt-e3Ru2ohselhibrp_iSF52LnRPoSyW9DFTI7fIrnTIZSvxtspdI7FpE8f_Be_UAbJjojME13SaTLLZ0EBSB-pK-AOXBUpBjwqK4gmuipHTPhfGzICxsI5hPDdFmaY-utjr36gs0jXZLbFMnrrTLTT2rk8UA6J2FTp2_Ti-wdQhyFdr2GC0lAZAH5O1tyhVG2ux-4XNRJrUjqRbZNESztUQ_Ce80iT6PISLMW8lN5mhlkyXJ-e2WQcjxRTQydWZlWbyvewloWMzM1Xzzcd8bDSf9wCuvd9AKK0niVa2C2l_4KhIch64i4nBNyf1ig8q8hpLWr1KcYly32G1JeKu-JCK7DMtAMThNFNTh6myV6fLWS3s3EuPuUEymDy0128Qc-3wBUuuoCunzeU8fUJvcHPM5413gRLavNTd_KwFmBMYBVqcL6jH3jTghJftJhNzeRNa-B1cUZbLxmcI0XOjw42BX9XMOI76GbxkibBdw0yWGAxJ0PH5En6IcurEZYwK11y33YBStudOhfLWYrd8wYGdOTCqxzNtA==",
+      "summary": []
+    },
+    {
+      "id": "msg_0e430cc8b408c1c9016ae71136cc5887d2a7b10272cf167065",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Rozumiem — to zamyka ten wątek na teraz.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"4c9cc321-ab48-42a3-a4c1-d07238c779a7\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

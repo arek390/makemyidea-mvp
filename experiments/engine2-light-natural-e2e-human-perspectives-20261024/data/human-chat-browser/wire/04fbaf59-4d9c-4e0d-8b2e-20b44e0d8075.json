@@ -1,0 +1,43 @@
+{
+  "id": "resp_03bd6d25b2c54a43016add087809ec87d2874326ee1a4f4d5a",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4393,
+    "input_tokens_details": {
+      "cache_write_tokens": 1567,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 139,
+    "output_tokens_details": {
+      "reasoning_tokens": 31
+    },
+    "total_tokens": 4532
+  },
+  "output": [
+    {
+      "id": "rs_03bd6d25b2c54a43016add0879bac087d29b018ccfa8f4c636",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq3Qh76s6ITRvUqB_xwIXGnUNKslFj0xYAdoqN4o8MQ8n3GIFz3EGfmAs_8tqoeM7sCwDXmPuaxAVDN361WJ5oTSHYUDtfdInMWlDcTrOdb1hdB3U01-4xC4-MI7BWcXMQPc9ilZsffTqPp1hGQbMD8UqzK00JiupZ2MMm5I9LCmyEQNSEf-cbv-9nY2fvCs2S8OQKFTr5B8_l6ZQdquzlfhAZjdYmO7G73iUhUG7fLGrfqJ8xBL4JqoUGorAeQdNtq63mFNXj_tGdpvJpWWaDHiUIYo_KqDy8HekxKZlE9xuO7AdY7Z9GGfve1DO2SYNn3OdCVFR6kpBWq5msPWipW_VSMbq8gie45GU5M30fIy7Z5CHOUIl92Mq3Nx_82TbY2Rfd1Jx9RHDio1GiyWEhCbcsbrbKIW5YihMWQf6OV6l3EQ4xon2Qr9_mGWyuYf-kJE3chJ6XyG-GeQBseWjhEcpKyR03RFkErhY4Giz5bTILrwHSMiPkYVdcsw1T3lM13HpNgvBd9C-mn7B3ouEHZGhU0WzIs_zFDHjmFlrHdi98WO8cV2m95DCUiuixYSLG4BPbAkqntnO20WA4-o7dCRVL19Sid4H7zMA0T5erVLBZBof3xegRAKL7I-5kXYkJhAC_C0ckwGTxYOSAPnUj8pf0DTP3CgpZqUXbieGnafs5APyPIe_QZ5p1_fp0h2qaaT-qLAG0h2dij1K6PceK5UVJGUNpMXpoIBwV-BEKiquXHhwMCgSmDPZPG8pLzzV5eNmJxd2BuuDLr3EjQn1bYALenfA6wPgMet0nUDXv0BCIUxUwsV7iISzNxJg5jAzUGlpJHzDm_jxI_tQaz0t4h3T1RecBDc0tYzw70RRABjv33_--8lKgmhtRm6zTJ9fxFKLbdfkxgsG_BtfWvfT7p4xd2TtBJOdbgLnNGWdFITeeM1CXwY-XIQCwNLSVxPKo5-dizUlFTsnwaiKJqh7q0Kj9LzH_V-fMPIHZDI0v9sbagADBc-oX3RCrhmy-Xoe3vkgffE24WHSjMeiccaASN-riqlbQy9W7wqLJYzJ1QklAfmrBXAaNbSCt1OIA_rdWESa7j8kIxuoC6qrG9pMYO_JSBlIPo_O_nRF_csUAJvKh5dIkonygP4aYRAbQYKh6WkyBeOf2VOsMrIwA45sLZaAd6OpuXa_DQ1Fc4Z7hTxmu_0nMgbHlWevpl0i50IKbTW7uBoc_FTaPV935WfXyLVPFIgFEH1H1Jx-y0zZz-MSwXQKNV2j1YUytjXao566apM_GIkG-tXejVPN6s84gWHaBQ1EZAjzJnt7OxSX9Y9aprQEfeG0tE-44tzUs5pHBpNJzGI_ukHugPscY6q4LPD1mAiNSd0aWFA4arnxrzqKI-4KsRxQWErtvdjWOd8UWzohx61IhF3I7boQqsvOZqk8nXV53pb7_GPpMZnOsTyeMona4W6KHQ3M37M0mF3eh-Uzsj1MeGp9jRFFCOXjjo-kWtYXacIVjZhxvIupccDUXr_x0Ymnp-1iVFtd7aRRNJvwaywfIz0rkq5HH3EduQMfsDEpxDAHrNiBvVtoC-2VNj5H13zFcgH6V1g6z6M45-5IUi102Yo8rxaI8LJ2ol9qMPaA65563Jzky6i9OTCsu6SDV-ndx7kOXIm8MCH1X1TdFVsWqrYCcE4-hTWw5dLfqBHVDggBC3hFFBYXDUJHNL8PH_eOixVF_qmsDR6MgBiEWK1nCSZkh2MFhwJDNAdAk7yhROyoPvBw3Js0JsjVeqp8WtSTGZLwL6Oojoit4zKFj",
+      "summary": []
+    },
+    {
+      "id": "msg_03bd6d25b2c54a43016add087a2d1887d2ba08b94b639911af",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Obecnie jedynym dostępnym źródłem pomiaru są wskazania 3 czujników siły; użytkownik nie ma niezależnego odniesienia dla całkowitej siły osiowej ani docisku uszczelki.\",\"category\":\"asIs\",\"context\":\"Dostępne sygnały w obecnym stanowisku pomiarowym.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "experimentScopeHash": "61b91befecfe57198b3d5da6d98deac4a6cf054582ea3f6ce95be2208a93f0c8",
+  "runtimeScopeHash": "aa63138f8cc4848dd9b9f8c34b131c05fe9a5a45a1ad08fbd925e1b802aeeacc",
+  "maxUsd": 1.08,
+  "maxCalls": 24,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e/data/live-perspectives"
+}

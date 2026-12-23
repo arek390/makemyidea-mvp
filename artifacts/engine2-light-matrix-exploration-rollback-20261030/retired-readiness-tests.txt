@@ -1,0 +1,182 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validate } from '../../src/engine2-light/contract.mjs';
+import { changeSchemas, changeSchemasV3, admitProblems } from './problems.mjs';
+import { perspectiveSchema } from './perspectives.mjs';
+import { facilitatorInstructions, facilitatorInstructionsV3 } from './facilitator.mjs';
+import { buildReadinessRequest, readinessStateVersion, independentReadiness,
+  parseReadiness, memoryAccepted, READINESS_VERSION, READINESS_MAX_OUTPUT_TOKENS } from './readiness.mjs';
+import { CallLedger, bodyFor, unsettledCallBlocks } from './transport.mjs';
+import { ChatEngine } from './engine.mjs';
+import '../engine2-light-model-ab/transport.mjs';
+
+// Contract/storage primitives only: no conversation runner, provider or generated reply.
+globalThis.fetch = () => { throw new Error('NETWORK_FORBIDDEN_IN_READINESS_UNIT_CHECKS'); };
+const state = () => ({
+  messages: [{ id: 'u1', role: 'user', text: 'Chcę wiarygodnego pomiaru.', seq: 1 }],
+  records: [], tensions: [], classifications: { u1: { status: 'completed' } },
+  phase2b: { facilitatorContract: 'v3',
+    turns: [{ id: 't1', messageId: 'u1', status: 'completed', readinessStatus: 'completed' }],
+    problems: { items: [{ id: 'p1', kind: 'problem', description: 'Ocenić wiarygodność pomiaru.',
+      sourceMessageIds: ['u1'], missing: [], readiness: 'ready', rationale: 'Stara ocena.' }],
+    admissions: { t1: { reply: 'Zapisano.', errors: [], rejected: [] } }, history: [] },
+    perspectives: { activeId: 'a', items: [{ id: 'a', purpose: 'Wiarygodność pomiaru' }],
+      decisions: [], admissions: { t1: { errors: [] } } },
+  },
+});
+function assessed(s, decision = 'ready') {
+  s.phase2b.readiness = { assessments: { t1: { status: 'completed',
+    stateVersion: readinessStateVersion(s), version: READINESS_VERSION, decision, rationale: 'Ustalono cel i ograniczenia.',
+    criticalMissing: decision === 'ready' ? [] : ['Nie ustalono oczekiwanego rezultatu.'] } } };
+  return s;
+}
+const configuration = (overrides = {}) => ({ mode: 'live', facilitatorContract: 'v3',
+  models: { classifier: 'gpt-6-luna', facilitator: 'gpt-5.4-mini' },
+  limits: { totalUsd: 1.08, sessionUsd: 1.08, classifierUsd: 0.14, facilitatorUsd: 0.94,
+    totalCalls: 24, sessionCalls: 24, maxOutputTokens: 6000, maxRequestBytes: 64000 }, ...overrides });
+const ledgerStore = () => ({ value: null,
+  async read() { return structuredClone(this.value); },
+  async transact(id, fn) { const result = await fn(structuredClone(this.value));
+    this.value = result.state; return structuredClone(result.value); },
+});
+
+test('v3 memory changes omit readiness; v2 retains its original field', () => {
+  const value = { op: 'add', kind: 'problem', description: 'Pomiar', sourceMessageIds: ['u1'],
+    missing: [], rationale: 'Cel wynika z wypowiedzi.' };
+  assert.deepEqual(validate(value, changeSchemasV3.add), []);
+  assert(validate(value, changeSchemas.add).length);
+  assert.deepEqual(validate({ ...value, readiness: 'ready' }, changeSchemas.add), []);
+  assert(validate({ ...value, readiness: 'ready' }, changeSchemasV3.add).length);
+  const s = state();
+  const receipt = admitProblems(s, 'new-turn', 'u1', JSON.stringify({ reply: 'Zapisano.', question: null, changes: [value] }));
+  assert.equal(receipt.applied.length, 1);
+  assert.equal(receipt.applied[0].after.readiness, undefined);
+});
+
+test('assessment schema validates decisions and critical gaps without deriving their meaning', () => {
+  assert.equal(parseReadiness(JSON.stringify({ decision: 'ready', rationale: 'Cel jest jasny.', criticalMissing: [] })).decision, 'ready');
+  assert.equal(parseReadiness(JSON.stringify({ decision: 'needs_exploration', rationale: 'Cel jest niejasny.',
+    criticalMissing: ['Pomiar czy zmiana zjawiska?'] })).decision, 'needs_exploration');
+  for (const value of [
+    { decision: 'ready', rationale: 'OK', criticalMissing: ['Brak krytyczny'] },
+    { decision: 'needs_exploration', rationale: 'Brak', criticalMissing: [] },
+    { decision: 'ready', rationale: ' ', criticalMissing: [] },
+    { decision: 'ready', rationale: 'OK', criticalMissing: [], changes: [] },
+  ]) assert.throws(() => parseReadiness(JSON.stringify(value)), /INVALID_READINESS_RESPONSE/);
+});
+
+test('request contains accepted context and no old readiness or facilitator prompt', () => {
+  const request = buildReadinessRequest(state()), input = JSON.parse(request.messages[1].content);
+  assert.equal(request.version, READINESS_VERSION);
+  assert.equal(input.history[0].id, 'u1');
+  assert.equal(input.activePerspective.id, 'a');
+  assert.equal(input.problems[0].readiness, undefined);
+  assert.equal(input.problems[0].rationale, undefined);
+  assert(request.messages[0].content.length < facilitatorInstructionsV3.length / 2);
+});
+
+test('legacy ready never confirms the independent assessment', () => {
+  const view = independentReadiness(state());
+  assert.equal(view.conversationReady, false);
+  assert.equal(view.decision, null);
+  assert.equal(view.assessmentStatus, 'unassessed');
+});
+
+test('only a completed assessment of this exact accepted state confirms readiness', () => {
+  const s = assessed(state());
+  assert.equal(independentReadiness(s).conversationReady, true);
+  s.phase2b.readiness.assessments.t1.status = 'pending';
+  assert.equal(independentReadiness(s).decision, null);
+  s.phase2b.readiness.assessments.t1.status = 'failed';
+  assert.equal(independentReadiness(s).conversationReady, false);
+});
+
+test('new turn with changes empty, correction, goal and explore invalidate the old assessment', () => {
+  for (const change of [
+    s => s.phase2b.turns.push({ id: 't2' }),
+    s => s.messages.push({ id: 'u2', role: 'user', text: 'Korekta celu.', seq: 2 }),
+    s => s.records.push({ id: 'r', status: 'active', category: 'shouldBe', text: 'Zakaz przebudowy.' }),
+    s => { s.phase2b.perspectives.activeId = 'b'; s.phase2b.perspectives.items.push({ id: 'b', purpose: 'Zmiana zjawiska' }); },
+    s => s.phase2b.perspectives.decisions.push({ choice: 'explore', targetId: 'b' }),
+  ]) {
+    const s = assessed(state()); change(s);
+    assert.equal(independentReadiness(s).conversationReady, false);
+  }
+});
+
+test('assessment bookkeeping and terminal timestamps do not change the evidence version', () => {
+  const s = state(), before = readinessStateVersion(s);
+  assessed(s); s.phase2b.turns[0].finishedAt = 'later';
+  assert.equal(readinessStateVersion(s), before);
+});
+
+test('memory rejection invalidates completed readiness even with the same evidence hash', () => {
+  const s = assessed(state());
+  s.phase2b.problems.admissions.t1.rejected.push({ code: 'INVALID_USER_SOURCE' });
+  assert.equal(memoryAccepted(s, s.phase2b.turns[0]), false);
+  assert.equal(independentReadiness(s).conversationReady, false);
+  assert.equal(independentReadiness(s).assessmentStatus, 'unconfirmed');
+  s.phase2b.problems.admissions.t1.rejected = [];
+  s.classifications.u1.status = 'failed';
+  assert.equal(independentReadiness(s).conversationReady, false);
+});
+
+test('assessment storage rejects an obsolete snapshot and preserves accepted memory on failure', async () => {
+  const store = ledgerStore(); store.value = state();
+  const engine = Object.create(ChatEngine.prototype); engine.store = store;
+  const version = readinessStateVersion(store.value), messages = structuredClone(store.value.messages);
+  await engine.finishReadiness('s', 't1', { status: 'completed', decision: 'ready', rationale: 'Cel ustalony.', criticalMissing: [] }, version);
+  assert.equal(independentReadiness(store.value).conversationReady, true);
+  store.value.records.push({ id: 'r', status: 'active', text: 'Nowe ograniczenie.' });
+  await engine.finishReadiness('s', 't1', { status: 'completed', decision: 'ready', rationale: 'Stara ocena.', criticalMissing: [] }, version);
+  assert.equal(store.value.phase2b.readiness.assessments.t1.status, 'stale');
+  assert.equal(independentReadiness(store.value).conversationReady, false);
+  await engine.finishReadiness('s', 't1', { status: 'failed', error: 'TIMEOUT' });
+  assert.equal(store.value.phase2b.turns[0].status, 'partial');
+  assert.deepEqual(store.value.messages, messages);
+  assert.equal(store.value.records.length, 1);
+});
+
+test('readiness uses the same configured Mini with a smaller output cap and rejects v2', () => {
+  const request = buildReadinessRequest(state()), config = configuration();
+  const body = bodyFor(request, 'facilitator', config);
+  assert.equal(body.model, config.models.facilitator);
+  assert.equal(body.max_output_tokens, READINESS_MAX_OUTPUT_TOKENS);
+  assert.throws(() => bodyFor(request, 'facilitator', { ...config, facilitatorContract: 'v2' }), /CONTRACT_MISMATCH/);
+  assert.throws(() => bodyFor({ ...request, messages: [{ role: 'system', content: 'altered' }] }, 'facilitator', config), /CONTRACT_MISMATCH/);
+});
+
+test('readiness is a distinct operation but shares the existing call and facilitator budget', async () => {
+  const store = ledgerStore(), config = configuration(), ledger = new CallLedger(store, config);
+  store.value = { calls: [{ id: 'old', turnId: 't1', role: 'facilitator', status: 'completed', billed: { usd: 0.01 } }] };
+  const request = buildReadinessRequest(state());
+  const entry = await ledger.reserve({ sessionId: 's', turnId: 't1', role: 'facilitator', request });
+  assert.equal(entry.operation, 'readiness'); assert.equal(entry.role, 'facilitator');
+  assert.equal(entry.error, null); assert(entry.reservationUsd > 0);
+  await assert.rejects(ledger.reserve({ sessionId: 's', turnId: 't1', role: 'facilitator', request }), /CALL_ALREADY_CLAIMED/);
+  const bounded = new CallLedger(ledgerStore(), { ...config, limits: { ...config.limits, facilitatorUsd: 0.000001 } });
+  assert.equal((await bounded.reserve({ sessionId: 's', turnId: 't1', role: 'facilitator', request })).error, 'BUDGET_LIMIT');
+  const cappedStore = ledgerStore(); cappedStore.value = { calls: [{ sessionId: 's', turnId: 'old', role: 'classifier',
+    status: 'completed', billed: { usd: 0 } }] };
+  const capped = new CallLedger(cappedStore, { ...config, limits: { ...config.limits, sessionCalls: 1 } });
+  assert.equal((await capped.reserve({ sessionId: 's', turnId: 't1', role: 'facilitator', request })).error, 'BUDGET_LIMIT');
+});
+
+test('unknown usage retains its full reservation while v3 may use the remaining budget', async () => {
+  const config = configuration(), store = ledgerStore();
+  const unknown = { sessionId: 's', turnId: 'old', role: 'facilitator', status: 'unknown', reservationUsd: 0.93 };
+  assert.equal(unsettledCallBlocks(unknown, config), false);
+  assert.equal(unsettledCallBlocks(unknown, { ...config, facilitatorContract: 'v2' }), true);
+  assert.equal(unsettledCallBlocks({ ...unknown, reservationUsd: null }, config), true);
+  store.value = { calls: [unknown] };
+  const ledger = new CallLedger(store, config);
+  assert.equal((await ledger.reserve({ sessionId: 's', turnId: 't1', role: 'facilitator', request: buildReadinessRequest(state()) })).error, 'BUDGET_LIMIT');
+  assert.equal(store.value.calls[0].reservationUsd, 0.93);
+});
+
+test('perspective evidence contract and v2 prompt remain separate from readiness', () => {
+  assert(perspectiveSchema.properties.alternative.anyOf[0].properties.userDirectionQuote);
+  assert.match(facilitatorInstructions, /zapisz gotowość przez istniejące changes\/readiness/);
+  assert.doesNotMatch(facilitatorInstructionsV3, /zapisz gotowość przez istniejące changes\/readiness/);
+  assert.match(facilitatorInstructionsV3, /Nie zwracaj readiness w changes/);
+});

@@ -1,0 +1,70 @@
+{
+  "source": "completed LIVE, read-only captured first responses; IDs remapped only inside mock adapter",
+  "originalMessageId": "0bde5d68-d8a2-4085-a938-3e4153156178",
+  "classifier": {
+    "items": [
+      {
+        "kind": "add",
+        "text": "Pomiar siły podczas skręcania V-Clampa jest wykonywany na stalowych, sztywnych mandrelach; między mandrelami znajdują się 3 również bardzo sztywne czujniki siły, rozmieszczone co 120° możliwie blisko środka, na średnicy mniejszej niż nominalna średnica V-Clampa.",
+        "category": "asIs",
+        "context": "Konfiguracja stanowiska pomiarowego."
+      },
+      {
+        "kind": "add",
+        "text": "Podczas skręcania V-Clampa czujnik położony naprzeciw śruby często wskazuje bardzo małą siłę, czasem zero, a dwa pozostałe czujniki wskazują wartości większe od zera.",
+        "category": "notWorking",
+        "context": "Obserwowany rozkład wskazań czujników podczas zamykania V-Clampa."
+      },
+      {
+        "kind": "add",
+        "text": "Użytkownik chce wiarygodnie mierzyć siłę osiową podczas skręcania V-Clampa i poznać rzeczywisty rozkład siły osiowej na całym obwodzie.",
+        "category": "shouldBe",
+        "context": "Cel pomiaru."
+      },
+      {
+        "kind": "add",
+        "text": "W rzeczywistej aplikacji nie ma czujników; kołnierze rur dociskają uszczelkę.",
+        "category": "asIs",
+        "context": "Warunki rzeczywistej aplikacji, do której ma odnosić się pomiar."
+      },
+      {
+        "kind": "unclassified",
+        "text": "Jak mam uwiarygodnić ten pomiar?",
+        "reason": "Prośba o poradę, a nie ustalenie dotyczące stanu lub wymagań projektu."
+      }
+    ],
+    "tensions": []
+  },
+  "facilitator": {
+    "reply": "Najbardziej rozstrzygające będzie sprawdzenie, czy „zero” podąża za czujnikiem, czy za jego pozycją w układzie. Jeśli chcesz, zacznij od prostego testu zamiany miejscami czujników albo obrotu całego układu o 120° — to szybko pokaże, czy widzisz realną asymetrię obciążenia, czy efekt montażu/geometrii stanowiska.",
+    "changes": [
+      {
+        "op": "add",
+        "kind": "problem",
+        "description": "Nie wiadomo, czy bardzo mały lub zerowy odczyt jednego czujnika wynika z rzeczywistego rozkładu siły osiowej, czy z lokalnej geometrii/montażu stanowiska pomiarowego.",
+        "sourceMessageIds": [
+          "0bde5d68-d8a2-4085-a938-3e4153156178"
+        ],
+        "readiness": "needs_exploration",
+        "missing": [
+          "czy efekt podąża za tym samym czujnikiem po zamianie miejsc",
+          "czy po obrocie układu o 120° zero pozostaje w tej samej pozycji",
+          "czy czujniki są identycznie obciążane i skalibrowane"
+        ],
+        "rationale": "To kluczowa niewiadoma: bez odróżnienia artefaktu stanowiska od rzeczywistej asymetrii nie da się wiarygodnie interpretować rozkładu siły ani dobrać korekty pomiaru."
+      }
+    ],
+    "question": {
+      "purpose": "Rozróżnić rzeczywistą asymetrię obciążenia od efektu konkretnego czujnika albo jego położenia w stanowisku.",
+      "expectedImpact": "Jeśli zero podąża za czujnikiem, problem leży w czujniku/montażu; jeśli pozostaje w tej samej pozycji, to wskazuje na rzeczywisty rozkład obciążenia i kierunek dalszej analizy."
+    },
+    "perspective": {
+      "relation": "initialize",
+      "activeId": null,
+      "name": "Weryfikacja wiarygodności rozkładu siły osiowej podczas skręcania V-Clampa",
+      "purpose": "Ustalić, jak odróżnić rzeczywisty rozkład obciążenia od artefaktów stanowiska pomiarowego i jak uwiarygodnić pomiar.",
+      "rationale": "To jest pierwsze pytanie użytkownika o sposób uwiarygodnienia pomiaru, więc trzeba najpierw zidentyfikować kluczową niewiadomą wpływającą na interpretację wskazań.",
+      "alternative": null
+    }
+  }
+}

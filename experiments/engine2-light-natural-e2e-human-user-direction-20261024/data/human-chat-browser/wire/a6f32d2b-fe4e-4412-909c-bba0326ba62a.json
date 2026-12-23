@@ -1,0 +1,43 @@
+{
+  "id": "resp_05a566c30a729b82016ae48cbcb70487d28dd9c7536f424bb3",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6351,
+    "input_tokens_details": {
+      "cache_write_tokens": 3525,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 246,
+    "output_tokens_details": {
+      "reasoning_tokens": 167
+    },
+    "total_tokens": 6597
+  },
+  "output": [
+    {
+      "id": "rs_05a566c30a729b82016ae48cbe4d7087d28734b65112e8f475",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5IzBbqZ2jgWWHJ0B1rgm8a0d5BQCvOIjjeTE92kHGNAIAvqrZkIEgIKFhHVvY1-bcyqcFltXvJYyMVccOnAnDKQlsP98fss713d-xXhxFmxinVLnjyDCCOoO2k7ecH1obJ4zlSqlqi6ehM85G0MJdErn5pPrdPFBTAMd6fgvq_BY2673pFkn6nD4PQ8HZlWeomIfQ4fq0tKmbl5cO33LzQxDElMP_srLy4a5ozUl5UtO-clweFgE_gsNWsRc0bQL-zR6WsLi6-8hPDr6GjfaUamjyIscJWNU95fZSE0oyzrpBrY_E6R2I7Jsk9j2d9N5iEVpBIuy7jgR9Wg-6U1y5deYWjbuVWcQG9XSsQmxwWRkUIWzhTDIzKfEJUJ0VkH3BUgbjFMZe68CYyvPbuy1LFdAd1sjt7snzcQ3azkpK7y_OMRDKwnUz5oRf80qhGuwA9DPbD7e1dZ8l-lhek3OVw64ZTMH-NYTnYp09AVbCEitEFz2Qg5sJUaaJ5vO7ds4FZLntRlHmjQkzYtUmyPmf1ouvyK8ppyqvyrCb8bO5b6Cn_EWW8rB6L3hgSWCYhYucD-HiMzK08vi24mHWrX2IeW4jV_fCeppId3kurUY3b4ic_k-gNusrXOmOTMSqVpaobvdJd1sL-4V9Sd2O2H-ou_fvAhZj-VjOOmFyfBw2CXmptGrtPDljmD1u4E1-3vbnY2eDdEef2TAzW7WG3pFq9O__OjK3zthulkwzk_voxPE_NdpaykEF0u0-PwWcQX0Qkp5dKOuckgnzhd5k82d1elhYvYm6k0w6pyLf08nOVkdhzNMmri2dMpgR2CgHTqA6i0wN04FUXy40lMu6-Y2jnFpmlMKwiGrnvTpn94dInV39IRSVUOngEAyZtDvwe9v7y7AiDFCf3xvE-yOkDaxOnd1gCW2pxctBF98yeSeqWQYpJIFJ02Env82xjkIu9i5qjHSEkJh7z_p2T0TBFngyn-7wt3icXajzCuLqfmtz04TkZgMzY_30Xd5IX3CatcdkpelcVwn0_HGjIQ92jV0TGseX-cgDz1Jp37whvLSAG49eWxVAti3hzWiglUwNoDD9sZSWxOEaxoH7yhLSB_iG_z6u3viqyk4vHPdM9cAouHdEI-sK1OP9G8mnSqlCAw12AyEmfd63_npZDtk-yAve5SNcjH2sNv4VS3NxeFCN8WvgHiIXTNFPati8fWWTMHBN_5_EItkb9yCukUL1VC8s12DSUBlp9JHgD1_y2iFy1DTX8EkAfjA7FRN1rqXhLOjvO9stX8YK_z6buJgsJ7TVxumEcvLricCR6fy5dIE9weCwQnQnbFojFFlFLbg235vH4EenHg-xYT-Xjei-tpAr86PYxFUdoezLKQYg1pwwI8uyTQz3PbH3GhzLHb_lhuSWEaA7-OC4zMa9Es3xhvhHy8gzD-ay2ix2-FXfXk-Js4ab9iYcsnw31Aj_lhMwLzfBi0ZMMdpgquYVMSVnn-6IZOM94ZHrP197YYP1lXvPc6dhBM9UmXNyNqdEMhcNH-s86JmvUgKKjr38rFvBcjbC0MOFQNuOQR3HJczAUYtpFUYUi0ss9bc3eIRo0jPx36LNMIsFznVXxS_701WOZeF69_vRjVjMwIZ-0hLtYVVpCT-Mt4MEvfWT4bsFdNrQqIJa4eiuuuuNstXIDqRM-XffqPVJDeMkz2yHHaLdztkIuydOiGSo-lJhgDI3h8q24aHe58zaDz9Rc_zTLz41RjL2A0e8m0laNBhowKYGDfM64o0u5-PHKgY13hlmcGE1h--QVxJ48jnDQnVuxTvFNSUIAKRHS8lCzgzzyEi2e2QjWzZgCPp9HtZbIcSdlpSrZ5qnaPACDx9LaJr9XLmkLsC0inMT376Xq2NknZOy7WWZbI9R6idPh_84OYCTA0v1dNDlz3yM3cjcfwMszPItuT32ZmL0taGxsnQUhFAsK3o55JzsYIw41dslPLIYod1u2tQDsEJPDYVp-gbIkaA2SligbAqA_bf7tZJxtX43DUA4cfOZyX2TzB0-94jlzeVdWRvP_PNMXv52gYZAjOoIg2AjcOIGcdUKh0JDniN2M3ZdCoHbXdqsK7iKCVa0D2zt-HagE38XkCilK4PyaELmt-36RNYR-GzpCbHWGzYVtbIXh_j_dB_GEFEw6Vjv0XBpIk62lGcSBf4HHAjKKaFrjO2974hQFC2V2ZsEn9yDJ2B1kTnCQsHTHraATxceWIUBO23TZ9W2sM55-g0ov4fLLU-nZdlHT-GcGJwi0lmeVz2GZ4Pq2ZbP8VsO0zMxcppqflW7_rvwXtCEcXVr4qRyKHxvkFyEYWGGm1VjOlhb1EIwAEYr_6V5qudga5uTj5ZvVNOWL7km9fWpPJ1HH0MGQLnirgZw4xhE6rNZCjarY6mclHGk_D4I6gCMl8_OYAqD0ErdOPxQvDIfnbYZHl46RaIJx-U0Y9hY7EPSxjoql-gH83W9RnpknniAwCHD8UBsMaO-Yh1j7R9OBDFzSPRk2o2wGLt8OJXPhOmxZJULMO0tRjdgCz_aqUDG3sCCL_07K03hyruT1908Ob7mfN_YOhPQEgJOvVokeJbxSJJjUagC9yQUQg1-Iv9U7hmKVJtyNMfPWv5hqSr0YZvc-p_PP5ozcGo7tCGixCWVwkA8570_NRtB0zR-caGPnSHgaQ6UVbQh9bvaKB2unb3mLt-ENUt-vmAP9TskLaD24Whj4i0GEMfDF-0ko7S4OUf8wTXJUUMqeuQYaaZt1qm5YhXurOl4vN1axF7yyVDQMePi8TFBsakaioZLeK0FaQA4wu0YKA4gvXlqKgwViJqwsQbcK8SHeX6PvLOT7RBxrH2KhRd6V5co6IXsIW-zS4JFdxyAbQ9jYZEv83oa07IX2Lhu0zKJuHnjORIGqsDSMFPTqtqV5goh5N5p2k8fH7_COuVAuZ1LT42MGQbboi-FKORlwLegvujS3jDPuFjpnvd9F52-80KJgQ-dwrxTjhzs1_PfnbkhWoXHymtAf8vSuTexyAIqfmK0erjneSJbjYybR2WdfLDhxDBnSjslVjypjJwJSCfePqIf-6lRbXRSjqBrfUoCr9zdkpBBD2zcyyUQnNwTbY3krRLNFdYvjDUjd3WgWkuq0vZOP-p6caDE58IQO8WmhOroJjyrv0ckSpe0xtyB-91HTORb8AxTz0r4pW8yDQoUeCPJnh2VCL7bHH2tfn7G28OPXR_UZHERK8c4HOn9AY4ukN_of-f8PB78Giq1rSvUdzuKSgYUdKjJil6Pc3jayhLurZC94vt4-RFlj7uNLdwGz_5-EhR9jTRKoaCslW1lmVhIFMxjfgxn0t2WT8tBW2ubkKQO76MI7sVmA3xWDuMJeP8fAMVE-JVbfp55X_aMKgQkW1eJ2KomBmi7wjHce4rbkyzzHOrSPbzsiDOFgekStV1T_4WsnwajiQlstGlOqRXo9Wdh9UVfR3aO-ScK8cQUvUqvzLTx1k8cUoxEQtJKkMZ_t_qbyfXJVEOniYwlim4ugVQdQIMLwSWPBuSXJtyaqEcKMtOvPSMLlj8E6SdiuYNIXVGEaGJLW7QdA8x0BRsa7wmeqVxAcC72SOljw2s1w==",
+      "summary": []
+    },
+    {
+      "id": "msg_05a566c30a729b82016ae48cc0837087d2aa6be9fbff5c552c",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik nie zaobserwował tego problemu przy V-Clampach o większych średnicach.\",\"category\":\"asIs\",\"context\":\"Porównanie występowania problemu zależnie od średnicy V-Clampa\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

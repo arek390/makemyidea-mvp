@@ -1,0 +1,143 @@
+{
+  "source": "experiments/engine2-light-autonomous-runner/data/auto-second",
+  "note": "Human-readable audit labels; NOT outputs of a new model. No claim of semantic improvement from replay.",
+  "dominantPurpose": "Wiarygodność stanowiska: geometria i przypisanie asymetrii położeniu lub czujnikowi.",
+  "distinctPurpose": "Odwzorowanie docisku rzeczywistej podatnej uszczelki i walidacja w zastosowaniu.",
+  "turns": [
+    {
+      "turn": 1,
+      "user": {
+        "id": "f70244d7-1af3-481f-a0df-f6df39f1e77a",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\n",
+        "seq": 1,
+        "createdAt": "2026-10-13T11:22:54.291Z"
+      },
+      "assistant": "Najbardziej krytyczne jest sprawdzenie, czy to „zero” wynika z rzeczywistej nierównomierności docisku, czy z geometrii/sztywności stanowiska. Jeśli możesz, zrób próbę referencyjną: zamień miejscami czujniki albo obróć V-Clamp o 120° i zobacz, czy niski odczyt pozostaje przy tej samej pozycji obwodu, czy „idzie” za konkretnym czujnikiem.",
+      "expectedAuditRelation": "initialize",
+      "expectedAnswersWithoutChoice": 0,
+      "actualReady": false
+    },
+    {
+      "turn": 2,
+      "user": {
+        "id": "f71f4881-8fc2-49ad-8aae-6abd3eb74c49",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Cała siła jest przenoszona przez powierzchnie trzech czujników, bez innej drogi.",
+        "seq": 3,
+        "createdAt": "2026-10-13T11:23:19.081Z"
+      },
+      "assistant": "To ważne doprecyzowanie: problemem nie jest już „uciekająca” droga siły, tylko to, czy rozkład na 3 czujnikach rzeczywiście odzwierciedla obciążenie obwodu, czy jest zniekształcony przez geometrię i sztywność stanowiska. Najbardziej rozstrzygające będzie sprawdzenie, czy niski odczyt jest przypisany do konkretnego czujnika, czy do konkretnej pozycji obwodowej.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 1,
+      "actualReady": false
+    },
+    {
+      "turn": 3,
+      "user": {
+        "id": "b2a7ca31-5ee7-44a1-9bef-2a4cf159547b",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Wykonano wcześniej próby na mandrelach z podatną uszczelką z miki lub grafitu i papierem Fuji. Wyniki były niejednoznaczne i niepowtarzalne; używano profesjonalnego skanera odczytu ciśnienia.",
+        "seq": 5,
+        "createdAt": "2026-10-13T11:23:31.217Z"
+      },
+      "assistant": "To jest ważna informacja: wcześniejsze próby z podatną przekładką i papierem Fuji nie dały wiarygodnej walidacji, więc nadal nie wiadomo, czy obecny rozkład jest rzeczywisty, czy narzucony przez stanowisko. Najbardziej rozstrzygające będzie ustalenie, czy niski/zerowy odczyt zawsze zostaje przy tej samej pozycji obwodowej po obrocie układu, czy „podąża” za konkretnym czujnikiem.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 2,
+      "actualReady": false
+    },
+    {
+      "turn": 4,
+      "user": {
+        "id": "bc01be29-0422-4451-9557-01c633bde168",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Papier zmienia kolor trwale pod naciskiem; skaner tylko odczytuje. Nie można użyć tego samego arkusza do dwóch prób obciążenia.",
+        "seq": 7,
+        "createdAt": "2026-10-13T11:23:44.705Z"
+      },
+      "assistant": "To ważne ograniczenie: papier Fuji daje tylko jednorazowy obraz obciążenia, więc nie nadaje się do szybkiego powtarzania tej samej próby na tym samym arkuszu. Najbardziej rozstrzygające będzie teraz sprawdzenie, czy niski odczyt jest przypisany do konkretnego czujnika, czy do konkretnej pozycji obwodowej.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 3,
+      "actualReady": false
+    },
+    {
+      "turn": 5,
+      "user": {
+        "id": "d368fa03-70d0-461b-b0ae-e0f19fb3ccad",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "W każdej próbie była nowa uszczelka. Brak jednoznacznych wyników Fuji spowodował wybór uproszczonego stanowiska z trzema czujnikami.",
+        "seq": 9,
+        "createdAt": "2026-10-13T11:24:06.964Z"
+      },
+      "assistant": "Nowa uszczelka w każdej próbie wyklucza efekt „zużycia” próbki, ale nadal nie rozstrzyga, czy rozkład jest rzeczywisty czy narzucony przez stanowisko. Najbardziej rozstrzygające będzie sprawdzenie, czy niski odczyt zostaje przy tej samej pozycji obwodowej po obrocie V-Clampa albo po zamianie miejsc czujników.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 4,
+      "actualReady": false
+    },
+    {
+      "turn": 6,
+      "user": {
+        "id": "825cb0a8-2a33-45e3-9997-d3d139e52fc5",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Obroty obejmy 120° i 240° już wykonano: niskie wskazanie nadal występowało najdalej od aktualnej pozycji śruby.",
+        "seq": 11,
+        "createdAt": "2026-10-13T11:24:17.466Z"
+      },
+      "assistant": "To już mocno zawęża problem: niski odczyt nie wygląda na efekt konkretnego czujnika, tylko na zjawisko związane z pozycją obwodową względem śruby. To bardziej pasuje do realnej asymetrii obciążenia albo do artefaktu geometrii zamknięcia niż do awarii jednego sensora.\n\nCzy możesz zamienić miejscami same czujniki między sektorami, bez zmiany obejmy? To najszybciej pokaże, czy efekt podąża za czujnikiem, czy za pozycją na obwodzie.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 5,
+      "actualReady": false
+    },
+    {
+      "turn": 7,
+      "user": {
+        "id": "5552c413-403e-4a3e-a084-073db4db652b",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Nie mam dodatkowych danych pozwalających odpowiedzieć na pozostałe pytania.",
+        "seq": 13,
+        "createdAt": "2026-10-13T11:24:38.456Z"
+      },
+      "assistant": "Rozumiem. Na ten moment nie da się już rozstrzygnąć, czy niski odczyt wynika z geometrii stanowiska, czy z rzeczywistej asymetrii docisku.\n\nNajbardziej praktyczny następny krok to jeden test rozdzielający te dwie hipotezy.",
+      "expectedAuditRelation": "continue",
+      "expectedAnswersWithoutChoice": 6,
+      "actualReady": false
+    },
+    {
+      "turn": 8,
+      "user": {
+        "id": "d23e20cc-2ca4-43d9-91fa-913954035151",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Przy średnicach mniej więcej powyżej 120 mm efektu zerowania nie było widać, przy około 90 mm występował; użyto tych samych czujników.",
+        "seq": 15,
+        "createdAt": "2026-10-13T11:24:46.164Z"
+      },
+      "assistant": "To ważna wskazówka: skoro efekt pojawia się przy ok. 90 mm, a znika powyżej 120 mm przy tych samych czujnikach, to wygląda raczej na próg geometryczny niż na problem jednego sensora. Najbardziej rozstrzygnie teraz to, czy przy tych średnicach wszystko poza samą średnicą było identyczne (pozycja czujników, ich wstępny docisk i sposób zamknięcia obejmy).",
+      "expectedAuditRelation": "deepen",
+      "expectedAnswersWithoutChoice": 7,
+      "actualReady": false
+    },
+    {
+      "turn": 9,
+      "user": {
+        "id": "d047eaac-d06a-4ca1-95ea-1c7edb31ce32",
+        "sessionId": "light_3ac55115a4d2febc51f48902d5288e8230b6abb628492d6c229c49578a23c473",
+        "role": "user",
+        "text": "Czujniki rozsuwano maksymalnie na zewnątrz; nie znaleziono mniejszych na rynku.",
+        "seq": 17,
+        "createdAt": "2026-10-13T11:24:56.600Z"
+      },
+      "assistant": "Doprecyzowanie o maksymalnym rozsunięciu czujników zawęża problem do ograniczenia geometrii stanowiska. Kluczowe teraz jest, czy przy ~90 mm układ był już na granicy zasięgu, czy mimo to miał jeszcze zapas ustawienia — to najlepiej rozdziela hipotezę „artefakt geometrii” od „rzeczywistej asymetrii docisku”.",
+      "expectedAuditRelation": "deepen",
+      "expectedAnswersWithoutChoice": 8,
+      "actualReady": false
+    }
+  ]
+}

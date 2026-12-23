@@ -1,0 +1,8 @@
+[
+  "experiments/engine2-light-phase2b/engine.mjs",
+  "experiments/engine2-light-phase2b/facilitator.mjs",
+  "experiments/engine2-light-phase2b/perspectives.mjs",
+  "experiments/engine2-light-phase2b/problems.mjs",
+  "experiments/engine2-light-phase2b/question-contract.test.mjs",
+  "experiments/engine2-light-phase2b/transport.mjs"
+]

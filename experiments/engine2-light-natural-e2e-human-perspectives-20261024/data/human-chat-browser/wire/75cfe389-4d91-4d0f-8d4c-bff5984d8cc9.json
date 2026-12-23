@@ -1,0 +1,43 @@
+{
+  "id": "resp_03ed1d72976dc0ae016add0b0290fc87d2ac44e3b0ebd48aa3",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7552,
+    "input_tokens_details": {
+      "cache_write_tokens": 4726,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 283,
+    "output_tokens_details": {
+      "reasoning_tokens": 175
+    },
+    "total_tokens": 7835
+  },
+  "output": [
+    {
+      "id": "rs_03ed1d72976dc0ae016add0b032c7487d2a07cf0894328f231",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq3QsFLeqoEGVYKmVQ6NBq65PfdZikq9pJqlKc8EF3XORadNuqaFN5pjeST6V9ASEuJytGu-af4g3em67-cajXE2mcZ23zDGMUiL5XgTcYPBCQPSatanlCqJrwJUn6EVzsUCCnvY7KawBEY2wmWuFKWDx2AF3rp1u2yrNPu1IIEon1evyIzOB_-4DXAspHAV3IlOVIfQP4_6G_OvEWq75hjALsz0GNCRC-r8vBYiz9PA2MbJgj0ikHcFajQB6oA5TFSYqavOPpQ_eCDGBJUuMRIk7b04HlbMFqNbNkeE9vC_AMQGb4bM0AVeJjxQ99M-eczZoGg_svq9UXxsXeo9CIkz_CvF2Gmi8y1GOBtaAvrSCMXb9WS41DHU-adxxfeSAJVvep6G3o5HnY-BtUhD8wpLOHKHqZtH9kTMkY7HJ56dB4lMz-upI900V3uf8mNUD3r-GRsSjiGp47cnbxpbTm3Ksyzz8921BoiMIIr14DXgAsS56f88f1VYgN36VQ5xbXDJP0M8uQeRCN2uz-Sbfa5VtiHZWeQpF1O9qcOPZ-xd44s28efv8-vjadIdZvUTrs_00SmQ5LWr_3gmFzzkOWJzAElo--sycgZQ1oHPfby7OBF4jSZhgopyAUIaWXFTFB39HGMQcvlWFHdx0a_nbb-lg0_sE39ZioPf4BiPv5_ZzRbb9LWhhTWLDLygu9fPFj6aklrl9l0lKTfeoSlCQPnUyVZuPGmBUulhJDRtWINDhMKJdvNi-GT1iacNht4zjTBrTDu4Vn0YECGky-AJuUn4zxqE_3wLPfii6U6-dMKlCzcHQmiYcSQAj8ppPH9LcYgLFHXJdbLkIT5_OHowzK19HhajqrZItpEFuu21Z3FJUSDoutlQUZA9kzArKnpRbigpmxs8Vv81sGSea4Blxc3vJaW-c0lrPIt31C3Yj3fh-cuE7nEd7ErqgwehBA9V6GsPD2gzyHdVMOSMqp4ysk5tYTWQrEDT9r7_pbq-PjNLJOhm11HlaFslqhfd61Zwj21cxEXFjWYpoJPkjiQrbdVI3_VFyK2J5aLyDdUBKy_7W6uRODM__EQFTtMx9iTM2SII_UlI3mK-tFfWIX7z7xBRReTavdB8P6JEQpqRFAlcq4UMnN3BbLfumkmm50Lg6Vuawftz9nxpuTThro_JvLBlv8TLq_MAE1OwZFj5X21gnhnnxUvdm-iJPAEqTC8pf5MQCKxp7MmZ6NBSfWLzv-idGwfAtVd3hDKGBoUNqWv99g1Jr1mSOs3pGv8yIsD_DcJKO0EvRFdixc5CH_SsBdEP2QLr59TVRC8Nc32slnIlUYCYIOaV0cCEjC6wwrEopKlMg31uMe_VAnhN4dTSXow442zP7BQiUacowhEOyZc-O891surepoVdkm7DydIWKpuFpr-dH3AmxIbYGKuEy_X0aTBSSVMyBcav2HeUTs87dGXxbGSxazMa5ILdMr04m7ADZVPBAxjUna9636O9nzyYYWtFO8T40J3U0oY7USdAoUJioU3uJZvYqFl9PnaItyJT1UvkSbuY4PIPrsI4-I1sKKLCfgis7JzgepqeIaiti1j-dnBnKXR8K-MLiv1gQLJ-_wZuNTDUxRK4x-DwaPrRhSa12IBUh6urN-dyg_0AXKdtzucKBZVKtLNj94B1IQkmUdfyfk2pskOO_CaemOX79ZJhoBiQdzwSVKfisaKG3uZwnIXrfUW575vsRQqs8Nl2vfXbjyHoOxh1XRiNH2Nil6U066tk-a0KYK7gxibDMC4Kx_14JVozhMakgNAcd21AQ6nSgMqvg50LN1yQ5Ih4jEUz1vsRvC_eA7fghX28YrC9mod3VLbnhLNPtPS-z8P5EW2pcvsjxf8onRmKlVxUGuNUJkNXMteXXujtLWazaA1DMp8zSrZE-Zjw6XuztTpXt6AXYn3Rz675Tdt5HIBAh0_EZnn5k6zSGQMQ69Kh1ps4y9Vfq3mOJF4n_B0G7qGbabUxnz7-S7a1e0ky1LWzLMTznNvxAUM-TVS_PLsu336RhHzDZ8qNgal56dLpttbiEggyAMqHQKoHvje_QeRNhFvJVpxwmmOiRzFwP0I9m2P44rf_GZ3wZLo-4mBFN-ssSzj42tpRjwJclrvUXGPoHcPHEzAGhpk9uKDZKc3rl7fWtqZHs8z4IMYX5Ks7CgyDGh_gokmpuKGpobFUFYWNTRva9SkuVaImr1N1e9s3GrG9uTmxJ5UuS8s46ZNhpxhaynPJVDvE6Mm8v35Q5S38HzCJcQxE02OovXNWVJlOFGiB_hAHkL88_zK-KkgZf5QsLEyrpIeqtZHjkOVKdifw-yoSvzpYcdWboVKlRdLWicS-R2QrpeFDzMrY1KLfxpwnPKpbhhZE4Hat10aMcIIOH5r7n6ilsoCKhz3tFqf8KqHsGJSNxS1DpXY1fyIHQVhZa7zSG1TcLNrjZazz6s1IAg__mzMl7vGxZRa4DRnNMp9kWZiW2uSNcl5t4IHQvA-z72olhiQiQnrsEj0YiW-ZoOlcKKoCuqJ4zDYvusKdp2Vk5eFyVLm9IlnEaFv-RIBKFpSO2W23BH2Q5CKi9W9WFrYaU_u-UzvQuF719n-43sIVROt_yB7mn8M2NTl9ti8_FR_s7HdNuRncsfDNznIM5BQeuE-9R1tl8UFlt6n3857EIFkmT2m63XasaOiFle5k4KyTUo6t6rnG23YJ6BdwZFxokThFBbBmiyJj4cJfnJqBn7thF10zu6gJHhs7pMQUZcGUXPM88DePm3F6KW0rWJXo-SYGkoUFaLNvknUlzzNFuZiy8GOekjWiUxi3c81bJwGaT8J1n_lC3eCy7ZUAzf3UYIdaR4Zk32XscSclrvXovVD6045VflZz-jm4fPaRYGKYHIq2hWnkeqfesSWRlYwYHWbbjzuWA5zRqskoR4PUFqfVWdVjCcD_3vMw5easyH0kGbT0hk29p722_SF3nF3sL6Q_DGIB4HYp6HAyhE3R81gF6i_OBzx1x6-UU1im4HDlFYpV09V2_tyHqHXleHYvGuyi6aIgUENE28TUVJDytPdus0iJuRztz7NOf1nRVZPdkodW38m8gGlE4OwO92uG86LARmABf9aI51_azzDn6aWKnUp5_cjYYwXZ-xNylzUUQYIUWlgAFM74TfGiz9wuQxaU7FmvnM7mrr7R9qrMENTkRXfG6GyGhfHcXTJ2TpqSI9kCZa6156COSg5kopOv9mF1SNWU4QfH0pi5xu6J1lwyvzox8e-084lS0h_Hde23H8UObiTV-57PNaQVl-JomaLermjFG7OLiE-l56vSOd7EJxddkg5S_YmeOIROVoZJ0Ja_bxd4ASxlbpp3aTvLCCXqJbPpHxeoaHhdJeIw9Jvu4nFluF3_i9H-zK3wKCRmv0VwAXEULP1zRmPeDPPWnVqvpZrSpKw_GsgMUgp_IN5oc03Mg0FOfCrWU6nd2ZyTogZCzeTemFTfvwuXs55F6oJv0_F6hPXyGGO1todkJ6-438UU0WtOA1kcq4nCA_eSFOxXYPFIuaOTKp0whjtjdcu2LNpEIVutowPNbuMPfmEFfdGg82Ew6ggjyWFigCDFHkq32CVHFgkNJ2aa6luNt8Cp11oMHKOmlCND_-xkvohfhcVyqedT1z-N3nAsdu4Il1u7yC1vlgH48yZrZguRClmNzfEkyTNUjHwElJPO5x_EEtvOH3O2mptRcQDkGOH8DS4003B1JuHejmzjf3vZf9d20B4Nj2sqczbbJzI6SoGtxF7YJ5MB0fCTO_JHHH",
+      "summary": []
+    },
+    {
+      "id": "msg_03ed1d72976dc0ae016add0b04d6e487d2bbbfcbb742d2db28",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Problem z odrywaniem się czujnika od mandrela zaobserwowano dla małych średnic V-Clampa, około 80 mm; dla średnic powyżej 120 mm użytkownik nie zaobserwował tego problemu.\",\"category\":\"asIs\",\"context\":\"Zaobserwowana zależność od średnicy V-Clampa podczas pomiarów.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

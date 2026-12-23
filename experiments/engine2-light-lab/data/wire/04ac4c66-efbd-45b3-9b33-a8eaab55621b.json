@@ -1,0 +1,43 @@
+{
+  "id": "resp_04e3d916223bdd28016ae717daf09887d29ff967bed3fd88ab",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4520,
+    "input_tokens_details": {
+      "cache_write_tokens": 1007,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 393,
+    "output_tokens_details": {
+      "reasoning_tokens": 296
+    },
+    "total_tokens": 4913
+  },
+  "output": [
+    {
+      "id": "rs_04e3d916223bdd28016ae717dd15d487d2bfcd92fc8fa48eb6",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xfg7EDOMtQo5Pqcs0jZM-oaWp13X2V3i3w29GePK3MZluK1EfjcY7_wSryGFl8Jw8KeyhGl7Cgx9b6Cb0ue5UstfSnUw59st2oZresPj3tLTW_lHZuAUF-GQrSzGNv6083UJh9OPFO543KxFy-fa-wRw6FyTEMv_x_-7JrP8DW4c9GK2oXNrOA0b3G3XFz-7HrhWFeMA5oP0HVSDW6MYWW95gnq7wzZonuhl7moWs1H3ro8MgfwgKJdq4V1fO1_XITroW_9FfQIzGFw33rpqwiRiHRfxFwNbmVOZOraUzOPGZk5417_tPirVRJi8BlnsX6xyqleWfwl0HKgmFiAj_ZBlBpcBFp6RS05ZjTemLxE4YqIlD-qkoI7As7dzl4cX8dP5d484u6eZ0VoM7p7qnhUVtw4WNVtCiqwxcjJeRd-ja67847ysk86W1ALRWw7qaP49bjW6hM4kvU4yg4twWXkX9IqQjwes_KG8zuCBIHOYrwV0VCo5g-pevuWJSjsyKjgdvQR2h_q2gXOrkk8Ol6KwVx8rVucBnrptJt9I_hIQBZO-Lfa3NaYTf1-pvAZ0xnad25nveMwN-r8iD7x5PdUILvFDslIx-kU7sg9f2pZG0TNwT0AI5BOekuzEqJ6q8zQg28MpKwtk-PDXRgqfUv4wIglczeWkxwFyieN7_CP3hwOVr9ZNOLCDgwcZTUSofv272PVvhDm5nBrGFjZfX0UTH986gNsQx1Axi1rj9f5shw24l0e8STperTAZatXPuSAOBvUTgqinjlT0JHsKtIMuDMjhgO5F6KZ3863xoq-PgvoKwLkRSZoS6YosOt0hXc7Y5yd04a_HqBRWohr3LXwarIaj-dgIC7Rohk1etLjNoMQNZfbmUBtAPNrl1TAgs643kJaUex8JtbJzd8jPKg8Mth0tzzhvRem7EzYJOUfqO6vmmQT3d09hdtEXWZeZeFeg-tUMTBRdj_2sQx0rPJ0I3mweYxtkPhZ6IbLC1tqf0shyvYIrc7nlkt4cl9ko2LUgJFSleoYmPKlK64I9m7GS13RztajRQ_y2v47PXSALJgoQcBk_Yo6VtD6K2zF3pY8YegoOPNCX-yl7AhdQycse66RuqHXK7XRlfiGO6vzY2J-9abPkiPeLNG3XHxfbtIyXapvxlzjzZIQxLlGCjTuRd7QhVSbhGvvAplhEDUwBlBXXa6_jh_kRKm8xU1fQzHCTWJlG4kCK2SBO--sc8ORa2A1h3V2UgKMpYl8kWK5HS9SOLP6u1UNtbcbVi6ena2Zd5eEdkQD46FXspynLzwz6C-orXoLrew-c1DUSZa0naPtlZ8wlgvL-1fC_RLwRBwwuAxbQdIKKc-jU5EGD-KNvP218ORYQ2fS6SWuHn9INFhYVP8D0oggZ6c7fupCs9AjSzcWirpwUo2F-6IONTFtgahJhwOrOwUpI4lyv_xddqtgECLreME5IMQkZ9RERyWsFCsEY-rKMB-FhtQbChLtQXiM9d54XcW4AsR7wfOebKnrjI4wezHSNQEi196oJrnV-7-JtVC3UWmeBR4bHaialX8GwW-g6m_0UNFre0FYvlK-YvUvjz1c3tpr6pdffvV3CtpXhj58YM7IvNkd3triL45Gl0bJpOz77e4WLeUIsJIBhVJL0xn4agLQiH5hmqFHOZIn1yGnuVPH9I-zyM9tKEtK_i0YrKvYYY5sS0kRcUaRqxAKrwtyfM4GEB6eTuq3Q91f-Jv8mCM_fH1wBJXfVUjXcZMC8PmS98fCm6xIblN26MLwOtCqWKJXt4tTT27QZkmuSd4Rne_kA1k8S75cORBOP2xZCbLdc2u-baf6pCUnrvhx6pHdKw9hynSewKFQ2AaCg5Ze34e3UYoe1qvZS9f04wOfcPQpBUhcQBMPtH5qmQWCKjit223OCSQx7VKW-G3b-8Ipdgk3RLYupKPlu2JebbowEp1QfTIcAPfyGt6RqOYobKfsHkjVskU2JXWggxulZDkq5ryZFFq1D5-C3VBLQ7Udd5JAJBCuyPEBZek-cau7PZic3I4dUQitoQhp9FXrWzn8tx4UUbsNdE2lcrokCIrCD-P7AhBkv7iUO2UKCLEK9gPZVS3IFu72l3zPEbotp8Y-A8iYiQ-0BomaqWkulfXKanCpKHw-J3h_9kfmjA5l7y_TWD0eOznGU6Ko6jG6NJHGESsIWSccVm2J4UeI-FMQdFTPO-_2XW0g0fNGKz3l8KBWwqrSpi1TREFCIvhdNX6_SgExb8jXMqAj7mJgxDVAN3TstvAcceS8o_LggPmvd5OWRsUg-QYRl_0Cj-yi4Pp-WJYPsrvr7TkWXBoPDKSLMq9s961iiiLzBx2bOxvwknfMWzHlNCa4P7IbSrXnft0ti-0z-wT4TlPPJqHbhibR5okMLD2KGCXV_UWbqFtU-uYz_XewaktDnALr5Vke_jJoxX14Yr8NfVsJ07gTRpIaVwuSb8yeH14wNn45mNIXYFfvUGt8iYByoED-PH_jgs6uSnrvmK17WtGnMBZvza5I6NDZnxMJlimnoLWLSXbd6IVxiE0Xn8U22b7In7J6nQ3pucZ853qieO_fmcuklMSLuPFNYsKN_c36uIUtwMefvLsZbKJkFNWXI6q2Uu29cEcmEBt8MxyyRuaUuOvDaSgdGEP2PzrG4xCPzI9EkwGxdrdK62iU27PGlVD1dB35C0j714udNQpmPA9RaLS3a7wUKFsCZS9lYiR111ynr54zPlxBsdnstn1qNCKwNKTjy2V20Jtpoj89yS_2FV8CbVj3OfLvzplqu9gSsjF4gHY9riCnmDT9tsSIR3QXAKZxvQB1O6CPdGBHladWJo9qovmQW_ZV0ifyckwUZoWl01xvtNpX-SGF4c06EEgal86orIWuGtsWoY8KhcqzmGllEF2bb_8qRDG0p-_M99lXC8MYmdmcu8NXQ-sXPShlHrwb3UknbLG9lHb_O9u0Guudi6QvcRPb9YQnbScfhGO7Q0lb5JfKS2DFUcyPS9avJnOY0tUce1nXg6nTX9adIH89GuVsGaM1Bvo2lY9bpsm_3-pXwaOjEq13s2aSeGIt3gzoe5eUXXC7BAiwfmnV9qhl9L5DzW4B8fOMurO6ZBnDvlUfath4HiWT98WoEX64-2NPmbDMrS0d-B4l8aWUb6EcV56n1k2mJLI9ygFyu39RitXOfHZtlriqqVciCZ_LkXbTsBa9BCHb9Rw3CcAtxGPJISVXHHMWca-oe-9b9jd99FlV52aYmSh60YL0CyEls92rnocOvZcd1BKdjdLchUmjWAXvKMU9VtCOYxrE266X-_XuWItbehlVPprWlSLtGlupS81l9FYox7IpmKpgbV8VGSn3Vts8F5JQVeu3VaTHiHu7XpMKfJqXaCNYE8Y2lTC4JQnizVPKIjXJGEycoHPirvDh4oOl8Ngfw3ELQcY56_q9D1Z5UP-n9ReTuoW7sMuVuKs8qavh6-0O0NGG0NstnjHEJb4YLVYB6Lx-OzDC__pLv9h3JDS03JLgPLb6y-qIi9CXd8H-1r8486KqxsYD4dTc7dj_LFUu5DtekVrdUXQpLloVLVnJuW7YXJRq3v1hDe-92EZ3mvW4iRuo_qXjUOrYFYZxbo8OLIdzkloaNzsYQr6WUorLZYCN7a1i3of2_p8Cl3kjfeJJvLpVrn2hrJamdeAcLKPgjbq78LXY7hOkPcv5VWstJocJDT1pGuCots9jBip8h-u25YDa1vB1Df5ZOdoeErvYpUs4-go--urnCcpXCv5SmTTIQAB9pXIs4xW_BWKjcV7CwfunJqo338_riXU-0cku6mv5Cq-auNebuppocRYlVuQmEAaDB2nzxv4vqSiySNueaKN0A7Y5NdUUHoGS0z4lIsxgb50MJ90CVwfldPEu0gJwQPIi4bxaGdoaAV_UAXpiPiPHAsWrkRQuchdJd08YrZnDf4BPHkXI1ac8RPNYXfekMPyLBDoHXFc3zHoHEeB_b-bnhP51C8SHLBwiL1tFS95GrfpL2PMmAM5fE6gWHMQj7Bsc6_SnDU4SEQef8S2gLuwFvodozZOqUuMiR9jRwJ7Ai166Yhdrm6m9l7thxqgHD6YbO1nyJAoIlpImN7sogf0AjWKm0C9LCMuSZJFQwAexobDgqlL6L2YAp_h7Cld4ixNLqYwroArR-VVTKWhjBtfWki3G1v3Yp10lNJNlM7PccnO93ldGHCHiPkLvgXvYQu1cslajjn9W0yNtmcQ0TW8Fiser_IcEh91l2paEwiGrxRHt3f0Fm5jgXQ1dm_eSuWPvswK9zTwzOrdATmVi_X67kwjfK7YKyMXKl7t93S7_ZDk8hEdWz2Wm87x84NgvZijC-to5TSJ01wHkiDnnF5jaShDZhy2gCbrjvxIBp_GSk19wVMqfDqmb9howyXGROyORYdb2WP_HZZbfb9JG54cg52iLETLQZO_wiNCFxQgNK4Lw9lm-hZfX0GQlIf4_VP9ZT3G0UfdHst9fSQrJIwdURqzA8MC9qkMPcJOJtVPmAjy_LuwxxLpzKRP4-I3iyIWWmx42f2gWC5AiCBeH9CjpJyyIVfF3da0k3s1asLM7p7Q-rAhAY02vfXlbaQtfnRLkTIgRLBYfLL2BpZfTfLCT5qJnH9YHDYorIPoCfsETLwwRkCe6ITVmUiVxoSZhy_33nf0DwZFRUeScgoZdWSuqdmgJjkoTEG08aAbrov7yY25fLHv-LzTrbHxcY_a75jjAB51iTNxFv0JZK9QQvWMLNllWJdRyCoOQ9tm0R4v__59TkzCl_J3zr2Ag19DbikWuc8uO3qGkYNdvnf4teiehfTHcNp1dacYzcmDIjlKZEZyGivdMNzzHzWrK2fhPMwqbNB6gCpKwzslSKOGttZp4WeiqschXAtxIACRGm8rX0sPwofG_Ld33fStKibDxV8VtHI95Utp936WprPCqyOxzL0dMTGOrU80W3eDVxfDxeegkcHwx43GXPvpx7K09EFTaP2_pm_sNXa7Yyx6GVwQdUwjBVKPBBv40X7tJMLCvM8bak4GLSVEx86H9vKYABJ02vOmNDHX4VOr2CAuzkYqNYqp1GzIfvYLDpLw7KeDd-LO_02fUN64m2cYtvjVb2SRxc3zuqhZPlOnFhIvR-o1hYxZkgczfDwilDypGKITnMXXYDrrRelsH2_BryFHI7P9bUxb0M3lc57lnwQmvMnlrZz1iw3kbTiaoEPhP5lyyXm5q8H3J3Dd71a4pVzwrNVOS",
+      "summary": []
+    },
+    {
+      "id": "msg_04e3d916223bdd28016ae717dffb7c87d2acf92e27f066186c",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Według zgłoszenia wyciek pojawia się na połączeniu łączącym V-Clampę; połączenie ma dwa kołnierze i uszczelkę.\",\"category\":\"asIs\",\"context\":\"Doprecyzowanie miejsca reklamowanego wycieku i budowy tego połączenia.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

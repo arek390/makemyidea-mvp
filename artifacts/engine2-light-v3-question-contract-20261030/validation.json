@@ -1,0 +1,20 @@
+{
+  "syntax": "passed",
+  "technicalTests": {
+    "questionContract": 11,
+    "matrixContract": 7,
+    "existingTechnical": 8,
+    "passed": 26
+  },
+  "protectedHistoricalAndClassifierFilesUnchanged": 528,
+  "v2Prompt": "unchanged",
+  "perspectiveAlgorithmAndCounters": "unchanged",
+  "productionTransportAndModels": "unchanged",
+  "turnPipeline": "unchanged; classifier and facilitator only",
+  "uiSources": "unchanged; renders canonical stored message.text",
+  "preflightGenerated": false,
+  "approvalGenerated": false,
+  "llmCallsExecuted": 0,
+  "liveStarted": false,
+  "scopeHashGenerated": false
+}

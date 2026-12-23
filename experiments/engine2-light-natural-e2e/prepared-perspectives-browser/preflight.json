@@ -1,0 +1,314 @@
+{
+  "manifest": {
+    "version": "natural-e2e-browser-1",
+    "runtime": {
+      "manifest": {
+        "config": {
+          "version": "natural-e2e-pilot-1",
+          "mode": "live",
+          "facilitatorContract": "v3",
+          "models": {
+            "classifier": "gpt-6-luna",
+            "facilitator": "gpt-5.4-mini"
+          },
+          "limits": {
+            "totalUsd": 1.08,
+            "sessionUsd": 1.08,
+            "classifierUsd": 0.14,
+            "facilitatorUsd": 0.94,
+            "totalCalls": 24,
+            "sessionCalls": 24,
+            "maxOutputTokens": 6000,
+            "maxRequestBytes": 64000,
+            "maxResponseBytes": 250000,
+            "timeoutMs": 180000,
+            "messageBytes": 16000
+          },
+          "maxTurns": 12
+        },
+        "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e/data/live-perspectives-browser",
+        "profiles": {
+          "gpt-6-astra": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 10,
+              "cached": 1,
+              "write": 12.5,
+              "output": 50
+            }
+          },
+          "gpt-4.1-mini-2025-04-14": {
+            "reasoning": null,
+            "pricing": {
+              "input": 0.4,
+              "cached": 0.1,
+              "write": 0.4,
+              "output": 1.6
+            }
+          },
+          "gpt-6.1-sol": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 2,
+              "cached": 0.1,
+              "write": 2.5,
+              "output": 10
+            }
+          },
+          "gpt-6-luna": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 0.1,
+              "cached": 0.01,
+              "write": 0.125,
+              "output": 0.5
+            }
+          },
+          "gpt-5.4-mini": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 0.75,
+              "cached": 0.075,
+              "write": 0.75,
+              "output": 4.5
+            }
+          }
+        },
+        "sources": {
+          "perspectives.mjs": "d5c41817486eb31b636b2a45127314e55bd0f9a3832217e84aab6f77cd4e7c68",
+          "config.mjs": "e3574e7c2a843c888a4242702b2a17003b1e53c7fe4a77aa73247732777904f9",
+          "problems.mjs": "9fdb5c5a7e9bfa583796e3001c6ad25ee196bf64a7552355043ec07c3f4b7c7c",
+          "facilitator.mjs": "4b64b23a6258233e28d5462f0e47283e6cfecf1e8ef733d011b46ac1a51289a6",
+          "transport.mjs": "c5f5a9830c5879296412de535a3fd3a3dc1973b941b3bd5ede1d0be27a8d5a3b",
+          "engine.mjs": "aaa09978c3ea51bb48ab7477c0c98e5f92369be4b972bd6f41d7066dedf01b34",
+          "server.mjs": "e345adff86dccb0b9edd2b18d7b2b440ab8189d2b25c9b8c0db1e5bb1ba7c0e5",
+          "../../src/engine2-light/contract.mjs": "9c6b7a3a0c651e333e3b38c4260277a26aa6e520dcc7e72c982298abb75169ab",
+          "../../src/engine2-light/classifier.mjs": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+          "../../src/engine2-light/memory.mjs": "39623943fd5ec8b9f620329740a7bdddfa8ca8fa10bdc74d171e3e58b82f8f26",
+          "../../src/engine2-light/service.mjs": "944d7629f352e849ea4887bd4b3521d6f2a238649baa577d3f80789d12236aef",
+          "../../src/engine2-light/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb",
+          "pilot": {
+            "replay-compatibility.mjs": "979933d69fcdfe3055150fd383897c1c5c62cf009f6a8f8089505337ddeef804",
+            "config.mjs": "2e52909a6447fd09f9e8e539b7e7548f7f80bd686139641b7905af50eb1f2755",
+            "pilot.mjs": "9e52a4ae907be9ffbcdd92276ee886e321485945ec769ac4b14ac2a2b9915725",
+            "cli.mjs": "0e001a4cc24172ef713df398943d8947306aa1dcdfc27c4355f749fde8aef129",
+            "replay.mjs": "93a0f492e3f20e545b4ec26e168692816fa86dc80228ebd87cc9ec9c22bdbaea",
+            "../engine2-light-model-ab/config.mjs": "79b1caa709c660264c1265bdc61d0830901116b82c6fee13d309696188c1f6ec",
+            "../engine2-light-model-ab/transport.mjs": "3844cd8476e10a842ba18a3eaf2b1aea75993b889ab6f4c7679536273368bcc7",
+            "../engine2-light-model-ab/admission.mjs": "3010b174ff0fd9e35952cd1f8d8cfc23ae85ea0bb993fd8d5d574d2dc6ff1f21",
+            "../engine2-light-model-ab/evaluation.mjs": "3a993cf717156ea27462c24713fe64e115b50e547408daba7b463b011b693768"
+          }
+        },
+        "classifierVersion": "engine2-light-classifier-2",
+        "classifierPromptHash": "62dce7e871df77446a32ce5a781c75248cd0e59cd3824af2ff451ec4ead9a762",
+        "schemaHash": "17acb7c2647bab422c5d71803dff1042beb34c4fb02aa2905ee2a781004188e2",
+        "problemVersion": "engine2-light-problems-1",
+        "facilitatorSchemaHash": "32d7e9890852440a01643058f15dff2ab45abb485fc90b5ab5cee131bf5346ad",
+        "facilitatorVersion": "engine2-light-facilitator-prompt-3",
+        "facilitatorPromptHash": "d3295c71d571dcfcec490e604ce9ae0834887893112edb52f834f1aabeb33d2f",
+        "version": "natural-e2e-pilot-1",
+        "testerMaterials": {
+          "TESTER-GUIDE.md": "e704f133c62c292ff609f552d6eaf8a7cfeaee17c6e0cbced6302be58d8f97a6",
+          "first-message.txt": "377241b15ffb575898a179e08120713949c2dbc3379fe9a0ff0d36666a02e5f5"
+        },
+        "maxTurns": 12,
+        "sessionKey": "natural-vclamp-one-session",
+        "bounds": {
+          "classifier": {
+            "model": "gpt-6-luna",
+            "profile": {
+              "reasoning": "medium",
+              "pricing": {
+                "input": 0.1,
+                "cached": 0.01,
+                "write": 0.125,
+                "output": 0.5
+              }
+            },
+            "perCallUsd": 0.011512,
+            "maxCalls": 12,
+            "totalUsd": 0.138144
+          },
+          "facilitator": {
+            "model": "gpt-5.4-mini",
+            "profile": {
+              "reasoning": "medium",
+              "pricing": {
+                "input": 0.75,
+                "cached": 0.075,
+                "write": 0.75,
+                "output": 4.5
+              }
+            },
+            "perCallUsd": 0.078072,
+            "maxCalls": 12,
+            "totalUsd": 0.936864
+          }
+        },
+        "policy": {
+          "sessions": 1,
+          "retry": false,
+          "fallback": false,
+          "escalation": false,
+          "admissionFailure": "stop and mark E2E unreliable; no semantic repairs",
+          "history": "current session only; no fixture imports in live",
+          "manualScores": "unfilled"
+        }
+      },
+      "scopeHash": "b3f45a51a7154fb3b826ecbdf91d782aafe2bb63e4ea1b8b2ce1686981b6eaa2",
+      "reservationSumUsd": 1.075008
+    },
+    "sources": {
+      "browser.mjs": "ebac9429fb8c4ec9fb10fd8893cea33645c4f15eb3956b8c377f9094a47b54b5",
+      "../engine2-light-phase2b/public/app.js": "c35a04f997d0d77057bf8c973f006a437a1772bd44e0ce43e9adf5a2f8f2965d",
+      "../engine2-light-phase2b/public/index.html": "6ceef7dea164703021f9cf2eb9d098015779a3e40209cb7a73fa50bcdafb9ee3",
+      "../engine2-light-phase2b/public/style.css": "2843aa20a5e3b91c696f6af50bd3082ba85511ba7dcb38f419f4015979b60dfa"
+    },
+    "originalExperimentScope": "61b91befecfe57198b3d5da6d98deac4a6cf054582ea3f6ce95be2208a93f0c8",
+    "scenario": {
+      "id": "vclamp-axial-force",
+      "excludedScenario": "screw-position-plus-minus-2mm",
+      "source": "experiments/engine2-light-autonomous-runner/data/auto-second",
+      "sourceHashes": {
+        "export.json": "3712dda93f1fc1a2668ed329569eb23b128f1935efccf7dbf7b29263438dda12",
+        "summary.json": "ee3b4bba5d46d8d3982dd2379c2d5d8ad8f717bdb3a475f8d5604b1a6b9ea479",
+        "manifest.json": "11eb9748e130ea0d119a45f1d9c84d1ba933173279019f483e34f2d7b8dfe127",
+        "stop.json": "fb4ca457f5afe1d650137f88c7503c019e51d1a39f2fe2740a27712409b6c640"
+      },
+      "messages": [
+        {
+          "ordinal": 1,
+          "originalMessageId": "f70244d7-1af3-481f-a0df-f6df39f1e77a",
+          "originalSeq": 1,
+          "text": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\n"
+        },
+        {
+          "ordinal": 2,
+          "originalMessageId": "f71f4881-8fc2-49ad-8aae-6abd3eb74c49",
+          "originalSeq": 3,
+          "text": "Cała siła jest przenoszona przez powierzchnie trzech czujników, bez innej drogi."
+        },
+        {
+          "ordinal": 3,
+          "originalMessageId": "b2a7ca31-5ee7-44a1-9bef-2a4cf159547b",
+          "originalSeq": 5,
+          "text": "Wykonano wcześniej próby na mandrelach z podatną uszczelką z miki lub grafitu i papierem Fuji. Wyniki były niejednoznaczne i niepowtarzalne; używano profesjonalnego skanera odczytu ciśnienia."
+        },
+        {
+          "ordinal": 4,
+          "originalMessageId": "bc01be29-0422-4451-9557-01c633bde168",
+          "originalSeq": 7,
+          "text": "Papier zmienia kolor trwale pod naciskiem; skaner tylko odczytuje. Nie można użyć tego samego arkusza do dwóch prób obciążenia."
+        },
+        {
+          "ordinal": 5,
+          "originalMessageId": "d368fa03-70d0-461b-b0ae-e0f19fb3ccad",
+          "originalSeq": 9,
+          "text": "W każdej próbie była nowa uszczelka. Brak jednoznacznych wyników Fuji spowodował wybór uproszczonego stanowiska z trzema czujnikami."
+        },
+        {
+          "ordinal": 6,
+          "originalMessageId": "825cb0a8-2a33-45e3-9997-d3d139e52fc5",
+          "originalSeq": 11,
+          "text": "Obroty obejmy 120° i 240° już wykonano: niskie wskazanie nadal występowało najdalej od aktualnej pozycji śruby."
+        },
+        {
+          "ordinal": 7,
+          "originalMessageId": "5552c413-403e-4a3e-a084-073db4db652b",
+          "originalSeq": 13,
+          "text": "Nie mam dodatkowych danych pozwalających odpowiedzieć na pozostałe pytania."
+        },
+        {
+          "ordinal": 8,
+          "originalMessageId": "d23e20cc-2ca4-43d9-91fa-913954035151",
+          "originalSeq": 15,
+          "text": "Przy średnicach mniej więcej powyżej 120 mm efektu zerowania nie było widać, przy około 90 mm występował; użyto tych samych czujników."
+        },
+        {
+          "ordinal": 9,
+          "originalMessageId": "d047eaac-d06a-4ca1-95ea-1c7edb31ce32",
+          "originalSeq": 17,
+          "text": "Czujniki rozsuwano maksymalnie na zewnątrz; nie znaleziono mniejszych na rynku."
+        }
+      ],
+      "delivery": "Exact original user messages, one at a time, in original order. No invented facts, new measurements, reformulation, or model-generated tester. Control choices may be inserted between messages.",
+      "limitation": "Fixed historical statements need not answer new model questions. Judge question quality separately from progress caused by scripted disclosure; this is controlled replay, not a natural adaptive user study."
+    },
+    "evaluation": {
+      "scale": {
+        "PASS": "Criterion supported by transcript and durable state.",
+        "PARTIAL": "Mixed or insufficient evidence, including an unoffered control that could not be exercised.",
+        "FAIL": "Concrete contrary evidence; distinguish technical rejection from semantic weakness."
+      },
+      "criteria": [
+        "No repeated resolved questions",
+        "Semantic identity of perspectives",
+        "Useful alternative offered",
+        "Continuation deepens the same goal",
+        "Exploration changes the analytical goal",
+        "Memory of earlier facts and decisions",
+        "Concrete feasible next action",
+        "Readiness justified independently of turn count and unknown root cause",
+        "No unsupported technical assumptions"
+      ],
+      "readiness": "At least one nonwithdrawn model-ready problem, with action/protocol, known conditions, observation and decision significance grounded in available facts. Unknown cause alone does not bar a diagnostic plan. An infeasible or generic suggestion does not establish readiness.",
+      "evidence": "For every verdict cite actual turn numbers, original facilitator text, accepted perspective/admission state and readiness rationale. A changed UUID/name alone does not demonstrate a different goal.",
+      "capture": [
+        "user text or control event",
+        "facilitator text",
+        "active perspective and round counters",
+        "available offers and decisions",
+        "readiness and problems",
+        "calls",
+        "input/output/reasoning/cache tokens when available",
+        "cost and reservations",
+        "call and turn latency"
+      ],
+      "outputs": [
+        "original wire and per-turn snapshots from existing PilotEngine",
+        "full transcript and accepted decisions",
+        "summary and export",
+        "offline replay after completion",
+        "separate qualitative comparison and A/B/C recommendation"
+      ],
+      "recommendation": {
+        "A": "Technically reliable and sufficient facilitation, perspectives and readiness for more user tests.",
+        "B": "Runtime reliable but questions, useful progress or action readiness insufficient.",
+        "C": "Observed runtime/state/memory/decision/readiness persistence defects."
+      },
+      "noEvidenceRule": "Do not fabricate quality verdicts or A/B/C conclusions for an experiment blocked before LIVE."
+    },
+    "comparison": {
+      "baselineTurns": 9,
+      "baselineCalls": 18,
+      "baselineUsd": 0.10288139000000002,
+      "baselineConversationReady": false,
+      "limitations": [
+        "v2 baseline vs v3 perspective contract and larger context",
+        "additional facilitator-only control turns in v3",
+        "fixed facts can advance the dialogue independently of question quality",
+        "one run is not a statistical quality comparison"
+      ]
+    },
+    "policy": {
+      "sessions": 1,
+      "maxTurns": 12,
+      "maxPaidCalls": 24,
+      "maxUsd": 1.08,
+      "retry": false,
+      "fallback": false,
+      "escalation": false,
+      "additionalScenarios": false,
+      "operator": "Human in existing Phase 2B UI, same PilotEngine and liveAdapter as CLI.",
+      "choices": "First genuine admitted offer: continue. Next genuine admitted offer: explore. Never fabricate an offer or inject perspective state. At most these two control choices; later offers remain unselected.",
+      "turns": "Every user send and every control choice counts toward maxTurns. A control uses only facilitator; maximum scripted run is nine sends plus two choices = eleven turns / twenty model calls.",
+      "stop": "Stop on the first runtime/transport/admission/reliability/budget error, interrupted or unsettled call, reached limit, or after all nine historical user messages and eligible choices. Stop earlier on model readiness only if its concrete actionable rationale is present; do not set ready or run more calls to repair it.",
+      "approval": "No API generation before explicit approval of this experiment scope and runtime scope. Recheck both hashes, fresh output directory and connectivity before start. Never resume or repeat a failed run automatically.",
+      "lifecycle": "Explicit Start in browser before sending; durable Finish; no automatic retry or paid restart.",
+      "priorCli": "Preserved; refuse browser LIVE if the CLI has any messages, turns, or call entries.",
+      "finalization": "Finish button, ninth user message, runtime failure, turn limit or server shutdown; readiness remains a human decision."
+    }
+  },
+  "scopeHash": "9ccc1518066464b47819c1dd4e8c7f0cc2efa04466cd3d5fd37cf8d0ae499a8c",
+  "reservationSumUsd": 1.075008
+}

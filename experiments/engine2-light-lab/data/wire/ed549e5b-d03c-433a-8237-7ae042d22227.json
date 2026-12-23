@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b047e9f05ed2764016ae720b6e55487d2bd24ad9ce531f266",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5779,
+    "input_tokens_details": {
+      "cache_write_tokens": 2266,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 221,
+    "output_tokens_details": {
+      "reasoning_tokens": 127
+    },
+    "total_tokens": 6000
+  },
+  "output": [
+    {
+      "id": "rs_0b047e9f05ed2764016ae720b73c2c87d295a905c6cc4a2bb0",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yC5DMTDaAX9L0QFwZil9wR_-5leirbPzAwuypnpudE4TgS0ZfTiY8ZsyMFhSr5y-GD6lsERWDFXClwRDBpXjNVXi-jLnjEDtMOMmSX0LN9iScg6TWVbpHYgoIq7R07MmyPBaEl3aLhHTUf9HN-TdOjREEuFggBrfbI2t-xqkcCeEy8pkKJ4_CE5gtEbWZ89TGwwrbrwoLKMH3_6jAMy2WmN9TKl1Uu6o-PHLQvmGTEp1h3kEwFdkjqKRGV2P2WlvMtNAd-jiYhorpC5Z5K8yBl3a7CB-3_EsoO8IufSdVgV5bDLJ_kdzFB8Yo7ZYPzMldroNEwOvC50Onp2XqNgY02CKPu6tniduqhOqENc7Xb9fYq9ZBd5ojw_izHM3UVRpTNQkvrwo2lDAxhROmSTaUw8p5MXfx57FPgA7Wt1p-etFVsg1dmi-CrGsw4XZZGQUlHcaUWc6bCSquSWUB6uBUm8ODrcThLKt-o4fquLiRKKo96eLAlVWgRazrww3h8KXwfqW7RGzcXvvcoS86HUWQ5W50rZWHVQp3-cB1Snb8S_gJVXJi_e0gJEZuR4gaa05bEmrvERbssOajnKlFrDN7JneE1-VtiEi2z5DoY_mQZOgNQxb88fpUfbggcps1KhLVE0aJV2bphJaXbNegjvoii14CjDwc0QwEOfqz3etA6VAT704eQlz0q0ySsDfkQYZr7nwNl80P7JIed7G0TTLdDXLGsWtQXRtY1Yxsq42Tinvwh03cRITSlCkJPJ9QW5i6e6cmGU5ydZSmBB_MSPCmh4jKjxRS449TOUCo5gumSrs-UKQ3AascfH59wtuj8QdSoz_npiHP6zzdkpp7DNL0Eya6YFIDcky9CSpu-drLBwOVNFbHMspnwD3gmTfcUfN57fwMgs5Lf_twJWyktys3T2urAbAL73oAjD124W8HKyrf6E0IpwjIJzYpzM49u03ehD4rmlzlMoE8agLoVjwWZlmNMYrCnVVha1VUI62nvhLhLQBQWpqiAYAliUrMJ6eBWg06H7w0gDMxuRrcr4F1auECiXM4IyEhycYonx4s-QzWn3e_DA-Z7E27zx-ZgLV0oXsDb0V-UjVfFNYg3C2e9FTeyltw1U1eHC4OCcde1IORCLLYPiqDKeLViXUOfCCoxAYiLj82GaXa3U9PTB6kdHWE9cy2tMheuBp8Z5wboFWJL6E06Fs3nxdjqp48STri93p5mSXB0cUnmUSInj4W1RCP9enTYwyKUus4f7-47W-Yb5LFhGbYmjSdwkF5VEvbtEx1qaJsELdrWjxkoNcGct3NcUXNYIgv3Q9oUneXSpXwPKXaHpoS2PYpnylHY2XPt5UTsKD57M2HCKOEg987Kg9m6hiXUZo9qNBdOA4piLu0dF3zjOgwapbtlz4UyxjFvSpt9nWo3Y66NpMDh6NHSILDjMuyEdvL81FPf_21C1RNZbOVFA7AfeVTJmkXem51H-TEpkqOnwMlk1vOFvKsmnKeJCgfbVSAJJWt1ap2VgMMjF89JdDHGba8dZRk6F4BNYNKCZKF0Rw9McDXoTOfTkk3C4mKQjkBg98F1rDLlySFXzy-HARKZgfQL2ArpHsgTBj2AYDWM6sEMURlJDL312XcB61mynxB1TwNWguIIPo84i4BLLDhxMp5gSqHwWJXiEDsoGyKmTIelFzpp7yo632AqR-vhoDgQdc75j1m5ndoid4mlcOEAtSMchINZ3OwlsCrd60RalmOdtGfcMve5Mewj3DWk_trcNYe-sjpyX0pDlZfHl3exdYRy4OkI6V1lkrZf3LaIHOP23QNmWhgU5Me9psqNx-8bEXPi_kRCfc1lkOyYqofvFzRfz4WYrqwNFXH3VSlrRvHy2f6AeFvhnoZPds-oN_Q3yhCDwF0C1_gNTUTQrraVyICSnXiYF7O1n2k1wOzSDbxKz09L0P8hVbnMdHrQPcS8lkRxCBsIpupPbOnkGH1ORjrJMADcphZz12VQ9q3_NFKYy_81pDZDRbJRD2EPamNHSvKg3hbN29-dQBFxAL9Dx3tyHAzW00pE7PEHZs3npnTtt5_um-DDRwBmZBqhvQJeq0J06JaAUisE4mL0etPak5FdfRO0AtjM7CyevSUlHioN8pY8mlE9fOaDOSOsZzzYZk8yT5qrRvxVG7k_zJhoaKHWwzmbvS91Ck43aMisTrmCJNjnERVJnbM1sshF4-WUcAjdnf2_eQ5ptOqdhF-YBZZWG1nbLOc_sH1yrXHTRBHo16dG2PR6yx2tqIDdaxog7I_09PKNcCMnFJKhbbp3UAD76tE9OuJ81m3RYKJLrVlIEkgnRw7hF4OEJeIMQcLU_UQiKJNbLU7n5rOtAwSjcdB28MuW_SuUMX5dOfZQklpwJkZQlyiuFzYbYHEZ06GHDk6pBYp9rk6vS7KVhbGfNDWaHS4akQ2wNch7gS7UmzTMez7HK4X9znORDaGre4tvktyjfakAxyfEDgunSFr7e8aal4viTqGJSGAtTuJiT4-FmoRW_cW_8CJOnsT4ykYNxNk0aSw4gYpl-wMacnrEVHv_BlxZB2VtDA9v5rGsvP38msvST5Vxw7RmGLY9TQB01LS4Fein9fzDiy2Lpi9jEb2GRvJXvuCcoLNu0pHliVm6GAuIeeA48AvFbGgXZ4eSdmDOdFjsEk087I5IQJVdhsueZKbccf0kkU-jsa3B2ILaPOXhfVkADurjWsBhMzRIpSy9tnzqZOG-kGx8T3y87yIsgNVat1VMkR0JXEIBcSXQb27Daji-ZpDyZneSkx2FDjFOwlzTSq-wsVIDWptgCzKJog6L4iP1i5pxFUJALpMLs4eoS-bxhfdAKHo0tEiWb0uIY6aAMbUd9Z-2ZMlwr84L5Ez8_xaRt9M4rWvqyxydxYBi3XmpMNdZPtBb8JiJWHxNwXd_hKs75US9MoYEAF7lhWvcUmo-SRELCM402g5zx3g-tVgJXeVTMp8OJKAPRELwKCl9CMatC2GY7ohkr0rhxUtxlFrWmhT6doFy7bpsdxbG4VCb3SS6WdchndJ8BZkmPDHs1BC4rjzWdYkBoQdLm6DwnECja2eq6zsUDTepnq5iKB7fwblEd8YUjrW0z-q5UK66MpVNGQzMf8CUUO5SdqYlBjy3TCksnS74vrDMwt_NHjK341g==",
+      "summary": []
+    },
+    {
+      "id": "msg_0b047e9f05ed2764016ae720b8705087d29b0ea0937919ec50",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik wskazuje, że przekroczenie limitu sprawia, iż ustalony limit jest bezużyteczny.\",\"category\":\"notWorking\",\"context\":\"To użytkownik wskazuje jako problem w sytuacji, gdy pracownik przeniesie więcej niż 5 dni urlopu na przyszły rok.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

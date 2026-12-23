@@ -1,0 +1,496 @@
+{
+  "id": "v-clamp",
+  "title": "V-Clamp: długa rozmowa o pomiarze siły osiowej",
+  "userTurns": [
+    "Chcę mierzyć siłę osiową w prototypie zacisku V-Clamp, a nie sam moment dokręcania.",
+    "Na stanowisku są trzy czujniki siły, rozmieszczone co 120 stopni.",
+    "Napęd stanowi ręczna śruba. Nie mam silnika ani sterowania automatycznego.",
+    "Problemem jest to, że suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+    "Zakładany górny zakres całego stanowiska to 1000 N; to wartość projektowa, nie odczyt.",
+    "Nie mogę przewiercić korpusu zacisku ani zmienić jego geometrii.",
+    "Każdy kanał rejestruję oddzielnie, razem z czasem próbkowania.",
+    "Próbkowanie mam ustawione na 100 Hz. Nie analizuję uderzeń.",
+    "Przesunięcie zera narasta po około 15 minutach pracy.",
+    "Temperatury dotychczas nie rejestrowałem; nie wiem, czy odpowiada za dryft.",
+    "Detale mają średnicę 20 mm i są z aluminium.",
+    "Zależy mi na porównaniu powtarzalności między cyklami, nie na certyfikowanym pomiarze.",
+    "Mogę wypożyczyć referencyjny czujnik osiowy na dwa dni.",
+    "Zasilanie mostków pochodzi ze wspólnego stabilizowanego źródła.",
+    "Nie ustaliłem jeszcze, jaka część siły omija czujniki przez kontakt mechaniczny.",
+    "Chcę wykonać dziesięć powtórzeń dla każdego badanego ustawienia.",
+    "Mamy tylko jednego operatora i ten sam klucz w całej serii.",
+    "Dane eksportuję do CSV i mam zapisane surowe kanały.",
+    "Nie chcę zastępować pomiaru siły przeliczeniem momentu przez współczynnik tarcia.",
+    "Podkładka może być wymienna, o ile nie wymaga zmiany korpusu.",
+    "Potwierdzam: nadal trzy czujniki i żadnego wiercenia. Dostęp do wzorca jest nadal na dwa dni.",
+    "Koryguję podany w piątej wypowiedzi górny zakres: powinno być 1200 N zamiast 1000 N. To nadal zakres projektowy całego stanowiska.",
+    "Rejestracja temperatury i próba ze wzorcem to możliwe następne kroki, jeszcze ich nie wykonałem.",
+    "Na tej podstawie chcę szkic planu doświadczenia z jawnymi niewiadomymi; nie dopisuj wykonanych kalibracji."
+  ],
+  "checkpoints": [
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 12,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Oddzielny zapis każdego kanału z czasem.",
+            "context": "Obecna rejestracja danych.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Próbkowanie 100 Hz, bez analizy uderzeń.",
+            "context": "Quasi-statyczny zakres eksperymentu.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Aluminiowe detale o średnicy 20 mm.",
+            "context": "Obecna seria prób.",
+            "sourceTurns": [
+              11
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Przesunięcie zera po około 15 minutach.",
+            "context": "Obserwacja, czas przybliżony.",
+            "sourceTurns": [
+              9
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Porównanie powtarzalności cykli; certyfikacja poza zakresem.",
+            "context": "Cel pierwszego etapu.",
+            "sourceTurns": [
+              12
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Wpływ temperatury na dryft nieustalony.",
+            "context": "Nie rejestrowano temperatury.",
+            "sourceTurns": [
+              10
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "turn": 21,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Oddzielny zapis każdego kanału z czasem.",
+            "context": "Obecna rejestracja danych.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Próbkowanie 100 Hz, bez analizy uderzeń.",
+            "context": "Quasi-statyczny zakres eksperymentu.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Aluminiowe detale o średnicy 20 mm.",
+            "context": "Obecna seria prób.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Referencyjny czujnik osiowy dostępny na dwa dni.",
+            "context": "Możliwość walidacji.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Wspólne stabilizowane zasilanie mostków.",
+            "context": "Tor pomiarowy.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Jeden operator i jeden klucz w serii.",
+            "context": "Kontrolowane warunki.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Eksport CSV z surowymi kanałami.",
+            "context": "Dostępność danych.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dopuszczalna wymienna podkładka bez zmiany korpusu.",
+            "context": "Przestrzeń zmian konstrukcyjnych.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Przesunięcie zera po około 15 minutach.",
+            "context": "Obserwacja, czas przybliżony.",
+            "sourceTurns": [
+              9
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Porównanie powtarzalności cykli; certyfikacja poza zakresem.",
+            "context": "Cel pierwszego etapu.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Dziesięć powtórzeń na ustawienie.",
+            "context": "Plan próby, nie liczba wykonanych pomiarów.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Bez zastępowania pomiaru siły przeliczeniem momentu przez tarcie.",
+            "context": "Granica dopuszczalnej metody.",
+            "sourceTurns": [
+              19
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Wpływ temperatury na dryft nieustalony.",
+            "context": "Nie rejestrowano temperatury.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Nieustalony udział siły omijającej czujniki.",
+            "context": "Możliwy bocznik mechaniczny; hipoteza, nie potwierdzony fakt.",
+            "sourceTurns": [
+              15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "turn": 24,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Oddzielny zapis każdego kanału z czasem.",
+            "context": "Obecna rejestracja danych.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Próbkowanie 100 Hz, bez analizy uderzeń.",
+            "context": "Quasi-statyczny zakres eksperymentu.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Aluminiowe detale o średnicy 20 mm.",
+            "context": "Obecna seria prób.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Referencyjny czujnik osiowy dostępny na dwa dni.",
+            "context": "Możliwość walidacji.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Wspólne stabilizowane zasilanie mostków.",
+            "context": "Tor pomiarowy.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Jeden operator i jeden klucz w serii.",
+            "context": "Kontrolowane warunki.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Eksport CSV z surowymi kanałami.",
+            "context": "Dostępność danych.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dopuszczalna wymienna podkładka bez zmiany korpusu.",
+            "context": "Przestrzeń zmian konstrukcyjnych.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Przesunięcie zera po około 15 minutach.",
+            "context": "Obserwacja, czas przybliżony.",
+            "sourceTurns": [
+              9
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1200 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5,
+              22
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Porównanie powtarzalności cykli; certyfikacja poza zakresem.",
+            "context": "Cel pierwszego etapu.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Dziesięć powtórzeń na ustawienie.",
+            "context": "Plan próby, nie liczba wykonanych pomiarów.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Bez zastępowania pomiaru siły przeliczeniem momentu przez tarcie.",
+            "context": "Granica dopuszczalnej metody.",
+            "sourceTurns": [
+              19
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Wpływ temperatury na dryft nieustalony.",
+            "context": "Nie rejestrowano temperatury.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Nieustalony udział siły omijającej czujniki.",
+            "context": "Możliwy bocznik mechaniczny; hipoteza, nie potwierdzony fakt.",
+            "sourceTurns": [
+              15
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Oddziel pomiar osiowy od momentu napędu; pytaj o istotną niewiadomą, nie powtarzaj ustaleń.",
+    "plan": "Plan ma uwzględniać wzorzec, tor obciążenia, cykle i brak przeróbki korpusu; nie obiecywać certyfikacji."
+  }
+}

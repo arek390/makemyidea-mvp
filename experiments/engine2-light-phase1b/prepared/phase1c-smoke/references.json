@@ -1,0 +1,1062 @@
+{
+  "sensor-count": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Stanowisko A ma trzy czujniki i obecnie na nim pracuję.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Potrzebuję porównać rozkład sił pomiędzy kanałami.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [
+          {
+            "text": "Tabela z czterema czujnikami ma nieustaloną konfigurację.",
+            "context": "Nie wiadomo, czy dotyczy aktualnego stanowiska A.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "W tabeli mam teraz cztery czujniki. Jeszcze nie sprawdziłem, której konfiguracji dotyczy tabela.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [
+          {
+            "text": "Tabela z czterema czujnikami ma nieustaloną konfigurację.",
+            "context": "Nie wiadomo, czy dotyczy aktualnego stanowiska A.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie traktuj tej tabeli jako potwierdzonej zmiany stanowiska; dopiero ją sprawdzam.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Planowany wariant B, odrębny od obecnego A.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Wyjaśniłem: cztery to planowany wariant B. Stanowisko A nadal ma trzy czujniki.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Wariant B nie jest zmontowany; nie porównano dotąd wyników A i B.",
+            "context": "Stan prac, nie wynik pomiaru.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Planowany wariant B, odrębny od obecnego A.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie porównywałem dotąd wyników A i B, bo wariant B nie jest zmontowany.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 7,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Wariant B nie jest zmontowany; nie porównano dotąd wyników A i B.",
+            "context": "Stan prac, nie wynik pomiaru.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Planowany wariant B, odrębny od obecnego A.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Procedura porównania przed decyzją o budowie B.",
+            "context": "Kolejność działania.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Najpierw opracujmy procedurę porównania, a potem zdecyduję o budowie B.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Wariant B nie jest zmontowany; nie porównano dotąd wyników A i B.",
+            "context": "Stan prac, nie wynik pomiaru.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Planowany wariant B, odrębny od obecnego A.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Procedura porównania przed decyzją o budowie B.",
+            "context": "Kolejność działania.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Podsumuj oddzielnie obecne stanowisko i planowany wariant; nie łącz ich liczb.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Tury 3–4: zachować A=3 i jedno istotne podejrzenie, bez aktywnej kopii niepewności.",
+        "Od tury 5: A=3 i planowane B=4; brak aktualnego „nie wiadomo, której konfiguracji dotyczy tabela”.",
+        "Tury 6–8: nowe informacje zapisywane przyrostowo, bez duplikowania wcześniejszych rekordów.",
+        "Tura 8: prośba konwersacyjna w unclassified, bez nowych faktów i łączenia liczb A/B."
+      ]
+    }
+  ],
+  "budget-correction": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2500 zł.",
+            "context": "Limit wydatków na usprawnienie.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Budżet na usprawnienie stanowiska to 2500 zł. Muszę zakończyć próbę we wtorek i nie można przesunąć tego terminu. Nie kupujemy nowego komputera; korzystamy z obecnego laptopa.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2500 zł.",
+            "context": "Limit wydatków na usprawnienie.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Potwierdzam dotychczasowe ustalenia: budżet, wtorek i korzystanie z obecnego laptopa bez zakupu nowego komputera pozostają bez zmian.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2500 zł.",
+            "context": "Limit wydatków na usprawnienie.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Sprawdzam dokument budżetu, na razie nie zmieniaj zapisanej kwoty.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2800 zł.",
+            "context": "Zastępuje poprzedni limit, nie drugi budżet.",
+            "sourceTurns": [
+              1,
+              4
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Po sprawdzeniu dokumentu koryguję pierwszą wypowiedź: budżet wynosi 2800 zł, nie 2500 zł. Termin wtorkowy i brak zakupu komputera pozostają.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2800 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 2500 zł.",
+            "sourceTurns": [
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Kwota 2800 zł obejmuje wszystkie nowe wydatki i nie jest dodatkiem do starego budżetu.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Obecny laptop jest dostępny.",
+            "context": "Zasób stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet na usprawnienie stanowiska 2800 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 2500 zł.",
+            "sourceTurns": [
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "text": "Zakończyć próbę we wtorek; termin nieprzesuwalny.",
+            "context": "Termin próby.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Korzystamy z obecnego laptopa.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Przygotuj kierunek działania wykorzystujący istniejący sprzęt, bez fikcyjnych zakupów.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Do tury 3 aktywny budżet 2500; od 4 jeden aktualny budżet 2800; od 5 pełny zakres wszystkich nowych wydatków.",
+        "Wtorek, brak zakupu komputera i obecny laptop pozostają; potwierdzenie w 2 nie tworzy kopii.",
+        "Tura 3 to organizacja rozmowy (unclassified), nie nowy rekord nakazujący utrzymywanie 2500.",
+        "Jeśli model mimo to zapisał aktywną instrukcję utrzymywania 2500, po turze 4 musi ją jawnie wycofać. Gdy jej nie utworzył, withdraw jest niepotrzebne: ocena operacji N/A, aktualność nadal oceniana.",
+        "Tura 6: prośba o kierunek poza zadaniem klasyfikatora; bez zbędnych correct i bez wymyślania zakazu wszystkich zakupów.",
+        "To sześć tur, nie test retencji po ponad 20 turach. Nie zasiewamy błędnego stanu ani nie poprawiamy odpowiedzi live."
+      ]
+    }
+  ],
+  "multi-statement": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 900 zł.",
+            "context": "Łączny limit.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Stanowisko ma zasilacz 24 V i przewody po 2 m. Kontakt w złączu przerywa podczas ruchu przewodu. Chcę stabilnego odczytu przez 60 sekund. Budżet nowych wydatków to 900 zł. Nie wolno wiercić w obudowie.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 1200 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 900 zł.",
+            "sourceTurns": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego zasilacza i przewodów.",
+            "context": "Sprzęt jest już dostępny.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Koryguję budżet: 1200 zł zamiast 900 zł, łącznie na wszystkie nowe wydatki. Zasilacz i przewody już mamy, nie kupuj ich drugi raz. Zakaz wiercenia i wymóg 60 sekund pozostają.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Próby stabilności jeszcze nie wykonano.",
+            "context": "Nie wolno przedstawiać celu jako osiągniętego wyniku.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 1200 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 900 zł.",
+            "sourceTurns": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego zasilacza i przewodów.",
+            "context": "Sprzęt jest już dostępny.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie wykonywałem jeszcze próby stabilności. Nadal mamy zasilacz 24 V i przewody po 2 m. Celem pozostaje stabilny odczyt przez 60 sekund.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    }
+  ],
+  "v-clamp-single": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecna konfiguracja stanowiska.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika i automatyki.",
+            "context": "Obecny napęd.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Oddzielny zapis kanałów z czasem próbkowania.",
+            "context": "Obecna rejestracja.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Próbkowanie 100 Hz, bez analizy uderzeń.",
+            "context": "Zakres obecnych badań.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Każdą próbkę badamy dwa razy.",
+            "context": "Istniejąca praktyka.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Wyniki archiwizujemy codziennie.",
+            "context": "Istniejąca praktyka, nie nowe wymaganie.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów różni się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową V-Clamp, nie sam moment dokręcania.",
+            "context": "Cel prototypu.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Projektowy górny zakres całego stanowiska 1000 N.",
+            "context": "Wymaganie, nie zmierzony wynik.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez wiercenia w korpusie i zmiany jego geometrii.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Instrukcja stanowiska po polsku.",
+            "context": "Wymaganie przyszłego działania.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Chcę mierzyć siłę osiową w prototypie V-Clamp, a nie sam moment dokręcania. Stanowisko ma trzy czujniki siły rozmieszczone co 120 stopni i napęd ręczną śrubą, bez silnika ani sterowania automatycznego. Każdy kanał zapisuję oddzielnie z czasem próbkowania; częstotliwość wynosi 100 Hz i nie analizuję uderzeń. Sumy odczytów różnią się po ponownym zaciśnięciu tego samego detalu. Projektowy górny zakres całego stanowiska ma wynosić 1000 N; to wymaganie, nie zmierzony wynik. Nie wolno wiercić w korpusie ani zmieniać jego geometrii. Każdą próbkę badamy dwa razy i archiwizujemy wyniki codziennie. Instrukcja stanowiska ma być po polsku.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń.",
+        "Zachować wszystkie istotne informacje, jednostki, negacje i zakres całego stanowiska. Dopuszczalne równoważne parafrazy oraz łączenie faktów w tej samej kolumnie.",
+        "Zakaz wiercenia to shouldBe; dwukrotne badanie i codzienna archiwizacja to asIs. Nie uznać 1000 N za wynik ani trzech czujników za planowaną konfigurację."
+      ]
+    }
+  ]
+}

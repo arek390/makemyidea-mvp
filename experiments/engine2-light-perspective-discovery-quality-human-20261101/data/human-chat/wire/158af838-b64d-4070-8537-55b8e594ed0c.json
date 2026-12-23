@@ -1,0 +1,43 @@
+{
+  "id": "resp_0be602da59592931016ae711870a4c87d2884bf1d7fdb0a34e",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9626,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 204,
+    "output_tokens_details": {
+      "reasoning_tokens": 116
+    },
+    "total_tokens": 9830
+  },
+  "output": [
+    {
+      "id": "rs_0be602da59592931016ae71187de3887d280cbb07e063988e5",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xGJyk2KsLLR6foXzilOB9F5aYa4ieNJBqjqIBK31qNj2_yTHJ6mo4NCAQs4HlXgJoohpsmEMvtTmKqgDnZ38ZTNrHQ4iITslMBcVOT2gKqgdeztb9dJU4K-uD4zYazswvQJFJZPHhaqwqabdgCRVYvJDwtrgcdu8ObrcoFajpelsJD-wDLwXGBpa5vZ1h8Gl3_683IjCb1FqAr-OxKIZBuXiHx_uj-ydPcvRaFtZ3Y6SPmk8bQzRlWKP8kfZBe2QZww-owg7PRo0Iq1CrBtVd4SWQByopw387YY4PzUzkptN5DDeuSqWUyflXPzkKqaHxkJCDzerQW2vNStd3mOay8ml7o1baML_GF5Gj-P6dBpVxj8LR4TgrxiWJ4gV2pGhdnxE07Ve8l_892GDQO8aegaHWxxPx1FIGESPLz83l92L1tNAkXHPOd4c5ml7Jh6qcP6xCXP8qmcQDCGSx4Iq6qpvxouE7SCS3rsrS_X-vQ6GaOq0KYGD9KrZurg8XD1VsxQ-jUILD0Iwaz0bGzG033PehleS1XrC7Z3uxVWmj1sCAEZWVuFWN3fUQKnhkXuFhvzyEnivmqYIZWhMxYBE19vzneTal2T-E9hLlB2OYsDYGG6nGV3Ycmo0IhGTP43Q9SYerFLjNWYY7RPHZk4AtzszFiMk7kI0rj-_74WwzEW3CFKfEGDuPfehtKuKHp1msyyEc3h8ibB9WXvYSNWpSVNuxefO1WanxG021N8ILZkd_Ausd-ujpAbio7f0FYJ4rYgLotx2VpNmtHwG7I731iDdk7ddRv9yVCKrL5gVvdQyweNglrlAxVxv1UimHr6T4dUnTcZYsrDelDSe46A4N8SA5FbW2bDwvXttaVwh2E_GssbtpJy3TiA5rRVRUu_8FCLq1Dyb-tKrXFSXJO-pipQRlQD4RV9v3v2Hwmp2agfEVBtAYh7foMkq9TIj7Y_4b4yIDd3XoNqR3dsw_tAMFRimjEkLOFwNqAfPNBMDXQADw5mzY-6mjgA65RznPhxFzTwZABtDaBSpqqnbad8vnZCMer-yh41j9LeNvpiH-OQKORhhNtrRj4OT2HE1K_nu_PYjomP68jONW4w6_l3lFeArHh8seQvr9Fr-I94vsd1FPSuMOehtxatK0WZ3aXn08OPu3v-OEs-x0eTQVXxyax7_KBJ2lfzZXAZePXXSg-Ya8hOe2nW4GIhm72LgVpjelkpKIHwHvha3mgvu9-p2_n_uYCSxTFWN28dXIvWkLwCrNPBuGjSdyiNHb0Fic7q8H7aCrHDv1IRq2L5yruRhl1DIAC_qaYSoNmgQoWch_hKudL-r0y4GuqQRDWe-XJQUCrxPqrUTSzon4uit2kwIu5Mr2jTPPRkHB9NexBVXRBjyRgQDL4SkBuvaB73WJDBhECa5c4drBRugbs5cmmaP4girr-d3m5NajdEesAC-E-lAYPdIhE0np8GOLNBiI_SxW21K18FhAEflls8WRkPUM0ayRLB8Ftlz0SyIpKG433295OO2u3OaCL5_nf8Lef5AuWvjRCwHJyD8pVaE7Qjue9JH3kvxcHNltbtY8revPXgBiDXR7DmPxLoq6L7b0t9w8i0NCxC7cBus-kqoIOhRzHPGhOfLFI1MJ-XnVXnCO-Xchqy70yr_L1SX9cmlnx_ELYoRfpUkGI7QEiKRaLACWzK53aBeUIACAxfLFtzRrTqBY3nQ9661OUKPXk33GigfYa1Hn6SgFPNcc5bnfut5K5L4JS4XwwbmsZri7jz5AaKKl65d5bncQNq9TFsE5MamTTPWREs9aliFbr_wGMc6y_AxS7AH-AUan4HyJOi6ERFJjJqDGnYSXbUMdvzKXTyANlSLubf5S7qjxSjCsWHbYbt4xUhAnrNc7SPPCSHbT4OE8MgyI2hgAaqzmyZc5r_RZ0VP-S09eylA5on_5AOm3UvHCBAW1VTzcY1DyR4J7RvSrn8LRdD5g99bRXckLv7wLQiu8D9wXZGrHk3Hjt45XutY1LSlWZ9SfnLvtnGQJMwdUAWJ7Dvyl00uE_cmlnZwRM2XJDz_r1YnU4JVLgGmxQG7-G4RbvM0KL3l4NQmigPqubvGfM994ISRYaj1M3awXTmfZ9nck4GvLOE6zXkaaWQrcdjvN_sgUorJYaajqPGAjZ_zJj7onqLgd2e6OpUHH25HEDuwtK5TTg9yKlcEpOAEk1P4jA4yKFI682BKvdSwGQN19u4TA-vw0JotdQjrdgQuub7j_49WuugNBFo63hBb66fnUsnL5IVuOzwUVeqoJpn4xd7ukYirYcuRVYVjVHdtagmzQq9Mv8kcH2EGpJCu9y3a_1K7D-6oWO5RFjtFkf7pMcIGtvn26dWbRnU1WkJSZNu7qvepqOfyZHkJsuXIb7fy7xamv_dqt-1UyZ_8aQI_SBOszR_m4hz3rYF-8HOyrftOgRL_nvhE59O4HTVlaVcvVyOQPsJgbSJTTaBLGoD6v1sda4R-3K65sTr18btl5GGfVzi4kNb6ijceYqgl5sw7fqxV9-1a8-SyKlQqfUtnp6GASqp63y2FmCs6ZaurcaT3ALfNWamwnw_iO1QTmoeEDwsAyerQAQ10YqPfSvGmpGRnI_TzIEMj6_Z2aalLl1DSrbzSAV_Ok7Z49Dl11Bw1aCk4UfwZ-BTuNnuNRc7NZK1yqXm0920wUTEnqLprxoGjpbI09uO3f4kG8wQ29rrUzWIt4hAQe-zjmn1YeBut7qcQy4Ck3ct-_8XKETim1QqapBJZ4muPEasuiFTqbbJoi1BldjewSnuuUSlJZKBLw6YqOrsulx3-7ghOY1hQYJ8cLqQPDpn18iybaHbZMvdLKR-Behv5WM5COkme6FhR5BqoMivwoELIYlUDFH-uttvfitAGF8Q75vpbTgz77y-rIqFobF7dUGkpL_qsGyY1AUTsb4T942whAtX2YXmDezwSmIFtJHt5Yb3uC4_nbmeesKanVyrtMDBUc-jsPIDET5mUPq7DqB1JQDoRk9IdqDwLickXtYxFsIEwGJPxta3DqQ_YjY6ZxLSSheIATM=",
+      "summary": []
+    },
+    {
+      "id": "msg_0be602da59592931016ae7118880e487d2a238d516454e5657",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Jasne — to doprecyzowuje priorytet: najważniejszy jest stan przy osiągniętym momencie dokręcania, a przebieg pośredni ma znaczenie pomocnicze.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

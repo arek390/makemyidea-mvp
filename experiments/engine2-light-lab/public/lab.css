@@ -1,0 +1,5 @@
+.lab-bar { padding: .6rem 1rem; border-bottom: 1px solid #ddd; background: #fff; }
+.lab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.lab-actions select { max-width: min(28rem, 90vw); padding: .5rem; }
+#lab-cost { margin: .4rem 0; font-size: .9rem; }
+#lab-versions { overflow-wrap: anywhere; margin: .2rem 0; }

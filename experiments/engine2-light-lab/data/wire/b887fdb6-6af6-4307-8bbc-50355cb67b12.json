@@ -1,0 +1,43 @@
+{
+  "id": "resp_059581393411404f016ae727a2392c87d2817ac4a80890e403",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5356,
+    "input_tokens_details": {
+      "cache_write_tokens": 1843,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 377,
+    "output_tokens_details": {
+      "reasoning_tokens": 233
+    },
+    "total_tokens": 5733
+  },
+  "output": [
+    {
+      "id": "rs_059581393411404f016ae727a2b8a087d28a54ab813e2bd017",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yelGxPl69xyDEBre1WkwLhzmSrGzjRdwvLSBDtMgjPh04Rw_Xtez0ZJQYVAJGEx9eyJc3oURgGGIrQgHEz0FI1CWJHoEQVMCEiXsMjS3U-uhiKWNvCt6A7CvBYl2tsy53qALynDPSTgeaWCl6zPuHt9UnvziDIXN7EPHs90MIZkzkb9QsqlOsa9gAsMhEuSsr9UhvquC306beO-pHobqduSZ96rwB3agcR4W27wltr0-7mdvpyfKUucCLAprtPzllJDHPkQw9lkxlBdC0d6ASy9N6dPoLTW2qDjzVB73KJDsaDwy2VUaZlrcYe0dIBKSH-8rx6DyRumqND2ml5K2b4h0DxLQCyA5Zn9Lqj29JZRg_h1UCg4QZYY-i3FIRGp2wxueRp-zJewk658aDtvJXy0VOcN3EXGirYZG7mP5NfKswtdi4IBm4WSOA9U2WSWC8D2yNUXKF9ui3i1_VwMT0numPTx2ifORq4GP9uShXSWwBovmwsqELY677ZmkACGg6OYYGuVWZwqQCGy6JQuZYK-PM-HBEkTYuKMjtblA_BJ5BZaGPNHX1hGQhT_j6LkL5mRZUI8usNjPjY6NZkM9v-zavaQZkjMDeTxKXNwvvuDPhI5oRpoCvVwwYXbd1flS5Lq9Hojv1Xj6lovIZyQz0qbEOZLA1i7AWYg8Jc-mS5dX9n6NI2ikchoOHiqRv29qYC2RVlTOwW1kOL6_Kp6UxJKGJ7_TgEEB9uhUqiBWySI9sn0_rmwxtQ5kHNvN9GJsW_yy7QZTcvO3EYBUHy2zyeAdz7H6I5vcXWeX5O3adVZ0dRI1rQOUmhRkkohGZ8LjaDga38XSDfMujwnPmzh0-kEak03rdWSk9KDTA4HQ2jYP6lw4Um46yJS9se2tNRIXxwX1UrOR8a9j9ywxReVzBNatrXxfA87cjKl8AeG5Uhnh9jnKH7Lqw-KxBWAbGEEoafHDMJ-jYerwF7PCYJCH60b2HLSYUC6qDSrCYJ6NYkyWd2MeloxFIGdLmS9MGOsK4u0EQxRojT9nDBpWVERZSfTFOZtypziTXE502Hb9-vP0BV3-q38KR0s5Hlmc67qYO2M-JlVj44O5pyk4BtRqXXQxkaEOpKzwLWul9ZWCvXKqZtUu3HGgk6lvgl9goXeqHXNPgbjEPvd8LvIYMpQE_M-Eb8bbrgPXmrAePWoMwpsJQrqpXNjKo8c5tC9Pc6hfQhZ1ZC8TYEoBsASc1zYSBKHo239fw6XuFDNJ4S1LknXTciFo-StKwbxAt1hypm6rP4hvk3Bam4Cd2EPOVO2Qphb1BpvwD7KqxDWFWsdRQmfT2Nla6l45ogmXhruqbmPE67B2g42OaRtQHBauuMfDXik9iz0Q02wprqlfKN2WX--NL7vs2UHLRr9YXbTJy_E4j5_So3H8SVmfpbPlOyWNjoHQsbvx5hf1s1VFp6TS8wJ6j7J3f8aSLzb_aOrKcDr7GWbQk6woQn1xwS-qlkNqxARFLuFvSngt-ckjWSBWtaKGrwWy7jyM0RI19tSUZq8HHtmRd2Nfg9oseK_BIbirx1COfQJtSmnMDsgVIkgCapakPVrrFlTddzVcQnjGLYXaZQ9UKP7O8k4GOaA_G_Xrs-IqLni8ZnXPDmT1KcyLj1fNlFy9AX0Mg6yn5bv4-J6JkG3kvlWMKN5TkuLsA4FrgHPkNS0Yh0T2tkArSSpO7_FFCJnIqb447iJ05PPhf7TmYak07YgyoMlUJYc8BDuAdM3auhDMi6i9f5SMcI5n0mdJi4hfkFLjofqS-5BI1i_xtnEu8w-kb9Tjd6E8Xkf_UmF7Lw20j4COmWRcRWVQg0vtGGA8z_DcnRnw88U3UYw1RgpRBJ0GvlzE2RF5DPSTYBWll1HvDHXe_xYRKUxz6NoDtftHh5Rn7INI9J4aP_hl4SlwG8WIt9cOQKYBTv_J2PWvc2DcssxXxiPP0vIb1gtrx6cW2tSSAsprTHGdItEPZafyac3aFhRgierqyCWRAHz6UNaXalFZMTvJHg-4NI-_3uRntR8ngiv_hHL_tmNSAPl44suudqe8fHOhwig4pT_Gn6MOx6mDUAGhXrRHYaDc5Ge_bDfwQ0WUf6R4JzdQa7pFhV5DPeetqT6aWh1wVYraFBJEfp7K8jxpviCzz-lpS1cv14IsS1X0T2l5OsfUQ9cnfCejuixqVM8jLPCvkbzKaW1RhypW4Ei4IbcWDepsp7rFyyNBr7Dq8SeYdj3PmIZ5B0I2LyzWC7j1VMhKulvnyXfMgC_yNTwzhPch-Ka8CkVwxhUJClCUsHKIFFdwq1lhNOZtoKIclN1eHNZB71wJek_CkOLPTS-AVdvdlW_etMs3WMPKyL_NqHEdz9T5mHZZTP3ZOFIzQemHXW6zYXdPTLGGy5nJU61Dg6t-VKCc6lNnnOzqtE9PNfeBIfxqK06UIWymiLMOXIj1OMKOwb5QbtZ2sK3tMOqfDVJHkcTl_ck9uJx-WJcDCh-LcqNcb7nOBu8k43OGHJPmyHIU1IL-S_UQ13Y6s4Io3dv92y1EHXDb6vRkCWQbWxgFkKJwdG7VxerGRJXdNGxAwm4xijzc9RANpiYok7VAkZjKzg3Wh1qhmkr73c7R81av-0ha2C5AnNibxkswBX5EBQTaeWB_W5ggTLNA7aTG2KVDO6NMZDE767fcrS87yLSI5AgT_md5NTQj9aGsxCrydGDDDcZx1FCz1QBjUB-io63OrooQ04tdiDm_1BaMKWDM8PzS2i2BB1uCrhhVTr93CaJKFX_5SOWdUlZ2dkANjZ-QONIlB_fYjpA6k3j-BuXdCAnCgML1OlRCeWv4EG11GKcMPkk2ot3cIjjDjUCpGHvOuduyYrkVxuL9-lMW_5ig9uA-aase101tFgfdALaYjLzYeWhwAr6fVUFPtm8o6h7vO9Oio_eaGn6FqrZcOAh-dChENF2CjMja7SQOqEVjWmg7G5h2VIiuYnYyB90vbih7vtmAHKAseKjM_CJe-t5pWMuip7h04GgBoJgddDse7teMip2IgbQKSS6wPf7qd7yML-w7yDxVtRmibZunyw1vMn8XUmMPxSIHixJ2D2NybcKSxvGwTV-4J_m6vebpheDNN2r-W_vL-N-7-F6iJbLaMOqghtTrk-5ams6yY2JhJT3WXaplclV_QzGTUW2sXBvF0rW4nbsAo7HmeF-vR-uAGpN59y67rmcV9tTwR2dnoskUHwj1SVvAnM7JyZ9AaY7W-4HWRzaqPVii2OqrmOTc2TrYZtIZg6FE28f3wYYDLLecBkIdL4k0fuowT-_MblzxLl19GoVdAuCTwVm9mRtFjr5nq2QD6cBZMrqQFgKZ1PCSI3oxqz54QRvl9Axa3ItNL5p2l07y6VJQMivUzDZicYnP5CudqegWuG9LAdVryazHSKdHSwXfB5j98hwOWiwVPFS3GhoJ7U5bn8aX3cDWTSR3hHoQITbPrIbkQFzDezzwO9IEWJ0Q3v6NJiGyyoIztZlje1OtirsInX3-cqYJQQ_ylx8mv-pe0f1-Zox_RdmuddDjNC8hTRvOkPY9XV-Uw8Pk7Uc4cfBgSKIH1FssZdeoWPqvw707aX1LSw3DckPVtb9ul5Ch-KPxWVZIJwKhAw5PRs7n8IdlxYCz-Cm4oGfLM23-i9zlJxsHbTalelME2L-eVxMO1golFRP-vabriUVONfJKpYupYgal2lN5zxKd0WuNgJ_VDoUa9898cQ7qARDaHU4Eg3J2otlpWVtD1cAVMyaBv8lYr5BJWFhOjSqI1OyqUlEhfAZ4Y-kEUlU_54bLJJRUF7CPuFK2c6ZJ1gfAcIXYM9aqn0P_sLoAENj_kCwSE80UwMPiZ4ECzjJmMBYl_b0wb9NetUclXCCwu3XliKNn-gsntd86bLm12JEhH4rEoU2yw8eNy7enRXP44xS277dLMfNIUjEIc7kN0qtS2aria_A6XTILJH2ZSwg321AU62E4J6wJTJFfhlIGc697rDXat_dQFoa0oEHUv3Z5to69KK3lBWVZ0E5rMbiPDUX7Yc4eyAlljAXFOv83OquPnvrGVIDK5tfMtq1fIpznt1o6dyqS2jnsvbAx_Aby7AFIxLc8Vcbx8j7ucmHvgTaOLpftUzl-v72PfbmcvEmqgmODKKSH5K_mltzevtgJZQIXwfvjywHV5YANn8h97qoVR75moF6Wen3WhzJ6KYyh6vkZpdFoor_YcEP94MVYzNeI8WvRRSORpeCI6HV8OevTWDGd2bXE2zWxVSc55B6U7m6g6lGsdrb1hlmDNG_aUKPi0TIGkYocxixhSZ_knyE5MxxQ0EXA6Y4tBtzkcohwyGmo0NxgqqesjqdOPWAWHDEpTKRsGGsgv_bdHvraI1uLKc0IOwhhQW14HvhcLAgz0i-pX2hE1lNbvWVme65ltUXOuXo5upWliHWJ04c5hgo0hoyu1jni5CcFJMh77L6u2b9Qckq04TRrGSpK5gfNVS8",
+      "summary": []
+    },
+    {
+      "id": "msg_059581393411404f016ae727a4c31c87d2963728dde43394c6",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik nie rozmawiał jeszcze z pracownikiem o tej sytuacji.\",\"category\":\"asIs\",\"context\":\"Rozmowa z pracownikiem dotycząca zastosowania zasady przenoszenia urlopu jeszcze się nie odbyła.\"},{\"kind\":\"add\",\"text\":\"Użytkownik obawia się, że dopuszczenie jednego wyjątku może prowadzić do kolejnych.\",\"category\":\"notWorking\",\"context\":\"Obawa dotycząca możliwego precedensu przy odstępstwie od wewnętrznej zasady.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

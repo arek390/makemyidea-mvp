@@ -1,0 +1,43 @@
+{
+  "id": "resp_04533d12896c5f12016ae48dd862b487d284434a18c965cc32",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7901,
+    "input_tokens_details": {
+      "cache_write_tokens": 5075,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 255,
+    "output_tokens_details": {
+      "reasoning_tokens": 147
+    },
+    "total_tokens": 8156
+  },
+  "output": [
+    {
+      "id": "rs_04533d12896c5f12016ae48ddd33f487d29e7af2b7adce0763",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5I3hSw_655wvDHPhMw_O5k3Hiev-roKgQQZcO5KrB8xrKR68TVDSD5v-8Lhdev5lgg_SKQhPWHiTwGt6BHcIfmyP18XvTka6zQo89jzyDC-EPnytqb9EghZBxhviPyg05bkYrnYKzed-GaF1N1A9oBfryyFGuee21lYIznlYi_qaBm149YDybipc3qPn3eGNEGyHnis_Lzd8eqDZDH8tUTAcJir3cfrreLkhOy4B5ugqhD7hbQfYp13_mxXgQHBwJpOhfVNUBytQYlXMLITFqG1oH78zJgGYC4KU1eaSei_0jEllT411dMal6qiYuVcBDwz70-aEe0EjuQoh87agFfkONCkBHW-WUJL4J7HU8Udk6b2nThe6PpFKGGbLDopGQJq9YIPjtbJFXxr0ncbnAyTGFICKR8q09HyMoO4RDihvymCoh-xtlinjmeOBpzDReMrG-jaaJNNS2R92SWFXnbs18UhD2Qws4wasYuzFnn0u1ucKrB4ydRC9lupKO4_lAw3Agg1Q7DVWicn0pU6ZOxcEXt-Dtaq2DEkJDVtJbfFZmPNL-jSdD1cYfGcsqgZSngHgQFDHPG7LdzT6QNYcpICg4xUSoRx72_ah4xXvQQfrRz_vBXEZKQxdhkeGFH88Fs78rOTVE24i2tN8_KcS9Q-FFB-cPC1LV2beH55W4M83M8vC72rj6Iiec3ZGU-N7YMiG1YVZzzZE16w9QOF6XumvE5LST_wfqAjJdoSIZwK5kXDIAITeFCayLVQjfDCxiJTyoapHkTYdE-1z1sC7IkiTGr5VM-7B6Nb5oPB1XMxQBLp0sYIT6J5LhIEbl8mrBL9m8nfWEJM6nMIbGsZkGqah4nZfwxAQfrcdVz7zIwg9LRjQJ_IqfFOvl1Ua0YS-0oxPcFa35B3taPztHJOkmoqYzTnhRnFnRHdC8PNxLjdrWemiwT-8xNntcC0XcDMtT6CdLnNO5T4O463_xc99PLSYz0nHUNg1gT-QkQ5GPelr9RE5u5GOo3NPNvegJFU7S0ivhSA2D-8mlMDAp7iLcRZMG71vjYqXuKET-KDvm0YzN15tcCvYbuOBzJ8rtmfERe9l4zTVNG-tXTp8CB0GjwzTBt1ApBdBXsb8L6KCT7F-8eCJStMK9rOZLENChAy7rfnq8QFR_yFwbXQXgwJtxgrfbgcNi53u0HtWvM09rY7r40aQXxICCit1zFmMZOZ-2NKWr8tnpTGRgGvtg1wcfd8EC967NlCFloIAYtuPuJ4dmmx5EP4KWiXnNGhGHKTM2LESuELoJlIG7E2BNdPeM7YxAubxFF1NFof4ATtiQm4a2fY_ZN80hnfP7M4wxU_FGhF9UNSTwSSvmpjBm5HNWGdNTAM-sUeCS52BS4dAy_LQjOQyYwPkGu-KIB8srBjTCQIDzUBY7hKBeMT3nt9pmXzXZIiahw5DFJ1bTqVx0UG5aJDA-Hvu6B78AL2EA-m1FDXSly-PEgul7IPlD0BYvNnFSdBQoUbJphNsxLA2pP3EFH3M666z_ObZiHDBPX1rS2eUN23SaFnWxAxMpoQG1FaBfVo1LxxxKFqOveIabXBSXS4zDQzqfiKl-WuHWUAfJ-R6qnxmQRDwBmE20SfM3Chm89vM2xxEU6r9MQi93FUeyIXliDB-pggTIMeaCs9ijKqtIpAtVm36nG9H_WRN5hqkhiF3yys0dROOhQvzl8iGDxMAk646YSpUHgQA1K4iifuQgAUSVwclC10Yetj7ZdWUYsrkfmo45mDF-RbrBsDKVaLd1LJkDj5Zoa2jrkHhs9AWyRrtmyppXLRvUaMpzQSiTXKB5FtB3hFka8tSdNlD4t7HFSL9d7zkDlRzVi2vy_5x3uW986NwXmpLm9pXdQ-2rxcYdAyVYA8ASCwQNj8C8k9uQI00i7qa5H6R9zUihGe4MaZ5yYO9JkGHAXaokkbTFJhNYXXtE1XXjVepQET_ASYfkG5Vk4H0FCQ3omD8Uav9ABDTfiU-uVSc_FK26fu2XkReT4WWPzIOr13UCr4knrRpSW7mFqd6lF1oRzxutYg6KD5tDSmeqSnbfuoSX32-XK0XhGtW6ugb0nNaH2o08hS0B6EQsvrhD4QNvq5EXjfEr2fmQ3nGe0a9TSr-XQ6uCyMVR-eDDsW4liceeQKb7iaiX2_JLtTsjS4i3RMxRZvDZTeQlAaAZtK2Qi4zWjLT_JNZC1IysY8hxk6b11hv8mUP2XUVWXtijJIQg2hRWGq_J8G46OxXe6gMY-UC9TF1MGTncbbQLYtNlAJJJxTCvs8q8GgmHsxD9OjEubEWh4hLVvvchOfarvYdTK_PbmWXy0Goasg-JA-4hQt0KKKgpHvzty-Ox37rWN4YbesnWTgRLjd6cxcvbbpOm4lN7vL_zMoMj5Yurv8kKjpEMx8surHa1M0bjtuRdnR2CQNm8G6zz0jFqjgDGaf-M7qYm3D3MQA7yO4KEc-gFX5LwmNMbMr6XF5VPpQuySaQlJYLYUDTeTvrA2pWd12-MUBZC0xs2iKQpfm1lxS42U5IT3Dr87A-VJo9dnUTsY3K1faYKNUqTWc0DYtT-0BUAoomr7EecIsclhkmpbVvcajfyMr4R2wiChFOPK3KNguPZe_fJ9s4o6aeV12mFBC9dCQWyhhXB166QjbGS98lY37_VSWZ06qtmeipBCxzdiTFT5RdcWJC6-RE57820buec-hovI4r0vntGsq9zOFkVL5zWwdklzCOnpTGiYhSkx2dIwvbTP5goc8Cx6_ME1ZQYCugzzzB_P0Wo1BctYEzRzWgTInMsem2G4kpGIyKpNS0D0tiXOr8zlJQEskK35tsNTx9tCQsH_3QuiCeoWAY-_Ulzs_WofVp-sVVHi0FHA2ynoqhkFzqi343mIfnE8PHjB_cnZBbH4tkzlhjldlDqdGTn1vdgMFgmQMUoVbYUU2WhI1XEEgh6xdPfaO_WvIbQojJhYo7nESXeXGnjrjP6BGoZ6ed9Fyb0otx7_8UIvPzzu2yzIGP812FyKbai_2eQmYluct1MjQbuPXcNbTpfcztbeTDh09CXT-t4D1sQK3kDhyOdFcRBf_POAKF9iUnT40C6-QhYoBYIYUduXGjAk8WEVb_Di6d4ocVlx8Kp9xdh5zryV_BNXOkV08aSxV-2jIC-62j6tdjZFHVgY6VfpxitjvkTiX8QrRiQDvo2olQJKe6_E2yXp1Mf7FEDjzxg5XirwWhr3G-dM99vGEY7YXPbHSyLuy8PgSFvL9G1AZs8L8Rb7bPHdv6nH9WSwZvRs1F0e8F0MZiKInX15VqpIagu5QCG5qJNdIw6esdJTxQQqLJgBTnWkdwsWJP4iOYvSCT8iAL5-AquP6UTvF85QzNRUxz4wgUqPZRJt1K9q3qJvhlqWpL3NAV7pfkpDYvsLRhGqd25lf8-zc9zSj7t4k8ajb6uEQE8v2ranRXSgy16J5PFSCCfq6GOHZYyefcMMabhJGDrHe_FA8idXUWojYNnjYmYzDEzdL0_qpTAIwOxXebdhG_",
+      "summary": []
+    },
+    {
+      "id": "msg_04533d12896c5f12016ae48ddfa58887d299cb79728c2cee0f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik spotkał się z badaniami V-Clampów, które według jego relacji potwierdzały, że siła osiowa po stronie przeciwnej do śruby jest zawsze znacząco niższa.\",\"category\":\"asIs\",\"context\":\"Informacja o wynikach badań dotyczących rozkładu siły osiowej w V-Clampach\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

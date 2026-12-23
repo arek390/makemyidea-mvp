@@ -1,0 +1,36 @@
+{
+  "source": "experiments/engine2-light-autonomous-runner/data/auto-first",
+  "description": "Exact recorded decisions and Mini replies; no new model response.",
+  "sourceReportHash": "8ee2af23bcdbdcc5595cae386a3e670b76ef963f692dac92eaa2649ba5cf8722",
+  "previous": [
+    {
+      "reply": "",
+      "questions": [],
+      "factIds": [],
+      "matches": [],
+      "unknown": [],
+      "text": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\n",
+      "action": "send",
+      "reason": "ORIGINAL_FIRST_MESSAGE"
+    },
+    {
+      "reply": "Najbardziej kluczowe jest rozróżnienie, czy ten czujnik naprawdę traci kontakt, czy tylko „nie widzi” obciążenia przez geometrię układu. Od tego zależy, czy masz do czynienia z rzeczywistą asymetrią rozkładu siły, czy z artefaktem stanowiska.\n\nCzy po odciążeniu albo podczas powolnego skręcania widać, że ten czujnik / mandrel ma choć minimalny stały docisk przez cały zakres, czy w pewnym momencie faktycznie przestaje być dociśnięty?",
+      "questions": [
+        "Czy po odciążeniu albo podczas powolnego skręcania widać, że ten czujnik / mandrel ma choć minimalny stały docisk przez cały zakres, czy w pewnym momencie faktycznie przestaje być dociśnięty?"
+      ],
+      "factIds": [],
+      "matches": [],
+      "unknown": [
+        "Czy po odciążeniu albo podczas powolnego skręcania widać, że ten czujnik / mandrel ma choć minimalny stały docisk przez cały zakres, czy w pewnym momencie faktycznie przestaje być dociśnięty?"
+      ],
+      "text": "Nie mam dodatkowych danych pozwalających odpowiedzieć na pozostałe pytania.",
+      "action": "send",
+      "reason": "NO_KNOWN_ANSWER",
+      "deferredFactIds": [],
+      "repeatedFactIds": []
+    }
+  ],
+  "reply": "Rozumiem — bez dodatkowych danych nie da się jeszcze rozstrzygnąć, czy to rzeczywista asymetria obciążenia, czy efekt geometrii stanowiska. Najbardziej użyteczne byłoby teraz sprawdzenie, czy ten „martwy” czujnik zawsze pozostaje po stronie przeciwnej do śruby, czy też „zero” podąża za położeniem śruby po zmianie orientacji zacisku.",
+  "ready": false,
+  "originalStop": "TESTER_NO_EXPLICIT_QUESTION"
+}

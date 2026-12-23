@@ -1,0 +1,357 @@
+{
+  "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91",
+  "runs": [
+    {
+      "id": "a1e5fa82-227f-4049-82c3-82a350fca3c1",
+      "rootStepId": "lpm_ef87d98f804bbebf9ef537b48dd63f2e9781caf8",
+      "error": "MISSING_OR_MULTIPLE_STRATEGY",
+      "status": "needs_recovery",
+      "attempts": [
+        {
+          "number": 1,
+          "context": {
+            "contractVersion": "lpm-controller-2",
+            "promptVersion": "lpm-strategy-2",
+            "matrix": {
+              "claims": {},
+              "goal": null,
+              "language": "pl",
+              "lastEventSequence": 2,
+              "matrixRevision": 2,
+              "planItems": {},
+              "relations": {},
+              "schemaVersion": 1,
+              "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91",
+              "strategy": null,
+              "threads": {}
+            },
+            "interactions": [],
+            "latestMessage": {
+              "content": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.",
+              "id": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+              "replyToInteractionId": null,
+              "role": "user",
+              "score": null,
+              "sequence": 1,
+              "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91"
+            },
+            "repliedTo": null,
+            "sources": {
+              "lpm_0ba1f51254dd7455c385621812f58f9856119fed": {
+                "content": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.",
+                "id": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+                "replyToInteractionId": null,
+                "role": "user",
+                "score": null,
+                "sequence": 1,
+                "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91"
+              }
+            },
+            "manifest": {
+              "completeMatrix": true,
+              "completeInteractionHistory": true,
+              "omittedSourceIds": []
+            },
+            "previousStrategy": null,
+            "questionsAlreadyDeliveredThisStep": 0,
+            "previousResult": null,
+            "correction": null
+          },
+          "result": {
+            "actualModel": "gpt-4.1-mini-2025-04-14",
+            "content": "{\"operations\":[{\"opId\":\"s1\",\"dependsOn\":[],\"group\":null,\"type\":\"create\",\"entity\":\"goal\",\"local\":\"g1\",\"data\":{\"statement\":\"Dokonać wiarygodnego pomiaru siły osiowej podczas skręcania V-Clampy, aby poznać rzeczywisty rozkład siły osiowej na całym obwodzie, uwzględniając pomiary z trzech czujników siły rozmieszczonych co 120 stopni na stalowych mandrelach.\",\"successCriterion\":\"Posiadanie metody lub procedury, która pozwala na oszacowanie rzeczywistego rozkładu siły osiowej na obwodzie V-Clampy oraz weryfikację wartości sił mierzoną trzema czujnikami.\"  ,\"evidence\":[{\"sourceId\":\"lpm_0ba1f51254dd7455c385621812f58f9856119fed\",\"start\":0,\"end\":494,\"quote\":\"chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\"}]}},{\"opId\":\"s2\",\"dependsOn\":[\"g1\"],\"group\":null,\"type\":\"create\",\"entity\":\"strategy\",\"local\":\"str1\",\"data\":{\"mode\":\"PROPOSE\",\"focus\":[{\"kind\":\"thread\",\"local\":\"t1\"}],\"reason\":\"Potrzeba rozwiązania pozwalającego na uwiarygodnienie pomiaru siły osiowej i poznania rzeczywistego rozkładu siły na całym obwodzie V-Clampy.\",\"expectedProgress\":\"Wypracowanie planu działań do oszacowania rozkładu sił oraz metod weryfikacji wyników pomiaru.\",\"observedProgress\":\"Zainicjowane stworzenie głównego celu i zidentyfikowanie potrzeby proponowania rozwiązania.\",\"unresolvedNeeds\":[\"Metody interpolacji lub modelowania rozkładu siły z trzech punktów pomiarowych\",\"Procedury kalibracji oraz weryfikacji pomiarów siły osiowej\",\"Możliwości techniczne poprawy lub rozszerzenia pomiaru\"]  ,\"assessment\":null}},{\"opId\":\"t1\",\"dependsOn\":[\"g1\"],\"group\":null,\"type\":\"create\",\"entity\":\"thread\",\"local\":\"t1\",\"data\":{\"focus\":\"g1\",\"status\":\"active\",\"linked\":[],\"outcome\":null,\"evidence\":[{\"sourceId\":\"lpm_0ba1f51254dd7455c385621812f58f9856119fed\",\"start\":0,\"end\":494,\"quote\":\"chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\"  }],\"reopenReason\":null,\"triggerEvidence\":[]}  }],\"expectation\":{\"kind\":\"interaction\",\"opIds\":[\"n1\"]}}",
+            "costUsd": 0.0035612000000000005,
+            "elapsedMs": 9178,
+            "error": null,
+            "failureClass": null,
+            "finishReason": "stop",
+            "usage": {
+              "cachedInput": 0,
+              "input": 4727,
+              "output": 1044,
+              "reasoning": 0
+            }
+          },
+          "receipt": {
+            "baseRevision": 3,
+            "commandId": "lpm_af4cd3bcc01af4b63613f52f84c06275d1c3df3f",
+            "expectationErrors": [
+              {
+                "code": "INVALID_PLANNED_INTERACTION",
+                "opId": "n1",
+                "requiredOperation": "create interaction (question or notice); strategy is only a decision"
+              }
+            ],
+            "facilitationStatus": "needs_recovery",
+            "localIds": {
+              "g1": "lpm_25eaecd360bb2040b1c081fc858c1c155783bfb5",
+              "str1": "lpm_3ee00e5de242ae481e1f84dfb4c85a505396dfcb",
+              "t1": "lpm_adc7fdab1958abfca84a110206cfbe9a4640ff12"
+            },
+            "operations": [
+              {
+                "code": "QUOTE_MISMATCH",
+                "opId": "s1",
+                "status": "rejected"
+              },
+              {
+                "code": "UNKNOWN_DEPENDENCY",
+                "opId": "s2",
+                "status": "rejected"
+              },
+              {
+                "code": "UNKNOWN_DEPENDENCY",
+                "opId": "t1",
+                "status": "rejected"
+              }
+            ],
+            "requestHash": "ca809e456566fa4bab239c2b75a65f86fafd06a54765faeccaa2ca402b84091d",
+            "resultRevision": 4,
+            "technicalStatus": "rejected"
+          },
+          "decision": {
+            "operations": [
+              {
+                "opId": "s1",
+                "dependsOn": [],
+                "group": null,
+                "type": "create",
+                "entity": "goal",
+                "local": "g1",
+                "data": {
+                  "statement": "Dokonać wiarygodnego pomiaru siły osiowej podczas skręcania V-Clampy, aby poznać rzeczywisty rozkład siły osiowej na całym obwodzie, uwzględniając pomiary z trzech czujników siły rozmieszczonych co 120 stopni na stalowych mandrelach.",
+                  "successCriterion": "Posiadanie metody lub procedury, która pozwala na oszacowanie rzeczywistego rozkładu siły osiowej na obwodzie V-Clampy oraz weryfikację wartości sił mierzoną trzema czujnikami.",
+                  "evidence": [
+                    {
+                      "sourceId": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+                      "start": 0,
+                      "end": 494,
+                      "quote": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur."
+                    }
+                  ]
+                }
+              },
+              {
+                "opId": "s2",
+                "dependsOn": [
+                  "g1"
+                ],
+                "group": null,
+                "type": "create",
+                "entity": "strategy",
+                "local": "str1",
+                "data": {
+                  "mode": "PROPOSE",
+                  "focus": [
+                    {
+                      "kind": "thread",
+                      "local": "t1"
+                    }
+                  ],
+                  "reason": "Potrzeba rozwiązania pozwalającego na uwiarygodnienie pomiaru siły osiowej i poznania rzeczywistego rozkładu siły na całym obwodzie V-Clampy.",
+                  "expectedProgress": "Wypracowanie planu działań do oszacowania rozkładu sił oraz metod weryfikacji wyników pomiaru.",
+                  "observedProgress": "Zainicjowane stworzenie głównego celu i zidentyfikowanie potrzeby proponowania rozwiązania.",
+                  "unresolvedNeeds": [
+                    "Metody interpolacji lub modelowania rozkładu siły z trzech punktów pomiarowych",
+                    "Procedury kalibracji oraz weryfikacji pomiarów siły osiowej",
+                    "Możliwości techniczne poprawy lub rozszerzenia pomiaru"
+                  ],
+                  "assessment": null
+                }
+              },
+              {
+                "opId": "t1",
+                "dependsOn": [
+                  "g1"
+                ],
+                "group": null,
+                "type": "create",
+                "entity": "thread",
+                "local": "t1",
+                "data": {
+                  "focus": "g1",
+                  "status": "active",
+                  "linked": [],
+                  "outcome": null,
+                  "evidence": [
+                    {
+                      "sourceId": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+                      "start": 0,
+                      "end": 494,
+                      "quote": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur."
+                    }
+                  ],
+                  "reopenReason": null,
+                  "triggerEvidence": []
+                }
+              }
+            ],
+            "expectation": {
+              "kind": "interaction",
+              "opIds": [
+                "n1"
+              ]
+            }
+          }
+        },
+        {
+          "number": 2,
+          "context": {
+            "contractVersion": "lpm-controller-2",
+            "promptVersion": "lpm-strategy-2",
+            "matrix": {
+              "claims": {},
+              "goal": null,
+              "language": "pl",
+              "lastEventSequence": 4,
+              "matrixRevision": 4,
+              "planItems": {},
+              "relations": {},
+              "schemaVersion": 1,
+              "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91",
+              "strategy": null,
+              "threads": {}
+            },
+            "interactions": [],
+            "latestMessage": {
+              "content": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.",
+              "id": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+              "replyToInteractionId": null,
+              "role": "user",
+              "score": null,
+              "sequence": 1,
+              "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91"
+            },
+            "repliedTo": null,
+            "sources": {
+              "lpm_0ba1f51254dd7455c385621812f58f9856119fed": {
+                "content": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.",
+                "id": "lpm_0ba1f51254dd7455c385621812f58f9856119fed",
+                "replyToInteractionId": null,
+                "role": "user",
+                "score": null,
+                "sequence": 1,
+                "sessionId": "lpm_67dc7e88-7745-49b0-bb0d-cc8659d2ca91"
+              }
+            },
+            "manifest": {
+              "completeMatrix": true,
+              "completeInteractionHistory": true,
+              "omittedSourceIds": []
+            },
+            "previousStrategy": null,
+            "questionsAlreadyDeliveredThisStep": 0,
+            "previousResult": null,
+            "correction": {
+              "error": "INVALID_PLANNED_INTERACTION",
+              "receipt": {
+                "baseRevision": 3,
+                "commandId": "lpm_af4cd3bcc01af4b63613f52f84c06275d1c3df3f",
+                "expectationErrors": [
+                  {
+                    "code": "INVALID_PLANNED_INTERACTION",
+                    "opId": "n1",
+                    "requiredOperation": "create interaction (question or notice); strategy is only a decision"
+                  }
+                ],
+                "facilitationStatus": "needs_recovery",
+                "localIds": {
+                  "g1": "lpm_25eaecd360bb2040b1c081fc858c1c155783bfb5",
+                  "str1": "lpm_3ee00e5de242ae481e1f84dfb4c85a505396dfcb",
+                  "t1": "lpm_adc7fdab1958abfca84a110206cfbe9a4640ff12"
+                },
+                "operations": [
+                  {
+                    "code": "QUOTE_MISMATCH",
+                    "opId": "s1",
+                    "status": "rejected"
+                  },
+                  {
+                    "code": "UNKNOWN_DEPENDENCY",
+                    "opId": "s2",
+                    "status": "rejected"
+                  },
+                  {
+                    "code": "UNKNOWN_DEPENDENCY",
+                    "opId": "t1",
+                    "status": "rejected"
+                  }
+                ],
+                "requestHash": "ca809e456566fa4bab239c2b75a65f86fafd06a54765faeccaa2ca402b84091d",
+                "resultRevision": 4,
+                "technicalStatus": "rejected"
+              },
+              "requiredRepair": [
+                {
+                  "code": "INVALID_PLANNED_INTERACTION",
+                  "opId": "n1",
+                  "requiredOperation": "create interaction (question or notice); strategy is only a decision"
+                }
+              ],
+              "rejectedResponse": "{\"operations\":[{\"opId\":\"s1\",\"dependsOn\":[],\"group\":null,\"type\":\"create\",\"entity\":\"goal\",\"local\":\"g1\",\"data\":{\"statement\":\"Dokonać wiarygodnego pomiaru siły osiowej podczas skręcania V-Clampy, aby poznać rzeczywisty rozkład siły osiowej na całym obwodzie, uwzględniając pomiary z trzech czujników siły rozmieszczonych co 120 stopni na stalowych mandrelach.\",\"successCriterion\":\"Posiadanie metody lub procedury, która pozwala na oszacowanie rzeczywistego rozkładu siły osiowej na obwodzie V-Clampy oraz weryfikację wartości sił mierzoną trzema czujnikami.\"  ,\"evidence\":[{\"sourceId\":\"lpm_0ba1f51254dd7455c385621812f58f9856119fed\",\"start\":0,\"end\":494,\"quote\":\"chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\"}]}},{\"opId\":\"s2\",\"dependsOn\":[\"g1\"],\"group\":null,\"type\":\"create\",\"entity\":\"strategy\",\"local\":\"str1\",\"data\":{\"mode\":\"PROPOSE\",\"focus\":[{\"kind\":\"thread\",\"local\":\"t1\"}],\"reason\":\"Potrzeba rozwiązania pozwalającego na uwiarygodnienie pomiaru siły osiowej i poznania rzeczywistego rozkładu siły na całym obwodzie V-Clampy.\",\"expectedProgress\":\"Wypracowanie planu działań do oszacowania rozkładu sił oraz metod weryfikacji wyników pomiaru.\",\"observedProgress\":\"Zainicjowane stworzenie głównego celu i zidentyfikowanie potrzeby proponowania rozwiązania.\",\"unresolvedNeeds\":[\"Metody interpolacji lub modelowania rozkładu siły z trzech punktów pomiarowych\",\"Procedury kalibracji oraz weryfikacji pomiarów siły osiowej\",\"Możliwości techniczne poprawy lub rozszerzenia pomiaru\"]  ,\"assessment\":null}},{\"opId\":\"t1\",\"dependsOn\":[\"g1\"],\"group\":null,\"type\":\"create\",\"entity\":\"thread\",\"local\":\"t1\",\"data\":{\"focus\":\"g1\",\"status\":\"active\",\"linked\":[],\"outcome\":null,\"evidence\":[{\"sourceId\":\"lpm_0ba1f51254dd7455c385621812f58f9856119fed\",\"start\":0,\"end\":494,\"quote\":\"chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\"  }],\"reopenReason\":null,\"triggerEvidence\":[]}  }],\"expectation\":{\"kind\":\"interaction\",\"opIds\":[\"n1\"]}}",
+              "applied": {},
+              "pending": [
+                "s1",
+                "s2",
+                "t1"
+              ],
+              "blockers": []
+            }
+          },
+          "result": {
+            "actualModel": "gpt-4.1-mini-2025-04-14",
+            "content": "{\"operations\":[{\"opId\":\"n1\",\"dependsOn\":[\"s1\",\"s2\",\"t1\"],\"group\":null,\"type\":\"create\",\"entity\":\"interaction\",\"local\":\"n1\",\"data\":{\"kind\":\"notice\",\"text\":\"Stworzyłem cel pomiaru siły osiowej podczas skręcania V-Clampy oraz strategię proponującą plan działań. Następnie mogę zaproponować konkretne metody interpolacji i weryfikacji pomiarów, by uwiarygodnić rozkład sił na obwodzie.\",\"thread\":{\"kind\":\"thread\",\"local\":\"t1\"},\"tests\":[],\"intent\":\"propose plan\",\"expectedInformationGain\":\"Brak dodatkowych pytań, propozycja planu działania do oceny.\",\"noveltyReason\":\"Pierwsza iteracja, brak wcześniejszych interakcji.\",\"previousInteractions\":[],\"confirmation\":null}}],\"expectation\":{\"kind\":\"interaction\",\"opIds\":[\"n1\"]}}",
+            "costUsd": 0.0019020000000000003,
+            "elapsedMs": 2238,
+            "error": null,
+            "failureClass": null,
+            "finishReason": "stop",
+            "usage": {
+              "cachedInput": 2944,
+              "input": 6151,
+              "output": 203,
+              "reasoning": 0
+            }
+          },
+          "receipt": null,
+          "decision": {
+            "operations": [
+              {
+                "opId": "n1",
+                "dependsOn": [
+                  "s1",
+                  "s2",
+                  "t1"
+                ],
+                "group": null,
+                "type": "create",
+                "entity": "interaction",
+                "local": "n1",
+                "data": {
+                  "kind": "notice",
+                  "text": "Stworzyłem cel pomiaru siły osiowej podczas skręcania V-Clampy oraz strategię proponującą plan działań. Następnie mogę zaproponować konkretne metody interpolacji i weryfikacji pomiarów, by uwiarygodnić rozkład sił na obwodzie.",
+                  "thread": {
+                    "kind": "thread",
+                    "local": "t1"
+                  },
+                  "tests": [],
+                  "intent": "propose plan",
+                  "expectedInformationGain": "Brak dodatkowych pytań, propozycja planu działania do oceny.",
+                  "noveltyReason": "Pierwsza iteracja, brak wcześniejszych interakcji.",
+                  "previousInteractions": [],
+                  "confirmation": null
+                }
+              }
+            ],
+            "expectation": {
+              "kind": "interaction",
+              "opIds": [
+                "n1"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

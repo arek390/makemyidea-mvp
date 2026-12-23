@@ -1,0 +1,9 @@
+{
+  "version": "human-chat-browser-approval-1",
+  "approved": true,
+  "scopeHash": "2a389365a145d03f5f184b93e7ea13c21236de40f16c66e3671cfcb1b3055d26",
+  "maxUsd": 2,
+  "maxCalls": 36,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-human-facilitation-readiness-20261030/data/human-chat-browser"
+}

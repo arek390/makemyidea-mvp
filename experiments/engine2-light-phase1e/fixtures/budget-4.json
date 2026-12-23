@@ -1,0 +1,198 @@
+{
+  "id": "budget-4",
+  "source": "experiments/engine2-light-phase1b/runs/phase1c-smoke-first-live/budget-correction/004.before.json",
+  "sourceSha256": "d174d0ee846f431d1613ce16d802db086adc4f9746c2e3e8a6eb7d9883b2e474",
+  "position": "before",
+  "reanalyzeCurrentMessage": false,
+  "state": {
+    "id": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+    "ownerId": "phase1b-synthetic-fixture",
+    "version": "engine2-light-classifier-2",
+    "createdAt": "2026-10-11T18:14:13.045Z",
+    "messages": [
+      {
+        "id": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "role": "user",
+        "text": "Budżet na usprawnienie stanowiska to 2500 zł. Muszę zakończyć próbę we wtorek i nie można przesunąć tego terminu. Nie kupujemy nowego komputera; korzystamy z obecnego laptopa.",
+        "seq": 1,
+        "createdAt": "2026-10-11T18:14:13.086Z"
+      },
+      {
+        "id": "efea6e01-f04a-4214-8da9-af5e36f07786",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "role": "user",
+        "text": "Potwierdzam dotychczasowe ustalenia: budżet, wtorek i korzystanie z obecnego laptopa bez zakupu nowego komputera pozostają bez zmian.",
+        "seq": 2,
+        "createdAt": "2026-10-11T18:14:15.505Z"
+      },
+      {
+        "id": "6f2486a2-efed-4def-af06-3cab12fe7801",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "role": "user",
+        "text": "Sprawdzam dokument budżetu, na razie nie zmieniaj zapisanej kwoty.",
+        "seq": 3,
+        "createdAt": "2026-10-11T18:14:16.969Z"
+      },
+      {
+        "id": "3bdf7eca-7719-420b-b6be-1e61fcf0fe0c",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "role": "user",
+        "text": "Po sprawdzeniu dokumentu koryguję pierwszą wypowiedź: budżet wynosi 2800 zł, nie 2500 zł. Termin wtorkowy i brak zakupu komputera pozostają.",
+        "seq": 4,
+        "createdAt": "2026-10-11T18:14:18.142Z"
+      }
+    ],
+    "records": [
+      {
+        "id": "7d72deed-ae95-4b32-87c9-c95daca01426",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "text": "Budżet na usprawnienie stanowiska wynosi 2500 zł.",
+        "category": "shouldBe",
+        "context": "Ograniczenia finansowe projektu usprawnienia stanowiska.",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:15.341Z",
+        "updatedAt": "2026-10-11T18:14:15.341Z"
+      },
+      {
+        "id": "060e5660-b622-43d2-86be-e57ec208bae0",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "text": "Próba musi zostać zakończona we wtorek i termin ten nie może być przesunięty.",
+        "category": "shouldBe",
+        "context": "Termin realizacji próby w projekcie.",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:15.341Z",
+        "updatedAt": "2026-10-11T18:14:15.341Z"
+      },
+      {
+        "id": "3a73ae87-2e31-4c35-acd5-aa32581fd5d3",
+        "sessionId": "light_377d9c998433eef8a53270752a8646bab91393ddbab412429725d2c28a3e73f4",
+        "text": "Nie wolno kupować nowego komputera; należy korzystać z obecnego laptopa.",
+        "category": "shouldBe",
+        "context": "Ograniczenia dotyczące sprzętu komputerowego w projekcie.",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:15.341Z",
+        "updatedAt": "2026-10-11T18:14:15.341Z"
+      }
+    ],
+    "changes": [
+      {
+        "at": "2026-10-11T18:14:15.341Z",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "recordId": "7d72deed-ae95-4b32-87c9-c95daca01426",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:15.341Z",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "recordId": "060e5660-b622-43d2-86be-e57ec208bae0",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:15.341Z",
+        "sourceMessageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "recordId": "3a73ae87-2e31-4c35-acd5-aa32581fd5d3",
+        "from": null,
+        "to": "active",
+        "reason": null
+      }
+    ],
+    "tensions": [],
+    "classifications": {
+      "a3a6036c-1568-4120-9bc6-7c40769684bd": {
+        "id": "034e97f6-6069-4b15-a790-17138db786ad",
+        "messageId": "a3a6036c-1568-4120-9bc6-7c40769684bd",
+        "status": "completed",
+        "inputThroughSeq": 1,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[{\"kind\":\"add\",\"text\":\"Budżet na usprawnienie stanowiska wynosi 2500 zł.\",\"category\":\"shouldBe\",\"context\":\"Ograniczenia finansowe projektu usprawnienia stanowiska.\"},{\"kind\":\"add\",\"text\":\"Próba musi zostać zakończona we wtorek i termin ten nie może być przesunięty.\",\"category\":\"shouldBe\",\"context\":\"Termin realizacji próby w projekcie.\"},{\"kind\":\"add\",\"text\":\"Nie wolno kupować nowego komputera; należy korzystać z obecnego laptopa.\",\"category\":\"shouldBe\",\"context\":\"Ograniczenia dotyczące sprzętu komputerowego w projekcie.\"}],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 3,
+          "duplicates": 0,
+          "recognizedCorrections": 0,
+          "appliedCorrections": 0,
+          "unresolvedMistakes": 0,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [],
+          "errors": [],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:15.342Z"
+      },
+      "efea6e01-f04a-4214-8da9-af5e36f07786": {
+        "id": "f03353bf-d69b-48f4-8bf4-790a1a8a4559",
+        "messageId": "efea6e01-f04a-4214-8da9-af5e36f07786",
+        "status": "completed",
+        "inputThroughSeq": 2,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 0,
+          "duplicates": 0,
+          "recognizedCorrections": 0,
+          "appliedCorrections": 0,
+          "unresolvedMistakes": 0,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [],
+          "errors": [],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:16.805Z"
+      },
+      "6f2486a2-efed-4def-af06-3cab12fe7801": {
+        "id": "3e90bb72-33b2-4431-858d-69a50aa678ea",
+        "messageId": "6f2486a2-efed-4def-af06-3cab12fe7801",
+        "status": "completed",
+        "inputThroughSeq": 3,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 0,
+          "duplicates": 0,
+          "recognizedCorrections": 0,
+          "appliedCorrections": 0,
+          "unresolvedMistakes": 0,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [],
+          "errors": [],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:17.931Z"
+      }
+    },
+    "messageKeys": {
+      "5d08e7295b38b57c9e0f0e6419fce3b76289467d2304922603dcfb566f11be21": {
+        "fingerprint": "45bacea8bef896511f9554eab046311714428070092013508f9fc6a1ed707b3a",
+        "messageId": "a3a6036c-1568-4120-9bc6-7c40769684bd"
+      },
+      "1a90e1d2917b968c9ac77cae19b32a67cfecff3c06f54f108f3787e457859095": {
+        "fingerprint": "0131fbff8e96c0aeeeaa530ab8a2472ba04f180739570e78b9e0b4ca0f03c700",
+        "messageId": "efea6e01-f04a-4214-8da9-af5e36f07786"
+      },
+      "9a0717f1de83fba143a8d463fc5e35118ff2e79e35b899db4c3170f3b26b0b36": {
+        "fingerprint": "938c789930e69a94a25a21e5fdb37ac9d50836f870688202054cd2be4db93adf",
+        "messageId": "6f2486a2-efed-4def-af06-3cab12fe7801"
+      },
+      "ffcd039dd1af071e584ef59b85c5b4b8d85fa446366fd66962d059c7b1ea7ca9": {
+        "fingerprint": "b726696239fb1d6115608dcf77c2492d91d2d3491fbe0e6652eb36111da53aba",
+        "messageId": "3bdf7eca-7719-420b-b6be-1e61fcf0fe0c"
+      }
+    }
+  }
+}

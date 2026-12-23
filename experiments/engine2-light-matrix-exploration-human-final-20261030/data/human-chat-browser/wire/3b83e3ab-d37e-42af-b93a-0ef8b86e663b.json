@@ -1,0 +1,43 @@
+{
+  "id": "resp_0a03177ddea876b4016ae4d45a7cd087d2ba9485653d49750d",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6177,
+    "input_tokens_details": {
+      "cache_write_tokens": 2914,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 187,
+    "output_tokens_details": {
+      "reasoning_tokens": 107
+    },
+    "total_tokens": 6364
+  },
+  "output": [
+    {
+      "id": "rs_0a03177ddea876b4016ae4d45b0c9c87d29a422ef8e6deeae9",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5NRdYdFN7fQEa__uFvweQAVewIezea1IV0OAQhhM3MQd8GB0xk9LCRNp0Q5PyhsNWuIwEvLcW4qNln6EpdBABMe78mi5SlCPpzk9cHx9vn-R5Q_GuQbju-w640dPJ5yep4DxbsU2qUhDQSXjnujqrDV6ufHbS5qz9b28hZGgR5dL-B3E33mvEr68GNvAyi-mj5vDhCrPSAY9uIuzbuEh9yxDhyW_ce2cHS3xAFOzE1Cnku0mFcEyw18JPt8ogQnuzVYn88n7UJE8CUisJYDG_DwHGsKHOEsqyAWEIa2JUbIOEhfuiwZmRbyD3tUCBhGaZOzyVNeUjRhNm-Bn6-uhgWXiQSTQ7g1o1fstistvyIBI5o_OfPS5KUYoux3i5BruNC88I4Uql3VS8yz-rBKV6kceWAXbAbab-5R1xxLM02SpfxMriOt514-2s6R_obHbUSey9ej-fwb6Tqgd8xsqRVdGJDfyNLKjr_fIJcWlEMvRuZ6vvKwqLrxBAECtvTZMwWW1oYVycYGdjbrK_gxojmgB0xdOwlykKyYDywpSW6AjarWEV6ZHKVhN2ig-lYKOOkt4WG2hZxlnDgFH_DS5wg-OsVZm9Sdz4ieE9kQCzYmeTsMjPwsTY-5txjKd9KxpcWej-XbtWWOPkdxqXL3jkfD1YwdFbEmNbqGBdE2X9PSbe_16aPnDd3Vo4Z1iKpJWsJiBzNmy2EmiP3aGA-14eFd2xNZQLjYWJEzboJOkB4lYwHP5z6EX14-53vqmuXp_1PaTmJHLjq-tasfAEpLwaN8o48-RFHVBhGS-XV94f0ibP89afOECSwS5oGkTEsnjUWWgNpDtjzDRvndJX-Vcu26CGT8_8g8bbTGUwB1Uk-95gNMuoFUNFw3RzWVjDndesqcngUL4cUrY8bbdbqKYYoz-aEGkv1Oz5n3foXRjVwpjc50p7iodQYlRN3LLbUVw53I9wV0fcUdKVcT2v0ToGt9ROtdqdHX7ab8C8TUIxmPdqXeGLJGZmvmyAUqAxteXPaWZBKa7j6nIFPHnv8I4ur8H2ShkFxlB-vFCsumyfUWbjwikORVQnNyfp0UngeXlmYQ9WGcuAzin7M4_6Y6cgoqNig8tbh0DqDfcfGMd6nBbOu9OaEVF15slf2DL1W-YTUKM1DAJvl8UrK_QE_rqPQryfEXkkLtsDe9HLevnJJHmiOVesb95BvU7_0Os_5L0yYIY_mAJkRqMSMBkKxHDw_y5SRHk6YDQt5DoG7sLxUfNOKo26bRXhW4106FAh0adwgg_0UGm0cvznwNnIc_24ELLB-C8-LlkUaU9dKKpiZjr1I078dOb77Gd8v7ir3nGHIeAqiHKw_WYNv7lMNVoEOkXITHeX0cs22C9EzW0IKnazhVcmS8l2k4JFb2u5v2Vr9M7WsIrbXkAj_TucrSst_bHUiQU9GTW8TRPHPVV54qMz8vJbupeIcXj9OvaKTYW4I79mavZriNQc9qWI_rRk7V--nxCwlUD99vcXnRW8IGzHh-gy74MAGxt1UWA7lFl0n6jyIkyxzyRd6s3Ju96fSnyg7DC3mjwu2Yx-fcQBsIGTENq3qfflDRENBBAvn9E20h8db5YUFnJPIOwcNu4juGV1lSVkqHJM9RCXGnaZLr6StZRo2Fx7hZQ0ZL3uY1bOYht5UUE7sck7zHv4QvOb7UO1uNG79v35WPqkn9Bm1Q_ayRbP_QiDrPJfCcsYdPImw2ZKe8X5-isGfFkBQMHUC5gf2TUJXggsJ7F8X7Q970b2_zE6JTDRpzlodbobvmqM156POx7xHvLmn3bM5G2focaUAlVDEWEN0heCixOFTx5HtAqdJ__8DsMchbxhKV9P1u0dnhf-XyWeCryf3ldm8_mQPeIx5-eVQ7k4LJYiZV-l8_Q-0D1TUVXR_QnBY_KJO7Qj4yL5xWlyCbdhGW4E_uYKeNEGIzH-wPkGKeDoxaqNG1Uo-ydZsElYk5aLl3bhE5T7Kz-Gu9P7WbDoKPlPIx6zCBKuVjvxhavZRCTRj8eFNsMSfjYgU5belq3O7WPbSLFQdsL7zgWi1AZOyUK1HFQaqttCCtc4sFYbwMagnIfGw6mzQ7W23TrPuTEfC1fs1KyzXUFUeAS6k2ggZs_KcQ_uQIjf3HJPfB6XaWeoIMOC7YWyr4FNRTsUTb34WfRGglfMlqa55OH_HpQgMRI0s7ZoLVUWXYwy-5cjsjqwNqpM0HvSJHm9tlBGXfvwN9_fPZT-njMtfef3QHc_oz-QLKIfoPFvDUu83Zv4ovagvPjX9rtTGw9zRgz49rKF3ejLCYUFhSm6LkKbxbNCuoOv7OF77imefSEVxHY-3RO7AwJQHbqrSYtJ5o_ggcqqIpIDz2v8CA1Zm81ybtGw5owcLGtYXtjBUd4xf56nCHLjwIROqsN5uEWGMOsmPCjiPFWIEdXLEylKFaHFW7kLux3UhF1yUE1qGfpsGwhlRSi794dMEKxUh92nS7ORQwIJR0xbDDPeixPqVIgnKiES7nsWgQwuYZjn5CpOi5EOwYQixhElEgvNkkIW1aMwJjH7FvgZ43pQdmWiq4pSHj67mwOOkHraG58GjcDLYADDEPOIR83H9V0Lj8r5OyR2AH5fAcIQFEpQ84OmgCO5502wFQ5IMoSgn2E5NZx9uCwcfRWl_3sWtFz713_VsK4GA4GYT5RRsqBqhsX7fRXUAge2YnSkGRHmUsaINOCa2bTcMilzCOmZiWfLXgAa_fFjTlLrJC0GMdkdhDKMyQsHgA3dpDDIu4kD8xpO3R0OfU_SlQtFsJyJ3Y=",
+      "summary": []
+    },
+    {
+      "id": "msg_0a03177ddea876b4016ae4d45c80f487d298a660472a73d26f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Analiza GRR ma być prowadzona na kilku poziomach dokręcenia.\",\"category\":\"shouldBe\",\"context\":\"Zakres badania powtarzalności pomiaru siły osiowej podczas skręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

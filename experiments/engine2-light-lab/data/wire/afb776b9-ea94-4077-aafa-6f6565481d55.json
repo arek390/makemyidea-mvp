@@ -1,0 +1,43 @@
+{
+  "id": "resp_0a67e026541b5ae7016ae727e7910c87d28e52c94f3f33c819",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6234,
+    "input_tokens_details": {
+      "cache_write_tokens": 2721,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 359,
+    "output_tokens_details": {
+      "reasoning_tokens": 243
+    },
+    "total_tokens": 6593
+  },
+  "output": [
+    {
+      "id": "rs_0a67e026541b5ae7016ae727e8246c87d28b902f2973a799d5",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yfrvkXX5-zKC_N-AI4hOdpKujPAl9iaKJiyveNUH7XIq_YM4DfT9kyUJlT9PQhiLeWhU_7P4zlHJZWU-XqxszUtAthtPrcDUcwYlzy3eWjyfiytesr_YsiZJLufzpNOEZPCJODzWfBRRI1xGEf1tMG0nBuLXzo0SSma5s5wHLcThdclRLVL3frh-ijUK9oMcAxvyRrAt1vQqS01fwk45rlzn7uFs9YL5oYUTnuDUfICXe5PZqCO0O----KOYXAq-HjT4_QBrj9ILM-Vhmr3Frxf3ZNtGX02Ew7qvmImdzE6m58n5rNofJj8rKukSm10O8G0nvKPcwCGIS5noTz-LOfIFz-GZpYRGUtAh5IN4JPvV4e038ZYUNMu-Jh-kHaQHakj-BKT9P0bEZvKx0Xe0UtJ69ibKfUBshv_3A3kfCL7GeoKZBrLUtR51CNsiqn7OJuaM_AGvsLcPht6bOO9mvat9W68t1t8RsUD4_WeZIEbhbWkDCYztECYi1EMFMDzWV_wIwMK6Y8vpjQfqO7yqc3-I5wm8RNBNqUlWi-6y9rPKyMAtTgCqlcdRQxmjn3EIAR6iw7CkxBaxJXrl6ezeVaKLcNm63EiCr6b6cQsIJ2C8gzH88K9KhRz8jO8dRrmyt4SWMDQRH1dOapwzA6-yTSYiG9Bk0WOmXj-g9_THq47g8kOUIv14FobjEf01QH50UmueGACqi9j4xc27pqR_JmNaHroJ2KSJICam-VHw86dq6g_pnxGdkVZ4SsGaHeTgF8_ZLJWOA9Ikz4yeAZlM8Ixx_592zBA1WQi_SibUp7pp8Kz93mF1dMiMTNMPEGba3EPF0cYX3JjIFAyY72jDROPaYfatZ0v7ePkGV0d9CzY9BLFdDjxeDoBwI12FB5Lga2v9VxNx-laZ5snITYAWt9PKJjhKYoXBOO2fL9Wpwib2CdDeCSaMVyPNMq8y_I1N6NgmKEbD-1JmWer8LYAPwQJMjVz56s7HaVVLNNmYHcYKf_dCtyMuBP3EqN_9zuNt3U0VH_CPzmQ44F7ZZUUuE2nRKckDvbLMqG6osLnbvu2KDJIybKbDzc6wuZ68_awkzy47B2amdD8ZgtZdW4WiJ2OAx4e3WnEdwPOl2WhbgI4rh4c0klbaa2Z0Hu1JHIEX_OYWpUJFqrUwS7-btHQ8NqJeQPlh8bOj3xcJin51kJLjBCFpBWSVRW0CDowNU_535cydslOGDd5xFYSX0ZDhFJkcMDU94MFjgrXOpdbHi8a4sQcE2RrUwRWbkeUZjS2UARwRqJV5tabS9d3MSbcrlQnNJaH-v9xvbZeo1xvqb-70i9wrScrWuAoDP5zjZpVGWA1_jHYkzJF_Cej0Z4D9Pur0EkgaygU4ZXwPSNRPsKAdftE-TXrV5ubwijKZAvPyDiAcByHBdVJZeAp6CROOEioFr7O0S3Xk4wOudUQNqwJtVqkcmHcIRHGBnQbU1GYGDsguro-2kaxZU3B2C5iFNo2ZT4HzQRlloJOc7jmYH_dq31hesyQh5BagDkwsmxbAzUHonEGtFCx8_ks8sDoNSIJECcjmzbSCl24rFx7cTYHyWXqpn5naiR2oIXCpvnYSsWV1ikdUloMBfZ4jyhx7BHxoDn_TMErlHS-M61d_M68xjMH1__8SxYuLFDiLRZIE32c42hiG2tDwvY1EpbUxDciaew4XBzxyAEjcfZqW8u4REP57PuwhlLfIDIHYZvQDmz28Z1HVDNWLvy4XPiB6udMHFdb_waAVmxYTneGo0PnLKR20LsXHsNWhIlDQ8GT927AG8OBkpTTciPkLavESScsK9dGc1sUedTRpndwTr-0a3nJbzPaMgDvxQs-esDBBHPPc3syFrVSMYghr-6ec8mwJNBg1XYHJOeSFvtTATLlco1x4aJ6Obv8UBx_fyCi_qP0bc-jcdz38SMynbSUk5HBk7ZSWb5Ug70mOhCJWOt4lCvfXgD_KSyt3zjMA9AJ5gNF5MsgCPJ_Bg8QDzJ00gsef7hIzN53rhIQqXo5_14z4QYNYxX7K_0DFrvnXl1SPQAeNjERfetqL-rpyqHbW6y342uV2xRWcy_sAyV9qFYCq_OLzg6U7LH4AeWrT2PX8x8O1CaxwRvmWEMXtXt4CyvSuT-I8mW3x2W0e2-cXF6kh8ncGfua18rmsIWfe3zNXih0GHcRr-Yn4sCmwY_bmSg1Mu9BeR1HajVl9slMx9IdSacCE9Px4vZzqpjL-BOXZ-9N8ElGfS05B__agaV9pSAyYR0CkLhdjDeWhyivLvDNFMs8Xu_qbuYEX7TD4FYaU6OW4YHr4jjE4ftco2RTpLGAM9wYZ4XEtkacCio6kVMHedsVT0-w1g5mGFSarLQiqRVZQXgWm9QsEmJDjKiZmNze-Q4EZENrHbmwUVfzNiAPapsyxem-Jlh5kGQk4nLkG9NFaOzgf8PWJjDszgOT4YRCDtxNAAegWROWWu8dXeYSDOLpWSuK8c0l82WUmGnxZizIN3ONATX8saBLGz-GNdtwxHLJ3Rioybr2wpYbkmkKaC1_9ezLhlse6VWhhj1lmGGfCr1Dw48lvZru3ZtCXyUrWNZhONQsV7YfsDp9qcG3gDX2n-9MgAz65VHWOWnAZfbU9HSeQ6mcMofuHnpA26slvRTymwWcZSrxJUT-U5znZGeUWOtu5ZeEue1WiLldRwKqRla9hamNgi5MZ1AIhsnYSJ344eFbdIZVQsZ8B1KnAGNwW_bZh2npopnWjmiJFzIH8CBaRA8PdOKTFJl_ba0tFGhoDeV4L6zGp_nIM_3pPRZ5anulLAJe0FxuIMO23EfAgo0Sdmie9nKl9nkbLKZlLoQSISKY7U1TOhwpcbtzsY6fPwEmSQiQOVj2ZdFCKJ7OpPc7WU2zFG-zkLqER0uvackfmEZvAZMtaB6NewolCVbUDNrI-XWAR9HOYcT4pdLvBzX7iafRk0LE3TZ_y1Lgow0JPxj-w2aiMBe7bqyg7izxtezURTZ5RtVYkcHBd29ZAVht7vdN-DAi5mtr4ytOQCChcE0QuCD-U8JBzjhKFGNo7Ccf_KlNAulgpKaXvJ0iWV6EHvKfwn4CBlRm2tYXXSYedOwODLyLvVb7qXfrsgKmPL9am3HA8-3n-tfLPCSyODyI4hl3xDzSpZjqRSUcOhrdlOBV7AHafIys61lv6E4h3wUeSMcn9VMeQqYwI06ctTfvn2azVhTCiZ7GF7lnIjLg-u1FlPPxXxFE8x11wsWzSJ8b_phcytoQrmpxCXjmZT79eXsT-tCCPTGGZSbwtxme3skxp71FMyA9K93joC4pq12l6cEy8QDI62bB-PwU-0Qv0oeD9Qm6uFQokQarCOraDpR9VnSSjTl8mAZT6H4Zn8qpLLhoj5lpL6ytKeLrNyKjl7dfeTDoI9rIOqdofz0K18yBnwVIJs22julofAfH5wQA5m2vTArakX_sn1zv4eLLO2pJah5MJh5nWuDM6mjE8_OycS5kfCbNzIfmNzqYAXS0SjOeOozyy-76pSi3pEIInMQPGxcqz3O1PX-rA04Jc4tEqFwjEMc9h2JeAdh4qdDQ3lFJjrLUFKy3M-RzbX6FD_-9E1XcuJE6uxbqHipvnjd1eTDHyOi7LH6Ti4LGDzl3AW6UYtfPVal_OA-nPrtUbrjx6HiWvyO9sdTNo7bJ3uHKM53vHw2FDitrPN_XbJMt9xXbgpDkyr8t3oKCjBXHlgrO39P147itBmO88NMmreaFmIVEe79RoluDmX_1BuKWu25DLyPdQWsfSFX-mEB9aPb1WXbwmiPYrLVwLnh-8QllW1pj8zwKczXKPA1AOosD2aRXg92s2JGhvS9b-zu-VykB3fQyom0PWNX2siVkW9I14W9q8KPqBLMk_VmCUNYzdrBdflRpr3KJYUGM_dsay7RbVJ4_UcMLN_u8yaKjjxarr3Wd4sW8TP2Syr8GfHOoki-TTxtNEuIvbPdHHIlYCgAFCzmxmYWUB0llzkzctsd04kiXxd2tCO9hXu8qIHQCkfklbcElaK6oGdp7fHPyoB4NGCtRcz6EKLCzZNREREYRAkvWFUEmawV5alrG7s_gPIIZbOrS3JA986soZwzlYobMGtldooXZoG7zFM7-0EOrnbTDqsHNOamvPbDnY8z8EdXN8CESlwoCkNhwb0ntz5CBC68SkV_hQMbFVhRbRfOjmWY8_xWfrwnxSF8DOhsh7MF8y458Wma6jCDSReUWkHgr280NH91DQLRxfT86vHHZXOkqkFIa8hydpwHkvqLJ3KPwk9rWhLvPKA6sVqGVkPaq9gQdFyKXRRuKMZVFMaSU8zTg5wSKCHMJ8yy_vgQxD0SDYsIF-HBgDrBhnMdxHeLPt35wMfGL_hR63VXjdAzrSHpZzVuHoOa0zk_xnqrnEvZBj33jiDrDSRsXDrosH7GuAQsJ-E-JBiYUQhZRANvULzCl-82L3IrpwErnogM-hdUesQ_bIbWROfPOpBkAGJhsnAXx2wFah7ilmja-5jOOxzPRnNgglcwmDz7VViQGDq6KTVZ17SRYlUuWRDLuM_PdubyR7gPNiAAa4g-q5asIYi04UbJ4-rvd6zgDvVog6cs54I3kHy0nYicA57kJB3ybZGk_SH0nbtnbKRyQFdae6x-_b71bLNWlfFxE49ZIVlW5eP18xXGHOftvES4dLMFiugLiq0XyElGqiVwD7qrqAgdgauT8AyPk_k39gSgoU3C9gbH5dqpeqTZT",
+      "summary": []
+    },
+    {
+      "id": "msg_0a67e026541b5ae7016ae727ea9e1887d2b31bd0a98853928f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik najbardziej preferuje utrzymanie zasady bez wyjątku; jednorazowy wyjątek zaakceptowałby niechętnie, a nie wie, jak mógłby wyglądać kompromis.\",\"category\":\"shouldBe\",\"context\":\"Preferowany sposób rozstrzygnięcia sprawy pracownika, który nie chce zastosować się do wewnętrznej zasady przenoszenia urlopu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

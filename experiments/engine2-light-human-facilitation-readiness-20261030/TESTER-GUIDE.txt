@@ -1,0 +1,31 @@
+UWAGA: historyczny eksperyment zakończony. Istniejąca zgoda nie obejmuje zmienionego kodu.
+
+Jedna naturalna ręczna rozmowa Human Chat w Safari. Przygotowanie nie jest zgodą LIVE.
+
+Po odrębnym zatwierdzeniu scopeHash i maksymalnego budżetu uruchom launcher,
+otwórz Safari, kliknij Rozpocznij LIVE i pisz własne wiadomości.
+Nie kopiuj historycznego scenariusza. Nie ma obowiązkowego tematu, pierwszej
+wiadomości, kolejności pytań ani wyborów perspektywy.
+
+Limit: 12 tur łącznie z decyzjami perspektywy i 36 wywołań LLM.
+Zwykła poprawna tura: Luna → Mini facylitacja.
+Wybór perspektywy: Mini facylitacja.
+Możesz zakończyć wcześniej. Żaden limit nie ocenia kompletności ani nie wymusza oferty.
+
+Obserwuj, czy Mini rozpoznaje cel i ograniczenia bez przedwczesnego planu
+operacyjnego, nie powtarza rozstrzygniętych pytań i odróżnia nieznaną przyczynę
+od braku danych krytycznych. Krótkie wyjaśnienia i porównanie kierunków są dozwolone.
+Obserwuj nowe, odrębne ustalenia, zwłaszcza notWorking i shouldBe.
+Nie oceniamy gotowości; użytkownik decyduje o zakończeniu eksploracji.
+Oferty perspektyw i cytaty userDirectionQuote pozostają oceną semantyczną Mini;
+nie wymuszaj przycisków liczbą tur. Brak generatora Action Planu nie kończy rozmowy.
+
+Zakończ przyciskiem Zakończ rozmowę i zapisz wyniki. Zachowaj cały katalog danych,
+w tym wire (oryginalne odpowiedzi), control (requesty, usage, koszty i rezerwacje),
+sessions (pamięć i perspektywy), turns (snapshoty i diagnostyka),
+browser oraz browser-finish (summary, transcript, export, stop).
+Eksport JSON w UI jest dodatkowym sposobem zachowania diagnostyki.
+Błędy obserwacji są raportowane; nie zakładaj, że nieudany eksport został zapisany.
+
+Nie uruchamiaj ponownie zakończonej sesji ani nie używaj starej zgody dla innego
+scopeHash. Przeglądarka i odświeżenie strony nie uruchamiają modelu same z siebie.

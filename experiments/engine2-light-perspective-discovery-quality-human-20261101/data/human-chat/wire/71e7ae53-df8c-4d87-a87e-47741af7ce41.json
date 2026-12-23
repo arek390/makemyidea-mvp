@@ -1,0 +1,43 @@
+{
+  "id": "resp_0c2df10499f36681016ae71183907087d2ada202f5ed5fd6f8",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8285,
+    "input_tokens_details": {
+      "cache_write_tokens": 4772,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 285,
+    "output_tokens_details": {
+      "reasoning_tokens": 179
+    },
+    "total_tokens": 8570
+  },
+  "output": [
+    {
+      "id": "rs_0c2df10499f36681016ae71184020c87d29a6a45eab9946ded",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xGGydDNqKATDLbtQa-WEuyXgB5z-F79WVV6yOrM3plnJeqtUk5BrDdURWT-zfUDmW9L7XOVLyAZnDf9UBsxhGB5xlCnzXxNpI9l9Z4ZYHbl6sMThHdaT4pP569P7gXueo62K_cNsmYM5LnqiMxlqz8s_963Nv0cPXThYW1bM_ck4iED_8PkZSgKzQuJnkme3dUUdi7PSkLg89fZ8uv8Q2NIiiz0apCYl-DElOB7CeLbk_mG8mjZCEPAAXl1VTk0vk235LI3vo_Q5xo09pLThHM6wF5DTE4FOjHe7bzryA8Y9bb4wQ0Uda5FGNjpi2qJQQRKMiJXI6FkZAxcaTzEWDHvzYnqvBkFlLslzJ8qX4wGb7RC9Mep2Le8w3smXnj_eKE8275535GHT-7vAxPJlH_fv-J_G-7j3-fiWWFUu44yGkzZgZFmZnd-W6b3GNYH_QbnJFJmttTgSY5Tp_nqQ-0gT6duR8HwGDSUiM39xnnqgQOlipu_ACQge7O9NvTlz2CGgHYjMwXudmmMwDA4fl-0EkFq52u5YcfHh_ZHR6iK3UAdBYw73AumJUgkgsi29_JNjny8adexK5hbGkVlGsQ5911ZP-z9rpMQ2FV9vKoDi120At6wQcnM-dmkv93hK3XN5KQvDv1j8tHYDbwP-Hc1AeOzet5maRV0lStQyaKCof3wb002W2w_oLYdPFTQiGMj26xo5GqI3MADgOmhZ2PtdZuOErja76sXvwnc0qlucx9LT9ulC8w_p8YIv9-Nc5NnopKsw4CjdnCZgOcDzlIniRS-ZGsc2G5KlopPd0fQkDALVkx3BqAKC43dmUX3NF-l_-iRs4UN6vb-Y7gRNuHLS76wb195mFl_S1wr9rzngd85hT7INsS0pnRESSBy-ShtbBxjuafX-CXgr79oke2tEURiOgmiYluNIWEmFyLgI7tlroHF7sf3opBmJaD8IltAXHTi5mUsnWJhc6lJnNnWSs1_0l2JU-YNUroAR5WXaOJvXVwUqAnD3lxcNiaPG2flss9nn8BGDN6Qw9AmZA1sDxNdqKlMeCPwzTGjVqAqaqhJ2P2wlHIu93923GnPfpYgvUbI3pep6QFZS6Bd0IXqBBxcVqNtjhkSxvkR7zZbz5ZVMNwQodqkGHr5HQR403CE4x-WcWEiOED9I0P641lqNsjy_YWtCVQH64ZE7W6uXx3wNXpgvtQmh3dZ5hNCJoGeAwz1TmGIncxqvHblja07IbZvxs9XlbZHrG5S97ibm7D8PC6mqoSHepEpXDZLcmLGGIjxz39ckoo8ZBQa8epUHjSip94VCZrNz3n6PZPRH8TqhF7bzNG4CmwHRsfvxe_Tf64V1DiHVSKiISz7Rqyq7fhT_k2PjqSMrjci5H6S6XkFP_7Cy4X6rGb5IJNGCQFvzaeRZ_ysXazSwTg1uDTF8MyL3fhT3G510C6qdyClh3aOogknHUb-Nuwu75_QbjZzTqAOTqEVccGjGqdhvexwXjdDrgy1XdIJlnue_mLS_SiiNZh-_sn1_7u6GxptL8oQEKl4UkMQ0g9xL6W3yau5zvrWRySWwGj-OBDO5f0j9tv44ogisk6isMfJRojiZo7t8cA7dBndOkcLmWQjDp4SEBEYVdusFqcwQyT2s8_t4R4qd_1qkf3QV5P4Sp-YBIocAT46fJqiojPhKSQJXIOsnstkQlqf9WYZtfeeFcybfsh6nTvDQrBBWj3ZSMfmlCnsYjSSaYxEtVfOWOa1ogMTtoDR2U3LJF3RMVE6fwGVXVlhIve9G2A4XS2fuB_JcIQQ-sJ9sQehn-_qOF3cY6nVbv-G1K7Ew7MFvFRYZIoOc7yBtENe-51u-HVpzbNrdlXbWE2sQ2t5rmKLjbrzPF9d4xFBFeTPzXI1eFU9Ak-1cj7aJZdEjzVMdTk1_VkmwsjJSPf4MXz44yMpdAPpaUkk4SNgNmLgniWMOowk-vr-otKNQ98b2EcRt-PDrBB7KJnAxUG50Z5dpeLcIr2rePjmEaR51ySllISmJhHOR_4hGW21TuXyzJcGQ0BmASBfT6QFQaOfmOwLrx6PDKDHoLY9RWUoJUiIKJ7MpMvAI6Q98l4Iy8dorNlZNRiuMn4_X-ya_2XBxUZU8tjTHHWt8LjXobWNCrtGvHHlwq4hJMfGoHbK0Ar5C8sfFyxfoG6QPlp3k8-_2ZsqwOoGmf-mT1CIuMOfV_C8kHKwpjKUWH0H9BG1f7e0RwV4BnnauWrGCJPZaksAjV2YvaIxAJfMYN_S9DEqZEdWIDKGeWcbKDVNTwaQcGiTRe9cwQbTIwHbeQqplfIzE3-sQLLSjOBflBdDjX5u_HYbR7IWnc97U856ShXsMltAngUq7rTDHNBvMXmyicIhxurRLRR9intzFu4_8_0qjPpAk56IJUiFppUZqt4ikBWTABrgfouhPRqWRWvb38Qj_tGDSJ_Kyf5VVgDZgVi14kc1V_6RMM3yf5suKlr_7hIuIyySh9FTsviztu5EhaeB3gsRTs3kJE5BYfqpgjbR8Fn8hsJaJNNMcYXiAJgQDa0Ksy84XDMYFGeAt5xI72seLKHQq0l4ZUujkMkcZx9pvadMyb_gey274wc1aLCIfJJDYxuKh398CcOL43aQlqvCX7T1T_w2UVtMxBP5jgJNL-NwHSzPI-ONETUg3Ufz8G9ppYTXD7QtxwQIYWh9kX9dpc6lcig6n6XG6_Ewztgv7KljgszBLuvVljvHJcXPg6bsPtFPTzqhR3iJXgXmbJ38-opWEyu0NNpYLtW0a7F8mTOA6z6L2KOnQ_k7fqa6hKLKYmkl-9bTA9L9XSoaT8VuP__SzvhQLhoOzs05MAyHhuH4Hq0g3rWthR2vzIPzDIpQf-mkRvnCgutgD3rHywpJA8T8Iz333ZLr6yUNnouUhOD0skztiz_d4gI7Hqauflp_srt67US79Ov9fEdmQf5NiqvyCw5tZ_7nThy1MM5C2DaDEzM-jDXcJ1rBTaTWGJpOxFbmKW2IMLTA5BWwhyiLqTonMZ7k8sjMHXfT0xn45RBueGGmQ0ULc4S7SPyYRG9uYRkpKZiC3r_HUbL_WfK1vgwQEibG3omGsp4DEYtE1eq3SblpYBoqzCO3182N4-vTzfq5p_88q4xjx_1fglKpJZ2ZQxkEJBi3_deqkgGo72HAeRknjn_-gOPQW08ldzv8OwOit65qvCRruGQfARIe-2GXrc27LTDayFzjTeu448WnsmqsDmP8v24RMn-Jumj6ZRYN2dipqH39EygWaoDzTwxNcIrbC05ExS9LgC83EHw8RPsw-XArW9i2Jz4QqX5z01DfsDhR0Xb-7sKYMdpN9yN5jFwrLSo5fbIHX-BuSTI0thSNEje-JXLgP1-n6oQIxVhWzIPGSkg0WtOZ20iTg_qgRKev_1ACRyhVdbYoFUCv0TmbZK_oxk-iMptWsldseb5463JTGhlc2pZp6N8oLsmrDDLetaG72YaZQ7nelTV2cy_ZEZux390O6kiu5sPUXnQA_3_DQM4_R7J8HI7bSr68YeFnjEfAdjNQ-g9tFOcZiA2Mk1-3aSez0Sndx7DB58tKHX0Sdd6McwnA6AiLzxw2tQ_DVLUFVpkuqMAneiavhQTQMWXOvkWYWDnnxvQr9YqDpJEDOj1ZtNbgn-yEKeZGS3RoCMdRhAjLrE1dJWSrKaqr4lyol3KqFDFe3P5WHGdSju2Z6O-RRYj-EkO50ZVIjhxMF5PRitSjVVqBCWlEAkHz2cbodhq-nzZH8Pnj-0RG6KYj0UWy23c5j4y29p69vg5lImM8P3yA9b1kW-yJdsQ4buxhByw5R02v5qxpxJu0-eoKnlJ_tmFXSOI9km5I_ULq6pmpiAcQ4K2rVLtszWdImlp7mDbU3K8MVQ3DOW9nEgTnX07EP5h4HyYGsvKnfVpLd7zPU0nrnT4yGBBBICnNNaylGTDzPQNgMZNk0oeDs9JkPF1D5VkcdCJu3lN-c2yVIR9vKHSDHVkx5BVevL6Lmp26LbRPNHs6M82bIZMeP_uFmXvb7x5YYMvgzYA_Jca8YARxhAEj3gsYKELvKP0bzU7Gpt-ZlWw=",
+      "summary": []
+    },
+    {
+      "id": "msg_0c2df10499f36681016ae71185bc7487d2b65fdac9a29a1c88",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Najważniejszy jest rozkład siły osiowej w ostatnim momencie, gdy osiągany jest zakładany moment dokręcania; stany pośrednie mogą być interesujące poznawczo.\",\"category\":\"shouldBe\",\"context\":\"Priorytet czasowy oceny rozkładu siły podczas dokręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

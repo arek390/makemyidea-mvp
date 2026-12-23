@@ -1,0 +1,43 @@
+{
+  "id": "resp_0861bc0374b0ac2a016ae72e42ba6087d2a42fe2f73dc4f88b",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5671,
+    "input_tokens_details": {
+      "cache_write_tokens": 2158,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 390,
+    "output_tokens_details": {
+      "reasoning_tokens": 288
+    },
+    "total_tokens": 6061
+  },
+  "output": [
+    {
+      "id": "rs_0861bc0374b0ac2a016ae72e4333e487d2b05caf8cc15a8dae",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y5GdUCpaPbHsWxwtPEr6herqXkCBpMMWVpZWZX8y69no5UtQeFDcgMF00Zj7Wee7YMJKoT8W3dIG5Nr1j3deSz48hnGo86HEU-bL6eUTRGXQMsBgIuWWFNaKaaaxq2AWXZwEpxjxAZO8Zf1y-laFRYJZrGEurkSlWOTeH1Ba58UzRplAIAvBmqEMAxR-UaRa1F3POSaU5vifA0NTyK9UPu-hR2U5v_eUyXMuZEb9Ex8D1aH1u9ZC-VunlOh4Bo_BlLcm8APP06e62FpYAjCtZ0v01WkTvVKd8TkMQoVuvL5Dt2zGoxZbh4KwcI7St4jUnqmSwywVe26G4aEYrXP-Y6ZiIFatFde3zYDD-aCrvjsu_oE9HE9M6MC53Wpxa460-DMCo0_PaemCsMCollh3gnfwoWwFJ0I9E8jtNMClmrg6bnJYzvabhfMNJpb5GaxJKrlEI2MTSgrxwLOMLGZc0fz6VxRs5palKWYwjPeigjr0XUZi0RI79ESBivvFlPHXluRMZTtM4RAvOPyLEFMnr3KNs6w0YB5QZjt__tRnnwBfMMaU_wfQR_LHKE-YDSxF6tkj-umwjb_wlg1EdzctAWiQwIgc_C_rbJoLizy84TMmY4ay6KrLsjyhA65i2jH_sV9aKGgtHDVEtTyNF-m6ev6TyEV5o4kzERpTsDqtvnznhLA-L4KKiBBymIwOVPPpYwdOj_uwIg5O6nVnltHJ2Odge-YZ8jqrenVVcndHVZvaAxxcvXWVrQbDCupJMrvRO33zD2HMmnrIryDUHgi39SRhoAq-EpnxbjTaaMLP_GeIGZXc2MmZW28GNwXBJCmnMGUhRsF1y4rMOFOfbd7iTiMsjtt_n9HUSbp0gVb-_hAEnLpqLzE28SAl5Fryh_mAcVLpP5siC20FPn9LQm55Utl-Km3-f-xmxF2hq04arirbnXxMvY3rCHFWbk-GE7gGQ6BbbIpBG9A39zCROi7Qkvx6Wj4GiI8-704d0G2RyjbYF2I8fdmbRj1aT4KzLggAMC5X1e7x3YH1q0m-is1Pnh-4OezVfXu8FbCPbzBt5_LYMwpXPBXYSR_QDTBrKFslgnGXriT346m0ZeIUhFNDxGE17BANxJfPoSigaeOflNSg9Oh_7JV-PFuQsY4_DKElmMdhUl9T3YTrdXv4PspScLtcOh-Kh6qeKffLARD09gPaq1nUm0_Ddjm14_-UqUxdYa7ognyzpHxAtzUrNBxLgD3_dDm04b9y3SjqehMVbG1TSupJFUvmZCLkIwzaLohQhyGfVxWeG5l9k55Km3Z-lHJCGlKy2tVlrgjzB1gCYUVjdueaDgl4UdQeXF1CLMX-9A9_xUdpvBiPc6nnVQyMdUOEnIBpM6olEwNqgvIMEnBGTOpTbnvQb37eALKoqWNeauDWPJQfhNSTM-Yz6kS5J3zE4UxFMG7Gz6rJpFhyeEmek8LO-D1H7FoihCVmG6bOUqdZqI1MwUwtHaDk3nNSy1V1SruMKsXopKBgc8Gog3RP0jIY8hnCNjzeqyKH-RJ3Zid_Is_Q-mhzSE7V6qYd2z9o2Z0lHk7iMUABEa1edZOu6ioiEx9uiXF3TdnIsljSGEA7xpC_XW1F1aqN79cx8u1H-P4hhCgoX-4kwvRPDyAlh40CB92E1-CH38dXMjq-Y1eLZlTwLOkfI3ytm7AYXG84dTKly8qb2sREjut7c8RfjzMdPsW-M-5tR1bAUTLgBPLds0YxQROJR5DQ5MqRkVTSBx4-J0UgbiC8VOmekLyDZTC4Q1x0iO7ZEu-oqwrDaZN2G0VYTBoA3L7GxkZtKTv9NhbYx3pbVNv3jRkYxaoC3s442-cHpLEEMyi8ldRec_H-UCr1pGibom9eWQWo7hGlIhdPjqJtet57jiWWnhy8U8WT7FWnGTtoGLRoLTu0SXBMRa-pogTCai-_3TzDRE8k0vRKv1hwE7rQhonsESbh88h6-nb2CstIMGt0JcvWtnuI5aPls3RFMXIHqZoPVOXOhM03dxSPdPO5Zg7JRwRUJe0Y0hzQtICkYG8zhNGJoOYQoK5emhFKXHgsOb6DmvB5v17c_TwMM7sfBi8XPQKlmwdb--5Il0UmP0CSaAfCZ_jRgPrR5zr-j881ZzIU1bMDDvVsPZLi3xox3HJGGLOP2uMdYUIBvT5ylc-m4Z88EowWN1n1cwI9SApJg2RUPTbAQ4162wQtJgXdb4uZ8PvlqVvLwdvSOILEa9b28wzH-_M2U0WDtdWjWh6NEwlRuUtaRNJZD3kDoPtTjxTMUM6spV_206IuBOPwA74XjLZyNTius_38phmjcEBDWhyQDnCK4fZRgwm2aY4KiIIdgXubNzy8-BikmUQGqCXnlV14BEc4CeJCRuMBZjSjEBCt-wzC62GuOwh4vxtCNEW2HZva0xIVUzL78AE6R06P2hDgf-kuVqobBTheK51I2pQ5tIuDYXC_fRxwrXtYgSsLo-dbjNX-4Y_XSeWJGPKa6rFXQCUnLIhbpP9YFWfap1dwtYqDa2dxqiMo_1PR__mikdLpxCVFZcF4pxEUk6tLnzXBNtZBEGrLJNF3NxMBqFDC_nG2cm8HdQ5pk8OkblARG7KKYU_VUApuGEqXWcGU9qTmMmE8DvNBMJ5okQ9dT-qD-gUpuJiNCro6Os-DQElcvCBnZPRwXmQQgSU31-3dRi9UbQr3yDGrqiUAowFi0KcITTe1LOIpGV1mrSJaqz1Woor2smCBx_oBzWPlQjJrBeF0h7YcAQ0xEjyxl0_g7CTHsqy5yymjy0F3x2k92jklkAwHJPF3YPxckDTsaFX4QdBt-Hel-NY33DfcGqlEU88f7gBbW9jEd6PethmyC4QB-IyNyz9QoanXLa9UqC4A7Hnv_eET29D2zLBQliprOjurBKbDH6QQBwwL1mGlGAkj_7oYFfag2vXIaYMonMOI2W4PEh0WRPdCKmonSDd2Fg6_S4Zc4Rm8dyRJ92Aip3h8MfEj8XLg-W5HRNz18VOlrlhd4RpEQJiI3HlOl9nPWtZn3pRSM1nq19E-2yfmC_1Xw6kJDkwRwggZx0OhEHVMqFASS9_vLHXBpcp3LY4jEIkTGFdQzSAwA4gw_LkoZOf68KDxb4XFNmE54tfy0DlacKMF0lcqXUTSn9Jq9GrRIZGyqkh4YOwTIEVQeNZRWHmtw--GAMBefd2dfEhNWWWnsh-EjWCYdLajw-IE_UyVECTIzKIw-24_b5CUmEDjvmsf71EVFHa9awQGffrFzXWKkyW_bpS60Ra1bK47-a77CodcOnS4Db_iJPDDJ9ifdujVdDooTNEoqW9Svg533ZzxK9fWYWbcKSzO1A7Nfd4cO4ReQ9gZCZ4ZZkJbVa-xfbV3tnglIZnCLWy121dt6lF7v1trSsbNzLxwtT2SV1Ul65o4qLOsc_P7X_fOzBiUDqHRvHKOhIKYYWUQ5V7aUn3JmM4u1I2s_Fwvs8FNKdFfHuusOHqjzinEn0gDCYYPwZhlJoG008yRuGDrP1DdBVHY2OBBKOT1Bg7UnJCco2K2BO9vSuKG5kV72-xKef84c7-B70I-EyArMt3dw7XosKi8WDSATlbAUHnpgP8z55agJ2agFJ3IhLDHwbJfB1pVN0cyKwWkBjWuinhQD7gN3FTw-8HSvWkOV857QGWk1YaA6efk6QsfNwALk6GAdVTuKhVOWNjVjFSiwq0hAKWXIcmvFC98eXwPn1Y_ny3lKyuy9wsP2TEic8sE7iBBtvwwLxRFtYR-qer_wb3eRahUMpccvHxIJaWnnu91QN_z6EEOe13HoO-Rwkt2MkujjcjfRuQbmTmPv-d3LN3TQXi7SHqKC2QmsSWWCrXsXyPv1aNey2px_t6E4dHYQhfJRKTMI1IjZeASmDIZNYJ1ZFu2VinEUNijZRadCzFSePFbvciPKzF8ecCG8S-U1XMaH0_OZo3-py4j8gji67sAJGkJTCFYrSt9fO1lXr-VTPP0dgUT8FjLbOLo4GyecTqRU5CmgyXk77HYfvgcLd7oXTOw1w7YLwNeG43B6K4Wi0pZ61fpoQB8aVDtJxHoDEdDSjFff9IrnxdFqHmVrb1EwvQdxoJz3z_jRAWlL5X-jZUJlcNexIEX8ykQaj6pIwzGIExoYsy0jXvXKxTUhUhoLNZrrblvXbzoT8jtoShkZ9_rLATSTJMXDEXd-DAsoQc0egvwM7yAOOWKdKwhg17YUV5DW6VEcDXj-66ywCUFzbsjf1BZGs_YQ2dr0qVqYcI6X2weZgd_A0bZuwK-BulvSqoR_sXPntBWxUqq4cSMAIM1yLjRAuqyYOlRAF8Bty-GHVxl6AyGv8VagLr2IBiBU7DqtTQY37tCjdYRFlYZJvhLrXumlxUSNi9s4eLCQkgnH0Hd5j6TnjVfP-tjanH0y8jAMF4bZnd5qV0gUqOdihGs3vFgUuBlaKCgNM3a8sMbwvnTfzwC_rXuBI2byXl4xTKV0hyXL7u4fG4Gnu90cTOyTR7rsy5M2gy2WrHtsAhrpbw-VIgBdCYBcy_8Zf3jTsCyrE-6tiXPzo4KJ3JDosqMZNOh3grMc6CwPVpUPeuM4S7v8PyCPFOYbhpBYnTW6SALaE5udlZ8eX9Vuu2HtKWQj59YmCd585uz_faD49-GGYxONAcOa9_A0cdxoAl9qyWS3z7NLR_uCA12PjcIu2pCbtes7HKAiSfGOWqZEB26jiy17agtx1oh8xxhARSpgkY3dnTGHej-ZISXDEkPAizEKZHpY1ps827vdqXsVMAVSnwf3wMcr3jvKRBnzbAsmFbdPqySpSusj2wwxCQkuiZnFRBGOUHgeuaZW07f1-7wFBOMMH6o-fRUXXuF2igKx-Mn4580AYYwfEVRia5C6w6DMHhJeeFYvZA3P1OaXifJqeFoBhq8kXwFD5kWsJTYrxSa5Q8frQHToBfJ0K5LiJJx_O6WKCfTbslBIzRv3Z4Ga9DLvA0gZhGEb_a-VRejeQoLuw4elH_1dT0qEwGhKj71KSoEUPTL1KY4naYBcSe93S6k5Q89SGHm9q-A1Du81qqCEY4A9N87cqv3elD90eNe2UFE69H7_69Sh4LQVDKPROLw7wUpF_5q6VyvfO1TMWs5xZro8KQ_brwn44uKptqE1TKOjeaai7S3m-57AfLWr6JeHmVDwTnjZFVVnrAuhhNntYMP9lsIIlFVv9vqsiIgvirD2R-PJbCoI5XEf-cSQvwATkO4FiRY7mqlMvu7T_vgS1hFHDbULQxCG0FESqshpgiX1ah1Zy4moTJmxboF0lheSH7HY80UG2EoCvR61-iTlr_wOzC1t1l1oqWnPecH4_gEVl8PZD9tQ==",
+      "summary": []
+    },
+    {
+      "id": "msg_0861bc0374b0ac2a016ae72e45be4487d29fe8c42e1c01cfef",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Urlop, który pracownik chce przenieść, nie jest dodatkowym urlopem okolicznościowym.\",\"category\":\"asIs\",\"context\":\"Klasyfikacja urlopu wskazanego w prośbie pracownika; nie kwalifikuje się on do jedynego opisanego wyjątku od limitu przenoszenia.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "offline_tests": {
+    "pass": 64,
+    "fail": 0,
+    "skipped": 0
+  },
+  "typescript": "PASS",
+  "syntax": "PASS",
+  "whitespace": "PASS",
+  "playwright": "NOT RUN: server startup EPERM; no browser assertions executed",
+  "playwright_discovered": 4,
+  "protected_files_unchanged": 4222,
+  "unchanged_core_prompt_model_memory_files": [
+    "src/engine2-light/README.md",
+    "src/engine2-light/classifier.mjs",
+    "src/engine2-light/contract.mjs",
+    "src/engine2-light/memory.mjs",
+    "src/engine2-light/service.mjs",
+    "src/engine2-light/store.mjs",
+    "experiments/engine2-light-phase2b/engine.mjs",
+    "experiments/engine2-light-phase2b/facilitator.mjs",
+    "experiments/engine2-light-phase2b/problems.mjs",
+    "experiments/engine2-light-phase2b/perspectives.mjs",
+    "experiments/engine2-light-phase2b/transport.mjs",
+    "experiments/engine2-light-phase2b/config.mjs",
+    "experiments/engine2-light-natural-e2e/config.mjs"
+  ],
+  "modified_files": 9,
+  "added_source_test_files": 5,
+  "paid_calls": 0,
+  "new_live_runs": 0,
+  "approvals_created_or_renewed": 0,
+  "stages_2_and_3": "not started"
+}

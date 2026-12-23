@@ -1,0 +1,43 @@
+{
+  "id": "resp_08ebf4e422247d73016ae72182f71487d28ffc389dc223642e",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7007,
+    "input_tokens_details": {
+      "cache_write_tokens": 3494,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 288,
+    "output_tokens_details": {
+      "reasoning_tokens": 181
+    },
+    "total_tokens": 7295
+  },
+  "output": [
+    {
+      "id": "rs_08ebf4e422247d73016ae72183e2b887d28f7fcbfaf831e115",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yGGQCUOtf5HHDcRN7kDVpVLbZ_IA1B6eTKRrnkIm7n_SDlQ4t-hGYseGelOSzzxEwlaGuO7aIvR3uwBPjQRgLb0DpbUJBkFkmPuntlxVjMFXjHWWQcMcd-H_fKZOkcfzYhachCS-KOFHxnnKu4zN3wWqzUR4I9gVajqH_kjdZltH_m_BNWNVGBEBJG9S4u9pVgOUAfNdC-8HVy3x33_gOPYWVOzaah_WhLMBUtRdd4Y8as1HI7p-1S4F3wRxz3FCHtoc7pIRPO-vE4fsm6GvSnvPkIBGCulk7_EwKQiY7xQ6Cswzi0trGsC98FuirtIFSIlp_Pmo9crZ6l_6filcSSmmacKd1Lc3He4EuPnIw4K-UziGvT-YziDDGSOtjNlAUPrkxha1NnkFiC4PEqpu0H5MtKyjuP2WT1xzH1SWwRBmfkjDQzQRTRUELLZON92k4TFDOrBKHHdiE7-iO9GNUsandQ6Rg76IAVte5Wqerrw1bO3PgrXLPmLYfhURRG4IDSEm58wyaR9Nvcu2W_eNm9jrxxrS0uDaNOkDfn7y3bkBrUiiB9uHZ_60yuHtc9-B6Pdre39MwgTyFRpq8LfUFyU8ecYBWf87N_DlD74GBE4LEp2WXjtLlmMY4azmgp6lTMo3OvnwvJYhRZvOiMG-NPemZAkSDv96j9EGErkYcG0HlvvyrHyT7BZftsnOkxQ21uJGbqNUJp1MNubJuWMSXO6A-dX_XAllx9qyfBrI_2Nlq6R46uZfveaSIEy1huNuYyX9p5NVLlsj070cySCkW2qwqHhc56zz2CEqcyG2bsjH9kXIfNHCZfKNLVmy07HvjfEvabXDT6cBgGJXCVSaWaiZbU13DTEHYx82HIcWyudxB2mSKTnNxwmj-Zo5R_tFlcxnoGtKVN1ehrX0x7bvWG3kUdBkaYQCGRUufESZpdNJhbgBoSDxF8DjnLa3W4usCeHZT0FbklYjOP2aV_fmYinWkSbFXcEN3poVkuq-NVh26rIr2GdecHJhAXdC-_-Mq5YwOsfO8vayOyVW2kdYRXp5Xdd5peGRcKSO2oHn282pfO3ypWaDZjXPr0hzdgaJUGu2Aq_ibiNvLf8It9NsGUFvTaMmVSzs3bQeu9JqosAvO0wyEQwj948R8yAy-XoO6Cv-sLeYbhvxExkUIHh28v55wadJwNbkoQzb0SUzTJE5f3h9O6a4F_IpFkrLcuncZ4QbVLs5f4wqOmsg2SyER1vdPzMTv8Ogs4WOaSEgXA4sPFjIJptoiV0fevAiO6_zXinmIMUEXU2bW3xk1VIRxmB9UgnqjyMDDzn12ZOShqDnD8HrXpD0e28SEkZXYG8SSMyppLZsmR3XUUdAUKYmDHG7uCQy7tcC7xYAxW-fpz1sv-mc5Ic07SYxKfa9Rv3S3giMapU647YqBTIYii3VRsVHhV2v79xaFfbBNzD0G9JZgJodZ4dyuYD5tjV9b4Pc-6jf49n7wWSVc7lc5u7lREXo6kan0SPK_f-iz6IEmoGmnoP0vV2gMUw6HkEZTtG2SuL8NVAbJ8VSsI1Xs5fpa-ecbFJ47BNShHbiw9oZ4tE-fezmpMFx2SanKYHmDS_3yfanY5H7hn0vp9lMQUOFkHsbU_6oPqCt8qHwjt1Z9UWZ2mYHYhM81_4aolO3XdkGZ6qx7AtUTHVXfcDiPlJ4ICgnlEpsmiSBPdJbiQXQ_wDHHOuSrp-qS2VVso-Y3Hhgc1VombTQfuAHI4986oVF1Qgmne0Y9GvtDVglZkcwsPf6H7IRT19Ekou6r0g5lr1nnfD4XFiTbMWL6_GhJBNkQ-o3QIRYi5t_2VT1xobU-SJzOv2QKsJoXh3l831XDxkJcWolT0VWsCFvLX3qMzGbF1qtD_QkjmwgilZmdzKg-awPKkzPYT9A2PJv1W9p64lg6l0E3vKP90SqLtuNG_SG6Seaq2qJq7_xPlfZC2jfSlqPligcKZBh14YC_h7bQvq11QKbH5ttySeF8wGasUa2GSJ9-MTXKRiz7jdtyE_zlYZHc7Cr0bSkb8lf_fMMgch136YJ6e869S7vCRWmIgEnbwWj-lXTfJ10Kfm1xmiIjwbASyX0GGvNO_d9z_1K1JLKDNFOvnNRKVpW3d-r2oYP_tzA1fy71gXphZlJbp0AEnfEnIfymVWourtpJRYT0zimqCbrIFfvodPTzTGdzG6yJyChgJ2bReJSNSxQMZm-5tuMjwDkxuAFFskuSk-Wnz_3h281Ds31YOHXu2TRJ7hUDB_2ayoQ7H8Y2mArsZnYOK3aNunzFTdGyqdLn7qnD8bcbl1cGSJzuTZxMr9xbg29d30_xxdTZDG5-WxarBHRwiML2f9I6Kf8O4rpzuodDu5Qvt8eOGufH8JdQsh4UNFv07hLcMa6osYgm5zREfoS--Bpr9QunsMiIQGRZhygXoTWMJuuVQ9bLgqGoTCECgsUFie0fQsKXBqfAASssoAfBXXC20TXrIG8qiDjn_Q77whxrcuZ8w55iHgRtu_6xX2a1ETOuL4L1hrrWCZsm6ZAWiZtt_tbM8__0Gq9BVgr0u1-jYcNCukM2jOsnTBa3fPBRsC4EdM7HLqSFoQczYyC9ZLDpKosg18tZq6XEG9UAuwdmq6zGD7Dq-P3DA2_xNy11a2vNxwfXSZTZNm5HKgxdUAloAaZnR5k0F7abkzktQ14cVdO_5y0r3G881AuI3zU2DMddqrzrYJHI-v6S1n_wwwBN3rEaPG6IC3agSSiEnMKAI_rkYm1B1xTRetkPc-YIeD10L8k-xAiSPUrIL8ujB5qMfqv0BCXa7CrSEcXpjotxCdGx3X6TFdIYT4WP-QCB7GcsfP95_WUFkDDxj_NHHp4p6EdxcmjCgrwMeaV9SF-D-s6Hgt3xCQWBLOwyj5CAK6Qaa6KatEKUiGVhLGtKSVNWEnnGMwa3jKYTP8FIca3uLrlruBkqBzMFTeeU30cvP-cZNurBlzWn--n2uEbGQx8D8m-WDlucUmlor_pH1nK4vYvTkiShJLB15qBMDTJOrGalVyvTDEqw16gZp43PhIfa-JbocGlF-7u2Hi68ir_gz_rwYazsh48GQu921Y19-0tEkW2CWFQxQax3OxrcqcVZj1LABHFVrN_uy5Sk8j9hZPq0KmBa9O1UX88nrVE5s4oZlyehn4zly3izZIj8hnPt6GDO3okBe7D0dVvMsJPvuKCuaWUzKiiSl6ej6IYQKJgzS0FhV8vQiVHIAd8lceGbWfFEq1TosMAoHBwuKKLP_1EO0WxQZBNVFtg-wyvPwW4_Njyd280NlprRJ2oBJJuzWqQjTbIqG1P9rtVnT1YCW4_meZHlFz6gEbGLcMMFWAKaNUNRWDcnTZjV-UveBLKjMwQW1QEay2YEmvmkACDndFmQx8LLvxo5tH2Usb-ilJ5_i7mSc_fLu64V3wb1y6of-z4Y2g0eKJ-Zp4HhVeSBi-hj9P1CxIAa7opCRCVOiZ95Kbb2ziA85XN5e4O-6Ug1iadKENbpQI8mpkY84B5CNvAjN0bxwtLT_RfSppaTqGx-fzO1ELR2xC3VSXW1rJQwAUeT0opi2-5Q6yxla5UI31qCjZpSEL8IpT7FzLji_yhYO2cqYQ1QHYwTR_9tF6MPTBGdj1p8iXvz9km0H2-xRPEywtpJQ_i6nS-ShZNKNS-MQp5ElvHo7xOeUje-d4ZdPLbSW4To9KWzMHhgo7yz2NKjSRoDtAaquBDLuPvlLXJzNASUZLFbHQirixCjZ6f8TJlDxoayy5PbF3XvKsm91rCBqP0c671RORsEWZmU4X7A==",
+      "summary": []
+    },
+    {
+      "id": "msg_08ebf4e422247d73016ae721858c0c87d2a97d3568e3046a51",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Sprawę uznają za rozwiązaną albo po poznaniu powodu niechęci pracownika do zaplanowania 2 dni urlopu, albo po zaplanowaniu tych dni i osiągnięciu uzgodnionego limitu.\",\"category\":\"shouldBe\",\"context\":\"Kryteria uznania obecnej sytuacji za rozwiązaną.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

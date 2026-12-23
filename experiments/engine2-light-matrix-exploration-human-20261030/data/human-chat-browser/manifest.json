@@ -1,0 +1,144 @@
+{
+  "manifest": {
+    "config": {
+      "version": "human-matrix-exploration-1",
+      "mode": "live",
+      "facilitatorContract": "v3",
+      "models": {
+        "classifier": "gpt-6-luna",
+        "facilitator": "gpt-5.4-mini"
+      },
+      "limits": {
+        "totalUsd": 1.08,
+        "sessionUsd": 1.08,
+        "classifierUsd": 0.14,
+        "facilitatorUsd": 0.94,
+        "totalCalls": 24,
+        "sessionCalls": 24,
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 64000,
+        "maxResponseBytes": 250000,
+        "timeoutMs": 180000,
+        "messageBytes": 16000
+      },
+      "maxTurns": 12
+    },
+    "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-matrix-exploration-human-20261030/data/human-chat-browser",
+    "profiles": {
+      "gpt-6-astra": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 10,
+          "cached": 1,
+          "write": 12.5,
+          "output": 50
+        }
+      },
+      "gpt-4.1-mini-2025-04-14": {
+        "reasoning": null,
+        "pricing": {
+          "input": 0.4,
+          "cached": 0.1,
+          "write": 0.4,
+          "output": 1.6
+        }
+      },
+      "gpt-6.1-sol": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 2,
+          "cached": 0.1,
+          "write": 2.5,
+          "output": 10
+        }
+      },
+      "gpt-6-luna": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.1,
+          "cached": 0.01,
+          "write": 0.125,
+          "output": 0.5
+        }
+      },
+      "gpt-5.4-mini": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.75,
+          "cached": 0.075,
+          "write": 0.75,
+          "output": 4.5
+        }
+      }
+    },
+    "sources": {
+      "perspectives.mjs": "36c504f2fad124fd721e6daf9754861e38e03a338b9bfe9ccf02620d4dfc981f",
+      "config.mjs": "e3574e7c2a843c888a4242702b2a17003b1e53c7fe4a77aa73247732777904f9",
+      "problems.mjs": "fdb3f9c8591aafdad2cac53ae2e8d54487b01a1bc9d23e637ee2073f76c9e030",
+      "facilitator.mjs": "ccbc12b0847cb6522498965c6da2f23a6f568400a513b4c16966683d0ed900b0",
+      "transport.mjs": "d52cf92de366d71abdb88f595e191b0326bb9ef4510f0922e4c76483d44ccf5f",
+      "engine.mjs": "018fccc3d207bafa9dc6128b1a04de4ccc975903e7712f1dab0e1c324c7e49e8",
+      "server.mjs": "fccfc2c668f49bf17ef878ecde356e6110e37504aa8c7ccaee34c564ced15277",
+      "../../src/engine2-light/contract.mjs": "9c6b7a3a0c651e333e3b38c4260277a26aa6e520dcc7e72c982298abb75169ab",
+      "../../src/engine2-light/classifier.mjs": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+      "../../src/engine2-light/memory.mjs": "39623943fd5ec8b9f620329740a7bdddfa8ca8fa10bdc74d171e3e58b82f8f26",
+      "../../src/engine2-light/service.mjs": "944d7629f352e849ea4887bd4b3521d6f2a238649baa577d3f80789d12236aef",
+      "../../src/engine2-light/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb"
+    },
+    "classifierVersion": "engine2-light-classifier-2",
+    "classifierPromptHash": "62dce7e871df77446a32ce5a781c75248cd0e59cd3824af2ff451ec4ead9a762",
+    "schemaHash": "17acb7c2647bab422c5d71803dff1042beb34c4fb02aa2905ee2a781004188e2",
+    "problemVersion": "engine2-light-problems-1",
+    "facilitatorSchemaHash": "d603ed322a98c7c62577cc7479fb263342abc0f151c59e11ad83304582398ad3",
+    "facilitatorVersion": "engine2-light-facilitator-prompt-3-matrix-1",
+    "facilitatorPromptHash": "c7d9aca5bb8314f5fdbf882b3305f7e642e5e821dbf1bd3764e6ef2bf9d0e31a",
+    "bounds": {
+      "classifier": {
+        "model": "gpt-6-luna",
+        "profile": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 0.1,
+            "cached": 0.01,
+            "write": 0.125,
+            "output": 0.5
+          }
+        },
+        "budgetRole": "classifier",
+        "maxCalls": 12,
+        "maxOutputTokens": 6000,
+        "perCallUsd": 0.011512,
+        "totalUsd": 0.138144
+      },
+      "facilitator": {
+        "model": "gpt-5.4-mini",
+        "profile": {
+          "reasoning": "medium",
+          "pricing": {
+            "input": 0.75,
+            "cached": 0.075,
+            "write": 0.75,
+            "output": 4.5
+          }
+        },
+        "budgetRole": "facilitator",
+        "maxCalls": 12,
+        "maxOutputTokens": 6000,
+        "perCallUsd": 0.078072,
+        "totalUsd": 0.936864
+      }
+    },
+    "policy": {
+      "sessions": 1,
+      "retry": false,
+      "fallback": false,
+      "escalation": false,
+      "history": "Current natural human conversation only; no imported LIVE history or scripted messages.",
+      "turnDefinition": "12 total turns including perspective-control turns; normal turn 2 calls, control turn 1 call.",
+      "facilitation": "Enrich the matrix; the user decides when to stop exploration. No readiness evaluation.",
+      "admission": "Keep accepted changes and diagnostics; no semantic repairs or generated replacement facts."
+    }
+  },
+  "scopeHash": "13993bd3f0698702f2df6f53bca1e997ed808b2ff03724508e6ceafa6a06e016",
+  "reservationSumUsd": 1.075008
+}

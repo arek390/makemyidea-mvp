@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b15776d2d8f7a15016ae72706def487d2a6b6cdcf39dc1188",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 3695,
+    "input_tokens_details": {
+      "cache_write_tokens": 182,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 337,
+    "output_tokens_details": {
+      "reasoning_tokens": 179
+    },
+    "total_tokens": 4032
+  },
+  "output": [
+    {
+      "id": "rs_0b15776d2d8f7a15016ae727082fdc87d2bc3d65d8c01326e9",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5ycLziQd9WMoFLn63DX6yVU3FWo7MguJT9p94ufgcokk-FrP_K22xCX7XI98PifJ5LAhvggGpuyQFnfl0Z8RC8uqI9dZgZLKzSn8zjDp0LunzzdiPWJMKDY3IEiM8NS1j-vsRFYW2R6pwSJ54jzZb9q6PBHqiUiDBBL8VGNMnEg_R3SRMTbjoyzClMFE4ZKjD4i4wzZ8aqfuJLpdsTJYjN-ZVtfFOqgjiAOT5aQlGNvLe5Yf_Xh6dkkgVrDaIJS-k2ua56pO_UDvZcfL8nTM2MPuAsLsvJSN2OKMb8VxmYUG5YxaP1v4bG9pYYLXMijVrSiTMsvlrnpq6G60IzayXZHgdbZWV1IaLNLzTrafZbKGcgaorDyMTuyutO8BTXeg2tFWTLCSuKeVttp10oRh19lVuRETarhpCTrIFcGFVdjdxGF8Z-2cI1QDBytZFEM4DQY07LcJpPclv7x9OTDXoyQ4kF5M5N7QgxuwYxSQUnM1z8UTmy9tAd0UxYnCZpB-kLTWWro37IDd2pCcxZdpZ_IQ-dFWxqJ4KyJxnS477T8s5bZ7aOCzTIa7jleK4qv-e7sLuemE2uT2Chh8mMQUS6F4xrlPL6FvZDEmJdYQJuxxSzxAYT1uiGt8buC0LNf3Xamin01OwJSQyiROO0ZH95fxSTwl3kbILcSLBLumQBUqpac8YCkef_A5VoU28ZSeC329xajeEEmLGP0T2Nd8TA6i6nQZ-LfuBT15Idj17t0Wab-w4zZgpsBNlAfm_JSy2UNQ1vVbLD3r-dNI0vUuAo1F-80M-P8o5xY8pKHZVZKUw5Zngem6MIkI1uGhncTM_VNVPb9kJdynlI-GRMgFjC44M7rtuFg40PrqpPiZ-juskGzSLJQBuusCDyoO0CMzfB822J5sKcQ9EatJw5f6pw2vDo50h-iGgMkVbLSU-bQ9g5L96ah1cUwXmnajcpfrbZQ9dHJj_NZqdVdnt9Q12UmQTSHPX-CZIvkwpnPEo3bnxC-ZpRiMocpbMijfXvj1xwHxVMLEKB2X-s0qHx8WZPHU5c2WXYMoWKXXHZFNoNGx8TtOZdwd0MI1hQM8QRzX_WO2NVeZtZZ_I66iKSoaud2wm2HJ3yemTsaG753nlUbofu9TwWpcc7g4HxH4qN94PN24ok1ZpiIXidx312rkWJxoHoy-ISDqRFLhAmtwNiXc-Dvr1mrT1PbbpdMzI4a6dxIENnmOlSrM-HbrzLQoUE061Gf3rVgJb8uFUIxh-VBkf5_ZELDUcXgxKNikp9qtIG_FOsZHjnLwYLi_BtQSyM_vsJhZ6gsUs2gyexdJoZp9LpyJIbuvwXfzBckc167JrJ5WmPmbLIo3omteUWCraVX5R9RxBQgsZC7SBnGu-djTIZPyaVWlq4UzW9F0M7t0614xtCWMmck00-iIhrS0oMrRK8qg2X0uZnSxRmGDJmkQPZwNK1G9kT8UE6FL18ZKmZkdyxwlXteKwoQbHnIQgeZeudjkOLeF5Poz3szCDDAx-Hlzk7SJ6QeqHJgph9YRl_QrzcHKBWtgiswtVTmDyddrQKzx51uFTkwP61dgHL8jlIpYDECsT5OhjlusuQVbzzr2YamHPF4JSu2-tbx6AunDcYucQ9J2LfYClyywnxEuFmyb69mGB89Xj43C0YykFrKiTLq1XhYvDiN2QjqB0TOsXWa9LF5uTEcPcYgJnAjS0Zi9gZXJdwPq05nbQhtBqjxRApvksq_XbgUcoWxOtBn17XEzb0VRzU-9j9Y1_VCzJJ4k8y3wAXTRM4w_VwBFe3u3YJsCxu4mnn5UgCaFecA4Cos2McDOPXq2_zGwrtFTnZtEorfjRFxH7Q-6q40u91Jw3sDNrbblXKF_864wchyba3m4n_X5wAUGmfwVe9V7YoOhKs93unNGZZwvwQ0TkL-BYbguUyF3g7aodcSvYuR1A6dVZDAoP4AAOj9IINDP-45d83eE1byYpaWICz-QYWzz8Q9POE8L4cpjKvQhG_Gw9V9-7FUu-Azod3WysqboIArdy3FsMcGcDjGQy88hQ96jKDw_oHpguxflrgXmfCKSiut9VUKqIBkLAIULjs2Y7IlxxrMjAjUrCtkzs6t6V5eV8_JEV15FRSOdqdiPASqO_0F3gE_khrpWAXvYLGac3CzHYaut9aGYUepaq9GF7ljzTELeEWCj7YGBbsZ9-Of-HSzNomRU-8CWi-CRZZOtvC3o0rUHlRMNXNkYgTzwltHTvv3UO8cAu1uKN4XL0mOtgtdZHJLJtAv2Nqhqw6vt7YMbOee8-OiS66_3uHXMCYpLHYUOgq7PIfL35VLhgeGsIqqRMhmaNyVbkgwPxQo-cQ4yw_DU1MrJ3Yib2Oc4VmGj6H4qoMBgiR6o2tn8sh-OrhHLHaQcRqMy4M6QE9wls23ZU7bCwf7o2YMKk63qBbKLFOQcEkQVMOkDYkvKpnw5pEzyBjzA2_TWEB3H-O8JMfRb5g8EXFw75jB4zsQy8GgZJndp88qFbnk-ONPlE_bDKD5gpdqcOpzPItaQA5IRl5WVWAa9xMGsvpnB0GXJpTaeyiEjFaXMa8mcmseNnW-Uikk4REBB9a6ohJUz0BUibnLNXu7osaLbrJx6JYbdPPBWlWUzAsk-hIW52siBql7MNQQddiCQdNt8Ys-JnGJ0ytiIUFMztGblF-vAdDIT3pityFY3bmOuSR-0b-ZrThA4mpTrnIt0dGhRZjoOzDrrC67hrrSiCUTfnqXmCCy_puosvUj3az73mFvIJwpUvaf8El3gYv4NwAH8Q17-66vMp63QwocESUOhccjhTiJvwOghW2D3tZXnPx4Eaf1nR5toIfHPlWMgKMKpforggjX0CDsCzJD7YFDVYzXKDcZvF2zHPlrnk5oFAqvVkN73fyzPXbjCWxFxBctXbBzoahLulq1rHSl481r8j-hDm28vyICGezmfIeUpKNvwTIZT3t1im4tPTocQM4TJNKhBbLO67YF4tkAFf5u1YQVPWSzX7bG67AXfie4MYXysLof0Rpu_kvNj9HuxZKzSa9kWMa98aBPX8rHMLTL9cPImJL_-dtUil5P3CukhphGM1EQSRDDiMVh1ikuWcByvLb4WdGk_wAZMBzqG9-KsShkq7IdmjFcPoOj_xzdNQuly7Ny5k7DXIdMuviwOnQ2sLBhb3RI4b4jNaxyFXeqSZ3Ue0LQfiD7qEbhiVNPjHflECLMPcPu2a3zsf4A2swRZbp6ULmZaLah5PC0x6MIdxjE_6jWg7z7e5ogDEcRlBx5mmQ3hfTjjB65jpq-43HnT5V275ehiwLlTaJF6kD3HGsmUjJCcOMYUlh_6IOfog9O6ktC1_jfGTa6g2XEHJvK_1k4X90tnBRX1FbEYVqIKxAT-0UGzpW2Ie8AHBLvpSaHErEZhcFjvxbehU0O_hQy-K8bV2Sq2pwkNkJK_b6GoyBzP229iiI2cI6KBYdc4Hr_dtSuOZrn3pHBccx2-ULx9hvRDXOEqzAcVJfwdQ717QsrCGyXrul8C6Y7KXhL19ipQesTBB4t_r0i9e1wQ8ZcDgK3RGKWmb9Fe5ZApnyfM06WiEtWwGBpuL4gSvhA3NKpzOTbXi2BQ6HZVJyw5qYEqpBeGo0oERLh5ybyTv_DEErt8Dp-R-jsVo18eJg5mFryj1ddwnmqmEi7Txo72Br0us4K1j3sSwtY=",
+      "summary": []
+    },
+    {
+      "id": "msg_0b15776d2d8f7a15016ae72709dfb487d280d88d1cd2cb1c7f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"W dziale obowiązuje zasada przenoszenia maksymalnie 5 dni urlopu na następny rok; pozostały urlop planuje się i wykorzystuje w bieżącym roku.\",\"category\":\"asIs\",\"context\":\"Zasada dotycząca planowania i przenoszenia urlopu w dziale.\"},{\"kind\":\"add\",\"text\":\"Jeden pracownik w tym roku nie chce zastosować się do zasady dotyczącej planowania i przenoszenia urlopu.\",\"category\":\"notWorking\",\"context\":\"Niechęć pracownika do przestrzegania obowiązującej w dziale zasady.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

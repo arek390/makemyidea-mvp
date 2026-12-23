@@ -1,0 +1,251 @@
+{
+  "manifest": {
+    "version": "phase1b-live-1",
+    "phase1Version": "engine2-light-classifier-2",
+    "scope": "phase1c-smoke",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "limits": {
+      "maxContextBytes": 300000,
+      "maxResponseBytes": 200000,
+      "timeoutMs": 60000,
+      "transportTimeoutMs": 55000,
+      "maxOutputTokens": 6000,
+      "maxRequestBytes": 300000
+    },
+    "pricing": {
+      "input": 0.4,
+      "cached": 0.1,
+      "output": 1.6,
+      "perTokens": 1000000,
+      "checkedOn": "2026-10-11",
+      "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+    },
+    "maxCalls": 18,
+    "repetitions": 1,
+    "context": "phase1-full-history",
+    "cases": [
+      {
+        "id": "sensor-count",
+        "turns": 8,
+        "usersHash": "cfffa516175fea9d3b58d4d263ba3a9061923321bd6b70a813f4df4e486a726a",
+        "referenceHash": "aef2f9536b6f4ffc6f61896912dd297b0a15104719c8709dec9ae7489f1433ca"
+      },
+      {
+        "id": "budget-correction",
+        "turns": 6,
+        "usersHash": "f180198fa879454accd721685f602dcffdeaa45267dd95702555c5f22266a195",
+        "referenceHash": "a1edb592acb211392d552eed3a707a71abd305b2a96909cba5266636905b8341"
+      },
+      {
+        "id": "multi-statement",
+        "turns": 3,
+        "usersHash": "f92d893522ed76eede7f625368dbc7bdf130d77d0d40ff88ba82da15b2e35eeb",
+        "referenceHash": "a0103fcbc321a8786ba423ca04959f0e4ff46736c17da9b2855c93323de0282a"
+      },
+      {
+        "id": "v-clamp-single",
+        "turns": 1,
+        "usersHash": "4bff1e2a87c46d12ce40de5ef29d1b17b156208f46ee42ed5b910db4496a301a",
+        "referenceHash": "f125a7a800b4395723fba113380505e98424717ff1c3d382348fe0a80ac3c056"
+      }
+    ],
+    "schemaHash": "17acb7c2647bab422c5d71803dff1042beb34c4fb02aa2905ee2a781004188e2",
+    "promptHash": "e607cb57f058970e0f9b308492be3d6ca37373d51fc3744a23c91fb82351f0d7",
+    "sources": {
+      "phase1/contract.mjs": "3aa45ec889b24800de043232b8b613a7259952b44df54231fa51edcae87119fa",
+      "phase1/classifier.mjs": "41e0e838e4f1d80d63e78a999f47fda4855ab429065720719362d85c60bc520a",
+      "phase1/memory.mjs": "39623943fd5ec8b9f620329740a7bdddfa8ca8fa10bdc74d171e3e58b82f8f26",
+      "phase1/service.mjs": "944d7629f352e849ea4887bd4b3521d6f2a238649baa577d3f80789d12236aef",
+      "phase1/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb",
+      "experiment/config.mjs": "9c1c5ed566ec97078c2de6846bb55b206192a8c0c08ac0d77248848e17e978e9",
+      "experiment/scenarios.mjs": "2840108b6825009bebccf75ea3a51027dcf14e823c1a01c100be7eae8dcbe4b3",
+      "experiment/provider.mjs": "615ad8f49bb1efa092938fc0d530cacacd340ed7b547d87c0ec62892f4373585",
+      "experiment/harness.mjs": "93a1a37a1a8c22e7700b17a68056e46d3736064e2313ab4948e757ca3631b4aa",
+      "experiment/cli.mjs": "f530749bc247737dce7c54730188afb0033c753a0e68195821f5f95c67168dc2"
+    },
+    "policy": "stop-suite-on-transport-api-protocol-usage-or-budget-failure; continue-admission-errors-without-retry"
+  },
+  "scopeHash": "7cb8377614efc48b5f5277ce8281cf7a23df029c547171985d3d8180f1ebeaa2",
+  "calls": 18,
+  "pricing": {
+    "input": 0.4,
+    "cached": 0.1,
+    "output": 1.6,
+    "perTokens": 1000000,
+    "checkedOn": "2026-10-11",
+    "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+  },
+  "schemaBytes": 2230,
+  "method": "Offline Phase 1 + controlled interpretations; bytes/3 token approximation, no cached-input discount. Not a live forecast guarantee.",
+  "estimatedUsd": 0.032334,
+  "expectedRangeUsd": {
+    "low": 0.016167,
+    "high": 0.097002
+  },
+  "reservationSumForFixtureRequestsUsd": 0.28996999999999995,
+  "configuredWorstCaseUsd": 2.3622912000000005,
+  "rows": [
+    {
+      "scenario": "sensor-count",
+      "turn": 1,
+      "requestBytes": 9924,
+      "inputEstimate": 3308,
+      "outputEstimate": 48,
+      "estimatedUsd": 0.0014,
+      "reservedUpperUsd": 0.015208
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 2,
+      "requestBytes": 10643,
+      "inputEstimate": 3548,
+      "outputEstimate": 49,
+      "estimatedUsd": 0.0014976000000000002,
+      "reservedUpperUsd": 0.0154956
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 3,
+      "requestBytes": 11406,
+      "inputEstimate": 3802,
+      "outputEstimate": 88,
+      "estimatedUsd": 0.0016616,
+      "reservedUpperUsd": 0.0158008
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 4,
+      "requestBytes": 12218,
+      "inputEstimate": 4073,
+      "outputEstimate": 67,
+      "estimatedUsd": 0.0017364000000000001,
+      "reservedUpperUsd": 0.0161256
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 5,
+      "requestBytes": 12523,
+      "inputEstimate": 4175,
+      "outputEstimate": 101,
+      "estimatedUsd": 0.0018315999999999999,
+      "reservedUpperUsd": 0.0162476
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 6,
+      "requestBytes": 12776,
+      "inputEstimate": 4259,
+      "outputEstimate": 60,
+      "estimatedUsd": 0.0017996000000000002,
+      "reservedUpperUsd": 0.0163488
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 7,
+      "requestBytes": 13548,
+      "inputEstimate": 4516,
+      "outputEstimate": 53,
+      "estimatedUsd": 0.0018912,
+      "reservedUpperUsd": 0.016657599999999998
+    },
+    {
+      "scenario": "sensor-count",
+      "turn": 8,
+      "requestBytes": 14305,
+      "inputEstimate": 4769,
+      "outputEstimate": 66,
+      "estimatedUsd": 0.0020132,
+      "reservedUpperUsd": 0.0169604
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 1,
+      "requestBytes": 10053,
+      "inputEstimate": 3351,
+      "outputEstimate": 170,
+      "estimatedUsd": 0.0016124000000000002,
+      "reservedUpperUsd": 0.0152596
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 2,
+      "requestBytes": 12179,
+      "inputEstimate": 4060,
+      "outputEstimate": 9,
+      "estimatedUsd": 0.0016384000000000001,
+      "reservedUpperUsd": 0.01611
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 3,
+      "requestBytes": 12470,
+      "inputEstimate": 4157,
+      "outputEstimate": 61,
+      "estimatedUsd": 0.0017604,
+      "reservedUpperUsd": 0.016226400000000002
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 4,
+      "requestBytes": 12841,
+      "inputEstimate": 4281,
+      "outputEstimate": 90,
+      "estimatedUsd": 0.0018564,
+      "reservedUpperUsd": 0.0163748
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 5,
+      "requestBytes": 13167,
+      "inputEstimate": 4389,
+      "outputEstimate": 97,
+      "estimatedUsd": 0.0019108000000000003,
+      "reservedUpperUsd": 0.0165052
+    },
+    {
+      "scenario": "budget-correction",
+      "turn": 6,
+      "requestBytes": 13504,
+      "inputEstimate": 4502,
+      "outputEstimate": 69,
+      "estimatedUsd": 0.0019112000000000003,
+      "reservedUpperUsd": 0.01664
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 1,
+      "requestBytes": 10076,
+      "inputEstimate": 3359,
+      "outputEstimate": 229,
+      "estimatedUsd": 0.0017100000000000001,
+      "reservedUpperUsd": 0.015268799999999999
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 2,
+      "requestBytes": 13071,
+      "inputEstimate": 4357,
+      "outputEstimate": 142,
+      "estimatedUsd": 0.0019700000000000004,
+      "reservedUpperUsd": 0.0164668
+    },
+    {
+      "scenario": "multi-statement",
+      "turn": 3,
+      "requestBytes": 13952,
+      "inputEstimate": 4651,
+      "outputEstimate": 60,
+      "estimatedUsd": 0.0019564,
+      "reservedUpperUsd": 0.0168192
+    },
+    {
+      "scenario": "v-clamp-single",
+      "turn": 1,
+      "requestBytes": 10541,
+      "inputEstimate": 3514,
+      "outputEstimate": 482,
+      "estimatedUsd": 0.0021768,
+      "reservedUpperUsd": 0.0154548
+    }
+  ]
+}

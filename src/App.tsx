@@ -75,6 +75,7 @@ import { MobileLanding, type MobileLandingLanguage } from './mobile/MobileLandin
 import { Engine1Container } from './engine1/Engine1Container'
 import { Engine1LegacyRoute } from './engine1/Engine1LegacyRoute'
 import { Engine2Route } from './engine2/Engine2Route'
+import { ProblemV2Route } from './makemyproblem-v2/ProblemV2Route'
 import { createTranslationResolver } from './content/copy'
 import { BlogPage } from './content/BlogPage'
 import { blogArticleSlugs } from './content/blogMetadata'
@@ -10003,6 +10004,29 @@ const isMissingLabel = (item: EngineBoardItem) => {
   }
 
   if (isEnginePublicPreview) {
+    if (site.id === 'makeMyProblem') {
+      return withDevOverlay(
+        <ProblemV2Route
+          copy={copy}
+          welcome={copy.engine2.initialAssistantMessage}
+          hint={copy.engine2.initialAssistantHint}
+          uiLanguage={uiLanguage}
+          isAuthed={isAuthed}
+          isAdmin={isAdmin}
+          authDisabled={authDisabled}
+          missingSupabaseEnvMessage={missingSupabaseEnvMessage}
+          publicLoginHref={`/login?returnTo=${encodeURIComponent('/engine_2')}`}
+          aiSupportEnabled={aiSupportEnabled}
+          onAdminClick={() => { window.location.hash = '#/admin' }}
+          onLogout={() => { void handleLogout() }}
+          getAccessToken={async () => {
+            if (!client) return ''
+            const { data } = await client.auth.getSession()
+            return data.session?.access_token || ''
+          }}
+        />
+      )
+    }
     return withDevOverlay(
       <Engine2Route
         EngineHeader={EngineHeader}

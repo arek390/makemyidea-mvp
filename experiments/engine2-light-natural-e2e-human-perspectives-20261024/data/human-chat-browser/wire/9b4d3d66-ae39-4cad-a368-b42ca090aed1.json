@@ -1,0 +1,43 @@
+{
+  "id": "resp_030f3d57544d0e9b016add08b66f4887d29034d4c858acc836",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4951,
+    "input_tokens_details": {
+      "cache_write_tokens": 2125,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 149,
+    "output_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "total_tokens": 5100
+  },
+  "output": [
+    {
+      "id": "rs_030f3d57544d0e9b016add08b6fc0c87d28ec908b7d35befd0",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq3Qi4AqJMO15-oUhWWfsXy4u15TZ-R8KsqeBTKmTWS9oK9drIaodXH5pA2cX_OGtkLH5cdVeTIrL3uXCuvawVSfEKWw9Cs-HCyO_uPMCu_waMHmhYex8b_VBDPOO1QRSuaXmluN57D9PQ9O7cSlt3dQ2AdpgdjurwatVhaTXMZroy4ctGR-3VdeOYDmnuFrCZrhv1xUUnt-iPFSXTEWXieQI0pbUOEBidlSpIpovt-eq9u1T1Pg_FN52Oww-rpgkqirs41KCc9DcTr3kAFUxibbIoa2IYNmeirRty1JUtWty3Gquj9Jvmpldz5xlIQAOjrHETIFtGKEeHFjOf_Jyckvp6sR0ubxNecu6ntt8uv7YVmSqbCEYue6jkykc66Ah_6WCTGbJdHojHvGRQ5kq4Hsex9AMmx12aMNQcQHDrX7W0SBmTci_Sm5jwKFQceYWzrhzDcl02sJlwmVNIF8cTlJ_MxqcAxeRHt5U6XzW2Ti4tyXKzHIuvZfOywas7Mh7aUakUygNg0Nm21Y1xGFHLHahj6PkoGEmTnAwzWZoQ4lq32XFlO97oeUXnxZe49l3awBwbgREYsFOAk7D3iXQvcU6lXAzSoxhFeEFlCbN1QLKsi3P73AbMzMboZTjPj_DsZW9H9r_WmCk5DySl9W-fe25r_5FWK2GZNL6hhh-_GowhEg1wFlg1sXwhj8qTKCGSORQoQxkK9Gg-p0uXzTWwC8QZdRdz4lBsm15Wu52426iSeBTNgGR7pb2Mz_14t1knHIGmmSOQG2Z3GSlWZ--KlWDAlFGuJbMmAzU6jkx1aFJctSbQvUViR0gtIcVET5ppV-zIJTBv2x9EErOi06vdnfdllxtjJf3vUN2P5cfL-fYrrzK5t9h4K5vkACkCdGWzPe9h4scanxye_ps3kdHIM1DBsKb6YyKJK30OiG3xJSvgaeuWucgm6u73GzVTKdMXyasY8wdRLZ-U1vIkTFzCv92oC4jyhRlr0LikL27lp2si01l29gRhPo_FURJFkeLrjE0XfUG2yY9hhgsAjaiMEkTxaHuwtcfXRFYNMAF2-xoxqVF944QameSMByw44gu7yO_7-ZhfBCWRB8fRAOLR_rEUZGNUTHssPmFJy5w556PUxQmpcqbeitP9Iv6p6q5Ik1pPVygGw0z6Axemzzwci2KPGM-IL3ShVQ-tOOVtOB0Ki9yMuaJD-EFo2DlC1qaH6cJkM69AQBkFaSDd0PXF6VeElzraoa3A-32HlaBoKTQWL5CUEWFzxKzWXMb4SoKmTpJ0xYAN9oamdtKHe02NR35iUEmTGD9cWhyXPC81BBkMvWAdGUW7wcuXjuqDK6dxqS2nEhtVtQ6-d-LzVR8L1RErwib_OUkIyctsC70ApD9v2dgIU76LB_abfkeqxmwsmV_lCLWq0MG-wXX2d5vC0AecXSlyU-GXe2hTUwFmwM4XbEvDQHP4nj4v8xs30nFwxgUVOpvmUY5mhjOB5yyXh3rFLH8GrBHO_uoQlQ9_t2o2GKwzBCsDnawyq3C8NliZSUKlTFYAEdvzPzy-71ceFb6teS0-LvkxSWKmXTavJMLojcsjSwsPx7Wz3XG1gxqVzNKMf10gthR_HuurlOLjal45D6tPzSsDM9lL1DBM0eFfZIK9pceMCXJOrPBNLKplCHxptj-TfKhFgFtEFYzZXrGacMX3_xCqmOmB2RWSiSP-rqXpZ36cB9GleuDjJa92ASIBxShXxegcGlLHE6xk06uXUFEKyCSZslEY7X0ZsU3jeZUK-H-A0dyZ45lPhvSqMrva6q3Hvd1DhQedCQC4Inn8u2C0j2CUhEGEghSEHVoryLuRTFZDszOnW2DgZpSz5O3K7GXbMzRisVkjDBpFqEgsPDBbV55TgXeKozhMi2Zma_E7cUZi1ysiMm4ryffkkRCsoLpcdTT8RCZxSTmOUBhsML-VqPY9V2CaIpZUCMAHnqX-COfVwNIGidhh0Ub7nh5EBpRxNkZdSFVytX3XOENC7Z5LVDFNvYxKFxDP9cSbWWdrykB8YW09wrbTpA3_NDiDMDxfPXDaA96WULZp2mS6NZNiyStfMt6VRY4jwUCi8yFdrF1VxmYWiPnOplP-kqOp",
+      "summary": []
+    },
+    {
+      "id": "msg_030f3d57544d0e9b016add08b7b60487d2b22f39754597e220",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Po obróceniu czujników wskazania się nie zmieniają; różnica jest związana z pozycją czujnika, a nie z samym czujnikiem.\",\"category\":\"asIs\",\"context\":\"Wynik próby obrócenia czujników na stanowisku pomiarowym.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

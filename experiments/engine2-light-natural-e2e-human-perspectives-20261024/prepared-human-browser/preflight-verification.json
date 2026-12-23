@@ -1,0 +1,31 @@
+{
+  "scopeHash": "1dd59c5842361935a62fb97620587657162aee7f5e17bf85c881a99ce0b16c8d",
+  "approved": false,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e-human-perspectives-20261024/data/human-chat-browser",
+  "models": {
+    "classifier": "gpt-6-luna",
+    "facilitator": "gpt-5.4-mini"
+  },
+  "limits": {
+    "totalUsd": 1.08,
+    "sessionUsd": 1.08,
+    "classifierUsd": 0.14,
+    "facilitatorUsd": 0.94,
+    "totalCalls": 24,
+    "sessionCalls": 24,
+    "maxOutputTokens": 6000,
+    "maxRequestBytes": 64000,
+    "maxResponseBytes": 250000,
+    "timeoutMs": 180000,
+    "messageBytes": 16000
+  },
+  "maxTurns": 12,
+  "facilitatorPromptHash": "8bddb2b8967fb00ce63efb302bce71b1914107760b277c12054a148286a15f45",
+  "previousFacilitatorPromptHash": "d3295c71d571dcfcec490e604ce9ae0834887893112edb52f834f1aabeb33d2f",
+  "runtimeSnapshot": "9 byte-identical existing launcher/support files; shared ChatEngine, facilitator and UI remain in their original paths.",
+  "originalFilesUnchanged": 569,
+  "liveDataDirectoryCreated": false,
+  "serverStarted": false,
+  "modelCalls": 0,
+  "replayExecuted": false
+}

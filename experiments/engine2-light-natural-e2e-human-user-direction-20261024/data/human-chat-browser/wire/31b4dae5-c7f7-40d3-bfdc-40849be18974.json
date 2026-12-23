@@ -1,0 +1,43 @@
+{
+  "id": "resp_0cf72db94cac1520016ae48b4772e087d2b5060ddd69e463a9",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4744,
+    "input_tokens_details": {
+      "cache_write_tokens": 1918,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 203,
+    "output_tokens_details": {
+      "reasoning_tokens": 94
+    },
+    "total_tokens": 4947
+  },
+  "output": [
+    {
+      "id": "rs_0cf72db94cac1520016ae48b49ad4c87d2905581b0313f2c98",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5ItL64gDnShs8aYO0A4KQdB2RdMeYuc2TpEUSqcOSgcHWVaOxV04bun1EtZcO5rO2NK7-rlY4n7bkGPDkDtx3gi03xqYsG7e8deNGtzX7dRPZ3jPEsMw2-UD7XlJ1AG5RBs0aGzv3sALz5-w4M9AodpqVkA2t_SEs2LK1UI8K_X_HqSDlMuE6Y1wOVRh_hj-K1oTNsghCe75FtQmKSz6gjifC3bNxZYIP7Yui9j5xFlYrUu5Zm1AUUEX2L_0L_HY-2jKpHfAhwLFzuHWNaOP2_65Tbbyg7ziMR0M69lezJHDIBu9iafeV4M_WyckRZM8v-XK6MzPG09NLKmiTIw1IoKQRtvXACMYM9rhO6nrIfPJ2DcnUQWtbeVEoDKrdELq-mr5MwSWRSmOPXA__CNWS26l8uUUlLt34UfW6etFJ7wl3AR8-Qt-4e44GSKI7twTd24LHPjVKU1aFh96uH9KFMrdRefOxd58ZPKVYxgEX7x30dESIhq3AgJ0NyzaAJCAe5U34d2OVJ9tf9yMyWbnsgWKCzyALN_PS93JFGws8BNDxs0Q-xVYowmqnG0eYzE0tLr1xHWClUKTiepKO7n8fFX_Ds3boMhol2MH2dTN0IaPZnwuxFWcP_NGtMvaNunl8aTUipT42hD3S2EnbdLsd8mvEnqifLpZbdtaV7E2mU4RihS7B11PG6TzeTybs-jN5pTex6AlcOtTok2mfnuTon488ZFxUBOU42hOdslSvH1Qb0sUkTG47E4GJGatcha3EbhqIAEk5M5jMoB6fH3ntFvC2cDT0_kq5NI4Zi6OpOv3MVrbuhrTxiZCmDt9fxifeFr68wYGkTzKxyc7PS3Coler2ZGTi8iMQL6lzccz633ticsLQmVYvxr6qzRHg7bTq4-cr-3-dFZQ8O-BoZ4fQwFuXf3vadNuY8Ts6ovQQWW1EN7lnUj-JkNG9HovjbgJmgBQ-pQSuBGUBzy21PIFqQRm1w-juPFCI1xdGcWykonvYlsxM6_K3Cf9D-Fpt1SQ31_1_KgD5z-VroeQjNDq6vw5vs892OlaCmj7jyn118rPbDlKUSeph30eV9HJReoS8ZsINL-4U56itTc6Te7Lx_EHW2QkmaNtMuJ-yuXfwXwLAzE9VJ0ekfwfPhQ22tJEiZ1Jn3SknMAEqtbrKiwFy-caW81qkF3t_5_WTeWQeuFzE5fdTdSsGXh3Es0ZL0UBt8w13pKH_6zav0Zm2hMRSXnzjff3HVi4yO8qz6XjFNcKaSQYLuHd1BMikpU00MnnXGYiZuazgJGe7UdSwnIumHWGII7XThBHiBbTPt-UJllKlLXIJygmhq7onrFHdJJtXpysSZospQn79plArGtwMhTf2Sevn7xt1GSMUwzLantdlXwm5pwx_dc8C1z8UFWOjD8Q88EhtT7w7hX2bcDOAEM1QgOdsG2QWThPLIza7GZXw7bduXEK-rBav9zsexcejaQtxLGp0YRkO11pv4Lbqpcss62HAcjNbzHJWqO0JY6l0lO-nON41YHVWiNjq4glBxx_AcOXdiHiiMQYQh--3vRDw5fqGjjVlMnq8bKC0F2AfbPWWGbeg-3iRpLGY-JCLJmjjVL0Npev3eMcr9DuKmTxhX19H3qUHCAqtlzdzyjfqgPxpsX5EehtPeJOGxgtPnvpMZflMJImboWYU5zwyO3Az9gbeZ6yKRtOGELcgICWtLZTVDLxUHzuDnpTq-16sK9u-uXNohhUsT3agkUWjxgXdqW6wedx7LkiUDT8tIsv8Wf_N9bKnOIzHd2kXqpFlugKk9dQq35i39xwUB1hdcuS4lJ3pEc5lfI0wBjfUJ0KjKF5GxM52g1ISroKkvnFujzOhSmIy7RhkUplyj_9cBXHgcSMIK-yMdwVmHrVdb6nZT2tjUhq2hON9u3I_Q615QYmlmGbjYo9uvWJ4a1wCCT1VPyjN1KBni_sLBIkyW9ezPhlVuRVASl81AZ9knaKiHcrWl7LIEABfSl3AmRR0tjLojyw2oSiBrAV5AILilyeHm9dcAVjSfMqBXpBfXA7qCQaYgh4Qj33eEHB9jU8gqb4T3YHFWFGTCHnXS8YDsB9dFQwwP9BL1YKbrvkyIDxSVCaE4KrJpsRnyNHuPsvhHfN-lYaCy7iNZSvbWajLs6uzo20TUbQss0dCoPbLqEBmUpKRcWy8-s06sFMVCuLylOXCwyC34oypkNifSNODvPz5jqFVOVXqNbMqbHJl41LrSIYi6pcAXZuNWApPBoyb9uE-E3VKCV9e5J4z30tOmmVsAIXs6W-X9oju1RgzfOf8difgSkI12GFGj7m6qX6dv-i9JhgdoYhH8UVy9QH8qRvedQEl03tqQFsgPQ4lK0FTcOnreexL3d5bJ-VjcdQ90sZPmj085-4XqsFB_btRhRx7ptzdkuKz7iIitMFZJe4bgFMtYljmQMXPn5u_szhgcjjdy3srzxryeSzarMhJt9j74j65fSh8NukKHyyBmMNxtgzNoOFU4Zu940QqPm20oOt1iYfSu1mXKXoROD7Dpmm_O8rgr_1Je3MlvehlOX1JRRSr3CnP8yKlDKsT20HZAUo6Q==",
+      "summary": []
+    },
+    {
+      "id": "msg_0cf72db94cac1520016ae48b4ac9fc87d2b5adcf0082c3e1ee",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Dokręcanie V-Clampa trwa krótko; niski odczyt w problematycznej pozycji obserwowany jest zawsze po osiągnięciu tego samego momentu dokręcania na końcu procesu.\",\"category\":\"asIs\",\"context\":\"Przebieg dokręcania i moment, przy którym obserwowany jest niski odczyt\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

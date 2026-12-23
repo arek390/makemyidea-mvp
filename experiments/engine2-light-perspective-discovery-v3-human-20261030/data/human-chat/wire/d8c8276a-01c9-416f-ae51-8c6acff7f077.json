@@ -1,0 +1,43 @@
+{
+  "id": "resp_065b5bc1561d1a62016ae50c15ae5487d2b1bf6d7e62f16973",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5688,
+    "input_tokens_details": {
+      "cache_write_tokens": 2425,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 408,
+    "output_tokens_details": {
+      "reasoning_tokens": 237
+    },
+    "total_tokens": 6096
+  },
+  "output": [
+    {
+      "id": "rs_065b5bc1561d1a62016ae50c185e5087d2b089f302b556e139",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5QwcTETunvX3k74-LW31Yq2uh8ivSSRDSWZTuv5R39kr6344wg-PhjVWVMAhXnQzAJqsXFveFOm4CfRnAGoSJPqvHkMxFX8cTTSLAw7iy994rO8DKpaWdw7wXJT0vsXxaEiRk2e2Y02PcZuG3e-QhEd-ntkmsB4Hcc-B9CkY8cDB8AiaycBjoXhE5uiWzs7hIw3P_EqLtTQ23I-nR18c6efvgxTx8fJGIsJwGv2Oz-0odL54WKmtier1zV23agJV3n4lAkb3BNTVkQXNSEWJEOLlBDCrhGbwfKQWm-CdxZNaxO_9dNxozKzNu5Cp6Sp23kCgMaaOUsKlWox5UEocDl6r33buCsPjRfKqkHNHAqS3uIXgjRMUEkX7wNKXUTjObfbd6azePfoqt3PBLhAx9cH36syghE7VjwvkKlvZQvOXa00Lul_inxqRLY9hBMIKLVjXAcoTKNy21bqLVkffBZjor_l_YXM8C7qmWfXMV9T5u7zINSoHuotGuFw8XuKohkPdfDb83NOjDYKUK3ijMe25GepD8KXu6Sa9UwtnDg2zmIDAzmVyUJl_Iveks0KqHBpH_SH3eAaKUKHgGlhZXDEWv74nDpo9Eu_eUy565vfW-ug4Nw_bdWfbrBIDBH4ifQWRYA1_nGLGOrhU-46yrxK7Q67LmNmq3H9nMvXlfAgwB8Wl0pOj3C9i-BWs3_0COqs0QsUxSuEepqLLvdP7WmxOxwknbYR7l2UAZwPDElbNRCA9fk7wkziZ492-zes6nP9W6bTXZdZ4NLEkkxN2E2FON6oQ0dmnVJ21ZZ2ubLSIZWj4lmW1DvQHwxZ4uANXHMULpZk6oaxO5rpqiArRlhHMIA3glSG6Oxn50hNLkT7YS7UMG-xj-cLe_O_AFSg4GwbkEvkb-21CVapIAiCqAfKmjLRA3-Mn3tWUZkEBToBmy4I2eHuEU-K9C29dIxgyqqT-etANl6xa24ULZuyOYQgK2Bfxv0nOQeJWKDM7AVt2TP46FIZTEDA7T-4l8SMnsOAkGgHVmDavykv-VX9pEhaflTi6STrN3_VsEoZmTemRmm7TqaVp2SmDM7z8UlkNHdJF2mWONivg-28LL1nVigL4mh4EJ8KIOX2_Tr3LrZWmay2PUBqFUoha9EEjq1iUVWyhGir5GTR1tnn7Tnij7eIED-IRLoUzjiy7hP09_3HqUkeu7M2r_UUJ0rDXTzysSZ4ntGNURu301FIzlL5kLa_Xxn63xLKYYbDQaUidsRtKSiBIZoDjYz9dfUhQAQ_N475rf-IJIURyNILy9_rnogGQjGRAHnoXRm-Lg_mpIeLHogYcvo4LUNeyXG2r1-iLUWwLuthWdWIPsZI37hVLZMv5nQ63l5DhquhlIb6yk0ZCDkOMmfDvnJWkejO7XnznULuzbQocnwIT-G8OYQaX8J3mpTF6-XkNwiSOOXPBaRat81qCqGC5MsYexBFf91HpNC_MtVPFGbSXjCwqnTkaWqajD0ecNuqrEFLJ9gpfN5mc6kLxlGlhS0Zl91-puxFxB4ep_ahRWLAzLPUgjIPJco80lkuMI1X5-24aaHuyY3RkLVBw3HctnKvjE61T6KIO9BO4yMG_fpGoeSSqT2FoZi3KB8BxFg1A-KWqHxJiUK-bHdxepqWFxCTr3uYrVSJpMvuLqUGT2ERAQwLYBlny1Qkp6z0ywNnLuBMMN-M3btghAsBVudLadD1yFyr3cfCVgv24KsvwJ8Yxlg07Ba8x60Ij5dMUHm-dIDjKzvydgCEaqS6eWoJNfOBp-eZxAXGkhVR6DZ32L9sLItRuDaYTPkIltN0SKi_vslFsQOOJ_n15cvWSSzQS6xYVetXtVEb4--dLZLVEl82VNvFlpi0VAx6MXiuIvsOuPl7foUrt0v8_wwznPekCr3ub7K6neODuhlYqJATpiThLxsrQiHxKg3h6fGE1unU4Odrr11LGC2s6IHClJhWE1V7l8xPf3870TXJKAOM2TPGFJzc9N18x6FNZKlr1HV0Stctmofo2qFtcleg38tE8Z-g21AhNiUMCqYLQjqnyPY8w3DFMfktTDMCwEkRL3YW52zvBG6bfSwMSfBOTet0AW44lSwos2kWGK33jq2Z40YfMqHPTehjJvvmNXMO220LLQ6FRKlMyeWP9Af4GhCIB6SCDvcmjfjZJ_DpxOAXCEoPrB7igNfLLL7AZzw8bKxM2YbP0CIOkGuXzTMWn9eJxismUBc0EMRhMkP1m4yP0LghPIu6zPuNFFY8E_OQ0bjz06OnKDWPGUPKaPeCiTom0KZmNwCUnzI-ozTqEoj3EDvsRDQNVWVAPBkwutUS1fy41v53DyVOiHRnijWDaCf74q90NTWFG0WdEwBT0CZXbUWsC931ss9E2hgAFK1LVw2yviKele6MRuRVBzNqr1x5ESfZzgTCPkjfaE_FDJiDQ8wzuRtPsa1H7HF3WAvTh0FcVAl01Q9qWbkkgPgfwE7ngpTaCuJJlv1dwWBv3Ym4YBT2BJqqXiMjeyiPOcjzpW0jo9q5bRHuoZwPGFlW89oql0WfQUP1dtHhsLc_nOEUKAOIFb3_CnIDqA01iuDX2PkEUa8wvEA0OZ6Mwc_3BSy07IqYEEA_Z3aD0yYwizr7kqGcpzaJxWP8n-Nq9ain-_lNi1okg82VG0jVhhzJTw2MD-xs9uSCkxVL-I8Ci8GyeGHvV6nm8D_looCxrD_9rb07Kjz_C-_H3mjVNo-lUJTyoHNzQ3GUdEQ9Kv9tlae5UL09C8oKqMyibuHTQBeCQm80QhDqlHub-N43rDrdDRJm7TyBKuUrRPAbm5eMKLQuwqWT3Y2f2KxMtdC0ktGXx780ZY1oaf4_ehB0I9MvsqXTsIIXCq8Iojh3eezDz0RyL5B1lZZYYc3eUUGN5H_q-LmqvfIBN6P3Yjr89nfM3ViV1NYw58HLqrOlPbSjZrdPiVzEnoVXKo2qRSaVqo0FqowR0l258JPGGG9Lg50J67YYRaBIKMGJHZSfBvy9xaGg13u1-NJy5784q_MjMfZaEdpAq4hHjxVWu8vNiW1lQ6nnUAO13Inkj5FNA6we05fTWEpw6N1vGolgekvCFRTRTixGIgNjTPxLK-I4UvKcpzStghimd7EQ8fg9hcboGV4nFjH1SNRpUB1x1JC87wWv22GQj1Up6ih1U5oFLabapV-jVNewx3qjOextvVgBDyamFw1jz1vphbA7gNGsnvL-bsqE6AfJSQFLLr06jT63BL1nqekJog4yCwxhCQnV4ELn1hIm3g-QnIOmt0CgrXEi_VI8zHbf21-_sM3DDTQQFwZ9kkADTCz5rV_9OnXb7LdsYJxNXX7hb86r-I-eGxHzkWDffsQsQmewX5bDk5mPembGkCLeD2JDhzXw89vc0XpKcsErnJN-387jofobR9BK7kUA9xAvaQDVnQ1KBHoUoM1qrZzC62aXQiSVWIcuoXv1eCCQkSCDoUslLWTLVD-za64yRQHMiQ2e2WoGO7wksOdkA6JBFuBtL57MTMzT9saUYRZIJ_1ofVs6-vCTuKPDMpJ2pcl9AppKEeLF5Mp1E9gul2HGNmVLbIr5nMv8GfAncYuIcVADib0x2D2foJr1_KdjfVQ0LXUD7Msh2F2W8r5oEKMaywY-1xtRhapcZ_4mscHUHOh-MElI-AgJcn-H1_ACOTf9sYNTYBcQyVw8NOUDBjk7H7XHosVVybHHzR2OdoSYmbZtapLZcxbwQmzgIvU_jra74a07ReiVF_PN18Dmrm_scs__q1PesLRoeXxSEBQvpk2ZWkYzMUniMlBQSqc5p65lcSFdPWOBlQYd0AhKblMfgHHupkpWf1dg8qwJvZjd5_UoZsLfkw3lThVtJ2I_ptiuRfZ_6TUs0dSnI1pU0rxsRHGcjasXDfOaTYwNwPgCdtqx2uMZsiaSlwyGRy7QLLsQxBeXvpXN5zpZFOoknU8eZmap-qY3djToQ87tOhfMrVlJugMTkKyXdj061fBhCGpmdv-hoP09Xv-Rbdd97Sgv-7DZ-nubvI1g-tMYZ-FUxUDvDIhBIHdPSNeADidEntBloeHu0gaUpyJBwpfGv1AGmjS8ejsEhxwH21gvKO5QppwUn4boNVzmzFkPBBpP5wzneOum69ru1qkzOy6pacZ1hfGZoiVD-xN3Lb3VUsxGS_fqTioE0iQRlzzk5tGB2_tY9Eqw5_2utSjpFgq17qk7c6y2uc1WQ0qNbfNt_tK8Hk24aD3OJzxGgCE2RjBteJ1GcIsl-MarTdxCwKiocdsNrpYF8Ek7diwhG-4r99yQOx4dJW8EZL9xKN75tAEKAUKmZDw4sZ4wY-JbVbAEShYo7-qd6EyBqZWYv1ty1xhg6lAbxcIMshYwAPulD0qQ0sGsX-wL5rIwhTIx_GZlinm1-8XBTaplyZe8Wbs-BH0Iyig4_5AiMPRF6i718rWVaSltrfWYPNKV3WBJMfOLrK9Kqn91FtigtY1eWbvUCmKNVWIK-KZl0m-Ejob_DIZ7cB6pwJBfI2IuPTUEXIZgjrQdp4Yp7Sm8yFe7lnRpvnohaOz2jpot_pC3eezD4QYYzsPjh_1T0tFkcP0FOHtF5DZQc7-37maU4VoSHRBvXY57l7lQ1pRK4i6FHhqmd65Ufz_P5b4dcJiQoaGpThIqGkhM_ULnFlAStpyA6oD4xtgAJa-TVHzpu1EphbObuYRBK7rq0hICcV8X9KJI=",
+      "summary": []
+    },
+    {
+      "id": "msg_065b5bc1561d1a62016ae50c1aed5087d2b933153ecc7f1436",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Wykonano test zmiany położenia śruby względem czujników; położenie śruby względem czujników ma kluczowe znaczenie dla pomiaru.\",\"category\":\"asIs\",\"context\":\"Wynik testu wpływu orientacji śruby na wskazania czujników.\"},{\"kind\":\"add\",\"text\":\"Najdalszy od śruby czujnik początkowo wskazuje pewną siłę, ale po osiągnięciu nominalnego momentu dokręcania wskazuje zero.\",\"category\":\"asIs\",\"context\":\"Zmiana wskazania najdalszego czujnika podczas dokręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

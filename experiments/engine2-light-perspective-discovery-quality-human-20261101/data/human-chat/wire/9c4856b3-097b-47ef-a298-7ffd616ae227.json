@@ -1,0 +1,43 @@
+{
+  "id": "resp_0bcc17268a7ce076016ae7109ff27887d2bda1b6d2894dbf53",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6546,
+    "input_tokens_details": {
+      "cache_write_tokens": 3033,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 164,
+    "output_tokens_details": {
+      "reasoning_tokens": 79
+    },
+    "total_tokens": 6710
+  },
+  "output": [
+    {
+      "id": "rs_0bcc17268a7ce076016ae710a0548487d2924f089641421279",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xChyS02f77U7TQTefxzGUl0bPLVXuyVnYdX5Hjb9IUH2ff6RNmQLNmxnpu39Mp5G6Hp19aJzDogay1nBCiUAxZQhapJbbeGVrGxXjNuxQvTTIhYxB3XZWbAuHZnmRt-nSSa3Cgi7Lg49Zm-mhUXzTS0vN3KZVS9gSfNCgUfHPlgZum4pvw2n9QO-xxdchzix810syfB8hnRbqh62dsUqTFR2aVGCSRytegCv5uR_mOnIkQv3tXN8WOqZjTS5s_BsRfEWoSTdU7Lb2Vm75P2YeCGl2KN70e1LR1SOGSI4wKON5u4tdAq0pVtcfcKDNmIHv-mzYPyRckL9euepEdjfabMvmOi-9Msk7AUCDk4tMTDE2E3ni4l9Fmeiy8CNxUjoLiT__LhlA0xHWuQK26zg6FX95entYiXL3rcwIK_OYLgOwY8H-E-T614vM46ct6fHf4GtFXGfcp6jU2MdKPKwRRcZhMbAzolgQST2NgD83dA8q0J0-rgs-rL-4-Qb30yoA0a5kmYcXgarM0Wr63aMkFxaeVEzzhYWGn3jEdd0f3us8bGhPJLgv0AWAB2y95oDZEi_LgVhiKtG0TtAPR2ZJspB4ebLtXZKtK7CmVFJaMqltnZ3t0FfIiDXDpd-685xJqJS5rDAD2Qq1JTIdyhoYKU_ziw66sk-gA2tSRyj25qbXGqDfa8k4rs6m-GOwpU80yFugFO3mO3BXxnTKtQF4SP9M2vJONUVuW2kn7O9Z_9sLJzEXfxfHqhXC8sdzVahh_oEiloUxvyctaBC0SE7Cl1lTDpNDWUaPj3ducS6eum4Q9wp9XpKE8aa8fpQjuqs0VfZVbk-rjIcVc4sOfAPM7Dw5BC6tJgSqJkWRB4oQp82IWaNL29owPh4HEDiDXJ892d4dXasZiLjswqi54Jdh1UFI5kjcvKw-u-ZLNdVbAF5FdcdUpAmZw_jvRdQck1XsCG4zy4_qRSgZaBr7-X0ozi6eYkC5xXpUM1tNUc9GVGPmDaJk5nzu26bHWfatKrPqSJkEwtpNa2jGnRp4teO1ldsqTUCeaR5J0Zz4EjwPdr-voMAxP9S4zlD-IJJhM3O0nGRQDJpDzNabqcZ3LG6UcZYlDXHyJDxQ-Z3mRvKLX2u9_gaRv38manpxZsElACg4rOnWEqaZ4DzwcxKUC-bVH1JBg3OzSKaUZrZAIJ2Hy4X6TU2ykDlol1zAAvTXjZytmn2I579Drf661mvPJM9H6G77AjPzX_D8hBEP3DJLuuHYAHFbyvwle-pwCh3A7dXpbbT_SsSMX9ZJoxzp7edDCEFcPodejMrB4Cc6cLKb7UjM_63tL_TqXIfVtFVNWV7Ww6jv39JMy8bOoGTRgJxvzNpmtyQWMto6yHWod9OzXT2QAKe8QJKi00Qcl7WgtTdt2heB0jWqq36VY6heMAnBiolQzzzjRzij5HGzI9O7tnbotr4HhvFRXNbmfpM2ufhKt_CVO8D1ateXnD6_NmHPgAFz1Z1geu6TZgtsEpOEaJe90fb7XBiMFlwlQ4XtK0a2Ip4OwLBDe2I5809IUqaWy0HT0it1-buMPnya9Fz4V0CdtxWSGviPh2bylYBNTojnHNJA0lXWVn0DsLyBExeXIeWr_bHXHllUZA3TxOXYbHSX03R4HJAyZnLk6GGTxkv1TutXWb-fxhCF0ZbFCKnzhy1pRIsqtiDyyOvlT2cEo2fvds-MnGeKimw87o0ZXJfWmztjemYFiwJhDZAM3wqBSr1GQIs3RZglasR1TD0t9FOMs_yxo7M-vS-NKI2XslL3TPsjQFigglzlEPDPMq6TZwryC-21BmhImx5kQgpTh1QADHrPiHI_N-2cInbKtz6GrVOLVzBxHzrvM0O-VScUuNLte2et-DYP0y8WyDh9N7tBfEeCOx6WREBrRIQt-TX1cU1Xj87jp5HVK1QVwNJ6YCnXck5DsojrXfWiDQoVBQLz6LiDXw0xOnHB016yAX2I0mERqHivVb7xBSUoMvxLIz7MGFa2OLakCzqvcS4VNJJ4mSbGMbYEqGIMvYW6drP-MoVgMqBxr9AcS65maObAesF2TPf3MweXV9IIRaHnGifUhNtCMcXciZ_pB9a2XUqxItm69J5_ghK5ifMldRByUVH0XH1PxD4IUbiLvxDX4DIHdTsI119oAeJt3CEGw3YLzAxZOXxXqfj1JNhoYVCnN3a5RXfjfaiGIIAjqfvNcd5tqmX6Q1KPg31QBLUx93ksdOBENAn64L1FwJmlGN_8lJOH0n4SLY0_MC-h8m31F4USelS-Yj4W_WU6ereI6OLInBFSs5Lh8GUskGzN4rboR81k-FFktPIdXMLqletB8B5CoteKpqpRI57i44B3RqWkBtxL1iwdOOX9m72cjiP7t1hiTVOHkLLUZ3WU2QQwb_KPr-Odt4973m4JH9pWxIS66CbwKq869iVHYchK-3ASt6ng==",
+      "summary": []
+    },
+    {
+      "id": "msg_0bcc17268a7ce076016ae710a1156887d2a7e42061491482d8",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"W teście na maszynie typu Zwick/Instron dostępny będzie niezależny od trzech czujników odczyt całkowitej siły osiowej.\",\"category\":\"asIs\",\"context\":\"Test odniesienia wykonywany bez V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

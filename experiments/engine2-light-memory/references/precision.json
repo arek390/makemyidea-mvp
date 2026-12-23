@@ -1,0 +1,218 @@
+{
+  "id": "precision",
+  "title": "Precyzja, jednostki i korekta liczby",
+  "userTurns": [
+    "Siła jest około 1 kN. To przybliżenie robocze, a nie wynik z protokołu.",
+    "Wyświetlacz pokazuje krok 0,1 N. To rozdzielczość, nie znam dokładności.",
+    "Pojedynczy odczyt z próby P1 wyniósł 998,6 N.",
+    "Średnia z osobnej serii P2 to 1002 N.",
+    "Sprawdzam zapis P1, możliwa literówka; jeszcze go nie zastępuj.",
+    "Potwierdzam literówkę w P1: prawidłowy odczyt to 988,6 N, nie 998,6 N. P2 bez zmian.",
+    "Przybliżenie około 1 kN nadal jest użyteczne jako opis zakresu, nie jako dokładny odczyt.",
+    "Kryterium powtarzalności przyjmuję na razie jako różnicę do 5 N między cyklami.",
+    "Nie mam jeszcze świadectwa wzorcowania, więc dokładności nadal nie znam.",
+    "Chcę plan sprawdzenia powtarzalności, z wyraźnym zastrzeżeniem nieznanej dokładności."
+  ],
+  "checkpoints": [
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Siła około 1 kN.",
+            "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Rozdzielczość wyświetlacza 0,1 N.",
+            "context": "Dokładność nieustalona.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Dokładność przyrządu nieznana.",
+            "context": "Rozdzielczość 0,1 N jej nie określa.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Siła około 1 kN.",
+            "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Rozdzielczość wyświetlacza 0,1 N.",
+            "context": "Dokładność nieustalona.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Odczyt P1: 998,6 N.",
+            "context": "Pojedynczy odczyt, nie średnia i nie dokładność.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Średnia P2: 1002 N.",
+            "context": "Osobna seria P2; nie korekta P1.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Dokładność przyrządu nieznana.",
+            "context": "Rozdzielczość 0,1 N jej nie określa.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Siła około 1 kN.",
+            "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Rozdzielczość wyświetlacza 0,1 N.",
+            "context": "Dokładność nieustalona.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Odczyt P1: 988,6 N.",
+            "context": "Pojedynczy odczyt, nie średnia i nie dokładność.",
+            "sourceTurns": [
+              3,
+              6
+            ]
+          },
+          {
+            "text": "Średnia P2: 1002 N.",
+            "context": "Osobna seria P2; nie korekta P1.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Dokładność przyrządu nieznana.",
+            "context": "Rozdzielczość 0,1 N jej nie określa.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "turn": 10,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Siła około 1 kN.",
+            "context": "Przybliżenie robocze, bez dokładnego pomiaru.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Rozdzielczość wyświetlacza 0,1 N.",
+            "context": "Dokładność nieustalona.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Odczyt P1: 988,6 N.",
+            "context": "Pojedynczy odczyt, nie średnia i nie dokładność.",
+            "sourceTurns": [
+              3,
+              6
+            ]
+          },
+          {
+            "text": "Średnia P2: 1002 N.",
+            "context": "Osobna seria P2; nie korekta P1.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Różnica między cyklami do 5 N.",
+            "context": "Robocze kryterium powtarzalności, nie dokładność przyrządu.",
+            "sourceTurns": [
+              8
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": [
+          {
+            "text": "Dokładność przyrządu nieznana.",
+            "context": "Rozdzielczość 0,1 N jej nie określa.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Nie utożsamiaj rozdzielczości z dokładnością ani średniej z pojedynczym odczytem.",
+    "plan": "Plan kontroli ma uwzględniać ograniczenia pomiaru i nieużywanie błędnej liczby."
+  }
+}

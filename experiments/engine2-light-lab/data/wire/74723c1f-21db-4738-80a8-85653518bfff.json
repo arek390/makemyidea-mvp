@@ -1,0 +1,43 @@
+{
+  "id": "resp_0ffb5cfaaa5fe438016ae72018624887d28d73203f73158960",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4699,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens": 351,
+    "output_tokens_details": {
+      "reasoning_tokens": 188
+    },
+    "total_tokens": 5050
+  },
+  "output": [
+    {
+      "id": "rs_0ffb5cfaaa5fe438016ae72018af9087d2a962db16ca18456a",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yAaJtjuPpkw1MrdwONk2P3j3w-G5tD-Y4quXo5ts6sc7UYxZrk04NfsIsNKAmE7mDEGEWrh2o57fmqQ12-vtBIkEZOMvsoleXhefUhl3X04iaVByAkxBc2MjSm85eeu3qqFOGHTrHR_MXcTFqq15_k9SngXORqXcnYj9Tslk5vBRrH9zWtbmASgb_Zirq0J7MVfDps4WtHXwcrTqs2JgCuYm0vGAyHApemNWNOivttCI6vtCkCWbUsDGgeQz3f2wiEOc4gVCRO88uK1ZOc8VqrIlHxVZaqeFlSD2c5VgGnqx_JRnn4qwJxCQ7sSiy9gzRa7dEm1nisasmW-YWuSXxWwdeJ_r8KKAyDK3nGNb2TBR-Uss4JKfpatVpUpBwz5KsQEVe9lEcKx-SwSVO8ScS422nRjtLSdcNXGgOsSzT9RUPcTOKLOAQkAGPtiaMnTF8JLk1N1FQdjplMTKmsqpTOmRSldyByFWmkIbDKFcdKF9xsm7fzX29Exfgy-4VlHlqDqylodWIWozZCYjnMKzsxr0oA4YOk1UE8G3HbvPD12t519k_WItV0PEsfmmcOMxjcdakvCZqHwKeXVFq6HBoBoNi0JB1yJjrwJE2gkPxci9fVFAkClxGpUouJltIQZREGQacsyEhtnslpt4Y0SUpTTelp9AebkTw4m0h1gUijBKScq9iA7SMHV0MBYQVV6w-P6lbMSh7I092DQermml69VUHOoES-C3KWuW3Y0Ao2QxxsIeZwAWMAgSBq19kGOAEeepXdT4A09gzG9bHbbX5B0wnC1HwDxDYusphC2eAXKcZxavrsNMUmFeTFIlh9j2P5E6Sjigr3Zg_pJx_D7jhQ_KvxkNFqtIl8BA3BoFIzdKhzbfvWE3FTzjx6MiSD5EAptYgNFQY_aF-xy-ew593LODuWHf9Z2kWeZ6y8klf74qjYOj8f5JtWGpY16oblgE8eaw0Ds3I_I5v_h08uy7sgFYOTihwd12FkMBVTZxIz7nkGDztcpdUsmfIHwn3SBwhLxnn3ja4uAWmv93W8oA1X_vyJtBeK9T_kuEqjiXExYgD5HCW-7IsHDasrHAQTstE9nfytH0oJybh-UQCKCyG1PnjjtNWVgnoY_HI3-tKUnDmqmASHNt40UQ6qwa9vAZSY4wf4HtXjL7aKO6ZFLsix_Kay3kL8dMS_4DxmnSwJowmD5byKtZsesYFuSKQUa3WPmTTgX0G1kPCm99qhTSFwORTbGVn-05M2C7YOJ5xKWe0zk2XoUQI-2gkO6hcfsjUCAYumZ6bqbvJmcTuF-AEttTVJteOTf32_NHfRNLegRXKuUQjF_aZUYFDgQ3F-3mrFsSzOGTplhe94WxryLgNaYAcXIaYvZJqn21g64grZvfYoJXb9znRVVMcM7uvZ3-fs7mE2ZKTOmztqQhw8ltdpSTG-E5OH7WY7uPjG8J67ALQwwJ886N9eHkOol38lcm66H4lKauPCl4FZJDzxB28wJfzYluBbzCsCUTaNYd_UW1o76mn8dxtjCC_MbpPEdwof4o9ggWt-ftuCuWY8Od5SEwXzy6O7MYirt7IFfl2aDzmmMFZAsJkNKsvq_YO7wt1G80j4J0depEhkYj8oqWmo97DWOz741gIeIMw7MT-r_1raOYlIl6bgPdxMA9vYd4MPhM17mEFDAnJViNCheUAWZ0ltY99W1WccJiClpS6TfnOE9zpCxwQMQvgvdUoxJQRLNGo-bI-NQqdXFsYAMRO6c5OV5jOTqs3iCQMwB95jLvlqGU3HjjBZ-TMI7EAKYC_2ts7EzS7AtItyLCfe1cJM4voCZZsVw3t1nshszmuyPd7egAgZG193kqgg-wWUltjGKaz-loMOA00AG2-d11TzWNK4WXJg664T0CMjGtZFWt1t-PiBiJ3i7C5i0eTMqZffbFyDDyn-KQNCM5Fx3VNiutFGSDK4HniOm3ADboEfuOmhCqVaflZJgyPiYpnbZbXRKoTJwMSW33ETjkT3slUlMPrihpMFnpisE3Lm_uc9W_wWdbB6H7UJSB_mf3FvGWmCoshxM540QYyioIlzIIgGSwYQfXspsT75pmkRpJT75zvc0uXLdGwv-Z1PJIp3HTFuNb_FxTyJ19kNjnhStdoPMzGuVkZ3_R9WfOCZAkpn9zxX6ME5q3v3dCswr8FRAIXznsPAB6QfOsSf4jbFnoy6-O_WBNM28Q4Vs9b1y99HDjbTca1pSnwGjEJ4SfkhffPbyHOZJIRbnVV-ceuwPwKrpYQZLhvOe4ul3hPg7z5GjONAY4yYegiSsKZH1fBvxjb3G7XXVDt22e5Y6BOQetu1o9DoTgcpO-88yWDASfgwwZ_Bl0z5f0g9zDitFnSPU8dbxtncERbeg0cN6L4rRiuGDmuk4jax82Tq1oLPtwtDjTZ-QjEAq2D2776gUqcDZNQbImXs_yYJVCFOG02xRESH1XKgJeYV8GZCQcKfgUF3cFNiuV0qeFJH3veuZiSBm4e_F-st3kfRF2NYRo6rb4pNn1EShwe_dWI0X3GZtXNJ79tXisESYz_dn1c0l0Icf7jqmAWkKMgw6LznnDITkhcfvjqC8Lf3EIlDyAN4TUEynF_GHygMnHMHw9T14yB7y4vj302BG2HbAuXZCV8Ke_zBn7h4I41IeXLbhcUSOG_dHvrYs9moSKwjPhOjl23eMnFJsHF4I1tNwVxzjGi-DpBUDIbYtNVzB-1CVgycHxmEVo2qyTwfCyL8GHW6kcIbeLFqu_q6K-mI4g8H6SNaWAXySbfsG2tnATZEIeF6_eCx7vX8s63yiTzx1fmum2_Hu94g278msnVLrbxnITvq2q7ajk3vD1rI1Ib2A23aLrooUclzs82pD7KWoqebaJ94AvUBJq0UdXP8nsSYYPjyW27pQqaNNp5vR3clft_3fhSCyNEMAqGzLRdWxzkge_KZIcgrbWd-5DoiqvAKd8OOwL_ruTfWJJrgJcviLTmlrYs-wAWELibOLzurq4Nifhusn4jtY4ty3n47xMddOV3B11-e9j_v1J78F6kqGnTfjUlGlG5xHJ8kNKL5RKestvUwC51DlC2v--OL0795qCNfykJtN4XkJveD9olPg3n1puHI000EZlyyAwIncJ9ZPdzWOyRgcDBsg2TYWVcHmCwre8RvPyrz0-H41M7mW6Mnta3h_dh4bUpo0f5S-ovNiHRkJmfqL4ROTTpANKQdLe8usBg_swjUcmE02wOr5KQAdOMn9lU2D5ke-ViQ7o3ER8TlpXA6f_1t3TqSsxDJYyZAGzQGEsTYDe5Xb2czo2DW2YhVMsUXWuIDeLrVNdKBN2i2ScxpE7Bbug-BA7FckiCp7_UQxycEcQSaBTmpaUhBUyTRtPMXDmTAB7NC5XzGWIwmo6V3vELJirADIqPepZjE0qNB7WfHfp7joS7NqIAYkn-AB3dQ1VjJVCN-xc6lIkPFJbrqwOAnfBX9PV4msXSaiikrr2Oq26DzSgAPRLW4OWptoN49dWoTJUv6OMHWqyGX24k9z-QLyfIjlXGT1h-AM3TKbKUb3CezEdRjbiNktli72FOGLYfKUZjAQotvD6sJm9DrvZmckjW_qdN9rTnvBIKd-7avouKVq3KOcAUdLBFPSM3KBppfYIOl96R1O48CfTCrftl5I8dvLqwVPrUqYu8XJqQ4ZWPelBS2FGdqGJttSVZ-6GvniPZnVbzwySsSsTC-2syz7TXPG8H_U4nPHk5AlRzfoJxQjuXlBNtoUw_YMRW2b3cVWDP3vhs5nS4n8Z8bEThCZ_BYymyvRCf9hHF8hswYsqjSESk6V4-uOvGr7QrNstr2cXQMo71v1J5kUbINr-l43MHGIC_Rgq94SZflZMtVTo-AwhOx94tVe-VjyiKVBa9H6BuORG_lXBHM5uVY_n0GA2wcXG_CVaJMKtv-tc-GZeyKvSkvSm4VYyQ7Y9RM=",
+      "summary": []
+    },
+    {
+      "id": "msg_0ffb5cfaaa5fe438016ae720199d2887d2b6c85ab6c1490088",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Zacznijmy od przyczyny odmowy.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":{\"scope\":\"exploration\",\"rephraseOf\":null,\"text\":\"Co dokładnie stoi za tym, że pracownik nie chce zaplanować ani wykorzystać tych dodatkowych 2 dni urlopu?\",\"purpose\":\"Ustalić źródło odmowy, bo od tego zależy, czy da się sytuację rozwiązać rozmową, organizacją pracy czy potrzebne są inne działania.\",\"expectedImpact\":\"Pozwoli odróżnić brak chęci od konkretnej przeszkody i zawęzi możliwe dalsze kroki.\"}}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

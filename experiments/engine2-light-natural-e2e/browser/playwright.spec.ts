@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+test('existing UI with Natural E2E runtime: explicit start, pinned reload, both choices and saved finish, no API', async ({ page, baseURL }) => {
+  const experiment = JSON.parse(await fs.readFile(path.resolve('experiments/engine2-light-natural-e2e/prepared-perspectives/experiment.json'), 'utf8'));
+  await page.route('**/*', route => new URL(route.request().url()).origin === baseURL ? route.continue() : route.abort());
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Rozpocznij DEMO' })).toBeVisible();
+  await expect(page.getByLabel('Twoja wiadomość')).toBeDisabled();
+  const config = await (await page.request.get('/api/config')).json();
+  expect(config.mode).toBe('mock');
+  expect(config.models).toEqual({ classifier: 'gpt-6-luna', facilitator: 'gpt-5.4-mini' });
+  const id = config.browserPilot.sessionId;
+  await expect(page.locator('#sessions')).toHaveValue(id);
+  await page.getByRole('button', { name: 'Rozpocznij DEMO' }).click();
+  await expect(page.getByLabel('Twoja wiadomość')).toBeEnabled();
+  const send = async (index: number, count: number) => {
+    const text = experiment.experiment.scenario.messages[index].text;
+    await page.getByLabel('Twoja wiadomość').fill(text);
+    await expect(page.getByLabel('Twoja wiadomość')).toHaveValue(text);
+    const response = page.waitForResponse(r => new URL(r.url()).pathname === `/api/sessions/${id}/turns` && r.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Wyślij', exact: true }).click();
+    expect((await response).status()).toBe(202);
+    await expect(page.locator('.message.assistant')).toHaveCount(count);
+    if ([3, 6, 8].includes(index)) await expect(page.getByRole('button', { name: 'Wyślij', exact: true })).toBeDisabled();
+    else await expect(page.getByRole('button', { name: 'Wyślij', exact: true })).toBeEnabled();
+  };
+  for (let i = 0; i < 4; i++) await send(i, i + 1);
+  await page.reload();
+  await expect(page.locator('#sessions')).toHaveValue(id);
+  await expect(page.locator('.message.assistant')).toHaveCount(4);
+  const choiceResponse = page.waitForResponse(r => new URL(r.url()).pathname === `/api/sessions/${id}/perspective-choices` && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Kontynuuj obecny temat' }).click();
+  expect((await choiceResponse).status()).toBe(202);
+  await expect(page.locator('.message.assistant')).toHaveCount(5);
+  await expect(page.getByRole('button', { name: 'Wyślij', exact: true })).toBeEnabled();
+  for (let i = 4; i < 7; i++) await send(i, i + 2);
+  await page.getByRole('button', { name: /^Zbadaj / }).click();
+  await expect(page.locator('.message.assistant')).toHaveCount(9);
+  await expect(page.getByRole('button', { name: 'Wyślij', exact: true })).toBeEnabled();
+  for (let i = 7; i < 9; i++) await send(i, i + 3);
+  await expect(page.locator('#pilot-status')).toContainText('Wyniki zapisane');
+  await page.reload();
+  await expect(page.locator('#sessions')).toHaveValue(id);
+  await expect(page.locator('#pilot-status')).toContainText('SCENARIO_COMPLETE');
+  await expect(page.locator('.message.assistant')).toHaveCount(11);
+  await expect(page.getByRole('button', { name: 'Wyślij', exact: true })).toBeDisabled();
+  const diagnostic = await (await page.request.get(`/api/sessions/${id}/diagnostics`)).json();
+  expect(diagnostic.calls).toHaveLength(20);
+  expect(diagnostic.calls.every((c: { mode: string }) => c.mode === 'mock')).toBe(true);
+  expect(diagnostic.session.phase2b.perspectives.decisions.map((d: { choice: string }) => d.choice)).toEqual(['continue', 'explore']);
+});
+

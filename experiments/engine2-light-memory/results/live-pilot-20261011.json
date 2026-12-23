@@ -1,0 +1,112 @@
+{
+  "scopeHash": "8ed3b6e3c30453f391cd6e981d11d3a83d2b430f10edc86830b2e803509e723b",
+  "status": "stopped",
+  "stopReason": "PROVIDER_ERROR",
+  "summary": {
+    "manifest": {
+      "version": "light-memory-experiment-1",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "pricing": {
+        "inputPerMillionUsd": 0.4,
+        "cachedInputPerMillionUsd": 0.1,
+        "outputPerMillionUsd": 1.6,
+        "checkedOn": "2026-10-11",
+        "source": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+      },
+      "limits": {
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 160000,
+        "timeoutMs": 60000
+      },
+      "variants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "contextModes": [
+        "window4"
+      ],
+      "repetitions": 1,
+      "liveFailurePolicy": "stop-entire-suite-on-first-error",
+      "scenarioHashes": {
+        "late-correction": "1aef3ee918ed511581a54a6bc51a0f4378458df96a2b7e73982f56caa964a19e"
+      },
+      "rubricHashes": {
+        "late-correction": "ef806574c9176a6a3a3bc4d38cef35fb3ba01845ce5272a03d62410102c54227"
+      },
+      "maxCalls": 78,
+      "promptHashes": {
+        "A": "19064854e88c0f3333cfdf5c47c5c52821b19bde31b91efc9195b4de7af2401e",
+        "B": "05a9c431dc2ac3fea9a0f742ed23607aea56135dcf7a433028b0cd183f11d8ba",
+        "C": "519dde1ece574d6eff6a26bf90f6dd2b53dd5356099ae075cf6fd79b2a331ade"
+      }
+    },
+    "live": true,
+    "profile": "baseline",
+    "budget": {
+      "calls": 1,
+      "committedUsd": 0.013030799999999999,
+      "maxCalls": 78,
+      "maxUsd": 2
+    },
+    "summaries": [
+      {
+        "scenario": "late-correction",
+        "variant": "A",
+        "contextMode": "window4",
+        "mode": "live",
+        "turns": 1,
+        "plannedTurns": 26,
+        "unprocessedTurns": 25,
+        "stopReason": "PROVIDER_ERROR",
+        "calls": 1,
+        "errors": [
+          {
+            "turn": 1,
+            "code": "PROVIDER_ERROR",
+            "path": "",
+            "causeCode": "ENOTFOUND"
+          }
+        ],
+        "fixtureFailures": null,
+        "semanticEvaluation": "unreviewed",
+        "requestBytes": 4481,
+        "estimatedInputTokens": 1494,
+        "fixtureOutputBytes": null,
+        "reservedUpperEstimateUsd": 0.013030799999999999,
+        "measuredUsage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "knownCostUsd": 0,
+          "unknownUsageCalls": 1
+        },
+        "latencyMs": [
+          122.63
+        ],
+        "transcriptHash": "de0f0747ff10189746f2e0072469311aacf7ff6a81255381f0a801bc996cc37e",
+        "stateHash": "25af2a69867f3bcb86f641ce7d4cdda002a41ef06d4a171408f92b9c82893eb7",
+        "referenceHash": "7de8cca14f82a8e969ca812748e6698132c16c66fa34eb3e8f3dde4197032c66"
+      }
+    ],
+    "stopReason": "PROVIDER_ERROR",
+    "status": "stopped",
+    "unattemptedCalls": 77
+  },
+  "elapsedMs": 122.63,
+  "transportErrors": [
+    {
+      "code": "PROVIDER_ERROR",
+      "path": "",
+      "causeCode": "ENOTFOUND"
+    }
+  ],
+  "responseReceived": false,
+  "semanticEvaluation": "not_evaluable_no_model_response",
+  "rawArtifacts": "experiments/engine2-light-memory/runs/live-pilot-approved-20261011",
+  "codeChangedDuringRun": [],
+  "replay": {
+    "turns": 1,
+    "mismatches": [],
+    "stateHash": "25af2a69867f3bcb86f641ce7d4cdda002a41ef06d4a171408f92b9c82893eb7"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine 2 Light — rozmowa</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div><span class="eyebrow">LOKALNE LABORATORIUM · PHASE 2B</span><h1>Porozmawiajmy o problemie.</h1></div><span id="mode" class="badge">Łączenie…</span></header>
+<nav aria-label="Sesje"><label for="sessions">Rozmowa</label><select id="sessions"></select><button id="new">Nowa sesja</button><button id="copy">Kopiuj diagnostykę</button><button id="export">Eksport JSON</button></nav>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="browser-pilot" hidden aria-label="Kontrolowany eksperyment">
+<p id="pilot-status" role="status"></p>
+<p>Wysyłaj historyczne wiadomości pojedynczo. Pierwszy wybór: kontynuacja, drugi: eksploracja alternatywy. Możesz zakończyć eksplorację w wybranym momencie.</p>
+<button id="pilot-start" type="button">Rozpocznij LIVE</button>
+<button id="pilot-finish" type="button">Zakończ rozmowę i zapisz wyniki</button>
+</section>
+<section class="problems-panel" aria-labelledby="problems-heading">
+<h2 id="problems-heading">Problemy do rozwiązania</h2>
+<div id="problems"></div>
+<p class="fine">Ty decydujesz, kiedy zakończyć eksplorację. Generator raportu nie jest jeszcze podłączony.</p>
+</section>
+<main>
+<section class="chat" aria-label="Czat"><div id="messages" role="log" aria-live="polite"><p class="empty">Opisz sytuację, którą chcesz zmienić. Możesz zacząć od tego, co Ci przeszkadza.</p></div>
+<form id="composer"><label for="message">Twoja wiadomość</label><textarea id="message" rows="3" placeholder="Co się dzieje i jaki efekt chcesz osiągnąć?" required disabled></textarea><div class="compose-bottom"><span id="generation" role="status">Gotowy</span><button id="send" type="submit" disabled>Wyślij</button></div></form>
+<p id="failure" role="alert"></p></section>
+<details id="memory-panel"><summary>Pamięć i diagnostyka <span id="count" class="badge">0 aktywnych</span></summary><div class="memory-inner">
+<div id="statuses"></div><p id="freshness"></p><div id="matrix" class="matrix"></div>
+<h3>Nierozstrzygnięte niepewności</h3><div id="pending"></div><h3>Sprzeczności problemowe</h3><div id="tensions"></div>
+<h3>Koszt i wywołania</h3><div id="usage"></div><ol id="calls"></ol><p class="fine">Aktualność techniczna nie jest gwarancją kompletności pamięci. Wszystkie szczegóły są dostępne w diagnostyce.</p>
+</div></details>
+</main>
+<dialog id="copy-fallback"><h2>Diagnostyka sesji</h2><p>Schowek jest niedostępny. Zaznacz i skopiuj raport albo użyj eksportu JSON.</p><textarea id="diagnostic-text" readonly rows="15" aria-label="Raport diagnostyczny"></textarea><button id="close-dialog">Zamknij</button></dialog>
+</body></html>

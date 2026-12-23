@@ -1,0 +1,4 @@
+data/
+approval*.json
+test-results/
+playwright-report/

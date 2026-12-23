@@ -77,11 +77,12 @@ export const callOpenAIChat = async ({
   let abortReason = null
   let providerCallAbortedAt = null
   const responseFormatName = responseFormat?.json_schema?.name || responseFormat?.type || null
+  const usesCompletionBudget = ['gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna'].includes(model)
   const body = JSON.stringify({
     model,
     messages,
-    temperature,
-    max_tokens: maxTokens,
+    ...(usesCompletionBudget ? {} : { temperature }),
+    ...(usesCompletionBudget ? { max_completion_tokens: maxTokens } : { max_tokens: maxTokens }),
     ...(responseFormat ? { response_format: responseFormat } : {}),
   })
   const emit = (event) => {
@@ -104,6 +105,8 @@ export const callOpenAIChat = async ({
   }, timeoutMs)
   const startedAt = Date.now()
   const providerCallStartedAt = new Date(startedAt).toISOString()
+  let providerRequestId = null
+  let providerCallResolvedAt = null
   emit({
     type: 'started',
     providerCallStartedAt,
@@ -126,24 +129,8 @@ export const callOpenAIChat = async ({
         signal: controller.signal,
       })
     } catch (error) {
-      if (error?.name === 'AbortError') {
-        const timeoutError = new Error('OPENAI_REQUEST_TIMEOUT', { cause: error })
-        timeoutError.code = 'OPENAI_REQUEST_TIMEOUT'
-        timeoutError.causeType = error?.name || null
-        timeoutError.providerDiagnostics = {
-          providerCallStartedAt,
-          providerCallResolvedAt: null,
-          providerCallAbortedAt: providerCallAbortedAt || new Date().toISOString(),
-          abortReason: abortReason || 'abort_error',
-          timeoutSource: abortReason === 'timeout' ? 'callOpenAIChat.setTimeout' : 'fetch_abort',
-          timeoutMs,
-          model,
-          responseFormatName,
-          providerRequestId: null,
-        }
-        console.warn('[openai][request_timeout]', buildSafeOpenAiErrorDiagnostic(timeoutError))
-        throw timeoutError
-      }
+      // Normalize aborts in the outer catch, including aborts while reading a body.
+      if (controller.signal.aborted || error?.name === 'AbortError') throw error
       const rootCause = error?.cause && typeof error.cause === 'object' ? error.cause : error
       const transportError = new Error('OPENAI_TRANSPORT_ERROR', { cause: rootCause })
       transportError.code = 'OPENAI_TRANSPORT_ERROR'
@@ -163,10 +150,11 @@ export const callOpenAIChat = async ({
       console.warn('[openai][transport_error]', buildSafeOpenAiErrorDiagnostic(transportError))
       throw transportError
     }
-    const providerRequestId = response.headers?.get?.('x-request-id') || null
+    providerRequestId = response.headers?.get?.('x-request-id') || null
+    providerCallResolvedAt = new Date().toISOString()
     emit({
       type: 'resolved',
-      providerCallResolvedAt: new Date().toISOString(),
+      providerCallResolvedAt,
       providerRequestId,
       status: response.status,
       model,
@@ -195,14 +183,31 @@ export const callOpenAIChat = async ({
       throw error
     }
 
-    const data = await response.json()
+    let data
+    try {
+      data = await response.json()
+    } catch (error) {
+      // A malformed HTTP JSON envelope is a response-structure failure, not a
+      // network timeout. Retain the original behavior outside this V2 operation.
+      if (responseFormatName === 'problem_v2_facilitate' && error instanceof SyntaxError) {
+        error.code = 'OPENAI_INVALID_RESPONSE'
+        error.providerRequestId = providerRequestId
+        error.providerDiagnostics = { providerCallStartedAt, providerCallResolvedAt, timeoutMs, model, responseFormatName, providerRequestId }
+      }
+      throw error
+    }
+    controller.signal.throwIfAborted()
     const choice = data?.choices?.[0]
     const content = choice?.message?.content
     const finishReason = choice?.finish_reason || null
     const providerFinishedAt = new Date().toISOString()
-    if (!content) {
-      const error = new Error('OPENAI_EMPTY_RESPONSE')
-      error.code = 'OPENAI_EMPTY_RESPONSE'
+    const v2Diagnostics = responseFormatName?.startsWith('problem_v2_')
+      ? { responseModel: data?.model || null, rawUsage: data?.usage || null, serviceTier: data?.service_tier || null, refusal: choice?.message?.refusal || null } : {}
+    if (!content || (responseFormatName === 'problem_v2_facilitate' && typeof content !== 'string')) {
+      const code = content ? 'OPENAI_INVALID_RESPONSE' : 'OPENAI_EMPTY_RESPONSE'
+      const error = new Error(code)
+      error.code = code
+      if (responseFormatName?.startsWith('problem_v2_')) error.usage = data?.usage
       error.providerRequestId = providerRequestId || data?.id || null
       error.providerDiagnostics = {
         providerCallStartedAt,
@@ -214,6 +219,7 @@ export const callOpenAIChat = async ({
         model,
         responseFormatName,
         providerRequestId: error.providerRequestId,
+        ...v2Diagnostics,
         finishReason,
         outputTokenLimit: maxTokens,
         responseTruncated: finishReason === 'length',
@@ -235,6 +241,7 @@ export const callOpenAIChat = async ({
         timeoutSource: null,
         timeoutMs,
         model,
+        ...v2Diagnostics,
         responseFormatName,
         providerRequestId: providerRequestId || data?.id || null,
         finishReason,
@@ -242,6 +249,22 @@ export const callOpenAIChat = async ({
         responseTruncated: finishReason === 'length',
       },
     }
+  } catch (error) {
+    if (controller.signal.aborted || error?.name === 'AbortError') {
+      const timeoutError = new Error('OPENAI_REQUEST_TIMEOUT', { cause: error })
+      timeoutError.code = 'OPENAI_REQUEST_TIMEOUT'
+      timeoutError.providerRequestId = providerRequestId
+      timeoutError.providerDiagnostics = {
+        providerCallStartedAt, providerCallResolvedAt,
+        providerCallAbortedAt: providerCallAbortedAt || new Date().toISOString(),
+        abortReason: abortReason || 'abort_error',
+        timeoutSource: abortReason === 'timeout' ? 'callOpenAIChat.setTimeout' : 'fetch_abort',
+        timeoutMs, model, responseFormatName, providerRequestId,
+      }
+      console.warn('[openai][request_timeout]', buildSafeOpenAiErrorDiagnostic(timeoutError))
+      throw timeoutError
+    }
+    throw error
   } finally {
     clearTimeout(timeout)
   }

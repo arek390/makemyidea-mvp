@@ -1,0 +1,31 @@
+{
+  "sessionId": "lpm_0fe7a5a6-ec3a-4604-89a2-df65536d1e79",
+  "runId": "8ce38405-5f6d-4f20-8967-1b391cb81819",
+  "elapsedMs": 8811,
+  "versions": {
+    "admissionVersion": "lpm-semantic-admission-1",
+    "compilerVersion": "lpm-semantic-compiler-1",
+    "contractVersion": "lpm-semantic-decision-1",
+    "policyVersion": "lpm-semantic-lifecycle-1",
+    "promptVersion": "lpm-semantic-strategy-1"
+  },
+  "error": {
+    "code": "UNEXPECTED_PLAN_ASSESSMENT",
+    "detail": "Only PLAN supplies assessment",
+    "path": "/decision/assessment"
+  },
+  "responseSha256": "3be0988923bb4ac4a007210fe89e3c6e139910e0d9dc2c872c7c1e1683277799",
+  "rawResponse": "{\"understanding\":{\"goal\":null,\"claims\":[{\"subject\":{\"new\":\"wiarygodne mierzanie siły osiowej podczas skręcania V-Clampy\"},\"content\":{\"kind\":\"fact\",\"statement\":\"Pomiar siły osiowej jest wykonywany na stalowych sztywnych mandrelach z trzema czujnikami siły rozmieszczonymi co 120 stopni.\",\"evidence\":[{\"sourceId\":\"lpm_14fb1d045f56c7e894da149a974e1b245525f4ea\",\"quote\":\"Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni\"}],\"status\":\"asserted\"}},{\"subject\":{\"new\":\"nierównomierne odczyty z czujników\"},\"content\":{\"kind\":\"fact\",\"statement\":\"Jeden z czujników po przeciwnej stronie śruby pokazuje bardzo małe wartości, nawet zero, podczas gdy pozostałe dwa pokazują wartości powyżej zera.\",\"evidence\":[{\"sourceId\":\"lpm_14fb1d045f56c7e894da149a974e1b245525f4ea\",\"quote\":\"jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby... podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera\"}],\"status\":\"asserted\"}},{\"subject\":{\"new\":\"plan uwiarygodnienia pomiaru rozkładu siły osiowej\"},\"content\":{\"kind\":\"hypothesis\",\"statement\":\"Aby uwiarygodnić pomiar, należy opracować metodę pozwalającą określić rzeczywisty rozkład siły osiowej na całym obwodzie, biorąc pod uwagę różnice w odczytach czujników i rzeczywistą aplikację, gdzie siła działa na uszczelkę.\",\"evidence\":[{\"sourceId\":\"lpm_14fb1d045f56c7e894da149a974e1b245525f4ea\",\"quote\":\"Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur\"}],\"status\":\"proposed\"}}],\"threads\":[{\"subject\":{\"new\":\"uwiarygodnienie pomiaru siły osiowej na V-Clampie\"},\"content\":{\"focus\":\"pomiar i interpretacja rozkładu siły osiowej na obwodzie V-Clampy\",\"status\":\"active\",\"linked\":[{\"kind\":\"claim\",\"new\":\"wiarygodne mierzanie siły osiowej podczas skręcania V-Clampy\"},{\"kind\":\"claim\",\"new\":\"nierównomierne odczyty z czujników\"},{\"kind\":\"claim\",\"new\":\"plan uwiarygodnienia pomiaru rozkładu siły osiowej\"}],\"outcome\":null,\"evidence\":[{\"sourceId\":\"lpm_14fb1d045f56c7e894da149a974e1b245525f4ea\",\"quote\":null}],\"reopenReason\":null,\"triggerEvidence\":[{\"sourceId\":\"lpm_14fb1d045f56c7e894da149a974e1b245525f4ea\",\"quote\":null}]}}],\"relations\":[], \"planItems\":[]},\"decision\":{\"strategy\":\"PROPOSE\",\"focus\":[{\"kind\":\"thread\",\"id\":\"new_uwiarygodnienie pomiaru siły osiowej na V-Clampie\"}],\"reason\":\"Użytkownik potrzebuje rozwiązania, jak uwiarygodnić pomiar siły osiowej podczas skręcania V-Clampy z nierównomiernymi odczytami trzech czujników. Proponuję kilka kierunków dalszych działań opartych na zebranych faktach i potrzebach.\",\"expectedProgress\":\"Przedstawienie praktycznych propozycji umożliwiających poprawę wiarygodności pomiaru i poznanie rzeczywistego rozkładu siły osiowej.\",\"observedProgress\":\"Zidentyfikowano problem pomiarowy i potrzebę poznania rozkładu siły osiowej.\",\"unresolvedNeeds\":[\"dokładne metody uwiarygodnienia rozkładu siły osiowej\",\"sposoby kalibracji i interpretacji danych z czujników\",\"potencjalne modele matematyczne rozkładu sił\"] ,\"assessment\":{\"route\":\"simple\",\"sufficient\":true,\"reason\":\"Sytuacja jest jasno opisana, problem wymaga praktycznych rozwiązań i propozycji działań.\",\"distinctnessReason\":\"Temat i potrzeba są zdefiniowane jednoznacznie i nie zachodzi duplikacja.\" \t,\"dispositions\":[{\"target\":{\"kind\":\"thread\",\"id\":\"new_uwiarygodnienie pomiaru siły osiowej na V-Clampie\"},\"disposition\":\"included\",\"reason\":\"Thread dotyczy aktualnego problemu pomiarowego.\"}],\"selected\":[{\"kind\":\"planItem\",\"new\":\"propozycje działań uwiarygodniających pomiar siły osiowej na V-Clampie\"}],\"complexity\":{\"simple\":true,\"reason\":\"Problem wymaga rozwiązań inżynieryjnych dostępnych standardowo.\"}}},\"response\":{\"type\":\"directions\",\"planItems\":[{\"kind\":\"planItem\",\"new\":\"propozycje działań uwiarygodniających pomiar siły osiowej na V-Clampie\"}],\"questions\":[]}}",
+  "sources": [
+    {
+      "content": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\n",
+      "id": "lpm_14fb1d045f56c7e894da149a974e1b245525f4ea",
+      "replyToInteractionId": null,
+      "role": "user",
+      "score": null,
+      "sequence": 1,
+      "sessionId": "lpm_0fe7a5a6-ec3a-4604-89a2-df65536d1e79"
+    }
+  ],
+  "appendCommandId": "8168d0c1-44e0-477b-8988-590e6df3ade8"
+}

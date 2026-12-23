@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b66dc758cc312c5016ae720b9fc2c87d2ad02b911780bc0d9",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6923,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2816
+    },
+    "output_tokens": 351,
+    "output_tokens_details": {
+      "reasoning_tokens": 260
+    },
+    "total_tokens": 7274
+  },
+  "output": [
+    {
+      "id": "rs_0b66dc758cc312c5016ae720ba7ddc87d2b9d59837ccbf91d5",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yC8-bRS9-9UMxz0PYnlY_HREa30RSQiAHLRVywZa5ntIA9oLFRAUlIbDf3rjjxDGjdRnWjIrliTlA0C3vJdAvNi1km1tH_cM4E267ROJ0YDgPDXbPLzZyZS5WfBrFwrYdYtoRciCyiD5Kfn1LDhSQp_AOuKmIjmdIjdpliWpQNpYk03jDYB_THihQ7QrrZxBZz86E8PPGBcudXBvw35SwD8hYr2e4BUkknVELiFEyycrqUs_TAPJ6QxHASNbHtHLkLMPcI7TumhJTTZrQnmk_xM5cG-3fau0oYY0IR5qVXGCSrb9ij0gsa5M-KT4IZAp4FrmQR3uUz2vb2xQNWN2P7P2yLADmbOWY8FfeUqHsx4AuumCP72BGMS5xreO3kz4nSIOHG9u1pM-k7RrzibfmAKxlkf5G_vPOmdJU7RsegRZTtsm_EClzArEJdyvrE-KXj-eqVQqpuAbJCNiVjHmaVROW9dcrZJSHShKHzLMA2K2ZtujgtmED-sK5VnTllPc8YsY8OkAeRqX88whQy2J4NQZNztmu4jO1IpMrsqk6pADhQh3-oK6rLGwLu0Koc2bJ2JRJbLikWFVI5NsFCRhufgFnfLw7_4UcNsOaXdCHhrPrDvZrAzokSTSshKejjYDOOXxZMG7eo0vHIN8Id2NT3SiTvW3hcWZdbuvIgrilPIWvQbGQRm5ZuwQzlvgjmDBD6LgIfxN_RGpHm_pWiqgAdntTooixeR5-BJQse3KvK7RlYZqZxloTv74DHAoYMrb8LaxdyyOQav1-p31f0d4IkerLj7QIJ4lx-5KK6ttFjiQBOBxf7caOdHlOH_9FHlXxas-G6mRQoSmQjV8zrkIrgdNIUcHPNAOOSnw0Z20aAfD64wKRF5jaADo6K8A9z8uf5vyCtJK2YnYzAHXo4oAefHViLEfvRr5825gc9jODR_nUD1D6dm-NORs_fn5ZYbyo9fJtSeCfuW4bupccary7sixF0as4vJhHq6XVIAiPeSq_NekMvDMQHThWaXopP4UioE-KRfTnHbXcRyt5-sn2IiXeKs6xw7wkY3qAzYw_2mo0Di3AgYR81noQZdN7VDhDrncwcCMjyPGuN-J2ZUBqmxjwthUSMGrzIW6nxa9de-fLqzCHEtVn-tcqgqmW7VDgc16N32UidFZQuBM9NY10S4Dimd8g1cHYC8iHFzr6NOlVDYIRmPsFc44K3yq4snqzgrvJpnzqxef0GxfH2GJk-4eMqvEt7Cr8ZPzQb63EOx0Jc3VWRsyqKgWZJoeKoUBH6dGjhnk0c9iXnoAbykR3QIHEC3qARJf7emE0kAlPskysUc0fC-Ydt8CWvIuwez1hqSYm5QbNVuFGCmKRh35wjC5Nft7QUVec8AUA1NO4bKEM7AF9jJ2bABVccXkM-5v5UVl0IRRSw0LZAJudyj6FipOhdAXrm_UIfhphJYzxmhlcmOvjDqlRJ6ddMOk1NcgdZx6C0q6IVdQDayx2r91UZ4GKBttcWh8a0GymSZmYtx4vLEq1Wl_nBx0Q8I9dAOlWHdkqITqE2n6FbUlRxKorCGG_NP-l2y4CZ3x_7oIDO9QTEsEFzh2WXZtirFgT_gqr5Vo5A-Sz2qp4cVU_lr9-2PcBxeM-CEDZ-0J7dTEGZnaxaXZ7TXt5DuvYopt95zOg0d3TW7hqguHvzhk2TNDBm5Lqvi-BgnBn8etSZu-JGR1ZejBS743v6eIk8jTlZ0YYgDys8e9jxu3JVpYHYtYFuARj59eAxRUuer2yEJsycQIIWy4AfBThhsr1qsa6B5zKR90ApfnoCMQqkmH6Av9sbilF4NIHktFjLOXCLamEW3lS4TGRC4U3NUK4H4iFKbicw6kvad81KG5YL9YnPH--z1z_Trbjkjn1A1hr8amD1pGIZnhZV8Rnq5G30aVVu4XQcoAhwTriucntk1LjG2s7ZqNQVmrTgK580afvycfCjDudbybGbW2FXpmQ_EW2KskPoE0mivIz1od-AXrzcZMTpJ-CZPY45lonGvawbqib7AfKrbpBHHWMJffTWHiCMUEDWqR-YboSfg1VIHzVLSg6CvWq9M3q_KvM_FuVKR8_dTJp4VMuLIiBN6WFXD9F28jIsWlDB95QfvIG2bC_f1SmvOxMYhp_H3MFk9H_pkXapxuRkp8v7-XR_Ei5eMWHHSHgDD0VHPcbwvresY4d9hAhDjjdXNB63A9kFHyeLQJVA77Dh4ZxZIUb3kSDFxcjCsPKRVnJaMbwtSVQw3CSHXNV61QMSbfM85Y09aPnTb22L8yFGmO7ab7Har-AYeyuFzX6oXZNnp6V_RRBrhQrIkmStFbEMUUvixa3QAVDU-xlt5-5NPx7pB8iLJN5QkhSr3pwSQPAt7kSQrXl4JgnjKT6C8RM1N8HOA6wIOkebJcwkB4u-w6n6sf30ZO093l2i-eOucI89cKJy9zy5EYeleEZpwkgl7C_JUYcOgTxbkp0KuT1rST9lEHXeze_GAQa04K-1v0B4-fnw_Exjwi3rXKSf3xUC84Ljh9WLO1bHWR90O4EY_s-OZAfRcdoWORczVCODcMJroSvvuEGJMFmmLii61Mo7ZmPFow_z72i_rJL8H4kxpzhZ5sMG6R_gOReYkTPn_BgKyrKvy1XXVnv-TtHz_DKfPlUUw2OXf5-NXVVUxfmluFFjuWRAF83FAus2uoY8KH7LcXQA0JRU3oumt5CbjI5sOwzESuTQVxMueCuGk_hwix-nQAptj--gnlzcvMhWM5HIxEbyPk_TFT8D3nnv0VD_RxN9sur4IrMywPh9wKRM1m0pBihxJEoN3klFLM8d75O1xrdIb97pUHZyAYGgJ5v6g4BAAg-RivEBwyP7qlH6e9XXvjdACPsRcXDSImVX0dCB0AhE3Atv5ivh_rIA9O9mqYbzPnvs5_noweYdN-HyShsvp0Zbzzdqcb_BEya_6H7-60_ifVs18WuAn7KHfMEnjyWfaDiIdwz2TQS6pxJm4DowD053m6nlVUW2X1uoGXrrSbUbepLyfBQNxullJz2kRB67J7fIwZ48-GiqNDjMAEnCKABD0kDkTxouX_jpSgy0esgu-uq8rz67EnPd03nx8qHKOYImLYWvgvv9hKh71YniQspct8CK8BiY_xHGi9ExuoJtijGRM3tjCKrX_398WbHO_UbAyH1h2OL2qcJOx7tqJxz9l4FnzDgowN0pOQw5S9gPFYJ1K8Z_r7svX8NZEEq5tyNc7gUSQoPEgOaXStbX1lb7BvwocW0k2g7zmkSzAKR5qYN2BNrnrfw3o_D-CYt7z4bgRA1C66ZWezwFe7EVBq1kWSxLrVyLh862Ewp5tv_rZKr6HupCA5gjQY_hsdWobYfKV_ewwl_PHmVxl70ry-hWjQzgjq9QMVMaeRAWLqUxfs7DovzoYnO663tP32m2yM4UrHQOJGIDzglbQ62NhYjGJo2N-cRMhmtx1dGp7YLq3QgcH6AHqwRt-oyuoH2m_L2uP7vSfqV6zP7qBtXX96mOUkjmOq_s7mG2hhHVaWSg6ep4ffpDuewRgAo2clApz-z0gZwOfR_qIDI9qGd9BpDckRj2KWPqYVSqDkip3cLHrgxVAMCZsWbefYH1rTNnI61CqX319_-HqiT9rLAOobwyxTnG_PeUIaomyRAFFhhEXSwxJbUKUTfUOLCw7AzNDdEY7yK9DQR79kEjCo4lXU91K2iKcDohRL_kOZcE3oRe05KfXNM6MLZT5SNy5__oURVlpMvR3S-6xNWFSaJyrHpef4-zfsmAnk33Dc9Vr2__L76642_zdJ-RCDuYdGudL0C6Qx8XmGXqyA3IMTRNeQ37HENBcRYty9ziD2LWbdPIZdm9jdTRaFuap3kcYT5R8qLLr56Tio2uzt-dCB5CuDU7WzvqvlQz7-eo79QFP7jSdaxTJKJbei95h6NtyFK5B7dGF4dV55Vit4XPwAGJjvp45lmQEPA1KeoplxtFjTxzxcctqS5Bc6TK3Xo6jGmY8IlNZnk0fpSLQUp6dhsuqShUohgT7QsP724Uq-99t0s1ua6rOOHmQUx5lWqigZX04yZVpFg8K-xqkpqpi_6OolBXnwLzLqWvXuBxNj_PHuWwqK6dFc_5IfCLx7xR2rpX1Ab8YZ-EZyDEb22kgL4kCXrhltHsPFVqRUCNSmkhpZNSctmkM0Oy49k1HW4O6kI1cxlfrkPX2NWvgpG8RjselUaVJ8JCweFacjw-5YJDxQcnaSEo-fgQ1bKpls1ObRrukKIy7hNLWM97scO8ikCuY9Fh6Il0HAzKOmlXcvRQI3xapeKN3r2KhFJyrqid-ymW6iQdOoOcHJ0TxzL3f1veIl0r1a3GV_376TCBm9N5W-BwPsJc_uHPl1_68tG1atO40ZViu0UocOcmvPh2HJx04sXyrRUQbLIoF4pXMIzqq5V8hIOb_k3OJcAoDsutZI8sMakjgQbgmHDtrXDcEaOT4VuZ-aLExm7lUOVSAK3YY8UX6DnAjgP4EBcOGWNW8Rpmu0ckw-oEIEGoqt1QdZn-NXsiP3oQpMRmd0_MTDgh-Ol4qZ_K_gZd7_2ChXBUPjxlSzFQc8v0vWjIP7rUPSIu-WvX6byXwkdAVLOLpUCGzTAZzS4yJDvteFZ8rzJa9EJiHzM4u2JOxAUXE0LN4om-YOqrZMwVOVUuYr0fq6-KMJbF0wVQEdNhOQd0RVOriSuwRlr9NIdWRuiYzc7WgEuPuSTL-tbf0oGrLEUPIoX2riPv0QBV0BzpP5vFK_I2RE5ETjweb-nVLKdY37aZKWoQXawqV0irjAx4GFSIIx_hhCz-IEJGOuPg8C7cRpOWUIsRzyaH02bKWm-wFL-0hmJmFu5kMOyIPOenF6uMILeBLGhdDOqN2SfjD9FlNUcs1DnDP1CFQtCeA6ZT18so=",
+      "summary": []
+    },
+    {
+      "id": "msg_0b66dc758cc312c5016ae720bbce3087d29961a6bc1b62a31e",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Rozumiem — kluczowy problem to samo przekroczenie limitu, bo osłabia sens całej zasady.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"ff6de91c-7658-4be9-8cfb-2d6252a32b22\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

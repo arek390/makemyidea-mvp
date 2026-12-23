@@ -1,0 +1,23 @@
+{
+  "version": "human-matrix-exploration-final-1",
+  "mode": "live",
+  "facilitatorContract": "v3",
+  "models": {
+    "classifier": "gpt-6-luna",
+    "facilitator": "gpt-5.4-mini"
+  },
+  "limits": {
+    "totalUsd": 1.24,
+    "sessionUsd": 1.24,
+    "classifierUsd": 0.14,
+    "facilitatorUsd": 1.1,
+    "totalCalls": 26,
+    "sessionCalls": 26,
+    "maxOutputTokens": 6000,
+    "maxRequestBytes": 64000,
+    "maxResponseBytes": 250000,
+    "timeoutMs": 180000,
+    "messageBytes": 16000
+  },
+  "maxTurns": 12
+}

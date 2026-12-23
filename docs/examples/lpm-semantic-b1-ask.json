@@ -1,0 +1,315 @@
+{
+  "description": "Offline example; compilation is not admission or a committed result",
+  "source": {
+    "id": "source_1",
+    "sessionId": "lpm_semantic_test",
+    "role": "user",
+    "content": "Chcę zmierzyć siłę zacisku.",
+    "sequence": 1,
+    "replyToInteractionId": null,
+    "score": null
+  },
+  "llmResponse": {
+    "understanding": {
+      "goal": {
+        "subject": {
+          "new": "cel"
+        },
+        "content": {
+          "statement": "Zmierzyć siłę zacisku",
+          "successCriterion": "Uzyskać pomiar siły",
+          "evidence": [
+            {
+              "sourceId": "source_1",
+              "quote": null
+            }
+          ]
+        }
+      },
+      "claims": [],
+      "threads": [
+        {
+          "subject": {
+            "new": "pomiar"
+          },
+          "content": {
+            "focus": "Pomiar siły osiowej",
+            "status": "active",
+            "linked": [
+              {
+                "kind": "goal",
+                "new": "cel"
+              }
+            ],
+            "outcome": null,
+            "evidence": [],
+            "reopenReason": null,
+            "triggerEvidence": []
+          }
+        }
+      ],
+      "relations": [],
+      "planItems": []
+    },
+    "decision": {
+      "strategy": "ASK",
+      "focus": [
+        {
+          "kind": "thread",
+          "new": "pomiar"
+        }
+      ],
+      "reason": "Poznać sposób pomiaru",
+      "expectedProgress": "Poznamy metodę",
+      "observedProgress": "Znamy cel",
+      "unresolvedNeeds": [
+        "Metoda pomiaru"
+      ],
+      "assessment": null
+    },
+    "response": {
+      "type": "questions",
+      "questions": [
+        {
+          "name": "metoda",
+          "text": "Jak obecnie mierzysz siłę?",
+          "thread": {
+            "kind": "thread",
+            "new": "pomiar"
+          },
+          "tests": [],
+          "intent": "Poznać metodę pomiaru",
+          "expectedInformationGain": "Obecna metoda",
+          "noveltyReason": "Nie pytano o metodę",
+          "previousInteractions": [],
+          "confirmation": null
+        }
+      ]
+    }
+  },
+  "compilation": {
+    "contractVersion": "lpm-semantic-decision-1",
+    "compilerVersion": "lpm-semantic-compiler-1",
+    "baseRevision": 0,
+    "snapshotHash": "27587732e8ff90885270f8027d067eb24f5da4998236a21d8587452339f329d0",
+    "semanticHash": "6417d5d0c8714f655114b8398535106b17be4587c8de09e193411918885f4aa0",
+    "batch": {
+      "rootStepId": "semantic_step",
+      "operations": [
+        {
+          "opId": "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1",
+          "entity": "goal",
+          "dependsOn": [],
+          "group": "lpm_b9e928c64d7f7409e4cb239716c8f9347dfe4295",
+          "type": "create",
+          "local": "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1",
+          "data": {
+            "statement": "Zmierzyć siłę zacisku",
+            "successCriterion": "Uzyskać pomiar siły",
+            "evidence": [
+              {
+                "sourceId": "source_1",
+                "start": 0,
+                "end": 27,
+                "quote": "Chcę zmierzyć siłę zacisku."
+              }
+            ]
+          }
+        },
+        {
+          "opId": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+          "entity": "thread",
+          "dependsOn": [
+            "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1"
+          ],
+          "group": "lpm_b9e928c64d7f7409e4cb239716c8f9347dfe4295",
+          "type": "create",
+          "local": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+          "data": {
+            "focus": "Pomiar siły osiowej",
+            "status": "active",
+            "linked": [
+              {
+                "kind": "goal",
+                "id": "lpm_c88a33a22e00a0cffd01b77093cdd1ed01739a6c"
+              }
+            ],
+            "outcome": null,
+            "evidence": [],
+            "reopenReason": null,
+            "triggerEvidence": []
+          }
+        },
+        {
+          "opId": "lpm_6060465fa4a9d217dbd6a76273cc3fa1b2f38940",
+          "entity": "strategy",
+          "dependsOn": [
+            "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6"
+          ],
+          "group": "lpm_b9e928c64d7f7409e4cb239716c8f9347dfe4295",
+          "type": "create",
+          "local": "lpm_6060465fa4a9d217dbd6a76273cc3fa1b2f38940",
+          "data": {
+            "mode": "ASK",
+            "focus": [
+              {
+                "kind": "thread",
+                "id": "lpm_7f1ab569b483918dbc4b6c41e30d5dc840e92e9e"
+              }
+            ],
+            "reason": "Poznać sposób pomiaru",
+            "expectedProgress": "Poznamy metodę",
+            "observedProgress": "Znamy cel",
+            "unresolvedNeeds": [
+              "Metoda pomiaru"
+            ],
+            "assessment": null
+          }
+        },
+        {
+          "opId": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8",
+          "entity": "interaction",
+          "dependsOn": [
+            "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6"
+          ],
+          "group": "lpm_b9e928c64d7f7409e4cb239716c8f9347dfe4295",
+          "type": "create",
+          "local": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8",
+          "data": {
+            "kind": "question",
+            "text": "Jak obecnie mierzysz siłę?",
+            "thread": {
+              "kind": "thread",
+              "id": "lpm_7f1ab569b483918dbc4b6c41e30d5dc840e92e9e"
+            },
+            "tests": [],
+            "intent": "Poznać metodę pomiaru",
+            "expectedInformationGain": "Obecna metoda",
+            "noveltyReason": "Nie pytano o metodę",
+            "previousInteractions": [],
+            "confirmation": null
+          }
+        }
+      ],
+      "expectation": {
+        "kind": "interaction",
+        "opIds": [
+          "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8"
+        ]
+      }
+    },
+    "bindings": [
+      {
+        "kind": "strategy",
+        "subject": {
+          "singleton": true
+        },
+        "slot": "strategy-singleton",
+        "opId": "lpm_6060465fa4a9d217dbd6a76273cc3fa1b2f38940",
+        "local": "lpm_6060465fa4a9d217dbd6a76273cc3fa1b2f38940",
+        "entityId": "lpm_8ff410e78392f9b6f5d6459dfec3ec768f20493d",
+        "semanticPath": "/decision"
+      },
+      {
+        "kind": "thread",
+        "subject": {
+          "new": "pomiar"
+        },
+        "slot": "[\"thread\",\"new\",\"pomiar\"]",
+        "opId": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+        "local": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+        "entityId": "lpm_7f1ab569b483918dbc4b6c41e30d5dc840e92e9e",
+        "semanticPath": "/understanding/threads/0"
+      },
+      {
+        "kind": "goal",
+        "subject": {
+          "new": "cel"
+        },
+        "slot": "[\"goal\",\"new\",\"cel\"]",
+        "opId": "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1",
+        "local": "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1",
+        "entityId": "lpm_c88a33a22e00a0cffd01b77093cdd1ed01739a6c",
+        "semanticPath": "/understanding/goal"
+      },
+      {
+        "kind": "interaction",
+        "subject": {
+          "new": "metoda"
+        },
+        "slot": "[\"interaction\",\"new\",\"metoda\"]",
+        "opId": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8",
+        "local": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8",
+        "entityId": "lpm_30e5a8a47ffcab16f2f7168be67cdf01ac601954",
+        "semanticPath": "/response/questions/0"
+      }
+    ],
+    "dependencyGraph": [
+      {
+        "before": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+        "after": "lpm_6060465fa4a9d217dbd6a76273cc3fa1b2f38940",
+        "reason": "reference",
+        "path": "/decision/focus/0"
+      },
+      {
+        "before": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+        "after": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8",
+        "reason": "reference",
+        "path": "/response/questions/0/thread"
+      },
+      {
+        "before": "lpm_a213b8f5f1763759693d5d67afbaf569f5e35bf1",
+        "after": "lpm_6575e7bda9160fc6b6c1c003617bc93b9114bca6",
+        "reason": "reference",
+        "path": "/understanding/threads/0/linked/0"
+      }
+    ],
+    "presentation": {
+      "admission": "not_evaluated",
+      "resultId": "lpm_be3158f3bb3b7b54ccaf87572d175c7ef91f43f9",
+      "type": "questions",
+      "orderedItems": [
+        {
+          "kind": "interaction",
+          "id": "lpm_30e5a8a47ffcab16f2f7168be67cdf01ac601954",
+          "version": {
+            "operation": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8"
+          }
+        }
+      ],
+      "nextAction": {
+        "type": "answer_interactions",
+        "targetIds": [
+          "lpm_30e5a8a47ffcab16f2f7168be67cdf01ac601954"
+        ]
+      }
+    },
+    "integration": {
+      "commitReady": false,
+      "admission": "not_evaluated",
+      "required": [
+        "snapshot_cas",
+        "atomic_final_integrity",
+        "review_preservation",
+        "ledger_slots_and_blockers",
+        "accepted_result_manifest",
+        "shared_result_projection",
+        "root_question_limit"
+      ],
+      "finalChecks": {
+        "affectedConfirmedIds": [],
+        "planAssessment": false,
+        "responseTargets": [
+          {
+            "kind": "interaction",
+            "id": "lpm_30e5a8a47ffcab16f2f7168be67cdf01ac601954",
+            "version": {
+              "operation": "lpm_da5cd9c5842a33358d922264cc3ef0220d9837d8"
+            }
+          }
+        ]
+      },
+      "reviewPreservation": []
+    }
+  }
+}

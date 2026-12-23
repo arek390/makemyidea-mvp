@@ -1,0 +1,23 @@
+{
+  "version": "human-perspective-discovery-1",
+  "mode": "live",
+  "facilitatorContract": "perspective-discovery-facilitator-1",
+  "models": {
+    "classifier": "gpt-6-luna",
+    "facilitator": "gpt-5.4-mini"
+  },
+  "maxTurns": 12,
+  "limits": {
+    "totalUsd": 1.24,
+    "sessionUsd": 1.24,
+    "classifierUsd": 0.14,
+    "facilitatorUsd": 1.1,
+    "totalCalls": 9007199254740991,
+    "sessionCalls": 26,
+    "maxOutputTokens": 6000,
+    "maxRequestBytes": 64000,
+    "maxResponseBytes": 250000,
+    "timeoutMs": 180000,
+    "messageBytes": 16000
+  }
+}

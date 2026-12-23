@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/problem_v2.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",

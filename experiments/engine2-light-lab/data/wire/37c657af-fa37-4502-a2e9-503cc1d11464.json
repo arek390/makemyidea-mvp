@@ -1,0 +1,43 @@
+{
+  "id": "resp_0fabdb816c498b89016ae727b50e8c87d2890235e08e048cec",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7342,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2176
+    },
+    "output_tokens": 458,
+    "output_tokens_details": {
+      "reasoning_tokens": 253
+    },
+    "total_tokens": 7800
+  },
+  "output": [
+    {
+      "id": "rs_0fabdb816c498b89016ae727b59a8c87d2b6879350cd669f35",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5ye3srnCGkE80Nx-6xtOw8P2onjGLRnbBJLxysfw_ZoFTOf11GUWrU5HltaBROJ6aCogJZUEqTIUagYRQFPcf5FRN2fjFlEPerMVwmRatRJ7xkbArSYq9yoJwEGW3PzFsRelj9CEUkYHE6_tiKhG3T-CFSnYhPUT9GJXggerLND71pws5VBkOHtyWVCZzpnDMo3FFVoXGLLY1cH7yOrDOKkaa4OCexSkpS3ybMUFdUWfN5VSdGhpwsApz4V4mtljuaJemFL3GxVe3lylzrz8KXyg_Yd4V6r9AC3aiWhAZw6-YfLTd7SRUMn865xVKu-RaZtphIKWZl0SnbPRDs9hcx10Flarhci5YHngULpHR2sZVLLLf26zYdRqe811xkdOSYjFSlLqTXHlkoHhfJg_KT8gb05atJ0FmwIQmbqK4XmHbdKr-HPWWQviP6Oh5kRz24rpjzWGNNNjH0AE3wKpiW-NidOdTYqHVmk-JfQYj7Te2T1l8YIvfoRMCXnoHlUxqq351lswMy2rsDat8wKUThNtRyZis4Qx1CjXnBXIu7UkmH2fK5UvT29ZIFUfVDzJUa9Z7kwI2zhAUhRhxw5LVBodgPQITjZrRkqM_BtUUc40x1RW7YjSeMhlsX6tIPdzB-D6nzTVicmvmRnhM6a6KPm6J6zPhlTqvTUKJfkjuc0FJqUs8DlH995W150jEsh5YRy0no3s3qgewrMlKp5bYSfSe5mN-8Pc5bgKz021bblOcapb5jGRSGMeY_BMWzuCUfw077uYMtjAtN1hzsokvhkJeJ1pbXaQf9ERyX5D0pcR0Jd-c22geD-93FwfJB9t8wQaD2HguYnmy9JIW27xMF98E1ihOW8GKfG5-oQrdfWDFtTntbKLsFivfEvuxWMPf0u7l0sarDlSaic-VAezvOYpmj-FTFksVubOWi1TknVDgFvxm00rg6cFdKTSBLr6nOTw0RqSm8ugIK-o15whrsqFvrQFjQRgbfdUtBA6JCICPdI7ZiL-6ffC55Zhh4U9ZNXNmmr1Uqh7DnYpGEJjzcNWicVqcQVk8W2TKLyTvq_KnxuoLSHliYQBZQjYcl7ehfLjbTDNtP8JvJytOfyPwPbPjR31UR41jGKfO7GllT2rftxiijVuhRZa7zqTlstkkBrDNtN-PhaHL6NYN7ommiUL7rw6IFj-e6siFXZpDmii0Et4FoFn8qySJVFVz3mie8vmeTZ6OFZ5Zua2Buwst1AmOIQPM8SWZLRSrxR-wEJKah9CwMgBXfP9HcKB1hdM7Fm4v5iY-vPwvzMzNt2ZHDZ9SqZfZ-QxQ0NuciPFkUpi70-yGo_Nkm506KOSDBd1qwQ2VKh8-vBE3d5Ur4pBkU4tlhyicnChIWC0qrST4pMMOLAbsH0Gpfp0DpWQUzihlfjN8Ubbzo01yWZkfuh0ZyuK07NB4iXmbhYB9kK3fX4IJJ-5vgwCkKgxJPTGybr8f4-uttnFfRqtaSo4UVAxMvcS985MPSTMyYgZ1sS0b2tcHKxRqv2gHgtCAKY3WIEGjYoU_mbzJL1mCOiS5RgFwdR1oNh0dMaW3MgvL58iith_ehnK4jiUvfmMv4z1-GunOOvZMpMTRFg09ih6NOc-Q8W95NaEowhUbRhJqZkij01x05frSU8y5UQOrxvhyAs1FCQnzSEgBMHx02iWfw5t6_c1GLLw1ZE6sniwMiclwIv9eoV_rjAAyh9zg6nxRHpgeok0oSqPurijhKUMxV_2HwJkHp7dMbbfkP8dEYsLRK91G-3IrRy8aGEeMh7bkhSW-PuivwxSbsqyQ7LlkK4XGQektJaEScGTcyTlJ-elC5dKkl0t7Oi_RY9udffzrLsHxo54MTgxS0vFhrqBcUUnD7sIc9wXNifZalfKmaqluyks2cIoE7NV4GPA7lMHElO86zW9BphGLYiIWvaZu3TzRJ_Ffk3-qxSZBmxz7CPC8KGJXJOehx6F4FCPteOFeD9av4lAQv_VwlYTyU_FpQdiYXmAsIbvyDaGGOOoaVb4OMV0v9Osj8RK5uDA0wie2Gj2At5iAVlYhWclgzcMK3oJiOfmzv9F6J3lsDXMmO2xMalPlD1ilu4XIZyA4AIQh_CxppiBBkTIHOcYqmC8LTmRt5kI_QmZLDnOzSRkthYULO0dcFoXxi67hyV1ExLeNrRFCe0p6RmT0qRSJVswmrWf26I_OYktYZr_mZzDSs8-xAZqKE9pu6FKNFj8o91N86-MhdDK3i-1xa6XBEelf-xekF4j8bz9DAwiJ5ee2tLmCyJHPcNTCge5Yj7sARUbhVxf5tc4eYvBnpRBqqMdfS6VTSEgHyda2XT6pBCq852xLZuiaIcsjgPIWCC_1aX5wzzbls1eyeN_PHQqfmPQSIx2LvlFtHij0gyMOvu27sBdsg8i2z-csCjW_yku-evD7PjQs0Qow27ESAlfpROpGofUdG_4_BxwJ03aP91qSE1RQPInNzRMB8FqDRBYkyEE-zulvrZ7i6tnZbD1d007HwuY1Zl2a4O8ncRInpLaP4d8jvWXYMTtWS1KKbH07V1wX-VtwKEbKwb-rpBqSDxuMM99-INBjl07OXtQT-t4CfahtjhmKBRNu71Y8Tq8xuewhf0ypbKt7oTbdYbcJ7m_A2hVm-T54AcUquWQ_rvOy1hmHszBoWiUYh-cFZUvT5DF8jE54AuCv-Ao3UZQrp_Zbo4sF0d-CiKwXywxYS0GkxRIs19Uppotri0H27Jhf3xh2c5iJ4qj_Q_pX-AF_uA9xn-gf325Y0U8YfKc1Apx8MOci9WvOh980wYpjvKL9SslUhKiyqA7O6hnzxT9B-qPjQlyR5wj_nes3-pGIIYAKYrZO_0Y-eGBbD1q0ElkBmd83k-a7OoJnVrqR9n0mzFtl6svVpwXHSGewDSOnTM2-HRtCieeJyXfcGtrcJgF7cQuNVoTvJ3WR090_hEeOgT4cCVLUKtvSHnk8ymDzECnNUOv2xsv8Cy2HIQHdR1fnJ4BTCuwMnowFEVZqJgf3-oZfSlVJSmpU8QMiuhLU5OEr4cWHzN_RnPDWesim66CoWIR8hZu4Ha82lo7Z7iosYA3KTERpx9xQvi1rih2DZ3y-Cs7VMotCRdi3gzLPnI7pXYh8oXi1gojszst0SBYcNBjtPby0pZlA4Liv6m8HvNT1dFvQ60lpHWKc_smKOPLz-ods4mWM8EjFOtJuXEeRGIhDqGl6wrwIAm1yOcy6LWqXNHwbH37pfYORuQNCBViXFYuq2FAnsOaFLResQVQF0Ckf7AYY8bSIp71tJC-pMHJuahDvnJbyqbGrV_secSQbgJZJcqqPCxxHzmP1V0ZxuUdttsRMZz49X2JIGN3r7E2OIUCpfCdtkUcSfJsSvKVKcqgm7RyecFdTbLwuoouDBXJOhz4ywsCnqcEbRvSoizcBS_o8TfyKfDTpm96MuVmlfet8O-flnLJufINPt9Ce-YL6JYjWCboOjcoxYyDUrO-tqxJ1HRYkKlix_J30kpimjVqrxmbFXEOSXkWrkgDqbItmFDBI5P2_GLOPtLnEN89tnxRyiLZ9jdVjK9KPjh99UwL0LXhY8uJUy8931b5g167iOlz14W8bNXGD5zmZcAEwVU8PHRMCX73paEjEOMaw8dWqwTUsF39TSIajQ0iBZOMKkQBi1K3xmIW45nPjBImjo5ZM7wVxjvWO4qlgyUwWfySTJ3VFeZRug4rD607uFAUDb_CHygArYqKByHaOz4M3MuJiroVdfQx0_3PSDE328nHtg9GfcvZFHXr7Pg8lo9-VGRkaj2BkMMBCTTS9iCtKhQLMayyq1Jz_QIy4MCeru60qQl5YXELXmbCUHg_5XDhlBLguUlGPyPomJbkq27CTfP_HoHxHC6rB-Jx_EoEcbdLl1OOwPqlm-frRJEP-GF42dmWxpSHeq-fcoyjsJi_SUrZkg-aXwEa_DG-f0fH-kixwtZkujzZ18G9S-OF2et0hTYTbgFfLH_zGj44ARQBcRN-AucExIuA5kqgFuqcpNxsROiqXGnyKcVs6OZnJKTkZ3O-m9HDaa_AFZ_A5pgTk28t8zUdaf8sqQeNsIDnP6BAXmoYE0Aw86nmPThw40oLS5Ryi-pATyAt5f5fSqEOTkAEnzhc_nMTJYbtkdRrAWupog0o9wCEt_HRSn8qAaDw_4Jrjg63aRVs848ey4FeWZVeMX-bMPJ0RYmBTtdBbs6jDjyHoTTXYiBuQvWKwvsEv3cN7qbHb7Q_5VxYpt2yvePJRnb9N0EjsfW3Nb6_QN-rdp2SfxkLlfxpBF0-qLyNeK0mygw4dNTZuSxB8o8R3bgUVg7IO6qSIR2a5q5KB-FWSRU8ykY_Q1OfELeYdOv6zi1JrGMFgIoiMFMB8V2Wvk08oRJSFcPtcL5VXfozTJ8d7wdDfNU6Zs7lF_gsZYlr35RnDgk_E9HGT0KoU4hgyw8XrlNVDKMKapTt9bRA6wkan8z6MDUSWdSLRnCY-l6oeXUhyJDxkllWmd8B5hOZIGB0R7nQNI3MH8-u7TOyJOD275nknhx7DGqd1XRjAideIUuSOPXxKq_N-HE2sEz5WY8vSUUXmSoThjXaOHKZPr0XaakNTMu29VdeHjoJzP7XY-ezeGlYYtqhZB3Vhrf5_MHk4Dlo6qo7TvBz7_SKBzmmp7ETc8xxhJRNUKbr3JrXCCnfb0Yk7E0dBXjGxEYZCJU7exQi2Gf1UAyLfdMM-vFwV8U2hW8VA1wl4XSaDNBwS2DcaV4DLOxNZECO3Ic9o0k6uynitPIuopUJbYMtrQUoG8mdmQ1Kf8CSzh5cg_LCpalvbpkwStxNfI5lbW8X3QtXchzms9IipnF7ErZckDE_YRgP-hWovp9Et5_3cgNmeXxwe2enJg==",
+      "summary": []
+    },
+    {
+      "id": "msg_0fabdb816c498b89016ae727b6d14487d294d320d696a378bf",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Skupmy się teraz na docelowym rozstrzygnięciu — to ustawi dalsze działanie wobec tej osoby.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":{\"scope\":\"exploration\",\"rephraseOf\":null,\"text\":\"Które rozstrzygnięcie wobec pracownika byłoby dla Ciebie akceptowalne: utrzymanie zasady bez wyjątku, jednorazowy wyjątek, czy jakiś kompromis pośredni?\",\"purpose\":\"Ustalić oczekiwany rezultat wobec pracownika, żeby potem dobrać właściwe działanie i granice ewentualnego odstępstwa.\",\"expectedImpact\":\"Pomoże wybrać, czy iść w stronę stanowczego utrzymania reguły, elastycznego wyjątku albo rozwiązania pośredniego.\"}}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

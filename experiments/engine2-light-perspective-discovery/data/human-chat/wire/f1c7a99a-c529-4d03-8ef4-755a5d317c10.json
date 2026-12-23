@@ -1,0 +1,43 @@
+{
+  "id": "resp_0557574c489f8ba7016ae500b4b29c87d29ff7781f184b007c",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5572,
+    "input_tokens_details": {
+      "cache_write_tokens": 2309,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 252,
+    "output_tokens_details": {
+      "reasoning_tokens": 172
+    },
+    "total_tokens": 5824
+  },
+  "output": [
+    {
+      "id": "rs_0557574c489f8ba7016ae500b5ba0087d283b1855b489a449a",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5QC4ggNtbRuUffou-4-71P1bIEXyZk1DLt1eqvs49wSyjdGozzRlHpkdxI9msEDt1qEoSZlywgtvoa2ih8JMyPj8fEn24frvN5NOYqWivbQDeOw-P-PSWr69XuzpXhYm3o3Ofxbe9YBiZJzKh-_OuyArLicIZbFJT9QiENiBrnWRgOcc2asYBMIgNSIwC4axADWKD4GKXIj3JSZSgMft1qjtnGHjqiLFTgbtGBvGs7MU85QvQw-P1mkxY_G6qEik3j6oj04QC7YImKGyEKmNqBXwP_09Wy8uowggqBwBhdZp6VvStZkksYOze3siM7mTXz2WJjeFXo44fXovlJU7F3iB31p3CgfTVT4hfQJUlIacntP6ELyHjgrS1SbehmPF_YLVFBjw_SqXKlQnY4Ox8Obc9vR6QcC2yZELFfQm9XCnW0L0YCPFaes_79cDaIO4uPFsOLVEYqp8iv2YTLOm7ml9qvbV_aQ0qAeIFuBD3IzqX7tSyXG8yj-Ek0az903jEczKZu2N30uMaipERPWiktzeXqKzQe5arzGCFYxav5u0bJX6D6yzENJ5pFmnhU3_dSRQJrmy4aLyzJMfb1Et_ThZoKfA0nE9r-z_vVCwbVH-UcDGGLuT_m6NurS5qyVJtub-bbhRR1KGfq7iUQMZ0LpQgyT7iK_hU348i0fJn0Xgt20k8lmMoNsne56dH_fRT42BiDfee6Rzrhb7gUWPo16V6P5y-mkG9GqLmRQ3KhXkB6UdNTrH6TOGAd2MoBY7S5RfiX1ZuEXntCHMGAkkQkdqFedTEnvFHA6aXaXsAZwN9Ti4cK-_X_oCMJd_1piTa9Qx6VzQnYTFbZRpi0As49AYgwK_c9Vf1oWzu7zmV62R3KrFvtT_ek3WGf1kZkCQ290wSKwvUf2Vs25-Ysg9kWs12Kpuhl2S45XlLDykzfAKZbHraTNN4a1MLWohyMkyOdHhb4klM4LJT3sA_CE9Of3PU3k4K9JZbVUh1nMqrRF5BuXtz4GfzTiu8Ue3TpjF8wJ4yGo-rLPBulcOBi00v_q_axJJxUwal1j4zJwz1HmKqN4zhVhowuThcwa69099Vk3Pj5KzYkHyhkNJqpvDEZ_99_R8NSQM3sz9Ty6tpcAxkP206L4nIDG_rjFQA2YE4BN2Z1qylmYieke5cq6S1kY0QYVEGDueJiDEtBjsGSPboO7kafoIcgpcoju1i7oLaTU5SIZ-Unus3FKlPXvtfZBhG8rkuUpQvAIm3Hsqgv-8Du_RU1W-ydYQ2D6VXoVVzzUCEw4s6nbrd78TI45H6INqMMXDVYK8dUljPDlvhAncFzbB6OOaCyPbhBhB5vmJqjVC48_UD7cekPz9trd-Jc70fso909kuX0CxPV3GiUDCZjrgYluZ-Jb2_m6W2xs7HtQlYatUsn1EWYpE18qeJwzrpqfJcGiqMDC_5QLb3GN45x1Tun9ZGPLr44R57nBMw7F2wfHLF-2_SXIb4r-lWRnEIlGM3obCOfKi3BYjeYBgIFwhRzUW-HaonDJRJxCk9NLZ-Slwsrmq5E0d9kLydIQYWXPzUfwY49JTQ-aJ22awQphkYQHgxEs66CKAVnPobvUinY2RphyTT5-psu2s4s5xq6KJCCEJWQ3zvWo13ILU5c1rxgIpCI9KMt44SpYUEkogTsmXWS1b6tnPwRu4tYiiihacdlQt299PPa5TN9Q9pGGl79ARcFUg2wXETqN3T_pONWf4Z6CEXtZERqAi6PDFVFv7yc9c-JBuFR7IZUfeJFw97xj0gkJ4NBRZP4p8cgHPOovV0IWeO1nfJ7Qb2gfzPCDR0hPT7ark8B8bBXJtxXH9_MCX9RIZiu3evNHYTRH0nDaCGASdt-AaHbnC5Qiqp_Z9wxKn7afltEcJ61gPOcmcFcAjfrCfgiCRfVq-SLOjtknRcjPk39SUzTR_2ooiDpNOcMNYT6_C0xvU9i4KOHp1_FOcfYoJOcItXPr7skA8iXioMhsAj16aoWGjSyK8bXYg4_B4pXRisVJILXd7xmm_wbEiiQBmxWV8cFMY3UOoIN1yzq33t5WhjuXbewFIOhkM6u3bPqheL9AoJh589tRiMWWOUxfMaSvUac-VmaB3oiC09sV2osw0VyF6GGsfAy-9KjM4_9TW5XnChY-P5V0jaQxUgNNd-gT1xm9g5Hy5n7eD6MDtuwwpwKAfKTXc2ZGRA0NL4-3tBMZBmJKc-en7iVAWkjsaYNU1TWigwZ9kGsGc-ELjSc-CXnWvAdCRQtLUt1ShvrsAkYOQjvBjlT0Th4v87x17P6iwk-MAl_FhlratNHi5_w0VQQURk92TntQbb8MgO5Eapf9TLJtFvtbTerK3vPSjc5pkNJwxsy3HVgss5iJ5cwba6xUwppvJLgMfF8kddh85T3FdIIA_MjQ9_866Rk_J3YN_i6xp1XlJsWl2dUHn4iCv1WwvmWS4fuEC-3F96pqAm4vVKpVxjdERDos2rhTTubxtdWlazBui0DiBAYPW4LsCOmNZVIJWKdm2mdfuhTFGAFJBGQwjdWU29pA686xS1WDqFgbjL88fV7YnJFd6O11IgzbGo8LTE20DR2R6oK0UyH0e4XvlZHDfYROzAYheIfZfpuZ0XCcbREBNaWeFkYQu0NNsT90w-TEpuo1s2bQQr8kX0M8zvpAqUGJobEWcS6dYBnrgPE6mXdmVvhW4q-vWaWFV2PcZL37LC_IHxVlBHn5GB0keIC7BTuHuUkQxO43W_cvuu_gLXcJ1GzbewpEuIc9djWmux99lB6_6r1Xu9neMcI0dtPl5uTWrEcg6nFZ5-4QFBj8pNQ8Z7VnG_mG94WhyyGzPhVOzbwvMkTw-PLjCRy_MhUZOtVD6Yk_yWgz8c4Ghhwh34mXOgs5Qdggdq8pNkbCytCnB8MtXdDRTqrdDRZptOBQyvDrh113q8VYjjnGMAglVo3AAfsz7TbEzKGitxcyq4_MVO1IaHOK-hQdgipmzQDvTY7jancuzTuRCR1HSyaZ4xfoz7P0Cg6Kc0BGsspGiip7V7oUwu-QFIVwEmuNPzEYopZutN1q6zjfZB9uBi7u9p9F3xyg1wo1JQCnYSCaULQGoCf1knh2EajhcOQAi2_LUPIwmJRFMMgrDCDZB_3kqxsxM6bO-8ahpfVfw8OaLo6BVjLVJkRMcl4m1NP3e8Z4HijKlyLfEGVRthlRWofQyDxdoLhx5xgyuO7-KRINKHQ8yCWMVzDZsBCEt57TSwA-h1-w2Vzt6DUUuCwxBUPZ2dRB__PCmQibGCj2YcSGr7kNWMot12DZp47Bj5vlrV6MUgZaFClOimkimiVhHfZGFDUMEu7NtKVuU12T3jMMLxMiWeg7zLy8_c1BuLFq2pG3obZYp9DD1W-FJeuY6uK8FibiN89x9GftdZcDGS-woDPw2SZEod0z-5ZC17aMkAKkc9KT81Z3iV_sGukDyuNgxM_ApZyUgJbuCYFFSP96cozvkRLzA8322fXCqu3fi7ezbJiT2-XgOcOkK-ootd80sHJS0mF0pORPjGIuHUmfDXy1poN0kSjK4MZxEUX0yXF3sQRDC8T_3EaSg3E2PcSZT450Fr26RAn8fF-P53qyiUVa9yPG0Z2rkgH5YuWQmbkhgT3YPu4avp486R0g0egn-XM0xhclh0RmY_VleJI5z0pwWorgB05PFVWY3uTNIOPtg34gXynnbN-gkLwTiK1Nu5W5J3fK1qwrdaMY5S5x9U3Hz1PkRz6slmf1T4P4_1Wu_K_cB9ldYlikXEzDAxdnxoP5ziTvQtBrv8xG6XrkClA==",
+      "summary": []
+    },
+    {
+      "id": "msg_0557574c489f8ba7016ae500b7e93887d2adb7693e08ad2dbd",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Położenie czujnika względem śruby V-Clampa ma kluczowe znaczenie dla wskazania.\",\"category\":\"asIs\",\"context\":\"Znaczenie wzajemnego położenia czujnika i śruby podczas pomiaru\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

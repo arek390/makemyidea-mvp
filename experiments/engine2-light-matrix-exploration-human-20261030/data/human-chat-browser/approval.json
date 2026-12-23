@@ -1,0 +1,9 @@
+{
+  "version": "human-chat-browser-approval-1",
+  "approved": true,
+  "scopeHash": "70cf7906df477f56764b19c21e4288627c330e040e2db2433a65ca199d0bd2ec",
+  "maxUsd": 1.08,
+  "maxCalls": 24,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-matrix-exploration-human-20261030/data/human-chat-browser"
+}

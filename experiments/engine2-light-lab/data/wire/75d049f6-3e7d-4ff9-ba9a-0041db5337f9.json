@@ -1,0 +1,43 @@
+{
+  "id": "resp_071aa48c60d30686016ae72ef648b887d290f25235438b976c",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7278,
+    "input_tokens_details": {
+      "cache_write_tokens": 3765,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 135,
+    "output_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "total_tokens": 7413
+  },
+  "output": [
+    {
+      "id": "rs_071aa48c60d30686016ae72ef7258487d2bce8b289fd22b372",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y74mRSbmjFvrXNjIP7Fp4EbrnvdIWS32fUadulUdCPjj45aOQnoX_NZWSPvGf5ozSqcSLd3qnhaL71l2liGbx8HPj7Vb4yaeAvXbs4BZn2KuL3ikS0xYs5Drq3BAR3PafLnYFsaPtdkgthQY-iy6_gmfp5kDNh1I_lwJ3GU6GALJx0Nu-4KO_-kWQy5iqRvjguHtY0CM5ZkkvmAXFlm7F_Lcg38pCpqqJfZGECWyN6lvvWgp_7WopYmvDevCOoKewUX1J1XvMXTpijncjutfsGd35rpRZY--YIWvmPDgO4PMvzDyTcnPp5yQfkIenFPnbxfKHk0XMCn_IO0Cwo7vbWOjKLbrK644bsbphovIAKGnuPM05281QEJRjlRqURx_odMRAv6IxqxlAXCzNrTK3XH7-Q3AhzRTe85p0eScfxiIvotRkeo_bJnptsxohIFCW4xuJNFUHoeVWSoMNYb3DH7PePfFuvk8ECJWcnfPK5BhnUQToijbyUxn3y5rsPkVM6bC5Q1kAnJxaqWa85n3b7YxyE0dOkQgp7qV6-jcqMx-zsDaMQQ_2G7hnL0Q985Tdt8duF7B81n0QNKnKm77qo7yEQfsJqdR53B5_H0IxaBtR4sn7ZsWA_s5p3vlWsjG_uDdgovbsJKdRnt-Y8knlPoSnpAWqJAET3uMuo03YdehkRvZjiv06U_mzV0TeHVMz2h7PgA0gZi6Wwu11xxLEruA7ntJXh3h9jxGpDpCCzIK3tOPz5Kbu-hW9_j3hymKvsglr7gAJGC5Wi8iIar6dtntYNMU_GlMQvLr6JzUx2OM_OnM2uE41BUJ9ykZe7W2Hrjac4I8jGeyUl-ELH0Q6RN5WGSMp_luOZ8FbWQK43vTVFzw2kDtHyUk_GERrT7CgTwBT9rKO3aGlpTQstV7oNLRvry363_tiI3-3PfxlrlONZhmGMhKBENh5abyLyitKvDuXL928t49Nr72GepGiQuZ7_K0BsPAr-ERSA2st65WX2nNJJzzuJlhqQJijOhE2tkB3631E3B-JEeieAT7PnqeDlUKlRP32hMQ2umKABPJ-6nPjjRmXrLakhG2z9hTbfoMJdyt5djFhDFHuoFAjb3r-R0Ct9BWmOSd3wyqKwMYPFumTYtoTO5LWV_y3z8_XFmc3OwvTnSHFNXktKYEl1ZckcQCMnjrrONM9zu7MJzr1C6oFFXq6EILGUHH6cnOURpMq-H4b67B_S307l_ZLJPaRVSRzYPGxa0zeJTDBoYR9NDYAr43jMtUhV-T-gn8WoFVCLCCba_W6vubVtMRlg27ltQG56Mv8e-ugQM_oMFnyQ9Zz7L6SLk85os0Ojl0pFWKEQqgAaAvKoCEF-46oYXmdx9u4IlSFHZ0dZjQg-5Jw6b9Kxxa-O7Z3BVkMBIuvu3K2a7jlsyU-2I3hOyNPK6dDrY5kdlqxT3aBy9VZEMW0ogDvN-0R_d6CbKZv9sB_qa7XuFO7_oki2AY8rKkAkOFuC7vdZodRugv3LfUJmcl2FEVpqnNVr4QsuRzxpVDsE-YUR5HPrSXxcvJCj1M-O3SSveIY8aILZw83GNLfx3BdbC3uS-ns6E0QEXYOptTXp4dMtUUAEVvGBK4V2kiwqvCJBTM7WmCgp6e2HhAjpzb0KwaR_r9PWiwSOEFX8C8PWbLRKODr1hGZBn1sFZknZP4kvUF00kgoyIbaM_Halkm_s5iyV5zAWpoBEwejuMNShmAvTX9H5c6fzVQHWGdDhROeQ8ArcpTxDLpvljZYUSseUwLE3MliYNN9_Mw8WQZzuc76tr1lctd7r-5c3u05hU0Hc0sUkj2cYoShx-RCpZgfRswrfaqmgMf60dx8sWKWZh0FjKtSTYXFTA2X3t9wpvCggxxN4jX4oWe4_3b-9E5vwnwnzw-bJWoPhuHhC2BK5zHBJaqP44DLPSmGtO0pXM9i9QGXTCSvGcTZyJaf-9G2kk1lvNxc5V_hZwTcHCXLp4lQidlkyZVyv2ma8vNrvc56UXZ21IcJKMZBTu4X2p__dkm6LZSW5a1veNIPcc4gTSk7glqXnFR-QDQLxldzOFbn4zMk94ZvuMfAMkE1jgWi_Pwgn3eqHEzqE2wiI1CHqF",
+      "summary": []
+    },
+    {
+      "id": "msg_071aa48c60d30686016ae72ef7b18087d29a7e0a1b17cb0b54",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"To pierwszy przypadek, w którym limit 5 dni przenoszonego urlopu powoduje taką sytuację.\",\"category\":\"asIs\",\"context\":\"Dotychczas nie było podobnych przypadków dotyczących limitu przenoszenia urlopu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

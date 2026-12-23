@@ -1,0 +1,17 @@
+{
+  "reply": "Rozumiem, że obecny pomiar nie daje Ci pewności wyniku.",
+  "changes": [],
+  "question": {
+    "text": "Co konkretnie w obecnych wynikach uniemożliwia Ci podjęcie decyzji?",
+    "purpose": "Doprecyzować problem w notWorking.",
+    "expectedImpact": "Pozwoli odróżnić brak dokładności od innych ograniczeń pomiaru."
+  },
+  "perspective": {
+    "relation": "initialize",
+    "activeId": null,
+    "name": "Wiarygodność pomiaru",
+    "purpose": "Rozpoznać skutki niepewności wyniku.",
+    "rationale": "To bieżący cel analizy.",
+    "alternative": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_038413c57c397a3e016ae7179c7b8087d2801f8088c4c6a0b1",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 3692,
+    "input_tokens_details": {
+      "cache_write_tokens": 179,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 390,
+    "output_tokens_details": {
+      "reasoning_tokens": 235
+    },
+    "total_tokens": 4082
+  },
+  "output": [
+    {
+      "id": "rs_038413c57c397a3e016ae7179db3d487d2a1d9713a81c66653",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xehLoyqHkjQYDxZn2mEIZ5JDdI8crWWiZ0ct60vKTgU1nyV0ig-n3urzTc7bF-e59dEVb05yEviVfd4JSWKXYO2lBURNGyaHQhEL64oQ1CpcCRyywq7GV0uSnKRhpp7aH5egj9vc0IcjImLj7wwHh-nTNifsv6L3kDbkjZSE3C5NjrZpU_OjncrmlNmvrX0-eY0avX_o0-u5pEL_wa_jY6gsrHjVKSRgbiyavT9bFnzAq4Sl7cBjcZzveBVFp5-WJOIQszyUvbm1ayHyuEK7wozJkmbH_hEYd9kMvfuMr2QvFDPjs-lNu-uEZesV8gIjJHbyTBPGm_8oxPb1ZS1iXVF3Q1YBsMYDt4hT-Rn8gl3VDwG7Xw5eMr1wyE4lX4E8IRfyqXMo-c_D2x8y75Io_WEzssB74qWZ4rQiCSERycTPijqO73GTRQJnNHI3IXxaDbn9mCd7IuCAgI9lRxAj4JaddjpBXnyGwLn-PIbenXqlF6U9WZ2qBYErslWjRKweI0KVVcM9d-01GTsIDCZ1Sf1C4bTynsMnAWbm489Yu3Fx1mPd6itXIdbh_8xMHqNWRSYH-GV2o19ytaDgyb81tQBHrR39SaNejt21b3_G-mdstt9lPSusYw7azqYS7yZ1hK8UZVUCrHjQe7U5pOJdYX5mPGofPUKPmCkzUtaBwrQ-h5ofSRS72xVSebgzQ63ZCvrnUNKwyrTV3prMFaxc3QZP95dm9Uj3qwQez-Yol9nc-WDWEmqekHjOkNBk_W8wvy5VurtvtSsl_FBRCR9OJkaaM9EIT_37dj5b4ayEGnKDwvySAZG9i-S-l2AwieQbz4atja3r3RRqdRlCP-yh4FhCeg-X9w2cpyfzcXIUC8N3O1mEg6EuTq3IobksNDjZuoQoBhdu616XxIp693kFzJD0ZvQn17IGoqlujOLhkH9X7e5-set9wZSf54gWhXFjXHP79qkPTwMD3LVzCv4iYUkPyvNISPCIDgKXEMHAUkVMA0XSXwOq-kgdDktPERMTLo1QQP3UILm---ep7blVWRH7sKWILSB9nC_ZhSEWlLhNXMRW9mZheApAeynfc58rIIqOVEjJhEBpvTc0eHWasqZCUDchVK37Wegfs16aglvz14CZ-HkhKnPKQ-LS-0Wav5NuG9wcMMrapqGG5p6lyjKPXkOAEbxmXwYeCuXLmNeWsExuGqZjFa19yaMCOnSMyIQRHfrG_Sdba_7UoQUH3wAWfgIqB8NRhiPWyFpAVWpCEbSO7Kp6298PSsKUPBuU85rCJrOFpkLmzEuWpxuNCgaNOpXZRTdEXOzJxVWc48MKeQUzCTTY1oPu7lr35sBYt4hd8hEQttzV-7tHFSZoFkNeXf4KGwKtl5O-zqGU5Il7tmrqKn0xCUOIQHKw8C-_l8Uylzg4ktuU2ZT1rmnV95YgsXBVjHOXRT0Zk_FmlT0hrY-WpnadieO-nLo9M53p1XmHw3sQhcWXv7YxLE9_0YunLa8QcdRTnNd5IJEk9Pd15sROz80nqqlCpFOhjnCIxbL6ctRMYZ-iy6xVhK9_xxmeYiwKcwMiH1jl4DyKaaDHlWnyvSOA4hWwwaC_ethzZZa4STiXYWqTlwT37ajde_k6y0X13jl_qOivl4oDMiifYoF5UeXWXcYOWmFhTtVLJhqQwJ6q52Vi6UaR2Jeh0e3E8Zm98uud5rQgGPsw-vvDHHo4_CsyY75tm1JfwA8x1JKlqsUSnNN5j0ZHpeEu3fbFzFZCtuP2KocrjChv1maxFCA9YSjEmmm3Caw0pqqEcKgZldEma2AaGd2FkEZNLsaDmJyaJDSrtK-lVt9C8FCFvUJXLY06v2yIZDf-UBZ8dZQwOSKCH3LHlShj1BY-iZTIwfRS_QiLzDZ9F9AVWSZcAkvncyWxOiMxFUNAdST8dfy7BrAbTDy4J-QR4t-46NwlSd4LI8LZ04MnoH-r-PuQhyOuDbsoz7_BDjwmshwhGvdTQ08i3oQq4ieLfbbdc3wB67UYXejp_FvMLMihkv_wxORqh4sybi1eaf3S5N02aOe2PH-KsQrzojCD1kiqg5O2qqo-_Qot5lyMvm1t2y3gLQ_LgPgDTsKWOpyd9eAx1mhi2I4dYsN87GUDkFIwvqBDU5YSF1VoxlF-X1gsPF29lNaRyUBEtS14tjWZmdE6sdtdFjz_IHVZHpT8Ewfj326n-EfstpLyTQimwX-u8dJZVhd1C5Rr-rLbqL0UyZAQZ1htwaPt77efmcx6SwII4pPHzKCke2am0vd8ONHY5Vh99Dt7lr4bOvyDam8VPmTjj8QRACsSSTsO2QIRyuzLYKn71czP8nzHj_QPEnpl219MQukAYArVi40Y5AtKmv57SWfZAPkQRwLFUakv1l8-XO6sIYc043SbI7Ox0UD20j5pBda_503qqG2TJ7ylJgUdGRZ9O58sAKn9ewx7JL95I8F8YRfjMLwhFQ0b19IOYJ6-zoH5allfBJZZw-fKjBLfvclH-Ues5kcVFUUiBrPGKY0ShNIfrmkG0InE71sUpk2MNMG3ralPDKWfCnj7aksxZh0Cbm8x9XR4fpqqcfYwZ5RiSmsKEiRXwt8uLR-AWrPVU3-R_lqm0Khi2sSwjyZeJNla9oiW4ZRHrb57Bu7bju7Aevx04P8zjzliRdNFtREdWpTDpoHqTuBk9TtqiArJid86iyK1Ou-2n9psXwff-VRsy_C341et0xaYBQryRaXKGnsMV21phn9xBmlfzT2z0FaPuN7-N-dFn2QK-MizG6Pl3bBQh5G9VDFahO3vupHb6bumF-2LOu6MP3zUbG8OvsVVfNuy1lTOOc__N9hhpiPnfNB326GYdGiR6mz4Z5RnF4slDgJ_AObc5bPzkqDnvy2xh9Kpi1PsccymRw4g6doeXDs8Z8jPBQQ1IHLkKNmv3q5nsUlBs3NnW6Oihk97OSDFFaph5H0KMW4Kue0MW2nWG1rtJuFmk0So368_2Xqqcg9yF5piNjmooQrXE8jUcMq3oP4wJ3BsRp1kx4JUhsq4Hw5QQgaA3IhlOaaatjiB6sRnhW-KNruJRFSKaDLPa0nLqJye3ym7Thsfu62IKDeTxuY19WXbV-Y56jhzgyLNiMHClUEDE8eV9Hr73s6IMnv8PlRYsd1Hf4ccPA-sEejP2FpBz9-5QVgywTX1mbfYcG1Z7NmmlA1wWqlzASi4s3EyOBpmyZiXB9nyQE2dvGtTC-zG8U9H5LeKi4KSmomcqEho1FfosYbxnoFJGiYYU6a87UnQOHnK3f7q8DgKOqO-z-V4yHvRZ2GP3L7MrKajMh5tqf_HsT7ZINidkEbgRbAJMYLuO2pfGM7ak4FqSf5eyKins089ffg8hAkmaHnaIJvyPXQnOv5BGhnM3HoFzUdAleFp97QqAE_6ruvYoKfOSTq9zl2AZ6FSYpt-NRQAfUVJJ8tUo5-f9Q8jAVXXov4Oyyoh5_eB5D1sBFTU1jL6oAIDICnanCX-D0RG9yVhYqFEMvOkTgLX3jse1YH_G0H5sXgehsQFjiy-1yZNTjHvFK6KcC608VOfxCq8fuM4Ou2vGfFypd-7_KrOCWsCB9hNdiL3xx41iMRy55oY1f6RlhOXNaGoShorHtMbr69OO-9ixVmgk9yqfMyD30EvOvt_pepI9nePYdxI7_-w2z51siZiNOBAcorWYGn7LdqChqED-2UUh2-oNXe2QqZA5iSebSXS8y6oygOCHe_t4C81IMehkAUK6lupdDfDIMT3w4MKX38m9FJ_mHKuVmugiDh9srxQpgUCAdpmZxDq8XyNjP3xyhvyUSwohPOHfvwv12-QGHM5shYs-C_UKTkZmdL0UsnjKQPEMTchKlUeAZpATIiT7Fr3bO66xM0mni506_qEKWVv6TRn2PpwAdWcvZ8zm_M9RafNpNaWuL9Ux0oXBCKyNSsjOsAy1hj7ePZhvo0pfLAaTpBkZK5FWTmGiO1lFjClsnTGqC48JKaM_B_k0vDzUzfr6_CP4irO4Jz_3XVePzvtjnLsrHgwvlZWY4eD0nvLo4XtG5WCBDMgXDaC2VVpzH8PcListeEiTT-FGg6XLTj9MUoZjNpaNpfLPfV9Bo0yl461ZtdQQQuAbfzucPeINAiRu_esclQulHxvIawQDDYGotD5rMxMFKv_9fU16ozfLDO_p3g4-kb5S0OvvB0kvRs7y8aEbzcy_Zu5diMLnRfTMoEdDnfkGiPdmrqZq1MVMs5bm31_V30ra48zlOhl9RCWyyMpNyATN-IqNhzShEaFoU0EG1oggDLSJcDZncQVoox84ApBtykvUngbjFfBcOR8CS9yWAf2WdMoQDOMUSszudAsL5IiYGaqs8rkfeeTrPLUqodWXNhVfeL6D6MgPbr3v9eTRLfqPJiUahc67HupkQbdPFzNH86rUX3UVTxHDpXSdImQISc5xY88tKU7ltYc-XYK7SveI-U-Y2S9FdGNSXtQ_X0raRRkj-z3db5Ws1eHkVFvJq6BByuibSV087AQ6kdfgaogJ_eSSycSK1V7UKrLj1BmzXCK08O",
+      "summary": []
+    },
+    {
+      "id": "msg_038413c57c397a3e016ae717a0095487d2b4cfb628f03c31e4",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik otrzymał reklamację dotyczącą wycieku w instalacji klienta, który używa jego V-Clampy.\",\"category\":\"asIs\",\"context\":\"Reklamacja dotyczy instalacji klienta; wypowiedź nie potwierdza niezależnie, że wyciek rzeczywiście występuje.\"},{\"kind\":\"add\",\"text\":\"Użytkownik nie wie, jak postąpić w sprawie reklamacji dotyczącej wycieku.\",\"category\":\"notWorking\",\"context\":\"Trudność dotyczy ustalenia dalszego działania po otrzymaniu reklamacji.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

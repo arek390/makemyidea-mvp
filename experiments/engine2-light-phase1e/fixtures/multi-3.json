@@ -1,0 +1,311 @@
+{
+  "id": "multi-3",
+  "source": "experiments/engine2-light-phase1b/runs/phase1c-smoke-first-live/multi-statement/003.after.json",
+  "sourceSha256": "5d4a39b969e1dbbaac1900f62fa48ba2ca9680ced49cabc37dedaccd310e8bbf",
+  "position": "after",
+  "reanalyzeCurrentMessage": true,
+  "state": {
+    "id": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+    "ownerId": "phase1b-synthetic-fixture",
+    "version": "engine2-light-classifier-2",
+    "createdAt": "2026-10-11T18:14:23.261Z",
+    "messages": [
+      {
+        "id": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "role": "user",
+        "text": "Stanowisko ma zasilacz 24 V i przewody po 2 m. Kontakt w złączu przerywa podczas ruchu przewodu. Chcę stabilnego odczytu przez 60 sekund. Budżet nowych wydatków to 900 zł. Nie wolno wiercić w obudowie.",
+        "seq": 1,
+        "createdAt": "2026-10-11T18:14:23.303Z"
+      },
+      {
+        "id": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "role": "user",
+        "text": "Koryguję budżet: 1200 zł zamiast 900 zł, łącznie na wszystkie nowe wydatki. Zasilacz i przewody już mamy, nie kupuj ich drugi raz. Zakaz wiercenia i wymóg 60 sekund pozostają.",
+        "seq": 2,
+        "createdAt": "2026-10-11T18:14:25.775Z"
+      },
+      {
+        "id": "68387a44-141c-4222-83ff-88b1a3e07d4e",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "role": "user",
+        "text": "Nie wykonywałem jeszcze próby stabilności. Nadal mamy zasilacz 24 V i przewody po 2 m. Celem pozostaje stabilny odczyt przez 60 sekund.",
+        "seq": 3,
+        "createdAt": "2026-10-11T18:14:27.912Z"
+      }
+    ],
+    "records": [
+      {
+        "id": "f383438d-de6f-45c9-8555-da5bfda1ff0a",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Stanowisko ma zasilacz 24 V i przewody o długości 2 m.",
+        "category": "asIs",
+        "context": "Opis obecnego wyposażenia stanowiska.",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:25.612Z",
+        "updatedAt": "2026-10-11T18:14:25.612Z"
+      },
+      {
+        "id": "a50ad7c2-fb40-465a-970d-35d2b841a9e7",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+        "category": "notWorking",
+        "context": "Problem z przerywającym kontaktem w złączu podczas ruchu przewodu.",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:25.612Z",
+        "updatedAt": "2026-10-11T18:14:25.612Z"
+      },
+      {
+        "id": "e0f044c2-2db2-4246-bd41-5a4d6a651c75",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Wymagany jest stabilny odczyt przez 60 sekund.",
+        "category": "shouldBe",
+        "context": "Wymaganie dotyczące stabilności odczytu.",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:25.612Z",
+        "updatedAt": "2026-10-11T18:14:25.612Z"
+      },
+      {
+        "id": "895bab80-4eae-413a-bfbd-84da5f1af618",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Budżet nowych wydatków to 900 zł.",
+        "category": "shouldBe",
+        "context": "Ograniczenie budżetowe na nowe wydatki.",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:25.612Z",
+        "updatedAt": "2026-10-11T18:14:25.612Z"
+      },
+      {
+        "id": "b95eec34-d76e-44d0-a790-a38dd8465ab7",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Nie wolno wiercić w obudowie stanowiska.",
+        "category": "shouldBe",
+        "context": "Ograniczenie dotyczące zakazu wiercenia w obudowie.",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:25.612Z",
+        "updatedAt": "2026-10-11T18:14:25.612Z"
+      },
+      {
+        "id": "8c5d3631-d5fe-416d-b873-3232382f275c",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Budżet nowych wydatków to 1200 zł, łącznie na wszystkie nowe wydatki.",
+        "category": "shouldBe",
+        "context": "Zaktualizowane ograniczenie budżetowe na nowe wydatki.",
+        "sourceMessageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "status": "superseded",
+        "reason": "Użytkownik skorygował budżet z 900 zł na 1200 zł.",
+        "createdAt": "2026-10-11T18:14:27.747Z",
+        "updatedAt": "2026-10-11T18:14:29.612Z"
+      },
+      {
+        "id": "c40531d5-ff8b-4ccd-8d04-932000a96656",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Zasilacz 24 V i przewody o długości 2 m są już dostępne i nie należy ich kupować ponownie.",
+        "category": "asIs",
+        "context": "Informacja o posiadanych zasobach, które nie wymagają ponownego zakupu po korekcie budżetu i wymagań użytkownika.",
+        "sourceMessageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:27.747Z",
+        "updatedAt": "2026-10-11T18:14:27.747Z"
+      },
+      {
+        "id": "10774418-c3b1-496e-a848-e7772c85c605",
+        "sessionId": "light_0a2a2b501828b5e671bdc4ac934df0d38071a4983446ebf85a115f33e5a8b517",
+        "text": "Budżet nowych wydatków to 1200 zł, łącznie na wszystkie nowe wydatki.",
+        "category": "shouldBe",
+        "context": "Zaktualizowane ograniczenie budżetowe na nowe wydatki po korekcie użytkownika.",
+        "sourceMessageId": "68387a44-141c-4222-83ff-88b1a3e07d4e",
+        "status": "active",
+        "reason": null,
+        "createdAt": "2026-10-11T18:14:29.612Z",
+        "updatedAt": "2026-10-11T18:14:29.612Z"
+      }
+    ],
+    "changes": [
+      {
+        "at": "2026-10-11T18:14:25.612Z",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "recordId": "f383438d-de6f-45c9-8555-da5bfda1ff0a",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:25.612Z",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "recordId": "a50ad7c2-fb40-465a-970d-35d2b841a9e7",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:25.612Z",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "recordId": "e0f044c2-2db2-4246-bd41-5a4d6a651c75",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:25.612Z",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "recordId": "895bab80-4eae-413a-bfbd-84da5f1af618",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:25.612Z",
+        "sourceMessageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "recordId": "b95eec34-d76e-44d0-a790-a38dd8465ab7",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:27.747Z",
+        "sourceMessageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "recordId": "8c5d3631-d5fe-416d-b873-3232382f275c",
+        "from": null,
+        "to": "needs_clarification",
+        "reason": "Użytkownik skorygował budżet z 900 zł na 1200 zł."
+      },
+      {
+        "at": "2026-10-11T18:14:27.747Z",
+        "sourceMessageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "recordId": "c40531d5-ff8b-4ccd-8d04-932000a96656",
+        "from": null,
+        "to": "active",
+        "reason": null
+      },
+      {
+        "at": "2026-10-11T18:14:29.612Z",
+        "sourceMessageId": "68387a44-141c-4222-83ff-88b1a3e07d4e",
+        "recordId": "8c5d3631-d5fe-416d-b873-3232382f275c",
+        "from": "needs_clarification",
+        "to": "superseded",
+        "reason": "Użytkownik potwierdził i utrzymał nowy budżet 1200 zł zamiast 900 zł."
+      },
+      {
+        "at": "2026-10-11T18:14:29.612Z",
+        "sourceMessageId": "68387a44-141c-4222-83ff-88b1a3e07d4e",
+        "recordId": "10774418-c3b1-496e-a848-e7772c85c605",
+        "from": null,
+        "to": "active",
+        "reason": null
+      }
+    ],
+    "tensions": [],
+    "classifications": {
+      "2601bc57-da09-43c2-bfa5-c9bb105e7d36": {
+        "id": "91dd01d2-1c0c-43df-9518-b8eaee2f1e06",
+        "messageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36",
+        "status": "completed",
+        "inputThroughSeq": 1,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[{\"kind\":\"add\",\"text\":\"Stanowisko ma zasilacz 24 V i przewody o długości 2 m.\",\"category\":\"asIs\",\"context\":\"Opis obecnego wyposażenia stanowiska.\"},{\"kind\":\"add\",\"text\":\"Kontakt w złączu przerywa podczas ruchu przewodu.\",\"category\":\"notWorking\",\"context\":\"Problem z przerywającym kontaktem w złączu podczas ruchu przewodu.\"},{\"kind\":\"add\",\"text\":\"Wymagany jest stabilny odczyt przez 60 sekund.\",\"category\":\"shouldBe\",\"context\":\"Wymaganie dotyczące stabilności odczytu.\"},{\"kind\":\"add\",\"text\":\"Budżet nowych wydatków to 900 zł.\",\"category\":\"shouldBe\",\"context\":\"Ograniczenie budżetowe na nowe wydatki.\"},{\"kind\":\"add\",\"text\":\"Nie wolno wiercić w obudowie stanowiska.\",\"category\":\"shouldBe\",\"context\":\"Ograniczenie dotyczące zakazu wiercenia w obudowie.\"}],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 5,
+          "duplicates": 0,
+          "recognizedCorrections": 0,
+          "appliedCorrections": 0,
+          "unresolvedMistakes": 0,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [],
+          "errors": [],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:25.612Z"
+      },
+      "dbc08eab-fe01-4889-aeb2-d485b2355d4b": {
+        "id": "26ec6cf7-3b49-415c-8084-3f015785d53f",
+        "messageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b",
+        "status": "partial",
+        "inputThroughSeq": 2,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[{\"kind\":\"correct\",\"targetId\":\"895bab80-d76e-44d0-a790-a38dd8465ab7\",\"text\":\"Budżet nowych wydatków to 1200 zł, łącznie na wszystkie nowe wydatki.\",\"category\":\"shouldBe\",\"context\":\"Zaktualizowane ograniczenie budżetowe na nowe wydatki.\",\"reason\":\"Użytkownik skorygował budżet z 900 zł na 1200 zł.\"},{\"kind\":\"add\",\"text\":\"Zasilacz 24 V i przewody o długości 2 m są już dostępne i nie należy ich kupować ponownie.\",\"category\":\"asIs\",\"context\":\"Informacja o posiadanych zasobach, które nie wymagają ponownego zakupu po korekcie budżetu i wymagań użytkownika.\"}],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 2,
+          "duplicates": 0,
+          "recognizedCorrections": 1,
+          "appliedCorrections": 0,
+          "unresolvedMistakes": 1,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [
+            {
+              "path": "/items/0",
+              "item": {
+                "kind": "correct",
+                "targetId": "895bab80-d76e-44d0-a790-a38dd8465ab7",
+                "text": "Budżet nowych wydatków to 1200 zł, łącznie na wszystkie nowe wydatki.",
+                "category": "shouldBe",
+                "context": "Zaktualizowane ograniczenie budżetowe na nowe wydatki.",
+                "reason": "Użytkownik skorygował budżet z 900 zł na 1200 zł."
+              }
+            }
+          ],
+          "errors": [
+            {
+              "code": "UNKNOWN_OR_SUPERSEDED_TARGET",
+              "path": "/items/0"
+            }
+          ],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:27.747Z"
+      },
+      "68387a44-141c-4222-83ff-88b1a3e07d4e": {
+        "id": "3f7022e6-5b71-4d77-a487-b843beaa0b2a",
+        "messageId": "68387a44-141c-4222-83ff-88b1a3e07d4e",
+        "status": "completed",
+        "inputThroughSeq": 3,
+        "version": "engine2-light-classifier-2",
+        "raw": "{\"items\":[{\"kind\":\"correct\",\"targetId\":\"8c5d3631-d5fe-416d-b873-3232382f275c\",\"text\":\"Budżet nowych wydatków to 1200 zł, łącznie na wszystkie nowe wydatki.\",\"category\":\"shouldBe\",\"context\":\"Zaktualizowane ograniczenie budżetowe na nowe wydatki po korekcie użytkownika.\",\"reason\":\"Użytkownik potwierdził i utrzymał nowy budżet 1200 zł zamiast 900 zł.\"}],\"tensions\":[]}",
+        "diagnostics": {
+          "newRecords": 1,
+          "duplicates": 0,
+          "recognizedCorrections": 1,
+          "appliedCorrections": 1,
+          "unresolvedMistakes": 0,
+          "resolvedClarifications": 0,
+          "withdrawnRecords": 0,
+          "unclassified": [],
+          "rejected": [],
+          "errors": [],
+          "completenessVerified": false
+        },
+        "finishedAt": "2026-10-11T18:14:29.613Z"
+      }
+    },
+    "messageKeys": {
+      "5d08e7295b38b57c9e0f0e6419fce3b76289467d2304922603dcfb566f11be21": {
+        "fingerprint": "c8639e2557c38efd0cc58b98074a88c1e94bc5f66a8fa9c89cf0d0a9bb41babc",
+        "messageId": "2601bc57-da09-43c2-bfa5-c9bb105e7d36"
+      },
+      "1a90e1d2917b968c9ac77cae19b32a67cfecff3c06f54f108f3787e457859095": {
+        "fingerprint": "6507f7a02fb52c062ea9b69fd86693fd2dce1944f8b84593fea74c718d850129",
+        "messageId": "dbc08eab-fe01-4889-aeb2-d485b2355d4b"
+      },
+      "9a0717f1de83fba143a8d463fc5e35118ff2e79e35b899db4c3170f3b26b0b36": {
+        "fingerprint": "80a4579622f6b092d7af4562835ba107961fe5024d28f3b86f5f2bf115f40caa",
+        "messageId": "68387a44-141c-4222-83ff-88b1a3e07d4e"
+      }
+    }
+  }
+}

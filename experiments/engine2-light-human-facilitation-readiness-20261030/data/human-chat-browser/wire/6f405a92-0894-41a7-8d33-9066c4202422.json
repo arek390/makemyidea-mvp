@@ -1,0 +1,43 @@
+{
+  "id": "resp_0afea7afc0fdf88a016ae4b068bbec87d29e831aae61b52c5c",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4430,
+    "input_tokens_details": {
+      "cache_write_tokens": 1604,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 375,
+    "output_tokens_details": {
+      "reasoning_tokens": 186
+    },
+    "total_tokens": 4805
+  },
+  "output": [
+    {
+      "id": "rs_0afea7afc0fdf88a016ae4b069f23887d2a29e94bb5e6578c4",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5LBtJBx7gUqzFS9aloDwtFjbSvgYIEM0Ulk4s7GJ37N7WuLuH5zd0eSzCFuqr2O7-UC5Cy3IoJiWxiFC4l3cdHPfCBLVIST-J1DFO6V-fRhIFrWM1Na5FWL5ancrmAGVuUR3dSGN20U_nELVM_MRfeTl6tsAXVNqr0ywdL6Zn0ow-M69_JZlO7tWlHwJ5fx-EPe5W5OZ0g9Aa_-zfKUAPbXtW9xf77hM4Evzg3xwVLW1Piw6-m3lfbIXZtJndrGKk8LZ1a8VSqgb0VXE8n_9QtvJZtRoQPixicvg8bumkk3_1bBfFOl3fxLGSbwMOWafQ42479kmHVxTKRULtW6Os9k--p-mLQqF-NA_GtN9QBymiJtJVMKV_tRTulAJCHHop76xVFK-KypQGnxNqHAbHX2_JVHLppYNSP9awWAWZU-Xnm5QFzGCRpBnYv5piFWaCo1OGa5Hn66aNFgJy1QX6-Ppt_uDq3V2DrQPpB_GdERQyr1CoyFenrH4qtI_s5qzdtMBHJwWCeKcPlwepbyb4_QsDOvZhhTSeIf6sGkdqqcIK-OMGF7yonsRXsBeG9R5_w6N697CV4bR2wHh-6PZNja-IXjG6IshNI2VTTVQV9BeK5bxQ2R7TUBcVJptHakFb1V1RXwqXzFyMcVWna76NCET6NdBZ48taCgx8Aunbhb8n4uZdzCAP3-zeRoiX23lErTXvU4T8s3QwJ0Xly7k7e1Z488ChGxgo5jPhSCcMypoK0SLxMneMCLXeR6YKxz4ffUEzMiwXWcDm-0g6SmgrKi1zNb9CC6BQEUOvSu63W1FuRcSWEBF7RTmwjtC7iIVLD9pMn7FHAogyE6kuxuEIZU3ReSrfm_PzLpr5ICJmP3RMO4VnTIz7txRZS4h398IPc_YdqaK3GFsVr-JxOvUGA7Qa9LHeZpxjqZE1oY_Ylg7b5hNOWp92xefSSEyNXekbVxdfrJoZa4V57LryHgP0bbYeyVrO6_Lji2dskiWZrkfUARpK0gPrhTWPDWKHbtyjfgO659NP4DJY9LFcgRRp6uOTrLn8_Zw2DUniwO6zUlXOfTk_A3aJNY8OkCaS24eeznqGmvdsOaPKnu36fxU65usnbQSIuI1jXh2RDntFBI6bFEQI419Ngc_jJTtf85G5idvZLj5el_E1pnjfEiOZq6vSI8BWTN2XaVHF5nCwzuuDwpk4igsfhk-8PqvtntNEGSgESVDxIzr1Lut4llz0n6xL3Z3UwXP6tjXAVFGEoRGpvU48OxL0yR_1u306HxjKXB7rKhEqv6yydpXO5bSY26_K2kS_B1t5lq1FSE_n242cTPVC2jLQEcoM_vw5dwPrVEXanw5oaDeXW5mRsi8TS3OPkH6zfUwlL-LlSK6ZNDypA2rom7rbvFlLs9UxLRaMSzuFolw-gMpeOUGKXlVeqcdLypyZzABwrYBXmP-6cjtBC8pNMhF90wNPl1TbtRQx8joorpfbEIcbeR3C5r3rHfsBTx6VLKVq8xHbJCb6QbY8Os4hqe3vUHTO4Fmx5uk2-7XSTUOk6opfDSHc32xCRSSVKOCKK31gq-NHaER4nf1xij0jzo0u_wi76stkETGSvvbkJnJo3J1R_Kcat9xHmS92SbQiEaPc5bTxqFfGmdbchPSlFr91WtKeSJsOH4DC-LcNKr6ceZwU4jhns0AVSVT_lClCVCvjZh05RsN6uA_OAa-EsLjlzUtdRrxDPiviB7W4ALVoN-H_W8emFXBWrqh4dw1wWThiG52vLedOKUw1dnNG7IsCimLWkDfCTK_gx89mYyIIA_wCZWEoTEz-eixvFIA_eovwFgjs6kHFiSRM1p8AsFibMfA2blHQhO38fiva2cjs18tKnyF7fd7ZmVuv_k7e0ixJqQ8yNRNmmSrY-kEBWLd6pT3h4yLGrvwx3VnP1nb5mT_t8rlLosyz4qDz4yf1tY4OTMVmNZ4m4wBWZ4KZxecwo1KDdBiLBLtGD25GkuFCCUt88BLw1sqMQ389I_scU5DVgBlO2mO2rI44rI_qOXsuUtK5Z1PvYUb1dghRVF6Mp-Hq1f4AYrvL0-Vv8F24v9Dns8-FPT_gUPhN1DbDClIw8dYnvtrO8Kido6_EPfQgvUkwkXAcFpk9WCrxa40fWEbC1mUIJZzAPVsxtbLcmBnsH_vOCNoyMIeaOFu3Iwu5Z25TU02FJhBkucBXs8sqshSAlgwZa0cLaFlC92i91sZdT5WrY8go3Cq75wsjtutzlqI5lzeA7A9PQnBWbRGJ9zJAqGtik7sXW8hABIccd5jExoFFTvjPLV9Sy9rANq4BPhi1S_k8WW7gSSd-btUa5RdeUNj0MvbwP15j6-PyU9cH0IWjkPCwlSTs7niuaxomw0Yv6xVdOkjCe5p2nDud864AcIwbbbwGgssZJcAiKnB6GAYf6Y3ALoxLchgz7Nu95Tv4HrxgCt0LNOaXjCHxM1huPJDP28o6SM31F_6U4OIjOiYqfyLhPZeOGoQ0O3BzT5grXl709Ho-OvobqiSjS60RCAZlgltpT6klbkw43s4td2TCdUvaHvASqj-YE2bZa0YKl-29uSTQOStn2BRHyS7PUI1sPZ2y-_tMmiEzVBCMyTKrlnX8ML8l2fuMRc6ZMuDKGfYVqSINJyJqYvcbmm5GSjKAqhBylNkcmLuHDugCiaR57ZT-1e15xCKMWaTpDNFXAR4tKXG7ZU6QhQD4YjFl29B8coCkE7xgxWC8ICiE6_HMH1uTNlE5ZDPp8Wu3_bPnc1MW67vVajevDkev3oMnJna6bcT89uwmiJ6kyummmOEBfw9KMSsYLRspkQO1zbmTjnYZBzjDi5QUd6y1p8C40Do1RMuL-1oYckRSuDCa-cmGN4QBp_HjngzqEMWxH3kpcg7l1SqXDaH4xHRHKuPr7p7AGlgkwArFVABSJi-dUFWCx45gKFK00MP5t4617SZmjvCh5dL7a1JEtr_fubK1B4wpw8_NYBVHvKfxRGJcGXczglfulFFaXs1bECgjhdhVK8ZRSOB4bshMPfYqdHjKCVWB4Wpp468QLb0pEJkEr-2HwdQLIApvxepkQE2lBvTxTeuz59H1JH4zaEm5yMi5DuaqG3KeJlLgoGrS7b73uPW8IxonQZDfo09ryl7Kv3VVEr-wiHc_C06WSd6gmQz9VtP40UsaIpGpD_V7GtEy1N_pKeSQVHUfBCxzVnaG-Zkn33PCC-zC0Rz133ZiDXIrr-QiuqAj-Ad9Gh__uZAXMrAtaY4HeRoa6cIoSz3SU794LRKdx9G667bRGcM9xEN2qM3H0dSwecuE-2rVKPLezNmrxIXNH3kCdto-LnRizu_k1orlasBY5p08VI2DX4YQXM1o3BOFW-kRXDo7X40HRUeMIgxzc_3mFBNOZOP0hqOVh-ubqy0PN5EdQQdJ_a_K2Rh0PwuWJ0AbBVbu-0lO5vyMTJpbzvsQVGQ_YVBBJKsoR2Hok8HxJGxrqK6BmwN2iJmnXCpKVs0EMzaYQ1cOIK7Hg614xzCWK4-04lktMcp50jy9kb1iGJbvjjvTXUflJh8q3Y3j7-m6bc9pLCd7dqkYKIdGkFMiASWRJCQDt5J_LQpfr0KImXMHqFg2lQ5J9W7CDtZ0G_RbHhlZ_XSN-EwJsI2b5aAogBixS9RVptjePDMK9bB8fXI1JXNyIjl3G6mfRcQxZ4pmUDspuf7AM1gb3vkvuwo1C7uqba5OvUAh3XVco8kKe7ktbZuIUEommYSx1eOMlsA2h6VK8cq0HmxwsogSAwYyVDjcp2IQC1SO1-xyYPYRPBEyZHphJ-Gnqz1w7dgQvRB2iv5RJDwKT8QvuATfp8pcrEO1lEwaOMckDzmCzjGul4FTg==",
+      "summary": []
+    },
+    {
+      "id": "msg_0afea7afc0fdf88a016ae4b06bfec487d29f89e16a52643208",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"correct\",\"targetId\":\"b16aa7b2-d12b-4e47-82f7-6009e4f37c22\",\"text\":\"Użytkownik chce wiarygodnie określić całkowitą siłę osiową podczas skręcania V-Clampa oraz uzyskać szacunkowy rozkład tej siły na całym obwodzie.\",\"category\":\"shouldBe\",\"context\":\"Cel pomiaru podczas zamykania V-Clampa; w rzeczywistej aplikacji uszczelka jest dociskana między kołnierzami rur.\",\"reason\":\"Użytkownik doprecyzował, że rozkład siły ma być szacunkowy, natomiast całkowita wartość powinna być wiarygodna.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

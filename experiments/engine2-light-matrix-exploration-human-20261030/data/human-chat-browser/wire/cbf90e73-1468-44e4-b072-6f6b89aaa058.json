@@ -1,0 +1,43 @@
+{
+  "id": "resp_0e811e1bacd77170016ae4be00772487d28ac7e0834ceaf3af",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7584,
+    "input_tokens_details": {
+      "cache_write_tokens": 4758,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 385,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "total_tokens": 7969
+  },
+  "output": [
+    {
+      "id": "rs_0e811e1bacd77170016ae4be01609487d2bdbd52ef2455e501",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5L4F6EkQXqIncMZsWbgLoAb7b0dtSJQY0UeTuVeYMQdzVHi_JLaMrEtIILmb1wcuXp7bccqPhU0DU3OA9qx_-TF7zr8QU0viBieHRaQRqg7TvWNTMUILnCyMCHkqUvygce85-nNPmghR8bHX-PE2XCzrjsxVLQaauoNaZ5JRd2-JI_t4X1c3ogFb3NsWp-jrj6JdY_ybp26vnKbgpv8bvMB5mWu6ZT4TJ4JHERrqbypqmxANKP_MSvwN0rapYZTCXXXchuRVlC32THKjEavgoBA4s4WKgdUEZk3ypadR9S-Y3KPBdWP8KrEFf1Y9qykNzcKW6_5Vf-Uvm06PqptK67ZDAktLCCjcSH0LcusKutVB7pKTn0vwe62P0dAB7kNkcmP5aS9FnsvETUaKpw8LOVK05v4sVz4Ve1uXePKNCcmGMnJhgKhk2v5VDMPxyFblwOYiZ8IJOLEuemqv-jCE5CrQpZEyuMd5VsVcKycFYhM9UtuxlO686cjQigrNBI50Vx_4yohfU_8i7m0OyCVXXkrpku4vYbWDrapPcK4-N7EbR7aAeohKPLewdUIQ9JppZZRngFY3c-u0UVspxWlGrG4kAaIDmcxCbMzGDt0Bba1LNw9gKQ44V9DD1p_WhWTHvBPn2BOYY3a3EAodsIUoqpnXzBwNyPSe042ccqxq9hoIt5-E-8Ql-BnQTgQGdKnU2QoEeLq3jbXjFo8372pwu1LSvluho0SJ0RE6HTnWYNcvKLleyryPeJevXc_VW1_t4xTDGafBvXU1bkrSXzlII9gdi6U853e68rz0npM0-2qflzj0mnGtN8LQI8VhRsOFA6wbe2F5CDThqz9uz1dMMB0CDC1nD1TJ-C2Pea5o953wyi6rY_cBZ-JCytP0CtZg_1QsZGTDWOEgIZLyuQhdVZ6dA6-vICHcKHqlZ21Nq-wrqE9_JcLL8ng-V120ZsnhSL-skUFPt4f7eaSdcjauQ7hhWo4wrneeZuy89XBsUi86YmVrnvLoXVs9f47-Yl-VpKN5ArUSCJWxXyQ1Fp47z6oLsZ61qFCvlt3uVMLsyh4_FwUjWL6z-O8uaX_9sFwxqr9G4KDOeMn0zv3Ti0B55tovvKmJT6gtUWWVAdCz2l1m3enKJJDyWzLLS3I5HrU6kw0kYXBAi7jpPiun-ZzCOzfueaV2PvZDqA1uGhgqMjooZLp6eZbjsuY1A2AVQVpvAhMJMk0AQd93FUvd7tLhTGYGgepzAUEqGIRP0lrJE-9qy5YDiU8fNKpkBkZPL8WOsKwlofFi12pKG9tcQfy7Wvdjo5zr0y_0SWyEnWfUd1Pi_4heJUdX-6grDMNt-2iJeujCnGjQnCFKY6U-3XZjg16sxsMTLVwhxpHSOIa94o61i5A5xGddA-nSTfNBO_xq85OoGHA_3L5YPVEK0Y1xgEAlLsQGK6iaDiYN8Ow582L3uxjmEwnyZJK1auZjWTNb-RvVu1FG2lTXdEZbIN4oWQBmJGSfhc_Q2Q8xCmNjMxW5TWWGIwFLMdTBE0Gqm1uVDNu3KCa0aQWQWRAVdFjRLKiDMOyvuegvN--a0_36Yh5FK5x6-XRPeUVLU-oN1VrJ3vYnJemuuhV62LUwn8XcNlpseIpTrwG55-AUzqP_EU_Q0M8URaRnGpT2hjjZowvkkfSJNdtekvKG1hOfA_PHNWPKa5vpC-UzEhcuHVWcg1Kci6ZS8-BKOrw-vctqNFhXx7Sb-hlL5SEi_plKca2bFvtzhLaeKY2D85IVoKD1RGSxUNebpiaMmCSQi1PYE4sm4EJUgtkTs5bmIocNxPr8m_TU-Vgp_QdOuod0ROF6SnDPr-tg3fava7BYalyp9p3OwmT85Qw9enGkgCBnqKvxFTwKHTCEu8z481wfvfT846LLCiSFxRt4GoAMh0W9kr5LMXKn4zbhyvXRD6EoH13apWprsJPbmvV1CDoIU27lmYiDpzH-nIyjwssK8YKQwmP4A-6sI8wrndm8axPR9nY5nNWxPxFjW0YR0_Rv6MnshJtM9rBG8QVy2zZEevHZm3Le5__tCoC8C0e1a9RqO0fT6cUwT0lbUtGqdhj3mtTJ4HY8GqacKlz1-19bPOnN-5rWHZyN96aahVXxQEKc_6Uqo4tIXyKPbdBSeVTka-5xzgXOeWijCk6wid8d3ldnKXwHwlR2KCm9ullJvzX2nmCL9eH1ZCRDF-ZxcfJ2o9XcY8Uz1_vdaDp_tUft47ikJdFxN7ZqE5EIvRzK9lUfeH2Iru4GCbOvj0EsWkbvNw1w9sFN3jUP38CaGopeqgi_pduLoP4Ac0c8OBGVLFMU8m9pfm8Fw7EAaGYXUku0zyxNPco4zXrtiOyQE1sxP9ptS1vyiu4x-I0wKiF5R9Cl4MfPkRIf8E-iu3Q0v4mxhbf2_2nQpaGL8qHV4KUrBF0r9WkpDx_RqSIFXFdS4-Lwh7tx2UkC9hE8x0jbY33d5KQBLL9YG1P1drBn32uHEK9QsM1BeFcDQvawwscAHCUduZEPl8bS1x8I26-Nk3PYuLf1D7ZhvpvEuNwoCC5QJhVHOHNg2A2_cKya_vTV4qNieOdGUcvT0fk469Cjd6ngcJwX30HxUnahleWe9YpjC1RweKKsDdFtAtlFQ0NB2kluuuBstrGuNrMKeJ-obDE1OsU46Kt5vnL1SN8M5j8_0rT1CNDE8HjrR2Ixch-_eAo0WJQCfN0ewPRUJyV0R5C5qZeWT6Ha3rw_-LbyWhvtg4bjUCiqG1B5s0zrviAhNvzvXNUNgPLgdnL2GrU3TwHuqUYO8uXWZgp6X_NXIxdyi4W_CcfOobcwuVhGkADbS4zCEVpa2tELpNwc2M8CVlqgfM_kAmWvS2Rs7e9HCqWJLoRwI0rX1Czg49p9zWp_us21fVjAwAaVGRqYNMWB683lsY25wMA2My3mQJOMMZizlTDGdUbwbEfJSwMtf25ZPRpuGl1VZdpMr3BCpM0MOlwyraes0b7ttjSQW5i_Upm-laekX5nsEusnp-_soruVr3GlYckkBCfQyhhmATVeoDD_4OwRnOe2O7QPv3L_Xkjgr2LngB2k_WDmjX56IewW1BVUtwuhokaFyFD_w6UTVUC3u96jcxEkH9TUMJUed0OC-pncxZ4v113YgXs2mSi_M1wdkySOOMrNzynxgWP_d8aFvJXlyfnjjnirGJ7txsl7zPhyUkua1r7AAGtZOgbuUiFMvCneweobeDbVz63g775Em5PLU8u-mjekwI9oWV1NC6z9lQ0bzi_2TUpTSnkv6kBaNws9fDbWWnbze9fM9Wy0XR4LCpKTQls=",
+      "summary": []
+    },
+    {
+      "id": "msg_0e811e1bacd77170016ae4be0334e087d2bd2d54ba62623ae3",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"correct\",\"targetId\":\"1d950654-9c4a-4124-ad84-2d90af60a744\",\"text\":\"Podczas skręcania V-Clampa najniższe wskazanie, czasem równe zero, występuje zawsze po stronie przeciwnej do śruby, w pozycji najbardziej od niej oddalonej; pozostaje przy tej samej pozycji, a nie przy tym samym czujniku. Dwa pozostałe czujniki pokazują wartości powyżej zera. Efekt nasila się podczas dokręcania do zadanego momentu.\",\"category\":\"notWorking\",\"context\":\"Zaobserwowane wskazania podczas zamykania V-Clampa; niskie wskazanie jest związane z pozycją naprzeciwko śruby, nie z konkretnym czujnikiem.\",\"reason\":\"Użytkownik doprecyzował, że najniższe wskazanie zawsze występuje po przeciwnej stronie, najdalej od śruby.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

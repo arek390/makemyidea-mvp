@@ -1,0 +1,43 @@
+{
+  "id": "resp_0c59e56681d06398016ae48ba9eed487d29debd0ab20e66eae",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5254,
+    "input_tokens_details": {
+      "cache_write_tokens": 2428,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 197,
+    "output_tokens_details": {
+      "reasoning_tokens": 116
+    },
+    "total_tokens": 5451
+  },
+  "output": [
+    {
+      "id": "rs_0c59e56681d06398016ae48bab712487d29790f94210189d88",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5IutUGOUO_fJ7Z53coPzJIUN2yW7u63n-A6vJS_XaimyatLN93ctc2EotoX_MrOKimSTCw_bAVBxDONthwk-D41twQkBKG8w0dc8Q--2jjmKFtFcYKge4ts3zBUC0QScofqTKzZ-YjOmz0K9Zs5Zl6GzO1K9kBFfTPWc0vr98cuPunyiu2qy94bkP1m1EdC2c1WyXcJamBzErxhgzoxRjLHoK2Kh1sRebZvm5v_fPRk1dXYYmypdsOryHCwo6d5yzuHg5QNptfmljIV-R78e9CYuRx1sRQWBPxmU2McWphUW9DHTm-iVwcLGDkHMtdjSP-BylzxvEncNC5Br5mOh50eu-tdAg9RbcowAPmQBbbKhjB5RvhrzpYNBgJMyWHLQlXMV2yrBXROjYgl0B9_VmCmi3wiEC95UVUyALv_0g_wXOgA_x7_FeZ8l9uPYT06RYfWFkoDCJ3TZC1rqm0geBPSqJpWcdgEepf-e4IqCdO9yK9cx6o8Y36YkjolB2nS-WEZQHt9cXRkluOnCUPTKW59urR8tQddA-03t5noc7mDsJdpdrD26txpUxys2gBPdwhatDA29d0cdUORjenIxoXrKhOx9lDIDBIkfzPuuhaDazeBlQkUjpoaCFVFpjBUskQd2PMLGyd7h5OtP0f05AA8Ca_VP1G4Mr8tY94B4nGLpax4VQGE2hu7hBz_ExWxaBNa7Hg_tvP-4Jx3gCNMWlzdxpScILfFEYfRz79P5rmrtCuj7ujnLtKMS-4ksNqlAe98eyO06AMJ7M2JeJPZ4d5-jMr3h4ERbhdQPf7-iD6uZ9QZUp0DfOBKKIbpCBHNmrTQzwARIzr7YUpZrQ1ipAOjv2Y4zJAdYdaPzTZu-qpvRkeSV-WfJZPJuhYrv1olyrKfetWMH5oUfy9blauIqNvlz4faid9HhkXQpxbhgpdx63ugZAM_T0p2o8SiXr-9kpHnq_6_3f-kO9Wzqfa00okMiObwZ2QdRc9f_UrpK1IoEAONxmcC7t62nRZHBsiqYvfCOckJZS-Ava4_CxefOPrXDvQQ0JWDz8F6Hg2hrJ3gDZK624JcF7pI-xCW5DQ4Ijz3wxUn8eor4adVqepVHoxq-3qYB9fWE17SK5cVt3-oMGqYbA3UPy7JyuEFYlGSnCqP5zUstFCSltT5RrfMs6E8ibk3TKHkld9-y_Yv5sWTeRANOuHZOXpdybl4nsHMyFvmsNudUvgBwb4PAJncWE_Hv0de6g2NH2Oi-3R7FKjWnOo0vP-El6OLEJXSauHlOvo9qFPh-8GofYhwVO8KriK6q1zFKjfugaOt3lUBIX-PN3gKUIxmBnvD-egESOeS-EDJRSjozbtsvn5XOsv12--N2FFYyjx7w1lPhWWeJlD1sSxfAJrQZvrX6ik_14DKvLJ8Y0zWr6mNOIx0JzsaRWeUYQDZkxtx_keqdIVNc3OEShXEK57MeNB09m75aeLjnvZj2knfWmqBP2BUl8vPTZblzuIQHOc-Abdi33-w8QK1Xks7b2to-9SWBANeVxY-VBCh2icGdA3Vut45XdjvOq4861dStBhEwPXngM0RZPhjj-rDkzTDZS8x7B3rlpVgGJmz5LHeVcW6MSeMRRd1nWDMr4l1BOoZeyftPRlj58R9aaRWfGXv4j48n7smv3JY4vLj_s0hwBLrRCsOaehMCpohPbAp_Z-iH-1cP9YA8PQNS8vdkV0ILLDf7rYyUvW3QvP3o8Xx1__2CwuC61GUqB-e9uGyKSQM4rMnjqd9y6Ssp2B6GbvxPdqLHuI4pUUqS__Hhdp9M3DDPbM2OLuKdKfFbhU3IKjs-Mhcf7eggX0dakSiCFKv2yxWaPXl0iaq4-b-CvVDmo4xdPoSy6kBd7s7mm-8unsMR191CK5DYutkyElKtY60tr9QOpzMSMjN4fKt9HvL7xC0hjMim21CaV1gr43IknAKSn4yWCwVgT2lRRdpbnZdvMWNynI7Oi9Z2KsS_6ltc0rbzR6u1eAAzWpEk0VWSjTkAKLn40OYE1NWyrimZm8JviQpYYwfaIxXC1C4qYHRHJ6JYRy1VEHAwaWd1n6FPwT5F1yEb9ChBtkILw4SbZRfMfxbc1DgKY4sdLklKhfyLt0hA76MtancvLG8sMTxN5uegx-tCYsJe1HLp6egBaHEXHB_ZFU2KIEAfHW4y33wKzcDAY5xFIaHaIcCNQq_cdhJ3vkVGQLvcqjpCRK2HsDfwYAVYAyVZCJGCmSu1KhxBG0Tt0EwzOq1atTOKw1VMiGZEjw2an3NfQ_uAWnkHyL10nypbpbfpCK8eonGD1VoX9jSqXeLBz7K4KdDykk94TxOiaa62ZZyl7ENgrlLrqcu3EsTOBOClYLfDC81UWusKbuVdo-ICyxEOmVkRLd-tvA3teQQx3XyMUcC4qpR3QutOhRhpEZ0KmDJ-D5uafKdpp1qVNUlPjf8Hieg0tUQ-9SdV7XVGael81sxBVfjMIwKdfXkxqPG3bA3V9vAkN8y_oLiBmM03yV2J8MudCmqe2oA_cgJg800RA1r_1Qk8G2dqE1QujINIFdX529s6HMqs_Ar0JqZwozkTNDpDvAzTs9DnFqj9RwYIVNwB4BR_n6ihYgZXYJfvgiv4I0FS0iIhOuUVw2Vh5TblqZlDTbQTEbGLJpmg9PoLA987fSGcnT9yXuBqJJ5tC7vhIc53URuUIATvrtwI9UP4hEqgKKIduzpgiYl_049OCWmAsXOQBr6vAB7v-qOzVegcy7e39djEPkmFfvWC-6bInurS1DhzLSSN3aFAOJLudYj_QscQ-u3XH68GN-zMtK8kJdjM6ZeXU2z8H6LonPB2XvvOwsRlDVHtmuYB5B-yjhOSVeKi4V7xATzZNkLKas3NUgHQe7xCWrR_1nPXTd3PfAz56Q04y5RyCwxDy85bVgmAtgblBfNehDzGfTiNFReObI_pGr37bXGMaEPMXSLKZ_WGoVzbTHaGmdPfl9_Qp6PuAJOo6jvGSpNw0oidijC_WsiThnE8oDFhdZH8uzgHLk2wIg==",
+      "summary": []
+    },
+    {
+      "id": "msg_0c59e56681d06398016ae48bacfe8c87d2a27dc6b267fea95d",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"już analizowałem różne aspekty, szukam rozwiązań\",\"reason\":\"To prośba o przejście do rozwiązań w rozmowie, a nie nowe trwałe ustalenie do matrycy.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

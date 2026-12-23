@@ -1,0 +1,43 @@
+{
+  "id": "resp_0f6a8cb47f352dca016ae7181c82cc87d2ab9528d912681e62",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4986,
+    "input_tokens_details": {
+      "cache_write_tokens": 1473,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 211,
+    "output_tokens_details": {
+      "reasoning_tokens": 125
+    },
+    "total_tokens": 5197
+  },
+  "output": [
+    {
+      "id": "rs_0f6a8cb47f352dca016ae7181cef1087d2aa04adfe037eaaed",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xgek11lx00mUYV4UAWIFylxoEmQS84dlJD622J3BrqAXR9LrHcsdn_YomnfSpydsUhkKJ6ShD4vyDCoFHfpYnmfhEVY35UDVuS_7SnFFa7fvXtgPqITUOdFMK3KDiq3HXO9BJuDAM7DKshhd0XKJwnUhP3RX6SbUZVSLfbfCdn0irkjqJeM9Rr9U3oV7Ch6fbkHhMKKkKkcemEAj2wVMDZbsIotaKZGdMyiZ-yqDsoVc-z6dAKbA05sElGPG46lV187C_N6qY7Gkm8FeiwgEWGt0fkXIUOEv-Cs9Tw43egliRb0lrq2kJTqgMZPHvmNBXjOMh6yJLykK3XzrYbekeOS_2G93i-3OGgVsC-IdFoHG5ucIfOQhTduIeeMlgARhI2mVtGZrIEaKfJ6RTIjmsyeVjWbYOMcPcOKz1k6DWMbNpfFkHHApspFCUxTjZW2U3iNYRVrOzDUDcOs-eE_Igpo9bcgAOZuoeeSMannpqagSQXxUvhMOTKdq4STip2E2I3l1UzGwJPJm5VysP_SPo6dDlwAKQZTMxNIwXHbGOOrLR9XtBucjnniWTHWW0_MV0v1la81zcPjKRN_6WtiOpdOF1U5msQY1Fn_0RDXdkyZJkisEVqZpr4YQSJCE3VHh8ZKut0EhLKrr5SJlDmnWZ_fbB0C4-cmdO2z6dXjy476OuRkvItwDoWZbPIwf2P77oYUy0yXSCezzf1_FPGfLU7uWWotjHVgVnNkRHv3Dy1w7CKgciUVF_UfAOEZr6SOerLNVX8BI8rxgN446r7bVG1i5MW1ZhGy3xmh1nqWagX3vJEuPWuvUCwARZo3BCIxU9xuajKi1QkNmka-8Xnn0QTqT20JfS-kFS0TSMUfCLVWySEKIZKUAXMzJkXYOo9VKvrZzt2bMnakTx74tf2skjcEI7YUfaEkb5Psk1S9alB3VgS1FzbND-QUcj1PvfgXZhr5ooOyqX4uor-nEBmB3bMgcKFoeO-aL3c5pdcnhwYGsC2-uATnySYWmd6anaCB5k9JiKOF_6fi47CK6GmFAt78D4oaMKtCeoqH2t8WCKSXei6K9-dRvwLNsb5TnkywodRLXt6qHIcRlYhx_taW2C2QN82CJqOK1cfizdniF6F2gcu9YEYZ8_nHGvA43GXnTR5EiIJh9EZHDXBphjsV9CW0Mpg7-a7P3Q6Yy8Yvg5UpBW7ZA95v7aJj48dGpC10eC1ppu4gYFQL82KD_1tMs4Us0S9YGuPq2eNXueKQftcjD-_f-24c_t1j3lAKDkIeprJ6GyHOpaWwErzDDtvhGJtLubP683KrAgK6DxOb5hsmIwGjYtlk4cz9Fsw8pBI930xpe1vo7XXbbIp3EyRT9M1j94nrrHkeABD91Wq0dCwY89tY00S7z9DyZQA_QPaUJHN-O14clfvlMVk2WIO2CGB4xEesn8N4W7iOaToyOyQQg8y7pcCFpzVNV4kpCRFzTmWbdsn6ffDSNWggw0eAZHs8Z9pwRxdGLb32VYbD0U2js52eHVvKv_8cQHvnH4TH62CEPdoD5oOTTVdT9smrxM3tLVl1Z1nX0J00cPpP6yI2-rSvUtKHdLs3RNDA00M0VItR8IUx4JGYKM4KDSgVirotxMpC2mAmhLDQykdUu_ksmYelQD-4ckBWW6wtJjdbjqUqC1SYUrR71V-mx0pGdHiO54Ls317FLePZEHKqAgqc3emxwh7d52oFy_dYpUYi9FHGx3arn89Yr3TSesXjYJ8iQQG_Z-s70Lo3X4IXSXUxfplopilBUdITS6sLZD0DtDHvW0O3gqoPrAFgvp-C0midmW61j4b9G3xSeuyFpSHa96OYhqEDAxRNh_FRRivJbiqwIVLtoMbFi3LWdOgFCJbELs-vpP-CzNXfeb9nq2ZYvY-KKQlvibDYK5I-s_vEMRgZB9-PNHCC5d1LXVJ1An7AoQf-ffctyWIIYkC8GhhQ0g6Xr0kHcZDhtMNsk7ZoEvMrGV3zrU6L6_ci9WDGbFrxhRUFxr-IgPO3fPWfDRQ7J9yXn61fs5QuurUnpMn0cjD2zbv-9N2gKEuhvrO8qq7uPiyczxu9Dubo7lyPHKT_9EroksseahbbNZYdlY1jhpjbMScrFuar8rKik61cTfK6i1j-WNpMe3b0enqqRRf1CJCUBoiqOmfkV7xB5T9VuYT33JkHLnqb19FZXzfuamdovvCCY8cZtc7QKf2paEwPusZcHQUYIhaAYvFeuezLEkTeX_kBJPBWoYWV9nwDIE4GKdfjnIzw9MOUjRvcw-p4rqwh19LYxnyjOv3Z5tLSUazpo4T4dYBbH5nhczbOABc7yu-zRYZP1EJcokqU0NDYFyVJe6GmT5L4gk7E8FeIGycgTVv2mG9eiwL1e4EBYlZSjcGqVuaYG6FHdA8By8_0JRz2vZ-mcjW8qm7m0zOAH7LxxSOBL9_4Iin0rGQrz63h8e5EZtvwz_QGL78jBw6hH1RPP8s90ExaT6RLmrqVpmhJLFMlMQurYVA5R5oBoKyzsefwN9FQKRWgjDOEff0x3GWzVBborYjjfB2g-QlDoCzzaVPmBLZRhfEgxyYMLkBxCrtQ4giGm88ssPAvkCVaD2vm0o7uip9FKZcFVfIok6o8tqihXZNBKsnKQQSGMGhsEpMSZZWq2FoQdVruHhtrfNY6z6SIn85eiyUv3HC1BpB2dZ1mW1KirrptnpEeYjHoooFk5jrY1Q9qCme0-6sShISdwR0-j1QU-2GBtc9QTqQEc7joZ4UfXSIY0yP-mewiyJjJKfvoZ7kVUo1M0ZO-vbY-1rKo4yORq5DvGTc1lQlNvTaEjgkdA2s8QAtAL13H_ziIQrd8MIBZyiCzqf4RNJ3idj57fSUjFrm2RtI9uPPU7zpqDF8JAayD9z_1j8RYE4FKN99lHE4CnyMavlfHrMlxk_G2pcQOwJJxDqURTd8AS_fHuSF2JsNm1icT-W7k8q-qUeoSizGntuuAU7-FRSBzsJMkSjgr45xr1Y6BUIStKvm0ocYn_hx-wi5lix3uJw==",
+      "summary": []
+    },
+    {
+      "id": "msg_0f6a8cb47f352dca016ae7181dfaa887d2bc251325065ad50f",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Według zgłoszenia wyciek pojawił się podczas testu końcowego, gdy silnik był uruchomiony co najmniej 15 minut.\",\"category\":\"asIs\",\"context\":\"Okoliczności wystąpienia reklamowanego wycieku.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

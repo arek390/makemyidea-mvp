@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test';
+import fs from 'node:fs/promises';
+
+test('real UI + local backend: one turn, double click, reload, clipboard and JSON export, mobile panel', async ({ page }, testInfo) => {
+  await page.route('**/*', route => new URL(route.request().url()).hostname === '127.0.0.1' ? route.continue() : route.abort());
+  await page.goto('/');
+  await expect(page.getByText('DEMO · bez API')).toBeVisible();
+  await expect(page.locator('#sessions option')).toHaveCount(1);
+  await page.getByLabel('Twoja wiadomość').fill('Mam zasilacz 24 V i przewody po 2 m.');
+  await page.getByRole('button', { name: 'Wyślij', exact: true }).click();
+  await page.locator('#composer').evaluate(form => { form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); });
+  await expect(page.locator('.message.assistant')).toContainText('Jaki rezultat');
+  await expect(page.locator('.message.user')).toHaveCount(1);
+  await expect(page.locator('#matrix')).toContainText('24 V');
+  const id = await page.locator('#sessions').inputValue();
+  const before = await page.evaluate(async id => (await fetch(`/api/sessions/${id}/diagnostics`)).json(), id);
+  expect(before.calls.map((c: any) => c.role)).toEqual(['classifier', 'facilitator']);
+  expect(before.session.messages).toHaveLength(2);
+  expect(before.classificationOperations[0].applied).toHaveLength(1);
+  await page.reload();
+  await expect(page.locator('.message.assistant')).toContainText('Jaki rezultat');
+  await expect(page.locator('#sessions')).toHaveValue(id);
+  await page.getByRole('button', { name: 'Kopiuj diagnostykę', exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Diagnostyka skopiowana' })).toBeVisible();
+  const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(copied.session.messages).toEqual(before.session.messages);
+  expect(copied.calls).toHaveLength(2); expect(copied.calls[1].request.messages).toHaveLength(2);
+  expect(copied.calls.every((c: any) => c.mode === 'mock')).toBeTruthy();
+  expect(JSON.stringify(copied)).not.toContain('Authorization');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Eksport JSON' }).click();
+  const file = await (await download).path();
+  const exported = JSON.parse(await fs.readFile(file!, 'utf8'));
+  expect(exported.session.messages).toEqual(before.session.messages);
+  await page.screenshot({ path: testInfo.outputPath('desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 }); await page.reload();
+  await expect(page.locator('#memory-panel')).not.toHaveAttribute('open', '');
+  await page.getByText('Pamięć i diagnostyka').click();
+  await expect(page.locator('#matrix')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.screenshot({ path: testInfo.outputPath('mobile.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Nowa sesja' }).click();
+  await expect(page.locator('.message')).toHaveCount(0);
+  await page.locator('#sessions').selectOption(id);
+  await expect(page.locator('.message')).toHaveCount(2);
+});
+
+test('local API rejects cross-origin writes and path traversal', async ({ request }) => {
+  const response = await request.post('/api/sessions', { data: { key: 'unsafe-test-key' }, headers: { Origin: 'https://example.com' } });
+  expect(response.status()).toBe(403);
+  expect(await response.json()).toEqual({ error: 'ORIGIN_REJECTED' });
+  expect((await request.get('/api/sessions/../../.env.local')).status()).toBe(404);
+});

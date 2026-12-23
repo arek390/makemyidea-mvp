@@ -1,0 +1,8 @@
+{
+  "approved": false,
+  "model": "gpt-4.1-mini-2025-04-14",
+  "scopeHash": "b13f97837768351a9d00e981d764eaeb2f492d11c58b7af85c851bfb2ebd1a89",
+  "maxCalls": 85,
+  "maxUsd": null,
+  "runDirectory": null
+}

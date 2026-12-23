@@ -1,0 +1,86 @@
+[
+  {
+    "id": "a860c3167f7e8e64",
+    "checkpointId": "vclamp-classifier-1",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "2106193c2186cc2f",
+    "checkpointId": "vclamp-facilitator-1",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "cdf05cc35c378cfd",
+    "checkpointId": "vclamp-classifier-2",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "7d2b0e9e5c7015f8",
+    "checkpointId": "vclamp-facilitator-2",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "dd5c34859dc64d39",
+    "checkpointId": "vclamp-classifier-3",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "f23a730b356a4f59",
+    "checkpointId": "vclamp-facilitator-3",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "fa0686a821ed2480",
+    "checkpointId": "vclamp-classifier-4",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "9f2894dc2065a735",
+    "checkpointId": "vclamp-facilitator-4",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "58163bb380b07624",
+    "checkpointId": "vclamp-classifier-5",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "082c3dba04e0a9b2",
+    "checkpointId": "vclamp-facilitator-5",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "7ea7377523582cc6",
+    "checkpointId": "vclamp-classifier-6",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "7d18d12e63b606b9",
+    "checkpointId": "vclamp-facilitator-6",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "7f7eee5df25a9ef3",
+    "checkpointId": "vclamp-classifier-7",
+    "model": "gpt-6-astra",
+    "baseline": true
+  },
+  {
+    "id": "7a1d2bc96b78acf7",
+    "checkpointId": "vclamp-facilitator-7",
+    "model": "gpt-6-astra",
+    "baseline": true
+  }
+]

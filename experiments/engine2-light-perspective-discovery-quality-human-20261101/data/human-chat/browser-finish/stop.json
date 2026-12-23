@@ -1,0 +1,7 @@
+{
+  "status": "ended",
+  "startedAt": "2026-11-01T10:09:13.363Z",
+  "endedAt": "2026-11-01T10:20:23.018Z",
+  "endReason": "LLM_CALL_LIMIT",
+  "exportSaved": false
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b5d483c299c5ff9016ae72fca0a8087d2baad33c8bc47fbd8",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9649,
+    "input_tokens_details": {
+      "cache_write_tokens": 6136,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 220,
+    "output_tokens_details": {
+      "reasoning_tokens": 127
+    },
+    "total_tokens": 9869
+  },
+  "output": [
+    {
+      "id": "rs_0b5d483c299c5ff9016ae72fca94cc87d2ae217cda657148e0",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y_MPKGtvfPk84t2NkW2o5UeUyStvbB21kOXJsIRGHeenAmEIpbUt-dpR9OLTGC_EAekei3UeInaVCZwzSa4wiP4e7xulxGZKWHjNuieQNcpUzH9y_75Sv7_PlGOsjpmIK75MgGqt8SXD3uDyr49xGsEulRtcZwt-gc5MinkE8GvH2Kp8MDvUCg8_tbi81RLUCdDyTRTAuRIx19E8Eu8X5P7pC10eRk7vg3j8etLmBoRB3uFmy_exfqwMIRvjN1iM4Rd85afDE7hnGiRdDFYnZUVgCOVwm8u-chYiqe8XlsW2T80YKIoSZB_ZfwpVFymtPF-DDLptzF_Q9IKYPwCWRbJoufIySF0UOxeN_Fd9ol1ezhqVzZAth30d7Jpdi6_63_hneXaleaDZuvtYW6GjLIt1ye2tJbPXzhccLJby7nlqavrr0OR-sLEbc1fI7kSc1hKfv-6lnc75NSwKs5AeQUF8CPfNstPP1aZbHV7A0-6JaEIbsiPwgHgdx4VARt9XGxoQ6S_fV__QAJdX0oq7ZzqsWOhzrXHqtKtrDDytRQjWBmNIz1BPlIJJsYLFYckwend6ByYrp95VGsOrPtBn-TK8eVP3NhsrZRrebasDaoK8qmfY0IgQX4px2M1ba8aeZZD-tMj-Ol9wlPMU53GQmxFouWcFzQCEQ5-Ab_JJvcizIVQsK_dHF3kXD37ehjjKLXw1kTBnzRuCt4Sm7q3CAA6_Mp1n6T8HaD8PdasJSKz5JFS93edWdv-YdMW_1z_5zlty-q_PvCXff0TPlt9WlazNKncVzuvRUrIaUHgA_waALww5Kd5eWWXf6pyAuoPit3raR5nBg3RkppTrvAs2U9ABQ2k7KNnATgsGGh2ROcWDkcXUuuMJfeRa2P_vyR_Tei04dXT5hWtK6ftxXESbkUyZwFCMdozW1FdcbyKFocHthwdFdEJRhLLCinYzRwwv1EXCfsyNQEzDa-2EjVjV5y0dJEuXYIr-ez3YGuy1z1P6nSrknHw7Qen97M0Yrf6XauLDNd2qrkh7-TxYajP9hTfg6JypxwesfvU_lZUOeJKPUCKsMGEv0jMxSXi6_UVsis1DG4Ue22g5q5kDDz5JQI-Pxc3mLGGp8eySnqxpxBc9kMKhWihnK10XYNc2_fJpwrH4yvrY4nYsoGBbAlzEETRObAPD2j2DAtf5PAmKhRGkdoJ0pXYAYYwVvMzssIYClL0GLJNO0by7C80h_JIVgdhaUR0JkAF6-cgZDrHzUZVnTT77pa0xJub6pE7oFPpGreDSk3tigt0IbIMs3JTBdYUUL6JJSnaLR0qmm2IjOXk2lS4qRSakcwPhot_oxzHSna8gBTYwPwZsm8VnACuB8HwM7JM41mSmAwtVPoH098HaTHKClrT7rHFkkRwkCvuu3ln9CTHtdGIBleWLY52aqC71YYooCwdabOlZRBrWYlEkuqgQFQnM_PI9gP9wbLXjSuFiTMMEwMBa2GKWQyWoY6h_vJwY1vLgwLkBJy5bWgxD8YSKK31y3GDWroqvEkiJIT8mxzxBTwYixiKnEv_AHYp31STmT0CTueIuYOFpxk1MABfuMDvS8Hr6lDY3pYCAVZAi2G3EgKm7sdK1QMgZQHu1NYzV6-V-XS1pXrue4vPozFw7l7FgKlGd5O8jQmCe4glGGlmb9ipoGYH5YS-PNl7uFo-JghdMK_H8dWrsMCi3bAJ9ocl1gJVY2TJR8ek7kQiwrLna4EYtDt_c-Om4sAa9wQyW4vxuzgrMvuTvQ3ZKC-GAQacrzE1K0J_aP5J9ZcV2Q1m2a5HmZGWYG3Cxgg0c4m4iPSIm3jIrUbFSt7U8EAI95MSiMW03gRnlnkjD6EoavTzUSIw_Op1lkmMWVJdFCCSUEK0IGJYWrHEb5PsaTJgZMwRrFo2J_8Nr8cbDOOvjck0yN1-38zwkL_l31ykk72twoQ33jfk4mmFHlXhDjJ5WvPCrx2p1W2Lm2DFzaO4RSCmm9Cb0S9aHge2tVqlYgETUbQaxS7WqREg_dUChklWBmup9G_tLvNzfacYA5nLq77_RBb5t_5TMUuMfH3QlXLrMfP0oXlFzzl5Mk0u8RhTFCDm2HEESteXl2ZcrlzrE3E65y3jgFETIr27OTaslw18N-k4imstkvOvFmz6CQ8Nz8kHYVxEvvKJAWuGpBVIa-tPh5DgQhVfZOQHn0-dlXLvWHx4nD5AQefcVb_VqxJ6nT5wepvu4c_fbMw5yAOg7WjyE5mepeyx8bcg-qp3rGvXZJNMRU8S2cNNmP_BFkphOhXqQgskAiV9GvL6KzMS5ArN5IktXfhunY4SSOhAfHfNxMzeCmT0_MQfR5GUHzV1a-e_gpnnnonhDiIMZacZk8UgTs0vxHzdDcB40nDkLwDVCEDh1JWYldVRIxn4bvMTQ5A9AXhS8B5z7sG9ZhwAsliKAZ98s_WTZ4GqBqUVIGL87N2snTIwUWXxdwFnFGbw976V6ALGwfJF6x_92Syw_Xzb2hDQYdbOB84Cjmc62Diacz4Xz7J-W-w3r-h7vlBTL8x3UEg_TnAx1IqUG6AUnx490tOTYW7heOwB9fkFLcw2x8_SYC80Wb2PDj4DNhwLLD5j2LS5DDUWNCbo0mlaqIsgxcYwbyafTzH6eCCPFe6uSYoH8fwZUbTUtO2Pht1jTYOizp56ZLmTXN1M7UVUMYqIrJoNdb5Rxi12t2dRTDPZ2byglATBQtpxw2YJ4yzfEk4OoXncW6GHK9njLexbEBP77cMfyOe-hgYDQxHKB3raNZ01NWX_afEfqKNbA9zWxFu4Rci09D2kCfXXRCWRh14teX1dW3nzQeBGys9JH6u-HXXnaMrFdW0eP12zWZVJy26IEgHanA00zEygAbhNkjHWT8l5-H9B_b9IO2GHTfXS3eTdBtgn9_9ipRrXQg9llLfXmHSDr1Ceb3bVhyokwqrfrzaNz_RndT9zGLhaHdOkMzPnsvKKoCaKxHwtWQue6ffhDqVWu-lBKmYoLvdThGVkfuaDLIQBl0eFTmWPzA8t5nAnm1WsGLDd-VwNIGh3QOLf43jJugI7a9GWXam0lLXGq2p9iZ4sVjWhXyus5Mjcw_kVDqUYu8iYduP3_zvziYrVVoZr6NyL7bCyRpvN5OmAoia7UVVyQ1Ph-fX0qYJvSALwHiq5VhMsWs7alZFrNajeG8xg5J93-fqwrLSc5InNCraG4vdZQw7juCp0MQ==",
+      "summary": []
+    },
+    {
+      "id": "msg_0b5d483c299c5ff9016ae72fcbbad887d2848f68e29b1ee2d5",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik chce przygotować strategię rozmowy z pracownikiem na temat prośby o przeniesienie 7 dni urlopu.\",\"category\":\"shouldBe\",\"context\":\"Preferowany kolejny krok po rozpoczęciu od głębszego zrozumienia pracownika i jego komunikatu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

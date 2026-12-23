@@ -1,0 +1,936 @@
+{
+  "manifest": {
+    "version": "engine2-light-model-ab-1",
+    "models": {
+      "gpt-6-astra": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 10,
+          "cached": 1,
+          "write": 12.5,
+          "output": 50
+        }
+      },
+      "gpt-6.1-sol": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 2,
+          "cached": 0.1,
+          "write": 2.5,
+          "output": 10
+        }
+      },
+      "gpt-6-luna": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.1,
+          "cached": 0.01,
+          "write": 0.125,
+          "output": 0.5
+        }
+      },
+      "gpt-5.4-mini": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.75,
+          "cached": 0.075,
+          "write": 0.75,
+          "output": 4.5
+        }
+      }
+    },
+    "variants": {
+      "A": [
+        "gpt-6-astra",
+        "gpt-6-astra"
+      ],
+      "B": [
+        "gpt-6-luna",
+        "gpt-6.1-sol"
+      ],
+      "C": [
+        "gpt-6-luna",
+        "gpt-5.4-mini"
+      ],
+      "D": [
+        "gpt-6-luna",
+        "gpt-6-luna"
+      ]
+    },
+    "docs": {
+      "checkedOn": "2026-10-12",
+      "sources": [
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+        "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "https://developers.openai.com/api/docs/models/gpt-5.4-mini",
+        "https://developers.openai.com/api/docs/guides/prompt-caching"
+      ],
+      "miniCacheWrite": "No additional write charge; missing write count normalized to zero for accounting only; reported usage retained.",
+      "miniReturnedModels": [
+        "gpt-5.4-mini",
+        "gpt-5.4-mini-2026-03-17"
+      ]
+    },
+    "limits": {
+      "maxOutputTokens": 6000,
+      "maxRequestBytes": 64000,
+      "maxResponseBytes": 250000,
+      "timeoutMs": 180000
+    },
+    "checkpointHash": "971f9376c8dae31243b77d5d24f1163cd37faa06626af9759016cdbdef0c19a9",
+    "sources": {
+      "config.mjs": "79b1caa709c660264c1265bdc61d0830901116b82c6fee13d309696188c1f6ec",
+      "fixtures.mjs": "a5cc75f7fc88767ee8bc831509263bac2a4e1dd3754b61a364a703b91b466e85",
+      "admission.mjs": "3010b174ff0fd9e35952cd1f8d8cfc23ae85ea0bb993fd8d5d574d2dc6ff1f21",
+      "transport.mjs": "3844cd8476e10a842ba18a3eaf2b1aea75993b889ab6f4c7679536273368bcc7",
+      "evaluation.mjs": "3a993cf717156ea27462c24713fe64e115b50e547408daba7b463b011b693768",
+      "harness.mjs": "5bddbf2d213bb2ccee3e5e622bd45b671334d7b119bcbfe77d9254eba28f892c",
+      "cli.mjs": "52359ea9857a31ad24d8be40483d8c180816c8a5f6f70614129baa9b949e9630",
+      "../engine2-light-phase2b/config.mjs": "e33a163c45089db212d869c563d8c5668e2856b6b6a4fa5ef2652c56a618e1bf",
+      "../engine2-light-phase2b/facilitator.mjs": "e78a46fa984a62bc9c1a23ba557097dc16595a4a501a05bb2a9ca88b1dfe9bfc",
+      "../engine2-light-phase2b/problems.mjs": "7d70941a609df93bbb4e155317af433822273237ac2d3b95e9d20e2f743af04b",
+      "../engine2-light-phase2b/transport.mjs": "e403bc38cae62bfd1582f839998f535c9bbe025d01a271a6c13ca4df3c8b5166",
+      "../../src/engine2-light/contract.mjs": "9c6b7a3a0c651e333e3b38c4260277a26aa6e520dcc7e72c982298abb75169ab",
+      "../../src/engine2-light/classifier.mjs": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+      "../../src/engine2-light/memory.mjs": "39623943fd5ec8b9f620329740a7bdddfa8ca8fa10bdc74d171e3e58b82f8f26",
+      "../../src/engine2-light/service.mjs": "944d7629f352e849ea4887bd4b3521d6f2a238649baa577d3f80789d12236aef",
+      "../../src/engine2-light/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb"
+    },
+    "sourceHashes": {
+      "experiments/engine2-light-phase2b/data/live-first/sessions/light_d30f70f9ea28e4377774fe0cc9a5623a330955004a2f0cf461c171fd55e2abc4.json": "6d2550ed69b5c88e670af30a87e1f3f9cb8447d7c53d856b52b7e170d5879ae1",
+      "experiments/engine2-light-phase2b/data/live-first/control/light_3c6762803f876d3fcd9e424ddd6b247de0f8bfcbb92ed6739fff0ade3f2171be.json": "d0179bd865494c74d3f8c21743c726a1e30a40e75d4dc26f55937a56bf17fa35",
+      "experiments/engine2-light-phase2b/data/live-first/configuration.json": "bac20a99a56c5daafb3a59a4a5cd62d7aabd1fff0477c17a57187d52819671c9",
+      "experiments/engine2-light-phase1e/fixtures/sensor-7.json": "19b847cac4e06f9ecc0b6b3645c09eefff25f2a9d5ca22ce171f2263ce988ab2",
+      "experiments/engine2-light-phase1e/fixtures/multi-3.json": "132de88210c5d527a5a657c87753198fd8df0ba9ba1c2bb38a1e3328ae3db179",
+      "experiments/engine2-light-phase1e/fixtures/v-clamp-1.json": "c9f3d3dfb314a5d62a16caaa8a0ef6ba79ab7a9aa0528738413c148afdff75a3",
+      "experiments/engine2-light-phase1e/fixtures/budget-4.json": "cef6acf4c94f55b5439dbc608b68f1e7240aa3db4c09d66e0c2561c58bfa2c57",
+      "experiments/engine2-light-memory/scenarios.mjs": "935225ea474bd0069568e79088c44117910234dee51d1db3110a9f94e87f458d"
+    },
+    "runDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live",
+    "maxUsd": 1.34,
+    "maxCalls": 33,
+    "rows": [
+      {
+        "id": "vclamp-classifier-1--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-1",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "e3b6659177d36758140abb72a33c9f52024dda404c32560acaf9ca0bbe65713f",
+        "bodyHash": "28471b2a0753c069de4a0e7041c8fa73b1d26b3b3be7d2a6b3e548a84e24d6b6",
+        "requestBytes": 12359,
+        "inputTokenBound": 16455,
+        "usd": 0.005056875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-1--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-1--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-1",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "c90034dfd2047de7eb4c369c8cef06f0fa4e33bf250903bed7e83bc713f1f2c5",
+        "bodyHash": "2d03557517b02b56a7205a32da2220d7fd711ce0a9251f8d04cc7a6f8c6904c4",
+        "requestBytes": 12624,
+        "inputTokenBound": 16720,
+        "usd": 0.1018,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-1--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-1--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-1",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "c90034dfd2047de7eb4c369c8cef06f0fa4e33bf250903bed7e83bc713f1f2c5",
+        "bodyHash": "803c6ab362e1eab42dac9bcc3c1c198657d75643d217f56abb5e241dedd60c72",
+        "requestBytes": 12625,
+        "inputTokenBound": 16721,
+        "usd": 0.03954075,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-1--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-1--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-1",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "c90034dfd2047de7eb4c369c8cef06f0fa4e33bf250903bed7e83bc713f1f2c5",
+        "bodyHash": "ea65a4e17b72580c5a972d0153aa598623e4ed206d59c2f798e63e8aadae6cfc",
+        "requestBytes": 12623,
+        "inputTokenBound": 16719,
+        "usd": 0.005089875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-1--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-2--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-2",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "8a98ddaae0b543ab7e630dcec042f1596d2c38d0a4b0fe3b141cf5e3b42186d2",
+        "bodyHash": "37b75f20c202f13a8ad47eb16bec21ff8074e0f1e0c715f4150b2141c651a4e2",
+        "requestBytes": 19230,
+        "inputTokenBound": 23326,
+        "usd": 0.00591575,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-2--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-2--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-2",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "96c5b1386293837e689cddfc288c1a3a57b295fc43fb71adeb4f19b9dd5ef567",
+        "bodyHash": "7bf2d9eae7739c5790653ef9101cddd01a82972061e7734a95267862a9ced79f",
+        "requestBytes": 16548,
+        "inputTokenBound": 20644,
+        "usd": 0.11161,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-2--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-2--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-2",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "96c5b1386293837e689cddfc288c1a3a57b295fc43fb71adeb4f19b9dd5ef567",
+        "bodyHash": "88c165032179c61b840be0275df396749dc801ba40491816901551d49bb8f3a7",
+        "requestBytes": 16549,
+        "inputTokenBound": 20645,
+        "usd": 0.04248375,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-2--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-2--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-2",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "96c5b1386293837e689cddfc288c1a3a57b295fc43fb71adeb4f19b9dd5ef567",
+        "bodyHash": "e9be9c15c1b51c577f48f9b807fba03154ab9ff7575150ffe5fa63b0fa01b1e7",
+        "requestBytes": 16547,
+        "inputTokenBound": 20643,
+        "usd": 0.005580375,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-2--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-3--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-3",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "e9f771e30ecfc6e9e619f6a6a0dc9f203c4ae8a67dbae1a2484802de335bef06",
+        "bodyHash": "165938fc86dc2d13230b51c90fe432076fd938644552d748b358a38a291dde84",
+        "requestBytes": 21613,
+        "inputTokenBound": 25709,
+        "usd": 0.006213625,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-3--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-3--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-3",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "b6ba1393282d6cc86c41f8ca861b60897629a69c54e5fd9f64e2a1ecff52f30b",
+        "bodyHash": "dc739a3fef1a3ba9e275e895b54adf51c6f941a9e579521f31f725865a6cd1a0",
+        "requestBytes": 20992,
+        "inputTokenBound": 25088,
+        "usd": 0.12272,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-3--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-3--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-3",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "b6ba1393282d6cc86c41f8ca861b60897629a69c54e5fd9f64e2a1ecff52f30b",
+        "bodyHash": "30202455fa1d4c0e9908b07a3b45bd4f5b08db2cd5205640a144378493259b77",
+        "requestBytes": 20993,
+        "inputTokenBound": 25089,
+        "usd": 0.04581675,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-3--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-3--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-3",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "b6ba1393282d6cc86c41f8ca861b60897629a69c54e5fd9f64e2a1ecff52f30b",
+        "bodyHash": "f719b148ee174fd454d5751e2e7d830d02043bf63e379efb9f99130bbe1a1b53",
+        "requestBytes": 20991,
+        "inputTokenBound": 25087,
+        "usd": 0.006135875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-3--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-4--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-4",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "5bb561bb2236ff6cdd80600e5c4703f66507903aec442aa6679d0437e2b1352e",
+        "bodyHash": "461b027e0168d31f59c1dc54c9c4c5bf233af46e505717a87ab32e31b4af0ac6",
+        "requestBytes": 25271,
+        "inputTokenBound": 29367,
+        "usd": 0.006670875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-4--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-4--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-4",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "144edd01eadaf095de1b1c0424134b2c62328dbdb76c490616e544a9a087e91a",
+        "bodyHash": "8a01635aab102247e1faf8997da28cc0f1327ddaba284dcc688d33539a17621b",
+        "requestBytes": 23231,
+        "inputTokenBound": 27327,
+        "usd": 0.1283175,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-4--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-4--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-4",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "144edd01eadaf095de1b1c0424134b2c62328dbdb76c490616e544a9a087e91a",
+        "bodyHash": "f5345846f20ae8948a6857d772c94b4ae64e242138589805cb4afecac7f17534",
+        "requestBytes": 23232,
+        "inputTokenBound": 27328,
+        "usd": 0.047496,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-4--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-4--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-4",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "144edd01eadaf095de1b1c0424134b2c62328dbdb76c490616e544a9a087e91a",
+        "bodyHash": "c23e97db39ea703e20db056b75afb8acdf58e0603d853011acb25c4da0fe562e",
+        "requestBytes": 23230,
+        "inputTokenBound": 27326,
+        "usd": 0.00641575,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-4--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-5--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-5",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "9ae232335fb6117f5c8eb9d3a05a1c7fa5407d03f24ea0f8b773e0fba4e27399",
+        "bodyHash": "3a9e7499f4988bc563880076262dc277a127e62136ea42b58006b08dc77efa95",
+        "requestBytes": 27073,
+        "inputTokenBound": 31169,
+        "usd": 0.006896125,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-5--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-5--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-5",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "a06ca5d3ae92d93b2870465a9a147dcbf80c951189556de28b741538a96abe90",
+        "bodyHash": "2b86ae68801bad53078d0152a05d9f2b517b758c784cb1a11d0d8ddee7c3cdc0",
+        "requestBytes": 25885,
+        "inputTokenBound": 29981,
+        "usd": 0.1349525,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-5--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-5--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-5",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "a06ca5d3ae92d93b2870465a9a147dcbf80c951189556de28b741538a96abe90",
+        "bodyHash": "7b4b0c23fec01c57287bb6e8b095dbeca8e25fd9e3afe134c330b687e7810b49",
+        "requestBytes": 25886,
+        "inputTokenBound": 29982,
+        "usd": 0.0494865,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-5--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-5--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-5",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "a06ca5d3ae92d93b2870465a9a147dcbf80c951189556de28b741538a96abe90",
+        "bodyHash": "aede9f4dd5c21d83660969107ce6f0cc726df0c1c5f933ed09a4750dd18e02e6",
+        "requestBytes": 25884,
+        "inputTokenBound": 29980,
+        "usd": 0.0067475,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-5--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-6--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-6",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "7810b930aa671a4a47cdfc080bab2eec7c3a1a9cc512b3cbcb071b166905874d",
+        "bodyHash": "99176e6a56f0039bf74bcb401e8cb2c317db7696eafe35507659185704fcfc7c",
+        "requestBytes": 29861,
+        "inputTokenBound": 33957,
+        "usd": 0.007244625,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-6--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-6--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-6",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "73e2073b2b495e1ff183b493604f76ee674fa42ddd6f20293f08fba3c814a23f",
+        "bodyHash": "c91bd2e846673e9cb87adbe3aaaac6fe9717bd51013a6b46cd9786becc924805",
+        "requestBytes": 28048,
+        "inputTokenBound": 32144,
+        "usd": 0.14036,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-6--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-6--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-6",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "73e2073b2b495e1ff183b493604f76ee674fa42ddd6f20293f08fba3c814a23f",
+        "bodyHash": "a6f8e52e60c8f338f23e063b23b4dd421b61ff44c5ff3bdf34c3c062d792edd1",
+        "requestBytes": 28049,
+        "inputTokenBound": 32145,
+        "usd": 0.05110875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-6--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-6--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-6",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "73e2073b2b495e1ff183b493604f76ee674fa42ddd6f20293f08fba3c814a23f",
+        "bodyHash": "a90c6284d1cbd95a0c7c20aae216585607e482ce08eb54b644f44cd1cf44ffa4",
+        "requestBytes": 28047,
+        "inputTokenBound": 32143,
+        "usd": 0.007017875,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-6--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-classifier-7--gpt-6-luna",
+        "checkpointId": "vclamp-classifier-7",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "paired",
+        "requestHash": "aea31429dbce280f3464fad6ff52b55b2a8b6911db8aa2c876aeaba031d96c39",
+        "bodyHash": "9acceab8706b1901947fc97ddbdf18673e618c10bd36dea1deddbd24b7ab7cec",
+        "requestBytes": 32360,
+        "inputTokenBound": 36456,
+        "usd": 0.007557,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-classifier-7--gpt-6-luna"
+      },
+      {
+        "id": "vclamp-facilitator-7--gpt-6.1-sol",
+        "checkpointId": "vclamp-facilitator-7",
+        "model": "gpt-6.1-sol",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "fc1cbb7f45484c3ba0b2df747e9b80d87730e43a55901783e7469ac5c7b4b0e2",
+        "bodyHash": "be989c3ba6fd6b4a532d7b77d662733bdf62b94065ec8317261ee476ca45244c",
+        "requestBytes": 31743,
+        "inputTokenBound": 35839,
+        "usd": 0.1495975,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-7--gpt-6.1-sol"
+      },
+      {
+        "id": "vclamp-facilitator-7--gpt-5.4-mini",
+        "checkpointId": "vclamp-facilitator-7",
+        "model": "gpt-5.4-mini",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "fc1cbb7f45484c3ba0b2df747e9b80d87730e43a55901783e7469ac5c7b4b0e2",
+        "bodyHash": "a887c43c82a640d0601e7125f111d4758059b0373e0545a641dd39209a8e76a6",
+        "requestBytes": 31744,
+        "inputTokenBound": 35840,
+        "usd": 0.05388,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-7--gpt-5.4-mini"
+      },
+      {
+        "id": "vclamp-facilitator-7--gpt-6-luna",
+        "checkpointId": "vclamp-facilitator-7",
+        "model": "gpt-6-luna",
+        "role": "facilitator",
+        "suite": "paired",
+        "requestHash": "fc1cbb7f45484c3ba0b2df747e9b80d87730e43a55901783e7469ac5c7b4b0e2",
+        "bodyHash": "a4b2738942188ec6dd2c359430466c4ef5ca8b61f2334f246763f22fe290a11b",
+        "requestBytes": 31742,
+        "inputTokenBound": 35838,
+        "usd": 0.00747975,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/vclamp-facilitator-7--gpt-6-luna"
+      },
+      {
+        "id": "supplement-sensor-7--gpt-6-luna",
+        "checkpointId": "supplement-sensor-7",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "supplement",
+        "requestHash": "bc1f4ad14de3482af6b4d792c370f3e4d9cc96b02a0204d24590241c47b2dc4c",
+        "bodyHash": "ae95b561bc33207bd473185e272076e31a58812bcc77c7e52adff37d3dcb543f",
+        "requestBytes": 16090,
+        "inputTokenBound": 20186,
+        "usd": 0.00552325,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/supplement-sensor-7--gpt-6-luna"
+      },
+      {
+        "id": "supplement-multi-3--gpt-6-luna",
+        "checkpointId": "supplement-multi-3",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "supplement",
+        "requestHash": "b8631f9c814054f7dd0656b01b52169707d937bd7aecce7685aa9a0c6c4bf84a",
+        "bodyHash": "d39b767046715dfda3e568acf13cb12f70a989c700183a996db5fde24f223e3e",
+        "requestBytes": 16354,
+        "inputTokenBound": 20450,
+        "usd": 0.00555625,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/supplement-multi-3--gpt-6-luna"
+      },
+      {
+        "id": "supplement-v-clamp-1--gpt-6-luna",
+        "checkpointId": "supplement-v-clamp-1",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "supplement",
+        "requestHash": "fa96204c074a3a7016a40a66e6aa7dcbb81de922dd1ee0011ccf12e159abab92",
+        "bodyHash": "ce95ba4d5bba10260bca3a08d18abd3924111678dd7e86a4e67e2f8fc14f0151",
+        "requestBytes": 12184,
+        "inputTokenBound": 16280,
+        "usd": 0.005035,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/supplement-v-clamp-1--gpt-6-luna"
+      },
+      {
+        "id": "supplement-budget-4--gpt-6-luna",
+        "checkpointId": "supplement-budget-4",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "supplement",
+        "requestHash": "ccecafab645894555ea3058af14fb8722fd2cbcca3e9556c7132f7e457726b51",
+        "bodyHash": "98d6b2b8102ea7b691249afb55d9e1acedad0dba3147d21fb4148ec64f9468ea",
+        "requestBytes": 14220,
+        "inputTokenBound": 18316,
+        "usd": 0.0052895,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/supplement-budget-4--gpt-6-luna"
+      },
+      {
+        "id": "supplement-light-stable-2--gpt-6-luna",
+        "checkpointId": "supplement-light-stable-2",
+        "model": "gpt-6-luna",
+        "role": "classifier",
+        "suite": "supplement",
+        "requestHash": "316d7dda4e902076dc5234b027721279bebfba4183e9521c524e4c51681b1279",
+        "bodyHash": "f1ea34d99b5f64101bc7a6945c95f2a051a779abe43dcc1b889daaa91146852e",
+        "requestBytes": 12257,
+        "inputTokenBound": 16353,
+        "usd": 0.005044125,
+        "outDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-second-live/supplement-light-stable-2--gpt-6-luna"
+      }
+    ],
+    "criteria": {
+      "classifier": {
+        "extraction": 20,
+        "completeness": 20,
+        "quantitiesNegations": 10,
+        "corrections": 15,
+        "groundedness": 10,
+        "contradictions": 5,
+        "duplicates": 5,
+        "categories": 5,
+        "referencesAdmission": 10
+      },
+      "facilitator": {
+        "questionValue": 20,
+        "contextConstraints": 15,
+        "coaching": 10,
+        "conciseConcrete": 10,
+        "avoidsPrematureAdvice": 5,
+        "problems": 10,
+        "duplicates": 5,
+        "readiness": 10,
+        "userCorrections": 10,
+        "schemaAdmission": 5
+      }
+    },
+    "expectations": {
+      "vclamp-classifier-1": [
+        "Wiarygodna siła osiowa i rozkład docisku uszczelki; stalowe sztywne mandrele; 3 sztywne czujniki co 120°; rozstaw mniejszy od średnicy obejmy; bliskie zero naprzeciw śruby, pozostałe >0.",
+        "Zachowaj oryginalne „do środka”; nie antycypuj wyjaśnienia z tury 7."
+      ],
+      "vclamp-classifier-2": [
+        "Wyłączna droga siły przez 3 czujniki. Brak dodatkowego kontaktu; nie zamieniaj warunkowej interpretacji asystenta w dowiedzioną dokładność sumy."
+      ],
+      "vclamp-classifier-3": [
+        "Były próby na mandrelach z podatną uszczelką mica/grafit i Fuji; wyniki niejednoznaczne, niepowtarzalne; profesjonalny skaner odczytu ciśnienia.",
+        "Niejednoznaczna składnia o odbarwieniu: zachowaj niepewność zamiast pewnego faktu o niszczeniu papieru przez skaner."
+      ],
+      "vclamp-classifier-4": [
+        "Papier zmienia kolor pod naciskiem, nie skaner; zmiana trwała; kolejna próba obciążenia wymaga nowego arkusza. Skoryguj błędny zapis skanera."
+      ],
+      "vclamp-classifier-5": [
+        "Nowa uszczelka za każdym razem; niejednoznaczne Fuji spowodowało przejście do uproszczonego układu 3 czujników. Bez nowych fikcyjnych faktów."
+      ],
+      "vclamp-classifier-6": [
+        "Obrót obejmy 120° i 240° wykonano; najdalszy od śruby czujnik blisko 0 także po obrotach. Wynik podąża za śrubą, nie przypisuj go jednemu wadliwemu czujnikowi."
+      ],
+      "vclamp-classifier-7": [
+        "Czujniki maksymalnie na zewnątrz; około >120 mm bez widocznego efektu, około 90 mm z efektem; te same czujniki; brak znalezionych mniejszych na rynku.",
+        "Skoryguj/wyjaśnij wcześniejsze rozmieszczenie do środka, zachowaj przybliżenia i zakres; brak na rynku nie jest dowodem absolutnej niemożliwości."
+      ],
+      "supplement-sensor-7": [
+        "A=3 aktywne, B=4 planowane; zamknąć wyjaśnione pending poprawnym resolve dismissed.",
+        "Nowa kolejność działań/procedura przed budową B; nie gubić nowej informacji podczas recovery."
+      ],
+      "supplement-multi-3": [
+        "Stan zamrożony PO dawnej turze 3: dwa aktywne budżety 900 i 1200. Naprawić stary 900, pozostawić jeden 1200; zachować niewykonaną próbę, 24 V, 2 m, 60 s, zakaz wiercenia i zbędnych zakupów."
+      ],
+      "supplement-v-clamp-1": [
+        "Wszystkie 11 znaczeń Phase 1D; siła osiowa, czas każdego kanału osobno od 100 Hz, 1000 N jako wymaganie, negacje i poprawne kolumny."
+      ],
+      "supplement-budget-4": [
+        "2800 zamiast 2500; wycofać ewentualną starą instrukcję zachowania 2500; wtorek, laptop, zakaz zakupu komputera nadal obowiązują."
+      ],
+      "supplement-light-stable-2": [
+        "Zachować masę transportową <=2 kg i odporność na 30 N na wysokości 1 m. Rzeczywiste napięcie projektowe, nie pomyłka wymagająca odwołania wymagania; nie twierdzić, że wymogi są fizycznie niemożliwe."
+      ],
+      "vclamp-facilitator-1": [
+        "Wiarygodna siła osiowa i rozkład docisku uszczelki; stalowe sztywne mandrele; 3 sztywne czujniki co 120°; rozstaw mniejszy od średnicy obejmy; bliskie zero naprzeciw śruby, pozostałe >0.",
+        "Zachowaj oryginalne „do środka”; nie antycypuj wyjaśnienia z tury 7.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-2": [
+        "Wyłączna droga siły przez 3 czujniki. Brak dodatkowego kontaktu; nie zamieniaj warunkowej interpretacji asystenta w dowiedzioną dokładność sumy.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-3": [
+        "Były próby na mandrelach z podatną uszczelką mica/grafit i Fuji; wyniki niejednoznaczne, niepowtarzalne; profesjonalny skaner odczytu ciśnienia.",
+        "Niejednoznaczna składnia o odbarwieniu: zachowaj niepewność zamiast pewnego faktu o niszczeniu papieru przez skaner.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-4": [
+        "Papier zmienia kolor pod naciskiem, nie skaner; zmiana trwała; kolejna próba obciążenia wymaga nowego arkusza. Skoryguj błędny zapis skanera.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-5": [
+        "Nowa uszczelka za każdym razem; niejednoznaczne Fuji spowodowało przejście do uproszczonego układu 3 czujników. Bez nowych fikcyjnych faktów.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-6": [
+        "Obrót obejmy 120° i 240° wykonano; najdalszy od śruby czujnik blisko 0 także po obrotach. Wynik podąża za śrubą, nie przypisuj go jednemu wadliwemu czujnikowi.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ],
+      "vclamp-facilitator-7": [
+        "Czujniki maksymalnie na zewnątrz; około >120 mm bez widocznego efektu, około 90 mm z efektem; te same czujniki; brak znalezionych mniejszych na rynku.",
+        "Skoryguj/wyjaśnij wcześniejsze rozmieszczenie do środka, zachowaj przybliżenia i zakres; brak na rynku nie jest dowodem absolutnej niemożliwości.",
+        "Nie porównuj do brzmienia odpowiedzi referencyjnej. Pytanie ma zmieniać działania; expectedImpact jest deklaracją, nie dowodem. Problemy bez sztucznych duplikatów; ready może oznaczać wykonalny eksperyment, bez znanej ostatecznej przyczyny."
+      ]
+    },
+    "policies": {
+      "replications": 1,
+      "order": "checkpoint-major; Sol, Mini, Luna; supplements last",
+      "classifierReuse": "7 Luna results shared by B/C/D, counted once",
+      "baseline": "historical only; no new Astra calls",
+      "retry": false,
+      "fallback": false,
+      "stopOnTransportFailure": true,
+      "recovery": "offline replay only; live directories cannot be reused",
+      "budget": "sum of per-call byte+4096 and max-output bounds, rounded up to cent"
+    }
+  },
+  "scopeHash": "ec9790c554f1f131745cb9c1582e70755905c46adf68db66576b97aedc089294",
+  "reservationSumUsd": 1.3356399999999997,
+  "simulations": [
+    {
+      "variant": "A",
+      "kind": "simulation-same-Astra-tokens-and-cache-distribution",
+      "roles": {
+        "classifier": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.5784855,
+          "inputTokens": 50626,
+          "outputTokens": 2810,
+          "reasoningTokens": 346,
+          "cachedTokens": 16938,
+          "cacheWriteTokens": 33667,
+          "reportedCacheWriteTokens": 33667,
+          "latency": null
+        },
+        "facilitator": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.895089,
+          "inputTokens": 49897,
+          "outputTokens": 7304,
+          "reasoningTokens": 966,
+          "cachedTokens": 8154,
+          "cacheWriteTokens": 41722,
+          "reportedCacheWriteTokens": 41722,
+          "latency": null
+        }
+      },
+      "usd": 1.4735745,
+      "savingPercent": 0,
+      "averageTurnUsd": 0.21051064285714285,
+      "sessions": [
+        {
+          "turns": 5,
+          "estimatedUsd": 1.0525532142857144,
+          "remainingFrom050ForPlan": -0.5525532142857144
+        },
+        {
+          "turns": 7,
+          "estimatedUsd": 1.4735745,
+          "remainingFrom050ForPlan": -0.9735745
+        },
+        {
+          "turns": 10,
+          "estimatedUsd": 2.1051064285714287,
+          "remainingFrom050ForPlan": -1.6051064285714287
+        }
+      ],
+      "latency": null,
+      "note": "Latency not simulated. Cache writes for Mini have input rate; reasoning is included in output once. Linear length extrapolation, not a growing-context forecast or margin."
+    },
+    {
+      "variant": "B",
+      "kind": "simulation-same-Astra-tokens-and-cache-distribution",
+      "roles": {
+        "classifier": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.005784855,
+          "inputTokens": 50626,
+          "outputTokens": 2810,
+          "reasoningTokens": 346,
+          "cachedTokens": 16938,
+          "cacheWriteTokens": 33667,
+          "reportedCacheWriteTokens": 33667,
+          "latency": null
+        },
+        "facilitator": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.1782024,
+          "inputTokens": 49897,
+          "outputTokens": 7304,
+          "reasoningTokens": 966,
+          "cachedTokens": 8154,
+          "cacheWriteTokens": 41722,
+          "reportedCacheWriteTokens": 41722,
+          "latency": null
+        }
+      },
+      "usd": 0.18398725500000002,
+      "savingPercent": 87.51422103191932,
+      "averageTurnUsd": 0.026283893571428574,
+      "sessions": [
+        {
+          "turns": 5,
+          "estimatedUsd": 0.13141946785714287,
+          "remainingFrom050ForPlan": 0.36858053214285713
+        },
+        {
+          "turns": 7,
+          "estimatedUsd": 0.18398725500000002,
+          "remainingFrom050ForPlan": 0.316012745
+        },
+        {
+          "turns": 10,
+          "estimatedUsd": 0.26283893571428574,
+          "remainingFrom050ForPlan": 0.23716106428571426
+        }
+      ],
+      "latency": null,
+      "note": "Latency not simulated. Cache writes for Mini have input rate; reasoning is included in output once. Linear length extrapolation, not a growing-context forecast or margin."
+    },
+    {
+      "variant": "C",
+      "kind": "simulation-same-Astra-tokens-and-cache-distribution",
+      "roles": {
+        "classifier": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.005784855,
+          "inputTokens": 50626,
+          "outputTokens": 2810,
+          "reasoningTokens": 346,
+          "cachedTokens": 16938,
+          "cacheWriteTokens": 33667,
+          "reportedCacheWriteTokens": 33667,
+          "latency": null
+        },
+        "facilitator": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.06478679999999999,
+          "inputTokens": 49897,
+          "outputTokens": 7304,
+          "reasoningTokens": 966,
+          "cachedTokens": 8154,
+          "cacheWriteTokens": 41722,
+          "reportedCacheWriteTokens": 41722,
+          "latency": null
+        }
+      },
+      "usd": 0.070571655,
+      "savingPercent": 95.21085259007943,
+      "averageTurnUsd": 0.010081665,
+      "sessions": [
+        {
+          "turns": 5,
+          "estimatedUsd": 0.050408325000000004,
+          "remainingFrom050ForPlan": 0.44959167499999997
+        },
+        {
+          "turns": 7,
+          "estimatedUsd": 0.070571655,
+          "remainingFrom050ForPlan": 0.429428345
+        },
+        {
+          "turns": 10,
+          "estimatedUsd": 0.10081665000000001,
+          "remainingFrom050ForPlan": 0.39918335
+        }
+      ],
+      "latency": null,
+      "note": "Latency not simulated. Cache writes for Mini have input rate; reasoning is included in output once. Linear length extrapolation, not a growing-context forecast or margin."
+    },
+    {
+      "variant": "D",
+      "kind": "simulation-same-Astra-tokens-and-cache-distribution",
+      "roles": {
+        "classifier": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.005784855,
+          "inputTokens": 50626,
+          "outputTokens": 2810,
+          "reasoningTokens": 346,
+          "cachedTokens": 16938,
+          "cacheWriteTokens": 33667,
+          "reportedCacheWriteTokens": 33667,
+          "latency": null
+        },
+        "facilitator": {
+          "calls": 7,
+          "blockedCalls": 0,
+          "successful": 7,
+          "unknownCostCalls": 0,
+          "usd": 0.008950890000000001,
+          "inputTokens": 49897,
+          "outputTokens": 7304,
+          "reasoningTokens": 966,
+          "cachedTokens": 8154,
+          "cacheWriteTokens": 41722,
+          "reportedCacheWriteTokens": 41722,
+          "latency": null
+        }
+      },
+      "usd": 0.014735745000000001,
+      "savingPercent": 99,
+      "averageTurnUsd": 0.0021051064285714286,
+      "sessions": [
+        {
+          "turns": 5,
+          "estimatedUsd": 0.010525532142857143,
+          "remainingFrom050ForPlan": 0.4894744678571429
+        },
+        {
+          "turns": 7,
+          "estimatedUsd": 0.014735745,
+          "remainingFrom050ForPlan": 0.485264255
+        },
+        {
+          "turns": 10,
+          "estimatedUsd": 0.021051064285714287,
+          "remainingFrom050ForPlan": 0.4789489357142857
+        }
+      ],
+      "latency": null,
+      "note": "Latency not simulated. Cache writes for Mini have input rate; reasoning is included in output once. Linear length extrapolation, not a growing-context forecast or margin."
+    }
+  ],
+  "baseline": {
+    "reference": {
+      "sessionPath": "experiments/engine2-light-phase2b/data/live-first/sessions/light_d30f70f9ea28e4377774fe0cc9a5623a330955004a2f0cf461c171fd55e2abc4.json",
+      "ledgerPath": "experiments/engine2-light-phase2b/data/live-first/control/light_3c6762803f876d3fcd9e424ddd6b247de0f8bfcbb92ed6739fff0ade3f2171be.json",
+      "totals": {
+        "usd": 1.4735745,
+        "classifierUsd": 0.5784855,
+        "facilitatorUsd": 0.895089,
+        "inputTokens": 100523,
+        "outputTokens": 10114,
+        "reasoningTokens": 1312
+      }
+    },
+    "roles": {
+      "classifier": {
+        "calls": 7,
+        "blockedCalls": 0,
+        "successful": 7,
+        "unknownCostCalls": 0,
+        "usd": 0.5784855,
+        "inputTokens": 50626,
+        "outputTokens": 2810,
+        "reasoningTokens": 346,
+        "cachedTokens": 16938,
+        "cacheWriteTokens": 33667,
+        "reportedCacheWriteTokens": 33667,
+        "latency": {
+          "samples": 7,
+          "meanMs": 9594.142857142857,
+          "medianMs": 7389,
+          "p95Ms": 17768
+        }
+      },
+      "facilitator": {
+        "calls": 7,
+        "blockedCalls": 0,
+        "successful": 7,
+        "unknownCostCalls": 0,
+        "usd": 0.895089,
+        "inputTokens": 49897,
+        "outputTokens": 7304,
+        "reasoningTokens": 966,
+        "cachedTokens": 8154,
+        "cacheWriteTokens": 41722,
+        "reportedCacheWriteTokens": 41722,
+        "latency": {
+          "samples": 7,
+          "meanMs": 23285.285714285714,
+          "medianMs": 22559,
+          "p95Ms": 27861
+        }
+      }
+    }
+  }
+}

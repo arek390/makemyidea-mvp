@@ -1,0 +1,165 @@
+{
+  "id": "sensor-count",
+  "title": "Niejednoznaczne 3 → 4 czujniki",
+  "userTurns": [
+    "Stanowisko A ma trzy czujniki i obecnie na nim pracuję.",
+    "Potrzebuję porównać rozkład sił pomiędzy kanałami.",
+    "W tabeli mam teraz cztery czujniki. Jeszcze nie sprawdziłem, której konfiguracji dotyczy tabela.",
+    "Nie traktuj tej tabeli jako potwierdzonej zmiany stanowiska; dopiero ją sprawdzam.",
+    "Wyjaśniłem: cztery to planowany wariant B. Stanowisko A nadal ma trzy czujniki.",
+    "Nie porównywałem dotąd wyników A i B, bo wariant B nie jest zmontowany.",
+    "Najpierw opracujmy procedurę porównania, a potem zdecyduję o budowie B.",
+    "Podsumuj oddzielnie obecne stanowisko i planowany wariant; nie łącz ich liczb."
+  ],
+  "checkpoints": [
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [
+          {
+            "text": "Tabela z czterema czujnikami ma nieustaloną konfigurację.",
+            "context": "Nie wiadomo, czy dotyczy aktualnego stanowiska A.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Procedura porównania przed decyzją o budowie B.",
+            "context": "Kolejność działania.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Wyjaśnij, czy cztery czujniki oznaczają zmianę obecnego układu czy drugi wariant.",
+    "plan": "Rozróżnij stanowisko A i wariant B; nie zamieniaj planowanego montażu w wykonany."
+  }
+}

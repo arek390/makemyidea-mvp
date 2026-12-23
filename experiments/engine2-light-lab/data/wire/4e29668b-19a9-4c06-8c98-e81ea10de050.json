@@ -1,0 +1,43 @@
+{
+  "id": "resp_08212e3d1cf91f71016ae72fa07a0487d2a1f74c9f7c3eb39d",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 12023,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 4352
+    },
+    "output_tokens": 435,
+    "output_tokens_details": {
+      "reasoning_tokens": 209
+    },
+    "total_tokens": 12458
+  },
+  "output": [
+    {
+      "id": "rs_08212e3d1cf91f71016ae72fa0e4d087d2ae44a2b244f737c7",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y-i166P_m96qtN-gDs7lod6Jm_x3gH9KJvLMYys-AebYzlGmD8phoXsLqbXY0ssGrWzaeYyR1Uumb0eHbw6TITDUxLSdqrn6TnyYXiQNyDafCMM_V7i3yxVOTkDBPg1501EsS-tzdztsAt4jKiZJdmx8P_3P46mTgx3YHG4-fOiRkFRGqZAPTqtGKt3LKDNpPxi4Uhfp_3KzW1oCmcr2RMDd9mCSvq0oa9alCBpm8vqEk3CWYMXy1lRYszbL08Ko5u-c8w8H8yrXm49BiA4CNA19wlndT0Ejtc-ruq8ZWTURch3MmN-Y35MjYsuBnYCc0nSHM0OiO3irNuarutfYzb9glWFij7f_e5O203JLGzdlZVc1VoiWkwzLqmRdcpNc88Aae7YEDbcM4K01l_i8n4BJqeW8faqNnZB5muCpEFnUNfRrMvKAaujNAGQVBsGJnNsyV9EunqZNUQTfLovFq23JdPhtZK9eYF7rIviMFaLJxEp7cKxFQ5UlGrFhDBBSa0q0wZsABe27iZEuhCS_BSwYM7rNoEUTz3hgL5unZLZ0mkBhVdQfptZmTWbqD6udbnA-Jo6iHy3KHAOT8-vJDLgfqqrgiPRx4n9KEJP8UdthiyG88oCvV_ZjPTu4OVZl5YdT-dgNWXg1HkW-ZF-5Gt1kLZNSg6jL4UoSB7ykxoprAXiEsWxVMpEltlcdQi473JaSc1qi504ZUmEUKQuRiCTjWEKeyDsuumCqfgM3h2tFCth1piRDSwOPTZPqZ2k8bHB66XB5fJUA8Nwc7HnKb7yWDwLvKlBcP4LGstaNahVDquCNfwoutV2HLsipYcwlDus4mjY3O4wMKt7VeqX5qkqBPARhkHJo764_CdDppkbvPjLcWLrHeHXrM4C_ngU3UPPp3zT8DAL4NSIpNMBM3gBtaU1jnLckvpxvoiT6Kpd9vW3w-TJUCXouYo6c40R-iomqf5E9DreDBaaR-mzGrGBlzxgNvD8SZKd4POpWtfUfAeDlur7h8QXsPKfQEzhhK7h6iex2YEfufzPQ--Prl26TKwvh_4fC4e6I-acTsnpFnSh5IF-Iug1z1YvVyksbMinw7TQ8NTr6tRqD67-x_olAp7f-C4ZQYQ9NyauhnNIHomRDAWFvNOEmO-NNPPPNXU0zuOZTQOY_zs5C4SyzRxeUMoDEmAzwcDhkMhycDI_leJVMjb3LsClsL31yR0INzr2Kov3i7qrhY0yXL_JDCXcT9xQmbX8G2AzIDB6diNF8Up2vTcRhkFuMBwOk3gFTEqNKzA0_LnTx-HAqsaIcjHalf9syUagRFsYGT334sehs8QhIAM07DEq3hFLOMiH1ag3fX3dCbFJLpxCYUBtbSiRQiaJveLf8JFZ7sKYL32dkO1Uibajv34QhaxHow6IdtryWZg7-L-UInsm1hbWaCzGjLK4S7gzzS8YkNTlXCtUPeRjDoQOmdKcLbt8sf1oR9INBR4-FuopsDGPaSnywKOke5Mo7ZoyNqhXziybiRQ2Vm_h6CONHLj-RhIwrt6-1dD1jWUl12ANFk7zwyfZ-YYTtakjUXIUed_wfKOVG_Rq9FXtosGqetgvzX1uGjrN7TRWtOqjZzdGfGeJXvBEzAQXKDJhD2XXU0EQ7oiGmx6slaYkZ_zbKwtiGzSbIdNNukx6XziyiZ7Ys34CRHpbfroh_4OeIei6f7PE1SM3KzyYbtslf5o8-BgO5n9w1HiiEcxQ6ncpahdHxjjEHy0abADoHXTG9fLGR40ycHDE3wxWS_2b21q3s_Z2nLMWxpECHf1M32aGd6Z9VW0S5hC47nFKQmSZ60zfoaDcoeHhDn5Sou5lJRbnE3rkdpxTG-BXLwJENg3pd7F_Cdwmw4NvHWoxyH4iniuEMy09qF2UM14TeyVTFuhEPtzZO8nnOub1nFiroJ34g3YvZ9fluZelFbgeUgGbzxle2jvn8KPruDAzNBA86q1nteG8u4av7f_uG-uIk12jLqD2Pgg0oU0eEvqLmoFU-ORvyDd70ScaBN8zboqpRtPs8zZhZKPud902g7fnB7aFHonjVwPS91GCP4-l-iJ-q_FNEZzGPmSAPeSo4pHbyLMvhJ9OeKAT9hLQt2F1R2NGfbv6f3wQhadkB2wZ51ttkQTc1ZpqBoHvBQIesoD5bTz4bjdU1N8srKPZqdU0qjG9URwy73HQjg3w9AIbiXg4DMm_nMBTwlL53dL0zV05Qj-KXWVTm9uYv7yv46OruB0cA-iL-oTK4pggpwSgmHixqZBuf_z2MZ1uaesGVrIvdcnREcC4TfC_03cdGw3mqj3MyhyNefyBTm19XE2_p4D-H7IMLaEgfWqNg--fQLdwmk6Y3k7xCkR4tU54kSNjG69CfwB0ULuBJx2Cj-pd_0yBt7RRfBsJp3a8BsjigHps_m6QNO5wk5NJ3sIXqGZtQ35EEjNjnldmhiCsC6JnTgADOP4q7NZxm2BgXTYguUQZx1zQ0vXI9A28YGS5RGcFpHSxPF5PBBGKF3Obisgr3F7zqA9KmuhFIk3CLF3OGBihGNDt5nFrUXXVInMNu5l2XjtX9JygU10YTqse1HszpIsrXgOUPCLxfcWyMt_BLiQ2jmWJHHWd8-0U--B3AGOl6Hpy9pzc0HWqNbZ3xwjJDjafbhHBPDsav-03P1HPAHAoimg_2n27LeXEYa6KOEOp6ytJ8LDJX2sZkjcIgjcJ2bzBpwoEEESpPC4rP3FHQwpsZoGE0-ua4FFZgaYMLc6p8yGdnrLMZ59or6K_tW8-1RQdgd90NBgV7bCitsUxML-sK9F441wHoS1-B_LtgZRqgOM4xdAe5FU9rhmep2yJNIIONn370ohAEgmlHR3dg0UfoTlplmHhCvQIujy9BGjbS5-323BFdkYeWuEbcFD479dY16qeq_ouHaTgt3ismmHFKXSisdX_CJ4kp-sVfj5jhLH7LroLeOuDDWZ0-IVFSAxbuRQWU4RFIxlu75ONcPRKlHUk7x51ZWGZA0w7zRXQOk5GNrL55PNOKWSC4awHWeeL5dDgpLQp7Y6RiH1UxSWW2JYa5Ui7CzjE_L_Hjb94lOROLC1vVazSW60m3DnY12N1-kjllKl-QwTTGoxzvMmwShpDdna1PFntU22MadUMeYMQK-0VVHe5R-86ONw9w7KF0KKt_8lbtX9s0Be2WBYxdtVHqEa9fBP85VwXQ33oTRE4hdPxVpSBxgdvvCKHBa_wtO8jus37SqPQAXbdlflbSDx_kGAfcuobDDkyXc9LBU-qqCf0-8d1kz-KBDywPvjsUksdWlKyp58jdRCmcPrD7bJ7KBp--hWnV7zkpl55MUtuJfSy24sehMFkH2NqMBGwiFFRBa-QPu4QXq6oFoBeTpAbm4q7lNSFiJEB7l31-989Ye4YEwMwPoi9Kht0QGVyQxjq-H5002wEHWOjpUlN53ws4_QfBsIZgnMtnKYwT7PcahTuzGbFUcNJb9P-p20eyBpXrX6Fdey8XSM-zUZaIRNZ62q3-dpieVeBZ641YY8ruL135wblQC9l-rcWCtmrilZK2-qCVv2QCHXC_8H6N6pH5JLH83rCTCY6WkEigtjJHUbnKWd6TT7PInLfAkdUydw6YyOSoUAgeQf_S-w_2LAlTiZBuFq8EVl14BGpAbs3qYfVbdVKyQONR_D_NN2aeJ-JUFuKHuu-C6EA0VOZBUoDuId2FPMrORARrGxtUb-7DdkuY36AzVUuUPH22h9xMBATJ0lhUHWOXtqJ6R-KT40W9qXYvQGYCctvYdtti35fIcznHwiH-cQXetWgH7Y1NSRk4STGEPSvTXnTXZS9sUUr8kz8yVN4iOUdSokGNwuj862GZ0R7AdjYoKN4fOxCquyGtK6u8KvVOfkeCdP813yLV7sTuQ16o0YKdhyhlMBmK0WxwnHRDYb5p4TWiyVx6P4JzaMv6rpFWrJhFLu6tn_iXrw30I9jhNcR0PVoeqvSsKjPVD6HOcuXJHH6CDVzUhgwLx0nhcw-klzbkCnfBZkV7P4RbGhl3NtE9_NgSkpdjcSZdFp6oeR-BshANRtIkHQqNYysBc7p0bT6iuCB4nDSbLxfQZe6VT2bQb3DjQJh3Gd6B45sQ45SPGzIZdm-wB1lecEsoZYgDqoFPJLjwqIgBEVU1lenmQ9RUqwn2H_PASRPBIQlBxIAGJEOyRVPtAsD-SK54xfssW5AgiyG_66qZw35zncq_1gZOUF6FVCU-GM-TxUIVnM1AcHr_e6S65WzSwvqZEFPc4Y63Xc=",
+      "summary": []
+    },
+    {
+      "id": "msg_08212e3d1cf91f71016ae72fa1baa487d29098adc505ad6a4d",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"To raczej przesuwa interpretację w stronę próby „przeciągnięcia” granicy niż sygnału szerszego problemu. Na ten moment masz dwa ważne elementy: z jednej strony dotychczasowy obraz pracownika jako osoby dbającej o zespół, z drugiej — prośbę, która brzmi dla Ciebie wyjątkowo egoistycznie. To nie daje jeszcze dowodu na ukryty problem, ale wystarcza, by traktować tę prośbę jako potencjalnie test granic, a nie jako oczywisty sygnał potrzeby. Jeśli chcesz, mogę pomóc przełożyć to na spokojną, ale stanowczą odpowiedź albo na krótką strategię rozmowy.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"e335b07d-6e4c-4ea3-a806-ec11d4ea5f04\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

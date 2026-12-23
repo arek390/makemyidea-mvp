@@ -1,0 +1,43 @@
+{
+  "id": "resp_09dd9de9416b21d4016ae4d3adbe8087d290eb3fd9912184a6",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 4791,
+    "input_tokens_details": {
+      "cache_write_tokens": 1528,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 190,
+    "output_tokens_details": {
+      "reasoning_tokens": 109
+    },
+    "total_tokens": 4981
+  },
+  "output": [
+    {
+      "id": "rs_09dd9de9416b21d4016ae4d3af82d087d2abc34b18677ece51",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5NOxKq8daj7EdnDqbobd_i8E1AYCDBUVk3Ol51kTBRRcA6xL73XZzpP726Jc_hcePRO1ND6ZByn3UZABLo1_UwkNlodU8HOmDAxhRoqJzD-7TU42HfCn_4qAJrileBYDlGGJQJqtcrul6s-cVNAU9ELfcnqiUnWqwCI8Kg0RuJlQm6UmMHbgY6-fTZOGAmSM0u5Qvyb9793JIN_SBHCF9SdcD9wJutUEbM_Qw3mgvMOU1aVYqXfBp4XRM8WHvfzCZDLUv_dDqNTVllt-dZ9eByx51U0s2qwTcW68KAUVxRzF-ekiwj9r3aiFKPuJunb0Z8XXHK8SUO2ABHPOaINHKwvMCR7gDTj7KuWVbYk3M4tlknfVoEdyNmGbcD9A6fulWdXQT89lMn847PpFw3Sts_Y3RAEID0NovYBbcYqnnErdsuk-b8y0UNAv0tOIxkLKBEgIhphxsBSD2Ar-AooZfyjQhe1LpPOHGw_lQ5IyIl-dRvWhmmIS_l7-RNvkOj_SHY-B7vC-XSGorm9x0Cg19c3rKwMAnLYwvDW2pgCp3ak6HhHtIdZuzBnBG9Vn1VevE68U14tmmWNhZNzgbaxoAPMdOhg5-EcWctEAs3XDpA8p3-2NxgunGJW7U5KqLIR8AAoDYC38iUxRVlJTaahwbnhxiHUHAzfYf_ATOALVjTT249tAz_21-1IWaKtYt_AWqwrNjZICHaiS7752tFDNAuOTkjkZkVyn4shwW28GDQFNYRp9IU49rQGcxftc9-a7sTz8nQa2jGWNzyza6oWIHtgCcEWkpbu3SVJDVD-gYWGP1aRfIjwlODerJX3g9lVfIr3F_rNsgpXAoDW0JmO2Q_NtqCOChe8-sSy-kyDUhitvAfcX0mu1IEHiH9gxdGk4mphpeEpiEr-Gs7NmZhP9Ip_--bM8UWoE7cKUvkrb9_TrjzE6w_79LFmjPIvdX41JGyZ_9_O6a542W5mSxCY9gpD3E5IzWbKHnaTxUAEZS-81vx6KhvpslvY_cuGI93kVNG1CzlECcNLGNhIZ2BbD2-Uo7062zVLyvcc6FGuu3zq0WwrmMaidqLQxZPbChpT6QebPtyUHrQdGRG3SLgYtMvrNy190J3eaOMbIBQiNkKlfwVxj1y4eVLwOoSLYIJwWmhNgu46ds21nLdNKcN8JSu9Fh4LSSfh24zkB8ia53WPHlR5p3Jl4b2WY_f3Lzdr-o2Xvv0GblMuZFbRXAL9Gl_cMlgQH0Svc6IWKrrqUlrKrwhBqYBRnMj7_tSxoxDZRJDaHCoJC2wF8MWgsIt5c_iRdimCxJF1UjPX77z0dgIetizTaxAGIeYsddn6D8RHT9G_eEQj9umiTa1PlTZEu_2_JxLGULR8sEgH6wDrXDdC3BmoMNOdjAKUQCJ68t2YFPKZNObT7s-jhSetkHd67sCIkRHkgUvqzC-6hgNJV0rWjdi7W_n_9v3wyfUlxuzhLEL027goLxiWWVUmh8iO78wLBjf5_PDrBGKhhyT0-FL07JNMJsZ4h5o6DwcM8JyKqvEeISBYRyK57DXtbPUxjfJZ5Pjg85wHgwbZCkyUE96w2Epgofr4NsjAKFaErLix6hSUfIOkaczN-xJdMl7g0ktF3ouNwfiAOFagYAzfNW41rHBBIn24Nf7KEUg5rkjJY6suAEvXHVTqcEhhWgwKQuPPdSP5ZQr4FRXnLYTCY3HQz6vpQ2SW8BNVSkKmTc0L-QdmUbu9Nsq3OnsvC1xez1gbIXDSby-0CTk1poLGTRX47RJgglLhCDGrki7W2hD2LcVFqKPOfNMpaasLPyS0ZYCwHNr20vf6jhQIq3hxB4OdSZI1nKMAV-Jb_uziTHu-FpMUpz0CXZ5DxFs58s_btENqjR1pItrqF3lD3y49-zESwdxxDKTUkqt_12J6Rrg6EMSYRmzA5bq6qzMni2xr8IGyhRwP3p5uD6wpQZ5-e8i90gYOQvhM2NIaHPyTdbnyZYrqmNprxpt_GIs1mKR0RxW-ON2fxU7mYF7HZLtdlAtgP3TWPYHqVqGBcW6YKC2vahmi8KywZpu0rpxmX1n2wbACvfkKkwJeewIgNd0PR34adx7OAppCTsSP7KvQathKStSrGWr2Hp6x0kwIioX-n2r5ExLnpLAqXg94plSXzrCU3u5BzNRnAzrJo5Dyapc-fqDzOC-6VVC3OljNovlnsz4M5SxS3bedjKhYoshtGTKJw44l-c9pFDFlqOGGQtL8XzdR1ZqlaZGjoJGQHID6DZIZDye2IQni5znGOyqqtsabPMCgrrTvWv_oqWytlE3cpmzUeU2syJ5DdnCGIAFSmtTowiMTJmrcDyPCTfvFtn9EdNqVljo_95qNT4E0-StoAbMmYnqh42EN1qQgrxLahxfbzBIcTPxQ3bSBHvJ2ryDrZGSg9r1bikXzytF02pgpRaGI8_C8Rc-IyO7VsS6nwUB2t6EPaL0CtoQEo4GvSbIaLx8Hbdv5d2gIh7b5HhNOQYep6nKluStvSjARB67DQB0FQWd2l1lNn_GjGv2BssKUwf5V3Xu0iKXE3e9Qs8YicWeRPODf_G_pUE9NJ-az6MGtby4Uip6uSMo73zEYSf_9w28vTCjSbNo2lUh4kbv84eU4rHC_JOHMSBV8FO5l-X4tilJ1ssYPjqb2yds0SgV6zWLKEmEq3U_P6IGogkJpqIXZPvJWvIeB6isH3bRZxJyjMLhENSSqjwiM4t0mS_V1Ai_qo3CfJwfjwcGwm96uHVclN-zesRJ6QuceTc1hJnfqnoSPFSWPDB0dQS_dDXveLqO5JHBHMWU_UNZWG4GaApJQWjr7bGf4QuvlOBYBtR97LcxX-0EfmBWalygY0YLYXdEkpgYIOfGna72sJuG_NO7aLRSFFiPSsctMfhRtYfgeo3Q==",
+      "summary": []
+    },
+    {
+      "id": "msg_09dd9de9416b21d4016ae4d3b0d2c487d280ff763d844137e0",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Wiarygodność pomiaru ma być oceniana na podstawie powtarzalności między próbami.\",\"category\":\"shouldBe\",\"context\":\"Kryterium oceny pomiaru siły osiowej podczas skręcania V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

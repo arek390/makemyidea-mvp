@@ -1,0 +1,43 @@
+{
+  "id": "resp_0277ceb3aed737bd016ae50d24fd7887d29b5d3f939ef22881",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8826,
+    "input_tokens_details": {
+      "cache_write_tokens": 5563,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 86,
+    "output_tokens_details": {
+      "reasoning_tokens": 27
+    },
+    "total_tokens": 8912
+  },
+  "output": [
+    {
+      "id": "rs_0277ceb3aed737bd016ae50d265c6887d28e8b5389f9ee8442",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5Q0nMdIV9SsxjJTfGWbt1GH4tpU6HQBw5lDoFb531ruu0tSyvzMJQP7F4H9pialai-eritXIFyeWtd3gGYYW2KRUTkTr_T5ENhOT2cInBAUhrWxOhKV1Nhw7Vv6phpyxjvmBIJQuqHXxJWBlFc9SYex2E1DUqmmJkZPHI8mB_BgmXYrXNCar3B0nXjkCNYT2U6cSwPbwr1U5VieQBnhxVQo3wh1lsvMtfgu5TSz7ZGUqzseqMVCJRq9xSCRLJJXI9yhzM2cRcaExmeDbi8y_c26MMWu0ZRSjwafaPIKfR4kfRyCkPaYMPYpRt7rg8APm7kVtzgeO1uR1ErXOOCuHMPFFileUoiJtb0UBLlHP4JWwaFEQfMLwyCvBZrAaKvw6Ty4Ce3kAq3pv9NGeH2XhRkYfEa9yU7t-gCT-MbK42ZC4_k7wS4Oh11bmmOdjVUwCaVi8vAdq5B5QL0L47UglMTBbOpNrblHsqK3mcTzTcgul2j6Gr82S9fv4wyqVEdBUF3e-JYCAJQn10KJyRQAuFbNUZSoaoVv1VL4bWSadc6VX4cUuRIUsML74UVuFCKNKXrxKrsrMO6rKxAJgrPzH1A39MbsNcE8dqFDFOKW8kaSCfduKWWbuZvgC8JthLDksTeie-C3-Mq3pRZgVu50-P_h-AhZGJov0qI2ejulTdt7zUgH-uWKr63N-8o7YX615cb0Hu3bfOCwCz79iNpgfIvci-JRxO0uo7SjR5BM2Xs2ou6x7qGe6x9pgiJgf4hD-88rpJASLKMaHRmKtGdrCWLrPqw-TC77gd6ZZ3_wnjlQzhn4j4dTr3lkQZuKrEiGMpGDwub8hY3FE7YQO7ux-D-p57q-mvnVAkL6n5tK_GRRmf-rTL9kqaKxxwsFwpObHVXxLo2Zc5iQwNKfVh6LG2_5dyOUfUjQQ9s-nVW_fxIDJTiCbO0_Vh3UKF6RAmgtrK6abIOKBxpvmwZFrazcLhrhBszaqOIlRWK9PqMO8FhvE4q1IeEDFoTCZN64MB9nlD5GHrztO_plTkYP74PU_q2tMJnFSY9Sj9VfhzK00qfrI4t4AUtZp_Gs917pA9xpWCY_QLsJ72B6KbTukIPBLFxxy00kbEwYsyar6e1zcMYkGmvPQ1Z6iOD43Z-ocegCSXQkLgQIkJTIc5Dm_7gdczLW2lvet4EZxNhsneP5GVS3jwhpdEPe1JNd4UM7NJPtr9-vuX5AW26OcYOK7a0PyZBoQllakJ7ofFVqJw666n1UPUvZSpEDup4qOMISM2_DTbeVhy9SlFBPoJVjWAKOKm8h6y7Cpok_GL9RIcQY430mayTFW3OP-FrsJ0sGTB9Cxaa-qIKUSWkXWHk_qkWsRECc2ZvqLdLuWbbjomoKNad9uY5M6474BDPGebnPIEpB5uKOrgB8wLpSuAkoKM73q-45fJaiuTQV0ynZmAOCsLHoszYYev5flz3Xt9ZY7GoFQnFHUaK4KClJk2nMTEdj1tJOwj0j1mGcWiKyz7BpRAo7G3srXzjAeklkloDC0XHDTFjQJwAxL2l-2Otz5pVKle6jtJxoa6_3KXSRBz9Yc6Dj1WLQ1GvxpGK9CZKB_h7O50YUrvnMBKRpBJ_QEIp_B_F5kI9__4CnXDMXqToSX77v2IhyRx8QE21wMvOOs_YY5nV_8ROO269oFW634Zzg12ZR3n-UqCqsEBRnmG_3CjnPQLmWNZGpwLjJSHPo7B-j8mb5_eqihhONBMoUKhI7ZJMnz5KPDoNSrWaE_xlm0ybIXnEQ=",
+      "summary": []
+    },
+    {
+      "id": "msg_0277ceb3aed737bd016ae50d26d18487d291cca58af7c74234",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"nie pamiętam\",\"reason\":\"Brak informacji o zachowaniu dwóch czujników bliżej śruby w chwili utraty kontaktu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

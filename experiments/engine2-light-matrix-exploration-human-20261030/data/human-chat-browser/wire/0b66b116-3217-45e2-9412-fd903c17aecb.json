@@ -1,0 +1,43 @@
+{
+  "id": "resp_08cbc00335e6769b016ae4bd3cf87c87d2baaa3501674430cc",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6572,
+    "input_tokens_details": {
+      "cache_write_tokens": 3746,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 304,
+    "output_tokens_details": {
+      "reasoning_tokens": 217
+    },
+    "total_tokens": 6876
+  },
+  "output": [
+    {
+      "id": "rs_08cbc00335e6769b016ae4bd3f980487d2ab08d1f7f41a9873",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5L1Dj4JAZ639p7U_fUv5nSoRhK1k56IU6c1_wqmvr4dIY9mg753RR8VIVgRa4b-9GD8sEL9XXro9LUmauyhMNxYlCaP19rtP6Tdz7wRshZl0HknYEsY38bLVmC4kEqi_NTDKRTQfRUusZgt_NMfP0x4Fxz-rVlpXeHV73Fo7ZjtSwe2wlA7p7LdEwqR-uqS809C78jyhlrAf5R9v0h7aKQm_63NxySfUb1nAPJtJ1DcAOH2TqGD2SZeobnuoCaMfMrR7eHihjtbpFwD-52_BL4VeHY5QgXTsgB44kdoF9z9BS9XpgsGskXUtz1LuPO31_JVKe5zWLSS1peGTw1KBTRXgeow_uGoHx0QIiSakg2XBkXt6g6y_jELdlUzgVFUAELwzc0t5jLIBfYc2SKvPcRChabOS8Ff_hfbIAcsfPTv2n594I6DHuRpqBaz6rn1BRFqEPBjL3iroiHje-0Gsle6XX_o5zU17VCKAYom9xrshDcCYgXbyMAQ3qulf1dHR6EuffgoQ91D6m1uDpvWGD9Mb1SocoSxSKeU4lemfWkwwzSzXdjwS1n-z2Jhf91Kx5Nb6VDRFluPKSFolwIofhQX3JquKhYK0en4fs1SPNOaKGn6HPIkCeqvjcEvAU_dkXnAoXUTpIOzd3myNQfvEnPVag9OM-UiMK_8mLfMCcYkqWFDxu8QUAUEXhE-TS-S-0m_8YFfh0BmUDmknR-4rstBtczNKOSlAjlxAwYB43cEyJ-wvwNbnp1bKpvTR07O4wyHWkL46i6t_tmTzaxPFOFFEEXk_7hjGHJbuL-sBmef3XmsC5yXKHpPuSv0R1QOBgqYfqeVEN9m9jIEVVF27OJEdtzd6jrUJ4F2-YfLSP1gFHnsUMM_5ulPNOKelBiAoTGgvpGtjW_SdUjbkfWtCy4bTIR0C8n2_IHtBJoMrfd7xP2c-iktA1mJgkKwKzthb46PrJsFQYWY_GWS1v2NPkVTG3OYs9ZCxUT7_4el3LY3A4eQuLuL2nw8m8ISz0ydYVF2fAm9VdGGmn_6-Qt_Qq0COYuJzRbYCTQSbZkKUxYFj4Pmx6LaHYO6fnqSWwMxjM7e61X_CHjvhY47hgOr45O3apMyr-Mo_f4akzONESDn7lQlLudhMUeHg5jqRM6JyuyjIHBV11ulr1LAZ3Hj7JRsRHWosgmFYVwBWiHCIYXj1rK3vfKPGMd01TekFSI06STIhwHdkDHFdZVTsjTvnpq5yCu064VGl8kezefun_CS5phAYAyty2lClAIlNBdo9-H47QHdu2u7hZrudmR7LaFHo8eDBiNrPZ66ABd-EmesZuFJQBiNwqi6mcbTbDUERtND5qxFUOQXnCaMMMRhfLcfCggaagHmFfjbMEE5tK3sdOvw7UQmDgxiWOHC_izZ-dFPog6OSiOoQyluqyv_mzwUvoGCBHl0JKTlnVVPP7pQmJpjEr_cApBmfDk5MDz5zUYLi6XXA5_S05ntxEJU7z-4uxB-2NipqdmBQSQfhBrJ_elrrjvSUcE6F0LGjEnivk56J6UaINJpr10Rj7aWt6U1KEYJJSwFOA30w50GDRlGg_xs_jRL7KtGewIzFIF2iKFnC4qx6rtLeChiHU_RmoeoZqKadRodC0cP2kNbOCkfYXSYFFkXb6Dx3mnW8enr1756Es-d4ZVLCX--lq2gPO16vtJtFHggEzgLuGn279WCFS3Tc4ZJ_OYWgjeK3ShHRI_J2pkLrUKQggq3krRpdwQLF5nmvsg_i3zTMoSp0fmad2XNNseBQN8eTiUZ-CJXecr8ac4LnRRSAF1rt48u-zETBJIp52ij-YoQ2CKdMO7QuBfAZKmgeFEastReQg6qMjjNP7xJ8k8cnIvk_SNPb9B3cE7iIiSDvqR5jsTPcGB2ksPZ-CPpTosPMyddBA7BPETgGRv4ScSRrztbCym_JZjkpTvweUbAQDNAo-AnPoboJVJqvYftO3IAAyMZOCEhdTnmZhCTUj-mtXG7Qt0BH3hNfGbMx_5faiYirttizR9KCXv4EgW9mP1YxwZel4qkX1g0As5VAc_QQM1RXWZTFRU2ayzeOcJkk5roz2mDoKS4tArQOuqEny6s3XAS5U-qy9NXLqfZ3Mubm_IHNXaD64jJuFgRfrdMHCG_k7jqBw7ZfFf_nkHZBrd4xGSew69MYyOO_39jIo4B3brgzSwn0Bn-RhDGd-nlHkXiayxV0Em5cUSR89-4LdqOzJQ2Gcb0fj_2hXyuMruIUhU-S9BcCZ8W9z_nqS5OeHGaFU0FX8cDGAT6vLHr61-vAM5lR_UQWdArLcdr-L-HI-SP9xVZibeMiWKq6OAUHE3kBF1DdU2wGseR_5Tu4uHEgWMS0_BSXqjy1J4eY0bAC6PLzAw22_JvsEV5XTuVQILdIHYVVqGFwkkG8dB9lYG9EsIX9Wmkpq33jTwEvVSfgC3jNJlMaVyOBytnDOKXG95wTBjfPBzIu3AmD5Y7uJFZCxH_kDEnk7RhX8zL61ckK8Fy4TAOeGnOoeZ3EtirDEOfLfdFCCbZHXoYgjbQ1kqtjcX5XGXj7MC9NYchgxBLn1YWmTdt_y-RZmp3KD4WWc1A3lBgGaFQuD3AvonKiCA5j8PbPNlsYU2oxuyO_6wgK5l59SQtx1CbjZggdMCdE52XmvSCWhmpBz1Idd5d5gjZfsICOufJB-CHtza2IyDf5FvrN7umP-ziS4qtt2GdtZfWFFNcuE3u_bFilF-eQkvhxxRveEPDjADmyT06T7Uq70UOVFJwMmu340HrrCIb1OcJgbPYZlMO171PoQGF_3rKey4PdRtLBvIgHvOmgjnsdqQEj9HYekQ2nnZ1t73jrNWoX6hFzrP0UMZh4yBrMHQfEYCcP387uxPCztGJTUICcrC-elw8TRfqawqCT_AAWzLUgT3CJalHeM0lS7ohEMdE0wZdhgUjSQAEXZGGtE8tKhRNBuwyCQMcM3E4IVBFdCd9Sg_Dpfp5hxAJZopiKcNoC1ubrftymSVg3ZmfjGlbOxNq2hFd0Dqf4JzIX-a8UQrKCVj_VHQANaHEg1oPK-2TAOKvmYS_rtxhrptWmqypbwORZCkQVp3pCNn9yQ2nHQH2COvSlV_yAAExRTMZGdAw3SfEJsoVtyXX5XDAlK3llxYH0aHMhbJNXi1o3eIhoF3DaewXJvlIrL8_vK_sZkGyB4z_6-BMBHNzvPaIKx9ZdztAqpByBvC9kTJRy7dsPdSY4dJmPVB_kz0tzSzn192MeYxU9J2dpxa8Wov4pIxiTW47JHBT1f2gs6tUD92pXa1n8I7-rXEG_dVGwlWn8oYGzwNIn0GTgnG--wXIG7EGzww_9ykjmVgBcWseofGP3I7e19m1qUFdUvq23YFKR33vAnZ5NQCkWfsF7fT1NuAhlxhVYJMGffIOBSkilgWZriCZYD_ok4TBXguxEf8i7bkJm5rWJm6M4hoyfigalX1_G_sJERtfdrswq2zQjDrC-607ubt0vz_lzKouSoae_wZa6jhJmiFA5pbJESBCm68v_Z0ATvL4NPUltYxsluPqddSb2AciNVE2p08As_Y4SJppej1IP9jQLBNZD6nEXLtDV0QmdtmM7YynTBetWZ5sqUmA8dp8EfH4_-JRkEGZyWwDYiO0INktiGMb4j_g84a58ErxgV7t2xWVwGsRZkWHyh6ZeVegx-wzj6cCTnFN05Xq6B3eJmNwrRiu6LCZttFXk8ShWKvKoXw2r0wFrrF0tS3k72iDr2zMOUJIVmYfSXpjvnKHB2B7CHgW23pOlCIEUKXOD63o_4NJwI4h51_HP-QxCrrGZnm0CPSnni1fqvOd0BAjuVpin2x1EN20NvGS2qZ9nXgkWdX8nixOi8na8xJU9xhAtVe3TI_sKMOELLTJY8ME5EG7x-8XBALSjdWK9LeXknEw7_mofclOKDzxVNv0X8bcQw6hmH9Ll8E71fSdWG8SMyfXdotubXBxZ0AztBKOVkBE6ysRAb8HQwV1TGS3c5HOh_c-2cxIPAT-fSB-_82jlt9ppnOv2q_QK8gtERIG1j1w-68i8it0GOKmwjlMvoW2uKmgA6xI0LSl632Ya06occ01UhcRuvqNwmqjoRIar7-Ks_aytvnwpAQ5u2YqwVrVusgX2PhMTLAqtfUNmp1ibvov88GglEFthi4mcRSXLooPKZ7UfRNH1-3KEUyv39AzrrbTEM2inygsARNJFQ0cYp4geDLljdD87D0efLfmIYITG1-rtdw==",
+      "summary": []
+    },
+    {
+      "id": "msg_08cbc00335e6769b016ae4bd421fa087d291e90a51a8a7fc60",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik twierdzi, że V-Clamp jest symetryczna w kierunku góra/dół.\",\"category\":\"asIs\",\"context\":\"Wyjaśnienie, dlaczego położenie góra/dół względem stanowiska nie jest dla użytkownika istotne.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

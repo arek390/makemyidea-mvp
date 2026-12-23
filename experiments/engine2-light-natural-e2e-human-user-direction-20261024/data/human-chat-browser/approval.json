@@ -1,0 +1,9 @@
+{
+  "version": "human-chat-browser-approval-1",
+  "approved": true,
+  "scopeHash": "3ef77d99861dcf643593e24c4db37a618e6ead543b367973585473780d9ff0d6",
+  "maxUsd": 1.08,
+  "maxCalls": 24,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e-human-user-direction-20261024/data/human-chat-browser"
+}

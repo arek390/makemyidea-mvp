@@ -1,0 +1,43 @@
+{
+  "id": "resp_09c4eb5ddd4cc158016ae72dbb5dac87d2a85782f4d5463950",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6080,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 0
+    },
+    "output_tokens": 504,
+    "output_tokens_details": {
+      "reasoning_tokens": 265
+    },
+    "total_tokens": 6584
+  },
+  "output": [
+    {
+      "id": "rs_09c4eb5ddd4cc158016ae72dbc67a087d2b0af73991208a1bd",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5y2-m0P0-1UB6zQbyavOZuyZXKLBoyizyySLkLsj57nf5PWw-vQrExFG8H2mHEtt34AXHYEjZf5Nh_sI__6pKBEsCnFl4sMroFGeRt5W7GbERkLaH_0Kj1APqyYV5otVXta-0wZZxTzCDwbYnvJ0IuUKABSH6LQa-g-ZHAxEl1c_J9osxrFAR_pEMHJYK7q1n4HKjfJ0GuvndeftKcKdsnExXb0Pybff48YmScXxb_I768cAH2wZ1S_CKvuKW-jpZ77lA89H0SQb2vDQAz8FObNQHLRnoFXnYke-aqKo60e3IGwAeSp34dvTK6R5HOJXvHQJK2ov2WZjV_Q_k3XAfz8bn19woi4y9P0pBgoLuEtX9fO-wZ5GSUMSmXYGg_vpIZT7Uphezk96R3XLb1yz8lC5btxL2VzPNruVHKP-H4Q5qPZPWz1VvnBRBjh1vWnsHLHmACfZ6rJrp1ZrxVzKpubZnMWeEIL_gg3O7byhbrcp2vQut6kDOk3QEO9dm5IsL_e8mJbCE3C54vSEEa-GKuhxgxhnNOdKm7abJ2wUWUIOvZK1Z7_DwV0lpdWFJbF93xXnq9kxHLfYN5vvjYAPRgbO4zKcEp1yBPB1RorPuKG6j0dXdaodRDLa_xccphrncxWHMg6YUjZQoIDUHBMPEm2VPtw2GwETPJc7LeUYHYH9_I_-e4GcLID5-nqhpGj7gclALl3wbD_5TVE_ZxqcNoA7pvfr2XnmY3kR4_uWEvMMoeTSYhMHg4IdxGbWbJL4-rv4YTEgL8DNYWMr55S73gHqZ9LmwPnNY5D1dYP8yuWJyv1eDWLNfC1r-iVpSnWXgoqo3C7yTR5KuPbon_cil8V6hIJrdnAhtfIGsDcKD10UqtBK9wR3XsNxPxutq1ftO64cwfYmE5T9ktxP9nbFBANO34GL-jKFBnax_BGj37g2YowuVzPQHsF0P8DUHXDd4gCS1X7JeP-ceQxF4OiphurkOqATNiYggxD6rlEOD3Ko0LZui8UnjAlStb8jaJv-ah2S9ux0Z6g_EWdrJvHmDzVepfhXtYS96rmo3pG5EApCnINl5hBfctwWlU23PjVBaKBdvUk7oH-WEcqnYamCBSRd6xiejj3Nk5co1SHU_5HLNZEQ1ScAE3qtJug6b_DUsdH_8xPKpkOa441iRNmleRe4FyeNkM_ooLqhxmgE8sQwyJz6ZJl_InrrULRpzTGrfPg1eUcLmB8KIosyKnW6MVDPkGAqhHACCBktcXxn1KMElawUFqdbNavomvHd5QCHHh5TQJidImA6K9fLMklVsr8mrtD_qitmNw1GgIADgJCn1ntaoy-gmZ2VSnj0mF4y9RnjaMhkB2vhJ6hYrMbjamUbj0WCAFT5Xl5hi-xhTyB4veg6VprkPEnHuL2XHF9YrMYaww-OZCtFdrB1rveWm_CpZSLW2kymaDnnRkIgxNEG2K08Npn6Pxrh6OUsHbafxHIdAXm3hCWd25JjO7WBrP_e0o2PLSjGvN3x95xqFH8phq2BtmG4fmnMxPGObhWXnZqkKWhURdUnf690ibhXd16bzdqZie_CMLIf1ur2Ayh8LPNOaFwZHjARBonGZNxNfwjlLPIXRtPaQ2M5YJ3PaH4437SE27waZGjO71kDqwPx7py0iqx8sPp2mWRPoFZB7ZgE2P_0mrzT-ox8RNXbEbIve0iKihBtrlYs-tqteeFNMLnWTWcP4U7aX4hb39M13KbZdcaZevaghzPA9iB25fRZhSdGiQSN7c31OEq0KXbcU8RW4lRzAKotbeyo8zNsg4MgrN_DXaaKfPQmnGxteAeKo0zxaDqG6G5YIRh6YBvpXG1GRh1lOAGT9aT6hrv5BnZqVz_x8M-DK_J259ukTausSdJJ9Hr_Ov7eFNLg-sJdc1vbCSAispbnEBRG_FdSAWj-cvE8_plRfTfibKPib3I8Hd4lTGLjqRk3XzvPiGVVII6A8TB_L6fc9J8hoMV6h4urjNdoRlVpinvF1fkcyta0c6mmPY870A3eHeJpWdzTwdA0EjEfQsopHYDCfT7K03OhB7ZJSdpikpmxE39m0stJRIXoGe314uq6jHrpccLUK5vWSoMKJ8QHQYfqGxvLWxluDraA8YDMaCncn6N8rQNkweuvtRK98HIdE13-EachLZqBVXKFHtOvCN8NN0nVY9Elbg70ghSjPYlXKCbJrEsn3Js0GGQoMDg7LgS9iMhbJ5zDWK_4Sypqx7R-Xp4FcP9oEcB5VnNW8Gf2_19dqoRNE4OwztvqGCvAEPgF1L2nv46Y0iHFTRBswsnivJ5G3dnKpbao8ZOIGZIducSoF5cocW5x2NdCfd9JqbjNI6k42fRBg9Es_RliC15fcfTzLl7rIt-jIo1akhfUVMzRezgju2jsCNuxnfj40ijkgbhFyaKeGxbtdZAOeHUTSJYdOc66IbmoefRAhSlVO3i1YkVxVZg2qo4TVDPKxZF0HKb3YeTeIz2pJu_Qe-FxYLojwBbjz0m-NuNbrt3pv7YwX4hEI36FuidnCwviYncUwls4Td1Z_nNN7be-1wPpxLWbUZcIi4j6flZAzIHbFVffS--GtORgfO39vIhztIr6mQItqDLXZdsXf1TdEOlw0TKxcXNoqnRviobJa5KyhYTumKEEsTtGQtthj7f0ypuKv1GmLSStNUDJe0DC8U01sFGIzWPA6LBXo_0bjs2K5gzZk5jW8VFo1XMXmHmyVGNuuCXSxbq5EBnsfVLuI_1-5fVD4vz25JM8zU8da8ltj4ywZJ5oyPI14d_pmZpVbxxmnT1uiifTTnXedAZpZEdGMMcz_JlglZv6asMwvXR7gDYFX1228TqkL-4V--yZDujJ3q6Lv4n1iMj0MxcwzKRHmuR6kMvazUczanYEejiLsJw_ZZJYItKrBNrTlDYQGAVeUH2XRHhIuMW1eco6YzuxlZjnjDVZ8dDMx72pQRcXDYBkIl3SNrvpUZdcJmWInbRxW6aNA7GgThG3a6vbp3DH6YbTnoVbZTyhJ6ot1_8rqGsWcn4WXq_sApqejcDATcrzEAgIxNix08SF7DkP8jlkXTgrp-5LRGtz4NLUV0NCm2E-m5xSOs3_Prep-tGznGRvHu5V5biKHCxwT0LNe6wa-qQTwidEK9Jxtx83_SooApLr1IyWgKDx1LE6BQBJuyuwh-t2kb90tu_TlDqLHw5D1JC2QPYJYk_amtH0Sd8AHL3asd3iiJ9FEV8Zv0LR6jWIKrxmoVo81v1wJZqxxPjFMrPsd1guEJs8FYt3lkYRkoyPx-BgVjbDpoFi2D80fF5bXK06jJmfqQ4kBwZ-guPhBUGOh71s_0u79oMguEp5avcgmEKmHoE_x-_n_rSUd8Qfep9pu3EJZlpoqV9mOuOSWZPHqm6-NTi6FO2j9PBAksbBeG5Y4y68VhdqLGd3MfIW4ev9QV2rJxyA40Wa0-VLhWQRiEkJdOSrjaXTG00cdzj6TuYeTpJI2ipaiJr_zGrD1vbflxsAbCGecvxE-Zb0sbF8jR7hsf_fJ8wAoKSN5vl-dDsaNCJ0eUR6iD1_oK0wvWqaCfZuoT2XOtqnPrvnbCEan_PqM-RUGtVTNT-6uc_468qkJJQYtHUF8qQkAQJwp6Rt_aifRicoTfdnFvWKFYn9fPG-ok_F0spRH6Xm-Z7tbP6ECjnWnT8MmyH8Y29pZp1N20MDr9ruMkqrynl0eicM_6HepgQzu66OH3gu8RvvRTkLy5eOukQMzxHHuYamzs3fTzULu5Kam8xPrTek4AvWc5SU6oWAZJABnEjgJKeOfDzL1adRjfZdQ9AnU-rq_ueEGB-KZiuF4s1mJdzw20OBXAjsaRalgWUM_4Qzful_KK4gsllXLLcuUCpQGvMA0XIdkTT9B8TG9CaLY-UJUvnHBRpx0EjCOe6XWxsye9CRWmkppFJvs_JelyeXwskI9bKARZCoA9mx6gIO8BpEuGrRZpaweaZz5RWrrLqQIr7cQIGFSamsvVmthpZd5aVUE_ZQd6a7bSnrEl8Ps1GuN0teTdFQE4JQeo0XY_IOs5COKSj9yLK5zap_S_R0cnVXfIjiI4gNHA2IJmZzLa3kSRJwF08cnYN92bzIB98PHHd79A6k4SudQHPErvijt8dwJxG71mCGyAM5QgZsyih4JEsUQdUWSmsjHJaTIGIlO3t0RC3IApDVG2-MZwJGolqnOaoamvVC_gkzXiLJ9QGeAU8mSZBsh9-3XHNE1USZEKLdfhGYu853ZMJ_sPk_PvVBYujACP10KTX-9EkEoPiqqyNm11hWoW468Vm5urS4zoD_SevGA89s2m5J91ZHecxuQU66gDf0QDg_ZtkmBc990JPQ-hl89lMgxRQxb_MOyPvejW_6vQtU2QAeHNL4jpyULiw50rWBOf5dJbUk1o0uXnwyyN3r5KMw7T_uhjehwTxfYU31hLeuEw8pER8RrawO9d8sXM2n6_mbHIUGUq5RfD0rvWRaEgslvAD7duL3bIbiRXwc_dMfl4KXUNJkD8OqJmRltGmHcNjGau8XhouS22ABsH58u7buY6Rprasggu6ijNUGWlQ076Fax3PMVyd9YiiSOZ5fZ6isJF21sBR31H_n7E_-2T37CTHoYKW_EW1mJpQDCdX2LiAMMAPwfdvb_0mwg692dXiAdtYmZb0voSaXfSpxaCOP3MLBg63kd5f65Rl3NvtYyfyj-1nFDFdI-Npu2u3DmSc8pllTyOajVK0EZ7r5dnm_gP6UhbSQMoDi3m3TXqXFldOHgcYJtSJG0eG1XO5HGOjmqAlGjHEwuJIcBtS9pp-5dGp_axn_SbL031qBK7QoHw9-PzWQKECya0ogq8pIvEFXfguhYwVTqllteM3pZV69-cgDMeECuh3qccYf968aXsSCFVRUzLUK6bLxGII=",
+      "summary": []
+    },
+    {
+      "id": "msg_09c4eb5ddd4cc158016ae72dbdc91487d2a915197ed36ee9ed",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Żeby ocenić, czy wyjątek ma sens, kluczowe jest ustalenie, czy są tu jakieś szczególne okoliczności uzasadniające odejście od limitu 5 dni.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":{\"scope\":\"exploration\",\"rephraseOf\":null,\"text\":\"Czy w tym przypadku istnieje szczególna, formalnie istotna okoliczność, która mogłaby uzasadniać wyjątek i pozwolić na przeniesienie 7 dni urlopu mimo limitu 5 dni?\",\"purpose\":\"Ustalić, czy są podstawy do rozważenia wyjątku od obowiązującej zasady przenoszenia urlopu.\",\"expectedImpact\":\"Jeśli taka okoliczność istnieje, zawęzi to analizę do warunków i ryzyk wyjątku; jeśli nie, wskaże, że trzeba skupić się na utrzymaniu limitu i komunikacie do pracownika.\"}}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

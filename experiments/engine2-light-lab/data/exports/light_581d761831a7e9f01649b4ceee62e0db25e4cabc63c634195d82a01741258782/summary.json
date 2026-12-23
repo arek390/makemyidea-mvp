@@ -1,0 +1,235 @@
+{
+  "versions": {
+    "configuration": "human-perspective-discovery-1",
+    "memory": "perspective-discovery-1",
+    "contract": "perspective-discovery-facilitator-1",
+    "classifierPrompt": "engine2-light-classifier-prompt-5",
+    "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-6",
+    "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+    "schemaName": "engine2_light_discovery_facilitator_v3"
+  },
+  "endReason": "USER_ENDED",
+  "counters": {
+    "userTurns": 5,
+    "controlEvents": 3,
+    "llmCalls": 13
+  },
+  "totals": {
+    "knownUsd": 0.0584538,
+    "reservedUnknownUsd": 0,
+    "calls": 13,
+    "inputTokens": 84209,
+    "outputTokens": 6531,
+    "reasoningTokens": 3967
+  },
+  "roleTotals": {
+    "classifier": {
+      "knownUsd": 0.0022995,
+      "reservedUnknownUsd": 0,
+      "calls": 5,
+      "inputTokens": 26865,
+      "outputTokens": 1920,
+      "reasoningTokens": 1250
+    },
+    "facilitator": {
+      "knownUsd": 0.056154300000000004,
+      "reservedUnknownUsd": 0,
+      "calls": 8,
+      "inputTokens": 57344,
+      "outputTokens": 4611,
+      "reasoningTokens": 2717
+    }
+  },
+  "cycles": [
+    {
+      "id": "2366187f-31f2-4c42-a3d5-99dbf86376ac",
+      "perspectiveId": "a16376c4-4400-4870-a4bf-d66e16ad2788",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 2,
+      "questionIds": [
+        "3c97fcd9-fed3-44bc-81af-f6d98b02515b",
+        "074e1fea-be1e-489b-9320-f996ebb4504e"
+      ],
+      "userMessageIds": [
+        "db37584e-58c5-4ff4-991c-362623d681a2",
+        "adc2a70a-d609-4ae1-a7d3-c6d27d6cff24"
+      ],
+      "finding": {
+        "operationKey": "runtime:0e4ecacc-1894-42be-822f-96c023dc7de3:admission:1",
+        "sourceMessageId": "adc2a70a-d609-4ae1-a7d3-c6d27d6cff24",
+        "category": "notWorking"
+      },
+      "createdAt": "2026-11-01T11:48:47.412Z",
+      "endedAt": "2026-11-01T11:51:01.882Z"
+    },
+    {
+      "id": "994eb3a9-02d7-44d3-b5c6-b10a27f9b822",
+      "perspectiveId": "dddb202e-9395-401a-8485-12d2f1803b0b",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 7,
+      "questionIds": [
+        "74cb0fca-1256-4413-bab1-cc3cc315241f"
+      ],
+      "userMessageIds": [
+        "7fd22ca1-581d-4f1f-99bb-e1b348b8cb3d"
+      ],
+      "finding": {
+        "operationKey": "runtime:49d160ee-4f6b-4fa9-b8dd-b6cabe1dc906:admission:0",
+        "sourceMessageId": "7fd22ca1-581d-4f1f-99bb-e1b348b8cb3d",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T11:51:16.402Z",
+      "endedAt": "2026-11-01T11:52:11.760Z"
+    },
+    {
+      "id": "4faa9d4d-5769-4279-86cc-f1b0b505a2ff",
+      "perspectiveId": "e30047ba-793e-4390-b593-06f10a52fa04",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 10,
+      "questionIds": [
+        "65f7f981-0b60-4dae-b5fc-62502393cc2f"
+      ],
+      "userMessageIds": [
+        "ea61d423-f1af-4abf-b8f0-4913b4c917b2"
+      ],
+      "finding": {
+        "operationKey": "runtime:58676a72-ffbb-413f-8b63-31f0d0863dff:admission:0",
+        "sourceMessageId": "ea61d423-f1af-4abf-b8f0-4913b4c917b2",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T11:52:23.017Z",
+      "endedAt": "2026-11-01T11:56:08.946Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "3c97fcd9-fed3-44bc-81af-f6d98b02515b",
+      "cycleId": "2366187f-31f2-4c42-a3d5-99dbf86376ac",
+      "assistantMessageId": "2c0fc123-5c5c-4efd-819e-3aae206e8643",
+      "text": "Czy w tej sytuacji istnieje formalna podstawa albo wcześniejszy precedens, który pozwala na wyjątek od zasady 5 dni urlopu?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "db37584e-58c5-4ff4-991c-362623d681a2"
+      ],
+      "createdAt": "2026-11-01T11:48:51.223Z",
+      "versions": [
+        {
+          "assistantMessageId": "2c0fc123-5c5c-4efd-819e-3aae206e8643",
+          "text": "Czy w tej sytuacji istnieje formalna podstawa albo wcześniejszy precedens, który pozwala na wyjątek od zasady 5 dni urlopu?",
+          "createdAt": "2026-11-01T11:48:51.223Z"
+        }
+      ]
+    },
+    {
+      "id": "074e1fea-be1e-489b-9320-f996ebb4504e",
+      "cycleId": "2366187f-31f2-4c42-a3d5-99dbf86376ac",
+      "assistantMessageId": "d498bf28-3cb3-4c21-a3c9-4aa639efad14",
+      "text": "Czy ten przypadek ma być jednorazowym odstępstwem, czy ma otworzyć możliwość podobnych wyjątków w przyszłości?",
+      "number": 2,
+      "answerState": "pending",
+      "answerMessageIds": [],
+      "createdAt": "2026-11-01T11:50:05.251Z",
+      "versions": [
+        {
+          "assistantMessageId": "d498bf28-3cb3-4c21-a3c9-4aa639efad14",
+          "text": "Czy ten przypadek ma być jednorazowym odstępstwem, czy ma otworzyć możliwość podobnych wyjątków w przyszłości?",
+          "createdAt": "2026-11-01T11:50:05.251Z"
+        }
+      ]
+    },
+    {
+      "id": "74cb0fca-1256-4413-bab1-cc3cc315241f",
+      "cycleId": "994eb3a9-02d7-44d3-b5c6-b10a27f9b822",
+      "assistantMessageId": "2b479602-a044-48c1-b585-128d7b7d5c38",
+      "text": "Które rozstrzygnięcie wobec pracownika byłoby dla Ciebie akceptowalne: utrzymanie zasady bez wyjątku, jednorazowy wyjątek, czy jakiś kompromis pośredni?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "7fd22ca1-581d-4f1f-99bb-e1b348b8cb3d"
+      ],
+      "createdAt": "2026-11-01T11:51:19.862Z",
+      "versions": [
+        {
+          "assistantMessageId": "2b479602-a044-48c1-b585-128d7b7d5c38",
+          "text": "Które rozstrzygnięcie wobec pracownika byłoby dla Ciebie akceptowalne: utrzymanie zasady bez wyjątku, jednorazowy wyjątek, czy jakiś kompromis pośredni?",
+          "createdAt": "2026-11-01T11:51:19.862Z"
+        }
+      ]
+    },
+    {
+      "id": "65f7f981-0b60-4dae-b5fc-62502393cc2f",
+      "cycleId": "4faa9d4d-5769-4279-86cc-f1b0b505a2ff",
+      "assistantMessageId": "982322e4-d2f7-4e25-b03d-9206d5867795",
+      "text": "Czy chcesz prowadzić tę sprawę najpierw samodzielnie w rozmowie z pracownikiem, czy od razu przygotować wariant z włączeniem przełożonego albo HR?",
+      "number": 1,
+      "answerState": "pending",
+      "answerMessageIds": [],
+      "createdAt": "2026-11-01T11:52:27.103Z",
+      "versions": [
+        {
+          "assistantMessageId": "982322e4-d2f7-4e25-b03d-9206d5867795",
+          "text": "Czy chcesz prowadzić tę sprawę najpierw samodzielnie w rozmowie z pracownikiem, czy od razu przygotować wariant z włączeniem przełożonego albo HR?",
+          "createdAt": "2026-11-01T11:52:27.103Z"
+        }
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "dddb202e-9395-401a-8485-12d2f1803b0b",
+      "name": "Ustalić docelowe rozstrzygnięcie wobec pracownika",
+      "purpose": "Określić, czy celem jest utrzymanie zasady bez wyjątku, dopuszczenie odstępstwa, czy znalezienie kompromisu, aby potem dobrać właściwe działanie wobec tej osoby.",
+      "sourceMessageIds": [
+        "ee25e638-fddb-47f6-af32-88abad748a0c"
+      ],
+      "order": 1,
+      "createdAt": "2026-11-01T11:48:34.741Z",
+      "updatedAt": "2026-11-01T11:48:34.741Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "994eb3a9-02d7-44d3-b5c6-b10a27f9b822"
+      ],
+      "lastCompletedCycleId": "994eb3a9-02d7-44d3-b5c6-b10a27f9b822"
+    },
+    {
+      "id": "a16376c4-4400-4870-a4bf-d66e16ad2788",
+      "name": "Sprawdzić granice wyjątku od zasady urlopowej",
+      "purpose": "Ocenić, jakie wyjątki, ograniczenia formalne i ryzyka równego traktowania lub spójności zasad trzeba uwzględnić przy ewentualnym odstępstwie od reguły.",
+      "sourceMessageIds": [
+        "ee25e638-fddb-47f6-af32-88abad748a0c"
+      ],
+      "order": 2,
+      "createdAt": "2026-11-01T11:48:34.741Z",
+      "updatedAt": "2026-11-01T11:48:34.741Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "2366187f-31f2-4c42-a3d5-99dbf86376ac"
+      ],
+      "lastCompletedCycleId": "2366187f-31f2-4c42-a3d5-99dbf86376ac"
+    },
+    {
+      "id": "e30047ba-793e-4390-b593-06f10a52fa04",
+      "name": "Wybrać sposób rozmowy i eskalacji",
+      "purpose": "Przygotować podejście do pracownika, które zwiększa szansę na akceptację zasady lub pozwala bezpiecznie przejść do przełożonego/HR, jeśli rozmowa nie wystarczy.",
+      "sourceMessageIds": [
+        "ee25e638-fddb-47f6-af32-88abad748a0c"
+      ],
+      "order": 3,
+      "createdAt": "2026-11-01T11:48:34.742Z",
+      "updatedAt": "2026-11-01T11:48:34.742Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "4faa9d4d-5769-4279-86cc-f1b0b505a2ff"
+      ],
+      "lastCompletedCycleId": "4faa9d4d-5769-4279-86cc-f1b0b505a2ff"
+    }
+  ],
+  "observationFailures": []
+}

@@ -1,0 +1,45 @@
+Perspective Discovery — etap 4
+
+Adapter: browser.mjs. Jeden proces Node obsługuje UI, runtime i wywołania OpenAI.
+Kontrakt: perspective-discovery-facilitator-1, jawnie ustawiony w config.mjs.
+
+Obecnie nie ma nowej zgody ani przygotowanego zakresu LIVE. Nie kopiuj zgód
+historycznych. Polecenie poniżej jest do użycia dopiero po osobnej autoryzacji
+aktualnego scopeHash i pliku approval.APPROVED.json. Brak pliku jest obsługiwany
+komunikatem APPROVAL_REQUIRED_OR_MISMATCH, bez uruchomienia serwera ani modeli.
+
+Z głównego katalogu projektu:
+node --env-file=.env.local experiments/engine2-light-perspective-discovery/browser.mjs live --approval experiments/engine2-light-perspective-discovery/approval.APPROVED.json --port 5193
+
+Safari na komputerze: http://127.0.0.1:5193/
+Serwer jest dostępny wyłącznie przez lokalny loopback. Udostępnianie sieciowe
+fizycznemu iPhone'owi nie zostało włączone w tym etapie.
+
+Rozpocznij LIVE jedynie aktywuje ręczną sesję. Modele wywołują dopiero Wyślij
+albo rzeczywisty wybór/nowy cykl perspektywy. Lista Wątki i Wybierz nowy wątek
+otwierają panel lokalnie. Odświeżenie nie ponawia żądania ani wywołania modelu.
+Po utracie potwierdzenia można jawnie potwierdzić zapis tym samym kluczem.
+
+Zwykła wiadomość: Luna + Mini. Nowy cykl: Mini. Powtórny wybór aktualnego
+otwartego cyklu: bez wywołania. Limit trzech pytań dotyczy tylko jednego cyklu.
+
+Human LIVE: 12 wiadomości użytkownika, 26 wywołań, 1,24 USD łącznie;
+classifier 0,14 USD, facilitator 1,10 USD. Sterowania nie zużywają limitu
+wiadomości, lecz nadal podlegają limitowi wywołań i rezerwacji kosztów.
+Po 12 wiadomościach można wykorzystać pozostałe środki na sterowania.
+Te ograniczenia nie są regułami docelowej aplikacji ani systemu kredytowego.
+
+Szkice są przypisane do perspektyw w pamięci przeglądarki. Zmiana wątku nie
+wysyła tekstu. W eksperymencie można wstawić zachowany szkic bez wysyłania.
+
+Dane: data/human-chat (powstaje dopiero po prawidłowej autoryzacji).
+Pełny eksport: przycisk Eksport JSON lub browser-finish po zakończeniu.
+Eksport zawiera Discovery, źródłowe wiadomości i pytania, surowe odpowiedzi,
+admission, matrycę i historię, sterowania, koszty, rezerwy, wersje i powód końca.
+Ponowny start tego samego zatwierdzonego zakresu przywraca tę samą sesję;
+nowy eksperyment wymaga nowego zakresu. Zakończonej sesji nie aktywujemy ponownie.
+
+Ręczna kontrola przed przyszłym LIVE: Safari/iPhone, otwieranie klawiatury,
+bezpieczne marginesy ekranu, Escape/tapnięcie poza panelem, powrót fokusu,
+przewijanie długiej listy, zachowanie szkiców i pobranie pliku JSON w Safari.
+Układ przetestowano technicznie bez silnika przeglądarki i bez modeli.

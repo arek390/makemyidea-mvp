@@ -1,0 +1,60 @@
+{
+  "initialization": {
+    "reply": "Możemy zbadać kilka różnych celów analizy. Wybierz wątek, który chcesz pogłębić.",
+    "perspectiveChanges": [
+      { "op": "add", "name": "Warunki występowania", "purpose": "Ustalić, w jakich okolicznościach objaw się pojawia i nasila.", "sourceMessageIds": ["u1"], "rationale": null },
+      { "op": "add", "name": "Ograniczenia rozwiązania", "purpose": "Rozpoznać wymagania ograniczające dopuszczalne zmiany rozwiązania.", "sourceMessageIds": ["u1"], "rationale": null },
+      { "op": "add", "name": "Skutki dla użytkownika", "purpose": "Ustalić praktyczne konsekwencje problemu i ich znaczenie dla użytkownika.", "sourceMessageIds": ["u1"], "rationale": null },
+      { "op": "add", "name": "Oczekiwany rezultat", "purpose": "Doprecyzować, jaki efekt użytkownik chce uzyskać i jak go rozpozna.", "sourceMessageIds": ["u1"], "rationale": null },
+      { "op": "add", "name": "Wiarygodność obserwacji", "purpose": "Rozróżnić obserwowane zjawisko od ograniczeń sposobu zbierania danych.", "sourceMessageIds": ["u1"], "rationale": null },
+      { "op": "add", "name": "Zależności między elementami", "purpose": "Zbadać, które interakcje elementów mogą wpływać na występowanie objawu.", "sourceMessageIds": ["u1"], "rationale": "Ten cel dotyczy interakcji elementów, a nie samych warunków zewnętrznych." }
+    ],
+    "answeredQuestionId": null,
+    "userDirection": null,
+    "question": null
+  },
+  "selection": {
+    "reply": "Przyjrzyjmy się warunkom występowania objawu.",
+    "perspectiveChanges": [],
+    "answeredQuestionId": null,
+    "userDirection": null,
+    "question": {
+      "scope": "exploration",
+      "rephraseOf": null,
+      "text": "W jakich okolicznościach objaw występuje najczęściej?",
+      "purpose": "Rozpoznać warunki sprzyjające występowaniu objawu.",
+      "expectedImpact": "Pozwoli oddzielić różne sytuacje, w których problem się pojawia."
+    }
+  },
+  "continuation": {
+    "reply": "Kontynuujmy ten wątek, korzystając z dotychczasowych ustaleń.",
+    "perspectiveChanges": [],
+    "answeredQuestionId": null,
+    "userDirection": null,
+    "question": {
+      "scope": "exploration",
+      "rephraseOf": null,
+      "text": "Która z opisanych okoliczności najbardziej zmienia nasilenie objawu?",
+      "purpose": "Pogłębić ustalone zależności bez powtarzania poprzedniego pytania.",
+      "expectedImpact": "Pozwoli rozróżnić wpływ poszczególnych warunków."
+    }
+  },
+  "directionChange": {
+    "reply": "Przejdźmy do ograniczeń rozwiązania.",
+    "perspectiveChanges": [],
+    "answeredQuestionId": null,
+    "userDirection": {
+      "action": "select_perspective",
+      "perspectiveId": "p2",
+      "newPerspectiveIndex": null,
+      "userDirectionQuote": "Nie drążmy tego tematu, przejdźmy do ograniczeń."
+    },
+    "question": {
+      "scope": "exploration",
+      "rephraseOf": null,
+      "text": "Jakich zmian rozwiązania nie możesz wprowadzić?",
+      "purpose": "Rozpoznać ograniczenia dopuszczalnych zmian.",
+      "expectedImpact": "Pozwoli oddzielić dostępne kierunki od zmian wykluczonych przez użytkownika."
+    }
+  }
+}

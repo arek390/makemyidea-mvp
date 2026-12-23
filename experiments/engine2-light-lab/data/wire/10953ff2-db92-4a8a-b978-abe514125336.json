@@ -1,0 +1,43 @@
+{
+  "id": "resp_0c04de4896d0df24016ae719b1c1b087d2ab0d390038bae183",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 10142,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 315,
+    "output_tokens_details": {
+      "reasoning_tokens": 216
+    },
+    "total_tokens": 10457
+  },
+  "output": [
+    {
+      "id": "rs_0c04de4896d0df24016ae719b281dc87d2ba118650eedff92d",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xm070Y6Aaus1LBiUXwWxo1IEHpgZh28g8MLTiyBnh5uyYrrPDr3Nnq7O9Lady87SW9L53ssk_N4lwYNUl7L3NXrcJCOpykO6SINeHe6xmTnPz-6PTu6p6uNIAvRGxiAleALh6uaCWuG645D7xorQeEDUdrNfQSrv80QIepnVtNrw-EX8ozI9lmM3F-bDy3U_6_mxeV7bn_1zMrbFa_btxTNXmZQj8Y6bJYfW2s8J6QHcWiZq579E7yAB8K3a0UFtriF--_KLBLUvS79tzAuoWmDpYZheHVzYKixklkU8F1UuAgDJoO6E7ejWr25bcCVNtOM0IYegUdP8Lf2bbwP3DtyJN_Z_ikRXHkttQtsrXc-aYgnfkRGxzbLmJFD4fEd2vbkWL8UKWjjFlyJPvjXpvnb29dNa0_T46RqTKpY_TZ4NDG-7rAtsm5dzG1Gielg-pkLHtwQsJ3NgoSd8L0g1xGesRQD_ojXqTvr8ZC4OnaGPZfZDTkuTRb4TR_-xko-tZf4oCPcfFSDxDBZ6_0tofptEIFvSbB6Ii40Df9pUF_SOdDRMF8FLqhR016qd6Dr0GejN8xNsntLmtyb4lw1XdrBlVjZXPVBKkQ8Zix3dIw06RsSaZvMWB6y5beASSzAVPWCRPrK4OcF6_UDCLp6VvmbQ_QOHsdalwJGodcAFBJ_mkohw31OdDRM-tybGidGcBgJz0Vv73kru9MXgCNpGMC1jO-K1s_KMo0Rh6lEddHXECzzxyUnilci3BupvTG4Hp9c7VkXeLpk14EMBQMYyfzrUr6caSfmEd_ys8HfbmQW5Lp9GiGeM-OBIpDxlx6EHEM4mQZbRz5bjPOe6MhASmP0Qx5GxDM1ok5hNJFaBgR0ClVwsJOEU7wiqMRpVp5dp1ro-y-_AcnkuEwrJepAwzjKOzOq8wvt-wKFExaZuTXp1CrVe83G3-g25SNPJY2oPhm1qLQa9YW436TrJAuhYf7jj4EPjO4B_MlIn3P9isf-axMTnRd808XCYTgOMyCcD5g-5FG_2cO73uEkzcJsuQQC3odJ__rPw9ocI_u1pxnxYrLOurzzgnailzvc9pN9ASlbeo3bOPzGtiutNU9VOUOunopk6uZeFFHmZpEA_ecSY74iewhMrtYYW6Gh47emIULmaRyQvVHg8BZTC2tO_gEWBVKKWcQKOadjJOfzmZLgvwg4tt-PMf9tB27vmq-0-77SQ8ecUjHJCn17D4kmew2mOHAZWhHWzWvPsrIfHR0iSdqxXNddkx6n2VX5144oRpCxfJFs_outZYm3GDbYoorbpWgg8lJBie0aEPVwHyL4O6K3UNAMN4EF4t5xTuVLnCTGePU7ebRaFsC9TuCYcECEVsdVrInWC0cBvUkIfQ2ICukol9AuVEIg2pZobBz725FEz0CnZs3BJ4hP0S_dZM5SJmCG11lZ1-VtsbCRhmEhyliIR535DkzuMZEVCNHEhbujoQ_pcYcmvD2qcF7G_hXgea-2n83rmzYSyEB8f2XKTF5g8Q9X6oVE9V5CgT4hz8O3Tq8QeuHiVm1-DwOV253U9W-sZ5sIdG4et7tTYiKvK08tzd_SkREky_FwtE4B_XH3tFHU6pcZJnRCm_KFLHQ0GO_1nh661g7dgV119iwL-b_7ITymSS_ZyklSvS_6RaVKgbJdYNne1BrH8V_1yQd8w9bXXlwttH2CLDgT07xXfvero1fXwtpnqi9kOeTMaE5FDCN8ak5L00rzsIqX9lkxIirJI7_Gno3aVVJdvDdv_i-7cxBAdhrwYuviBRmztm9hVp2p7Q4esUcw8CNxr9GfjXs0-go1ftkPkEKp1XsIsp1ZD-8I53O8ruzDI1c31t0cvApHFvK4fFUqyKiADaN69ofBNBj7zjCep9oYCEsDN4nPtrwEUZG4rJEpog2ksTPeZgUhwCci4iJ9Wj52COJ7c1iuoKx5A4ppMO1gU5bfjDKnt-Z6_Ya6qTq_VsfpGUBa7lem_Nidp6lP-JAKivw1HY-70JO_Z1hRuYgSC0O5EAGcJUbVCQH6ZF5EPevECtIOu4W3NEpKhlqsgk_CMFQGGUI3GJxDYrKmfOlVIe_IyHbbSJj2FjwR6Frid9W-SyvA2wTP2ImfJl2UarJ5VnLk8ozEyXQYJLOturQjCk_1rSjnRAkFNq0axNuncrsRvSu0m9YJ0KU1YT_JJSKSPH7hZcUGabYyna9Et6d47tqFcJtwRKVNJ6D4cs6lwX6tuaDFXrzj4Flj4SPcvZBvnkKABqlFkXBDOiUtbuT02REHu5ep7eZUbFHTwU0gs_yk17xBYHQ50zIB0u2ZYyyqYUv3JVlcStneqcQfRHaNIzgpMXOa5vXVRMuqvJ2BYvxavD0SupHFKC0dkmE2rznSF1j3ydr6Gfzwh9OpSh5Apb2Tt2KkF1X0kigpJuAoe-voWk1f4_9Dz3MUPuFyHeh4-C4cic3CGAmiaAmkbUIRCf7D_KhcOCD4rbbJpeWKjlPO_gkvv8ATgHGZNZSabHXHlRXQe7aM6EZY_zlAjbz6ieA1m67L8J6F7Kc-bcnR6k60eRrN4aR3hrrsaSvHXNNqsbgZHb5M7q-I0Irg5-pma16cgR6DzBQnkv43OFcl5Az0PWIE5wqNI7cVY9REG3VRrYT9VTrGGd97jh1dBTfzEJUWU5sI3cQ_xFVtWjSAR7MtBNNHl33YzffR3GDoN7hdp7P4BLjt9QRPjRvnwf5MZBbi_yAA5wwZYaRT0cnoWIJjer2YXiwFvZLhUMFEsAXkMDgpQMRjQvxkJ6z3xrtQ7lO2x9-D4hhLl7uVpZMskisTR5JnMOqVPjJfXgsfkWbluaYe1T_SBBiD1VXMS8tztrik4gqjEW-P8OBHsC1FVKXPYozi-IdGjbtYQY3nWDHj_VA9SxzW0x1ZkJuAZOStBOkNQQncL4yF6fOqqS5PFSh4WtU44OuvPt6GgFjuc8dUcFmjJrDaktjrdzobCGAKRzFd7WmiPfy7d0tCMNDZGWCnX9hOyO2mMWV4J3RyaDINjL2hEwH2goxLfVv1TcMVvnPyb7V-k8CQfwzsdHjGoKA6KuxBzjvQ0QQAGWpijl0FOKQBl5HWkdznSbvF9Cq_QoHhFOCwf7dhPdhfZYnFQJanewjMB9xTUMMWRidpPiwNxDhf3L86IBxVHCB9mU7Hl4wO4zwHAGLtXJt2vxB6TzVDVtEcY2BPCsJsdYJ4TCXIlLZaOKHic4G7HOPtkSb8uXKmvJv4haVD1mO2rt9WzwR2-HMckEdPBpoEPtAs8QSmbsmAAe_Bpl3NTSr1VyZ1hgNRJDFON03V_ud_lNJwKOxVCFCkcBlljddRWmFaU69qGVc36MTHzn28VWeRL4A1lGC71A6fkzsKLeXPY2Kw-4P0cXHB7iHpmWQ57f1-cGqOWVAmlzdqnfdpmqDL_iIEGJUXD5S3S5wtVeVnVHTDfrvXlvDn7JaIAYjEc45z7kTnKHZdGRoe7oBVtzZnQ-WC68QHWJsyIwJAbJcy0ppiEfvM79cZ1qjafUrYNYAFmUSE2a-pQghtrGUdKigpPirlxWMoO5VqjCWirzTPe9g99t5O5Xiu_7NLxNHhQLdEk54MN3hokWKHUFZQSUvLBVNTX7Yns2OVZe-g8jZJzwHf3hz-bo5_zZY3-kzn4ECvXIesq1T1T5kkvqEPAUiGISY9JqCl15pmzeXRXS8fIL9XCqgUUAT0vI23rkL4AmnzYv0Iz_VR7CPqZC8GA7xpYXp7HypwIA1bDypC3ekG_Ju9MYNOmCc0NwdBf6ZhJhGo8PQ88Xhbti2IVKD2k92bpGfqNyhCwkKYVqdDCoWdOMMEXuI2mBhfutKFlIsT3_RnXPbrBscD-vmKg8wmuA1QYdR4wJTNnkWFP0sWUAbX9EW1Z_j2Sbc8h6_1Olt8D6ovozlGvaEbIp6OohTO2Ged1nXRFIBf-gU3by4ivU_uhvW9Kh2k5VDoan2n9I8l7iOCnSqJQX96QtGxvCRwDmCoXr4oeNOmxOO_RntO0gTEU5oNNQGZT2it-yHfOd02UqD9bZhlUyNz2_4KIcqyjO5zL0cRLnJ7-_5de7STiI7quwTEkZQqkzlR2CY3pyF78y7RvS5mTnHbWbhcd_eyb2KC7QU_RermOQh4gwao_qp3ltt1Hucu3GHoXZ3G8r8ZfL2k4wdeL5qNM3XEWfQ8912QvR10oSZ7e6MfqMw29D6Fb6cD7TN0oe9GHsuXiKBoYLrDP5x0GFjBdLf3rgzM0y_bSNNwMCoIHNc=",
+      "summary": []
+    },
+    {
+      "id": "msg_0c04de4896d0df24016ae719b3a82087d291d05ffc9a729000",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"To już daje bezpieczny kierunek: możesz zapowiedzieć orientacyjny termin po uzgodnieniu z R&D, zamiast obiecywać go samodzielnie.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"c8282ec6-a632-430b-8458-0a566222a59b\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

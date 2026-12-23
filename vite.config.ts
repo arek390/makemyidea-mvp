@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { lpmDevRoutePlugin } from './dev/lpmRoute'
 import { execSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -209,7 +210,7 @@ const publicSitesPlugin = (): Plugin => {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), publicSitesPlugin()],
+  plugins: [lpmDevRoutePlugin(), react(), publicSitesPlugin()],
   define: {
     'import.meta.env.VITE_COMMIT_SHA': JSON.stringify(commitSha),
     'import.meta.env.VITE_BUILD_TIME': JSON.stringify(buildTime),

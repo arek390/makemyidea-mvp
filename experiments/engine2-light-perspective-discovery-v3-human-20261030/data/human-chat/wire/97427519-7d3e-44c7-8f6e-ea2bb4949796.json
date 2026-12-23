@@ -1,0 +1,43 @@
+{
+  "id": "resp_041694092d9c4b75016ae50cde08f887d2b0600335f40e51f5",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8852,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 204,
+    "output_tokens_details": {
+      "reasoning_tokens": 104
+    },
+    "total_tokens": 9056
+  },
+  "output": [
+    {
+      "id": "rs_041694092d9c4b75016ae50cdee93c87d2a20f62f2244e0167",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5QzfsqE3fq4KQ4-v1EjeQgnzH-Wm4eorDhqIMiQQID0Fw9oEEfDooePId3vnGcjcplDqzkrbTfzGqbjzTzDLGvWNxM92lY9naOwsXFGJ2duU5klNcxBH7-3LHVmoTnDIoN7MESijzZlOxWqbLeuFrGIe7NNyM_dvrs0VMfP3XB24xtCEZ0r0GRXfOlQ_8lVxZVmrb2Rl47INzwEeLjiqUSCHkzqgJS1RNc0f8uRVHA6A7DFnTp71yhjQn0Nbt2ABJaiEcdU-oKsXaOKgPGLtXBtW1YXeS0DUIgVHeYFJ8E53gcaKICgT48zGUYLno9zbqz8IqGdubRUlrd3iWrMiWBrL1ByN3Y8W5E_iyxaMpaXLW3PoKL4B-ofmXkvLppqfeSEKlm0Cp2N15SRkt27bi78jyvE3wwBNmr9YA_TpGSmztrVxZHrrJaJhdZ9EUbwx2jUfceeNPM8fqNeYFaQ4porpyWzY1lqNkIdLyyU0bvcn_pDd-jizfMa91cWWhzSY44pGdHEWOsIOKvyu5noaaYUjs53XldvcgsvlJVnh_D-L8yqlJ6j13Xhv6FgIOmh2jrKB0-yZ3fWrQVim-FCVtl5YXbLD31yQdKm4_Tup6ILg7AKTk_zdYdNoOyhzipZvjonXy8q2MNCXn66SMsV6lbSK-qB-Or-rhtY2ZP-Y6E6R5CPsTVMIfkKzCMhKOk66U_Hoh43cMIs-kqXuRtUhj8naJdZLECZwbR9sZiZzfDIfBQD5k6Tzca6pLUNSHWHcfnvpkTaszQrL86eQSR_r5BxBebvpK8_j5jFigLYGTH3QJVBNf_GXCtn_29ixmWX0yrgiWYzwSWAcM-5zVxUzIf82MT1n5Vkap_8pguTTtwc1PqDujpCsu1Ad1mshoYvHe5yMeefm27Xy-kpuyXWm45k0euJ4GJq1l35zjAtjgSk4fu9SE8wj3LiS5VcmF31-73NdlJu9pvsLkGBY4acsGqd1W6-BoQI5ZdTqsk56asPi5TwSeI2mywa3m-uA160yy-3x5wgC0TsbfZE8egNL-k9boYlBMwrO6KefbXFcIDLeW5PuiQ1wGPh6CKgd7Oc7Bl4Putgbc61_f4trNIxRsdoAw3k-7lqHVchcXiiRjWI_gEHr-OpEINTGxxoXfeupZdPbMbkLQzMi2r9SEXIbGfKhDC7PzRam2u3b9PvQK-INmGieW9erTSPo0wOsrAMI7gug566SmWDzlAAvtl060gzK47MNj-L00bmyZ6kuTZHtmzuEhpI65LNdkW3Fq9Hz3X-kFwOvgLWPAK7j46rJFyr4yCrG2fn-tc0LI5btaEa-mdiayrpd0p_xexl_A78QnK12cK0iHgs-rZKpMF_drlVVOpJXKqXnpDNnGWwkf_58Lm-Rcse9Z7BZ7Ptor77ozzBMrx_sqY56_SjFSQp6Z98knyfhnY0M-UmdGaErCPkmq8y3k7rZFMtRKJHAIWGP01gPHuesP8OF8br6NGonLczZR7LEUDRQs0ya5_zmbSlLycHmOrIbx94gGSlE0l77QqY9TKYJN6e7VoSkMXMjgdgVV4-eyGl07kz4tZaEbC6afJXu5FhMvsXUh03sIXaQQmADg4uyGE7Y0fMpEG5Go3De6nzGM16C4tgOwqBcpALIajcqxGGQdm2Wp5ADO6ddxE2KN43F2i2swNEkeJa5b1_g4tZpyPvDXuhnA4591Nlo0QJStUSNOAHbuqfGOLWgAeHvu32IsK81BCnCfVZYZET-1ZRTZpC4ryR9ENMRxN-WTKlfyiRTfelZ2x_Upi_i6pxEjdr4i8izT9TRdmvei7v1pq5DN8PdCiiaFjBkCDTzyiCCpkoRxrFUbhqJnA16ZnXKDg7qUeQXauHdkkNcDOTFz2RpFSd9c8SZ6CdSGTIIB3B42ztCVakZrPhLwNKOiDp1eCtCAz3qPpjoIdSkJurv93RwZD6CTw9KXdLEt9l8QaU_qafE-0ZVC8EDmlALCgy4icU8TTFl8BDCiB9dxPyq8s8sP4mTO_zaATiW7rF5gGiP9rNKeyPB794xd5-oQoqagfxPKwIXVdca9JgpYz0n3cjGKmwDi3cO-ODUhUcy6f4FcuYi6zfweL1E-eBourmTFBqR_kjbbZFYOyl7At2vt6os-sdmcjYR7PsiwfxjSySAaC10OC4fRZk0YbfsU7CzA1HL1ty0dzDAZCEIPb4sAa-0Fj_IX-l79ZOvHCe2tfj4OOME8GxWR1xU-NZ-zUK7qXhT1lO7AnI3HK2X5lBKtXTZCaDq5Q6XW-JAFottx3-L5RN0mbuupfFdpICyFDy6LU5xTS_-7A-Uq3RKornTiF8V1_zUeCI120Aftw7b-A0sIoq0L-Z1CbQsrgiLqKEFsFFtX47qqjYwKyD4hIpXNhq71_MriiiD1Z0CBYFQVOdhG_lMEnyOJKImwZ3LKyibT0yHJcqoWxDTqO-phH37j53qQxkgQmfLd_3O3lUaAOdcWNjNNUw6B2NQwYlpsDZEP20RW89-631TDzcDv5jzQ8uhqCDoKSZ8ClAIbx999WigznLn4R77xC3mpVginNptpyY_KUuCJQGAU6lR2HPFDZvjTKEbcIhSJEX-cBg_Iz9id-kr_1pMczT8UEGiisN-WxWc9L5JMS2DvK-m6PNNSF0Y9f2lLrDrY7AWQvHXmPb79LuywvKu6VFWu6S7yws0mpmVuEnKe5-N8UhTv2DbKq6URXk45GUXTtlCZCsUj82qOPKmUeR8CnuhVn4UBiiYz7jRZkBJu6mI7ACnE0Xp-VTRJGaMbn5-R-M1O3S8brfugtG_FDV5uUMm13A2qwLQOiKmJ4GxxGgDVyXUC_sO-Gcb4-Yey1Aun3Bar2D-rFwI2EtPcO3WWFBPsHEAp7Ok",
+      "summary": []
+    },
+    {
+      "id": "msg_041694092d9c4b75016ae50cdf6bb887d2ab2a31eaf33acee6",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"To ważne: asymetria nie wygląda na problem z jednym z dwóch bliższych czujników, tylko bardziej na redystrybucję obciążenia względem śruby.\",\"perspectiveChanges\":[],\"answeredQuestionId\":\"dd058d61-5fc7-4393-a00f-ee3500a7cc28\",\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

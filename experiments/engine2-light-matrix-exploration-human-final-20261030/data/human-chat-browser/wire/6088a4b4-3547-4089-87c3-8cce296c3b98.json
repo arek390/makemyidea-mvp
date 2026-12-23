@@ -1,0 +1,43 @@
+{
+  "id": "resp_0776c88884eaeee2016ae4d705b43887d2b954c24ebd1f9593",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9371,
+    "input_tokens_details": {
+      "cache_write_tokens": 6108,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 305,
+    "output_tokens_details": {
+      "reasoning_tokens": 212
+    },
+    "total_tokens": 9676
+  },
+  "output": [
+    {
+      "id": "rs_0776c88884eaeee2016ae4d706366087d2b2f726f9fbd72a9d",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5NcJJ4gSQLn3yXYGe8nO7-Fy5yj_BfVMuucL1m2mnfdVB2n-YfjTjtp4_CoYGZRmaxG3Q9o1meVyyuhuiVWFGEi-Cavg1rgSGR3oZ-RRhp1EhkKbMi9eFVYxpzdmisCdTHowEm9ebqi_TDh81SMgD3ldeddcQn-HcO1N9cibSn7NLHRoeXcdHD1s746cZn5agpN8rItMfxvkeaYRg1DLHekVL-cwPYZGR50zWvCsQrrtcWMHSCluUh1IESGgQN55lkgIly_GhaIYo9dnOFBo3iHfxsl4mQq0FOjSa8VZclqYWSb_-EDb9O_SosdsluJIvesyfvVB68rjehN1MsxmjSIVRKTp-vDVxz2dnzSQxGdfboFS-iyrQtcq2lpLmlTpyNeUTGTN_D1eXThTZCvkXZTj0kkM9ZgzTWbsH6ngzB1hLoLu1sTqamv9BuJGNwcFYwLMZCiUVYkwfnefBGruafG1Mqd7_V5j40WrosxxOFnPbqtu9xzY4b7xO6oQErgEOz4GuyPHTblGzVEm8_BPA-0m95J5hkrhi-eqQrADQFkrSiRyZrFCXiRtrY675jYz3fzYSAK-Yhs3EMvk8IDMMv6qJj-_pPruko-WXKgZSmjdSoDtI2jCnTioIWsEItsknFwy8Z2kHwBDzlUJlS2XsWS2VEiBtClniMTJnC6pyu4jKEsryqwvVOTLupiL7ycyE-_JVEp06V99XPhwHdL2AwPbq1XkVgXaa7laeMtDunZsyVNkft7FE5qI5TfwUpbDvI3jEMubxBVO1b0EZPfWZSFO0XI0LFTuiKSiR7t66H_o4MFx5LfWR9fdYSxmHsN70ion1yim_1dbOtNb3WRjozAoFzKFO57gaKnjz__W6cpNSFGyZwNUiINh9NCEQ6lENm5SmCUVcNFWQmgYCHoC_LM5gjeOQcmra9MU85a1CHbAMbBSy-fTP0RNb1GE3UbSUS0HsAANtL68I-YwKyemnFDCl20Kys1h4AcE4NOvr5wd2SLn41Cxg6bVNQNKUsmGXleYhgPHJ9I1oChpJfm_RwmH1a0Pf_INdh5tAcy5YaQlxhQ5ztaf4zZeEmg6eMWJ1p9kAm4AajVMFtBDRLAhqSi6KZruohRq52EHbluIMZeVr7VZoeguyjVbzBFhNJ0VBi51U4BHc4ZVlCvZeZ7eSeNJs3rxPG5NCw6a5FMfq83djvuWU8qG1rNc60h54CmtzQXofQvqQ_dT5gvNRkI5SzQSuYJFC1TvHs6UvrjlWzlXNcpMAjCkE-8b2am6OnqbcDWjb0KSfz8lmze8PjGXpxI-8ckm6ISMD2RhWxGJ0Fo5IwT3q8Ybv4ISDVNckTcB55Jzb8Grr5REaBMMlaU6k0YDrde5vEeMzMan1JktQWKl0AzL7p4O7aUElM_iZalfgff11amdy8K89_AeJznzBeUOIm0_bp-Ma6JmXhsyDnJGe7xXbji0QAmZsaNU18l58YPK0vDtzsCKstnvNZxnamNEngo2iNlCwSHAfAp5IAl80qz9s8hMTiZ7qu70VB01G2jz6wNBabg2IVhY-ES0pE8iynC7BPHVzEQUxJ9GlF9OAim0eK0NWfHe1-kJLdlsaaqVlivXYJ4LDqRwc0SaK4qsOVd815DQrYD7d8uuMYfJO4EnJ-RplMr51EQ973DPEtCBVdC7NXbqHRgnoCpt5ToJXdCVLjE9JqhWav8fTMW5ikm1R-DwQ3S9iZg0Nhoo_Z3d411Ef0beGwQyiTa0hR_u-wtE5jKwvRRmbXK8qnvRzPiZ3qB7ftZUKTdtWKUsWOsZ2sNyIGhejz_CJpafEYy6Bv5P92edz3QDXwcFT45A92gsI_H9sjarLSGgckymGdRqXznAH0wHXdROsxFCm_DZamCkXg0FBz9qwhZzKZ9ZrOqBZkK4YL8M_su1VvP-uA7YnHA5aKtkyWLN0DMbVNjuEpxfiaG6D-0Gvr32qTwJT3bXTsfT9CSoYiXnOQuiZuQxbV_wTTEYQOyRb73Q4ppml_JJKu_2h6vl35KZE6Em37rr15p7olfwV76sSkbsXcw5YPXCGR6l6KN7Iq3Npjk6aEPdhKQolMKE01m7gl4GjpLTn_3XYUXDjXaR5K-KzU2_RTYomUOeNXuFAvqVs0KNnp6cdIhONDbHbOW6_qFLdYvv0lYSI_DVUeXlkjwNVunW0KQxBSe4H6mY7-dyt5-xP0MpdSmzMZ2v8PQ4i8eZacAweBCQmVxOmpCyTezbIQr7G-QM-EmGki0pWn9qzi5fkj5RZZHpGSZ6mZa7X_kNfCgPRvImS64A8TD_NHrHCBfuwk0KOeKSawv781fQjL1b2KzXCz5da80HnvYx6dD-dAY3_yjoPg6Oot_s8LzkkuMiwijEzg-w2VBYBiC5XelN_OjmjZWrBdGeWLXUylgSpzxBaKhoKQ6cRpQsSTBOCqw1FbUuO7_Z0NBE6_6_-50Mc_aO7C7RL32ZUU8IM7RKKtQoz661AY-tRI8WApOlloAa0_LuY0ZYLOg9H4RBzebAa5e4AhAWfw060JN7Crp_Pnvkf3L-100O3-v4dUNJoTN_sC6U5IeBo4lDQwLEbHIYHMx9I32yuZv_7HKXcBygy6P-xqgWerRO4EgWfc0d5pM90oTjnDHX__ULYfxlPg9VTGzrZCpNQI5Ebox57nBZjVJ5eXxC1NW6BOXTqY7M0bd6KqUgQ9qAq2aP2dbEAk-1qgqQfwySyyQTCKyYrTV9DtPEM5Gb21PHwHz_SVHHUoczklqeinGUraKPSR-NAFfxNbwZ1uU_mARvrXb_Fibi5w83noZd1c1RRkl4yaClmfJUBjJuq_ca6CtCDTLt_AluPGvG77iDRVM82eoVr1zmv8C02z_kWV1rNyPYt9kVnbLlaBYjtrtFJU2F9o6VsDYLy4c-u5vjggxt9ufRRRykJ7DS9-NyhV0PM_S5ZhDZfhs4TkgP5yB3ZBPO75rJAv3aCv_oVa10hD2GJN42r04VF8RyPAeS2hJBrxxKPOZ1s9JZFmKlJoQ-hH0u9HqHCTGehONaSmrtjYynTzNAflKeGutJPTpHchPhPUd0nK057v_aGfTBvdeGWKgV3dKtDYzDkfcuDrr46xBy_o2Rd2DHvGSOkOotUr2ghj0pYXhM-WHW22GJJINdlw7R304M3iO6g6n6GM5CiDhWv5Afdb9eBw_7QTWWCoUVgVDeiUGmEt5a1MVSpwB6748vXONM575OqMyt_kh-y04kRYuEL_fijudY-tvH12gmNcMrrvkXzstbaPBJYDHU0549ViHleakp_G7Y1XomWllVgqcabsZGJOhXWJi2WSPmc3Z9nKX7VMGPZa2h3nh2GqMLymLox65wpBNDxfbEvVfVRhl0yh54wpxZpqD7SOdTms0UQVFzK26Jd2-u47tji651bKgIthdVMu45YXvKlAGmnorqITu28TY_gAIqZWkzYAlBFwWq_l_2oRT1tdx46hp8N2LhwLRJPpmee-u7yraODHwmiUfN7BTK1i0dfPnQLdXmhu-V3JM9my_qGnFIPGlTS70fq9lNEHXCm2SKJsXcyBYs8yi8hWLtM1zbhuRLLBDr2REGCc76BiJus8wS5_ChLJAjOqrY5aHPc0gIi8TlghLILusKcJ8KH1qlgNDedsqV3MjNscR4CJvVHtAVbnlimwf8EOu6QZt3Ixrpr3Gsbe15c9-AkRmJ3_aH16ai-Y2xWOJx58YsPIXU2VzG-bSMQw-poRdWCzeTp-S4OKMSTTFMhN_rFkPMmJZIfNKEZBEHrvziPJ4D9VzpbX7kI68AZ3TkuiLBDldHYehykJepJrHuTjwZoNggFm2VVPay0ga3YfC-qCCHiSFRIMKYrR1kx7fwLzBa_spdU3a9W59uYsmG1CJHVStwTrRQU5kYi2ZdXZ7AZ6czypz8PJHBEpDEvkqPXlUj-rj2r535unpIDGReGB81HFD4QqFpyAzV7x9ujCrPXkIbBnf2Go3uPuH6xvcfq-XBSDOvpqa2s-ylEIPzHX121R31kBeQ3qj3U1WMdHebW3xtkYEFl1oS2u3cIXIHp7Piet1U7iTUJuvrqqPEkHa1tEtqtweLGg9Ry1kEFuBSE26uwo6Ka5RpEBu2wFYhem3WQAuaBgDdDYS9W9vO-l3BeuyQbgrD8xLa_bXoWYtYszGQizdim9jRjgaAQ6_knd4vFICjkcnQdVQrtdbQ4jhWm76InjAT6JPVLUGqS_fI_Co33EGd_-zoQUB5VjCnyNh5-aAlqAp1jtL9Vt50zHQAVKt1iRgGP-0BUkFB1btgZFtJ",
+      "summary": []
+    },
+    {
+      "id": "msg_0776c88884eaeee2016ae4d7088ff487d2a1c023bfec178fbe",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Czujnik mierzy siłę ściskającą: gdy nie jest ściskany, wskazuje zero i nie może wskazać wartości ujemnych.\",\"category\":\"asIs\",\"context\":\"Charakterystyka wskazań czujnika siły podczas pomiaru V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

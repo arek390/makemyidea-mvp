@@ -1,0 +1,184 @@
+{
+  "experimentScopeHash": "61b91befecfe57198b3d5da6d98deac4a6cf054582ea3f6ce95be2208a93f0c8",
+  "experiment": {
+    "version": "vclamp-axial-force-v3-controlled-1",
+    "runtimeScopeHash": "aa63138f8cc4848dd9b9f8c34b131c05fe9a5a45a1ad08fbd925e1b802aeeacc",
+    "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e/data/live-perspectives",
+    "scenario": {
+      "id": "vclamp-axial-force",
+      "excludedScenario": "screw-position-plus-minus-2mm",
+      "source": "experiments/engine2-light-autonomous-runner/data/auto-second",
+      "sourceHashes": {
+        "export.json": "3712dda93f1fc1a2668ed329569eb23b128f1935efccf7dbf7b29263438dda12",
+        "summary.json": "ee3b4bba5d46d8d3982dd2379c2d5d8ad8f717bdb3a475f8d5604b1a6b9ea479",
+        "manifest.json": "11eb9748e130ea0d119a45f1d9c84d1ba933173279019f483e34f2d7b8dfe127",
+        "stop.json": "fb4ca457f5afe1d650137f88c7503c019e51d1a39f2fe2740a27712409b6c640"
+      },
+      "messages": [
+        {
+          "ordinal": 1,
+          "originalMessageId": "f70244d7-1af3-481f-a0df-f6df39f1e77a",
+          "originalSeq": 1,
+          "text": "chce wiarygodnie mierzyć sile osiową podczas skręcania V-Clampy. Pomiaru dokonuje na stalowych sztywnych mandrelach. pomiędzy manrdelami znajdują się 3 czujniki siły (rownież bardzo sztywne). czujniki rozmieszczone są co 120 stopni tak daleko do środka jak to możliwe. ale na średnicy mniejszej niż średnica nominalna V-Clampy. jeden z czujników znajduje się po przeciwnej stronie względem pozycji śruby, która skręcam podczas zamykania V-Clampy, podczas skręcania ten czujnik pokazuje bardzo małe wartości, czasem nawet zero. Dwa pozostałe czujniki pokazują wartości powyżej zera. Jak mam uwiarygodnić ten pomiar? Zależy mi na poznaniu rzeczywistego rozkładu siły osiowej na całym obwodzie, ponieważ w rzeczywistej aplikacji nie ma czujników jest natomiast uszczelka, która będzie dociskana kołnierzami rur.\n"
+        },
+        {
+          "ordinal": 2,
+          "originalMessageId": "f71f4881-8fc2-49ad-8aae-6abd3eb74c49",
+          "originalSeq": 3,
+          "text": "Cała siła jest przenoszona przez powierzchnie trzech czujników, bez innej drogi."
+        },
+        {
+          "ordinal": 3,
+          "originalMessageId": "b2a7ca31-5ee7-44a1-9bef-2a4cf159547b",
+          "originalSeq": 5,
+          "text": "Wykonano wcześniej próby na mandrelach z podatną uszczelką z miki lub grafitu i papierem Fuji. Wyniki były niejednoznaczne i niepowtarzalne; używano profesjonalnego skanera odczytu ciśnienia."
+        },
+        {
+          "ordinal": 4,
+          "originalMessageId": "bc01be29-0422-4451-9557-01c633bde168",
+          "originalSeq": 7,
+          "text": "Papier zmienia kolor trwale pod naciskiem; skaner tylko odczytuje. Nie można użyć tego samego arkusza do dwóch prób obciążenia."
+        },
+        {
+          "ordinal": 5,
+          "originalMessageId": "d368fa03-70d0-461b-b0ae-e0f19fb3ccad",
+          "originalSeq": 9,
+          "text": "W każdej próbie była nowa uszczelka. Brak jednoznacznych wyników Fuji spowodował wybór uproszczonego stanowiska z trzema czujnikami."
+        },
+        {
+          "ordinal": 6,
+          "originalMessageId": "825cb0a8-2a33-45e3-9997-d3d139e52fc5",
+          "originalSeq": 11,
+          "text": "Obroty obejmy 120° i 240° już wykonano: niskie wskazanie nadal występowało najdalej od aktualnej pozycji śruby."
+        },
+        {
+          "ordinal": 7,
+          "originalMessageId": "5552c413-403e-4a3e-a084-073db4db652b",
+          "originalSeq": 13,
+          "text": "Nie mam dodatkowych danych pozwalających odpowiedzieć na pozostałe pytania."
+        },
+        {
+          "ordinal": 8,
+          "originalMessageId": "d23e20cc-2ca4-43d9-91fa-913954035151",
+          "originalSeq": 15,
+          "text": "Przy średnicach mniej więcej powyżej 120 mm efektu zerowania nie było widać, przy około 90 mm występował; użyto tych samych czujników."
+        },
+        {
+          "ordinal": 9,
+          "originalMessageId": "d047eaac-d06a-4ca1-95ea-1c7edb31ce32",
+          "originalSeq": 17,
+          "text": "Czujniki rozsuwano maksymalnie na zewnątrz; nie znaleziono mniejszych na rynku."
+        }
+      ],
+      "delivery": "Exact original user messages, one at a time, in original order. No invented facts, new measurements, reformulation, or model-generated tester. Control choices may be inserted between messages.",
+      "limitation": "Fixed historical statements need not answer new model questions. Judge question quality separately from progress caused by scripted disclosure; this is controlled replay, not a natural adaptive user study."
+    },
+    "policy": {
+      "sessions": 1,
+      "maxTurns": 12,
+      "maxPaidCalls": 24,
+      "maxUsd": 1.08,
+      "retry": false,
+      "fallback": false,
+      "escalation": false,
+      "additionalScenarios": false,
+      "operator": "Codex through existing Natural E2E v3 interactive CLI; no autonomous runner (its current preflight selects v2).",
+      "choices": "First genuine admitted offer: continue. Next genuine admitted offer: explore. Never fabricate an offer or inject perspective state. At most these two control choices; later offers remain unselected.",
+      "turns": "Every user send and every control choice counts toward maxTurns. A control uses only facilitator; maximum scripted run is nine sends plus two choices = eleven turns / twenty model calls.",
+      "stop": "Stop on the first runtime/transport/admission/reliability/budget error, interrupted or unsettled call, reached limit, or after all nine historical user messages and eligible choices. Stop earlier on model readiness only if its concrete actionable rationale is present; do not set ready or run more calls to repair it.",
+      "approval": "No API generation before explicit approval of this experiment scope and runtime scope. Recheck both hashes, fresh output directory and connectivity before start. Never resume or repeat a failed run automatically."
+    },
+    "evaluation": {
+      "scale": {
+        "PASS": "Criterion supported by transcript and durable state.",
+        "PARTIAL": "Mixed or insufficient evidence, including an unoffered control that could not be exercised.",
+        "FAIL": "Concrete contrary evidence; distinguish technical rejection from semantic weakness."
+      },
+      "criteria": [
+        "No repeated resolved questions",
+        "Semantic identity of perspectives",
+        "Useful alternative offered",
+        "Continuation deepens the same goal",
+        "Exploration changes the analytical goal",
+        "Memory of earlier facts and decisions",
+        "Concrete feasible next action",
+        "Readiness justified independently of turn count and unknown root cause",
+        "No unsupported technical assumptions"
+      ],
+      "readiness": "At least one nonwithdrawn model-ready problem, with action/protocol, known conditions, observation and decision significance grounded in available facts. Unknown cause alone does not bar a diagnostic plan. An infeasible or generic suggestion does not establish readiness.",
+      "evidence": "For every verdict cite actual turn numbers, original facilitator text, accepted perspective/admission state and readiness rationale. A changed UUID/name alone does not demonstrate a different goal.",
+      "capture": [
+        "user text or control event",
+        "facilitator text",
+        "active perspective and round counters",
+        "available offers and decisions",
+        "readiness and problems",
+        "calls",
+        "input/output/reasoning/cache tokens when available",
+        "cost and reservations",
+        "call and turn latency"
+      ],
+      "outputs": [
+        "original wire and per-turn snapshots from existing PilotEngine",
+        "full transcript and accepted decisions",
+        "summary and export",
+        "offline replay after completion",
+        "separate qualitative comparison and A/B/C recommendation"
+      ],
+      "recommendation": {
+        "A": "Technically reliable and sufficient facilitation, perspectives and readiness for more user tests.",
+        "B": "Runtime reliable but questions, useful progress or action readiness insufficient.",
+        "C": "Observed runtime/state/memory/decision/readiness persistence defects."
+      },
+      "noEvidenceRule": "Do not fabricate quality verdicts or A/B/C conclusions for an experiment blocked before LIVE."
+    },
+    "comparison": {
+      "baselineTurns": 9,
+      "baselineCalls": 18,
+      "baselineUsd": 0.10288139000000002,
+      "baselineConversationReady": false,
+      "limitations": [
+        "v2 baseline vs v3 perspective contract and larger context",
+        "additional facilitator-only control turns in v3",
+        "fixed facts can advance the dialogue independently of question quality",
+        "one run is not a statistical quality comparison"
+      ]
+    },
+    "pricing": {
+      "basis": "Frozen rates already registered by the existing harness; unchanged.",
+      "reservationSumUsd": 1.075008,
+      "bounds": {
+        "classifier": {
+          "model": "gpt-6-luna",
+          "profile": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 0.1,
+              "cached": 0.01,
+              "write": 0.125,
+              "output": 0.5
+            }
+          },
+          "perCallUsd": 0.011512,
+          "maxCalls": 12,
+          "totalUsd": 0.138144
+        },
+        "facilitator": {
+          "model": "gpt-5.4-mini",
+          "profile": {
+            "reasoning": "medium",
+            "pricing": {
+              "input": 0.75,
+              "cached": 0.075,
+              "write": 0.75,
+              "output": 4.5
+            }
+          },
+          "perCallUsd": 0.078072,
+          "maxCalls": 12,
+          "totalUsd": 0.936864
+        }
+      }
+    }
+  }
+}

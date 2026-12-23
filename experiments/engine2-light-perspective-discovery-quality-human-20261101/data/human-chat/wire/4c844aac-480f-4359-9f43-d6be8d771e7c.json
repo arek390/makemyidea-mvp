@@ -1,0 +1,43 @@
+{
+  "id": "resp_0718072795ef5f02016ae712060b6487d292a954c97d4cd65a",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9463,
+    "input_tokens_details": {
+      "cache_write_tokens": 5950,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 171,
+    "output_tokens_details": {
+      "reasoning_tokens": 88
+    },
+    "total_tokens": 9634
+  },
+  "output": [
+    {
+      "id": "rs_0718072795ef5f02016ae71206a16087d2863370c113ec588d",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xIH89oWbgwh-1uHD-jv-IOf6vDedPvMF-bX_clR1vcUx0kRqPxpWM51PAYES7njJ7Xb-9w35pPiCP83c14SA3GctQVM-tJS6On2qhxads4EsiWwngAxiEfe-yMOIpQ_967v--QooLzk9N6igS0pfx-NKbVDoKFKNZVmwVCQmDVXmqBFd5jleVkXHHD0kEj2WEZGvbtN-y1bIiBfptnTiBOkJSERvce1moFiUqfg4JFCstTL4kkKT-U8nB40AbhAH9lebjBAK_r98ViWlYIQtPwpwHpl7SAVuUwdJVzcj8LjjtN5d7O-kFclqRVzK8rKubW6edqauOaq_993MiuujtnNStDBxpSYtigfEgFsavvIZhgggSjgmh3GWrUjHl7EulAtIyKNR35lsehkKfonmg2R5Z-rYD1xRJc9z7CdwUT3jnQiul9bmaAb7UR6gMj_Hl2RL_pJr-fpltvObmuDUhAVhMSUriGJ-v4jmLQfA08z_J-10QpBwpBKJ2XGfxl3TuzaFMo8rURO0_22McNcElBx4C0NJxmOWDH0G_R38gg8Irwl9dsUTQpMC9BpeYPIGuUE2dbwxiBApjWUbeygsMLX2GIy5QtV95bjIeh0wy8RvpP-9G7yJXbUf0gii4PDatd9p5pG0BzsLxsdsYtQbIIL04tYgk8USiHx7Om8IQCZaKH-axohr8BkwxVqmRfi323VNE0QA74FXp4Fol3q7zhbt0yLnSfpwR2x67PgRae3y3ATPaTgzR6o-pxUgIhx4sbzaP2v2QzRAuS85rx14Kyh_ar1EFa-BL3t6sqPTTpiAZbUHB3JOFpWmUy6ecuN51WstkpksjD780xx3D2EiDvxWRwKkAxiwSu-fIRIifTdMl1ZIk-YJXv1dg68lGR7u9DCmO_SsV_0GRx5HFC-mAkH_AvJsqk3hHQuF4vrYOcza5D7fepoECCCXPXvF5q475bYuODXU-TRne1WBqOSNzsXuiaeWjPi3aulPjyxN6fMDELZLfVTPzb6S1LARt-64m6_HXxASI9qa1_2_Yl6mUSLNjQbV3GOLUyarpb7dsG4kZ8fcavDYCqrmvNqwZaUrpDvg31_6zbYVQKEbrYg-jm9ZMgq9ZphlXneaoxhYLOSqpGnVg-Ms38SDvc89Yjfwzwxd6oE33qoMLs8_cAk-msRPkNRhJZDo2jR0eI-zNGXextPjeRFfSO4D6V2HhO-2abLbH9PZLV5em3TK4TvcxqFlzS9uXuo_53fEwsSRPzeV8sNGRKVRO7zelzBGc6Wte74HJJ8qJpTdYh5iE3pIlLHKVIbuKWHaSqxeNqYXiBDyomRWQmepPmphwhHjVM3P5aJDLcwqRAemI6m9dX_EN9NOO80VocHiS1P-ZZtDJyoMBp9s6nV8MvMk8x0lMIniOXwHO6YLVhRQ1Mi_TaKyCDZqnxi69_14wtsYdGNZVnSjiw7z_gob8c3uDg90olALk9I831UEXYIhMdlRSgNAKC5ilH4gQCqH-pTIOWQq413sWmp0j9HZn2iSC-7JNhxxtGai6DnLxdzIxSqLBGHiwhH8gYxZxeAOLfH3rQqSiLuBRIDX8BjdkUL-N2tu7uNMQiiEoArzNyjdRU2Ff4CwcCI-IWo3njy7oRhPjBYXo5j6rL1cqSOdLxH2n7jY1EEYld7zKefbDf4aoR3OA-bEOFwyD0smee7gnLBTfA832L9u9Ftl7dU4QImpFiCCNn21nVWsuExRvkYLQ9DrZRYXv_d1LirIKp08Pv2Jdtb-fOWfbBMNwwBVWsITnyrh7KA934CIMIzc7XM_dJjd9GBPaOAiu8HHOpTQWYirkGj1v_W6fZb-yObdVBoHmc4BYFxofbds2frtUSDAjpjZkyDVoksGDQS34QmMdUwQ-DPR3umH8n8KNC5MbWAGCRWVmQo5h9MI33FSKk-xpyGdzfbIgw0g2NWf8DcHBOqx5gV-tU5Nx7zjdoIknycU1LzLaM8NtL1psrX2ET_6FhOJyX25sr28FoL3zdvQkHkABMEkA9DraTj8jvFZ9e6N7FvMRro83w84hO1bpuynAMK44DYJ3fNglyBPx1qcT0TvZuUi2gYEWdzRQMlIjbC8M0BdHoRdz_TceY5WYMCOSVGd3J7fS2uisPo6lHyUPfhsyWhzbGkBF2FnThg6PcJqrBADWTteVmSzf_lArR7PXZvhDkJaXxOxb3wBgYCZ-g6dT1c8IwP3HckhRMEbKuFt8ISg3a2_kmsw1fuJXO2SHv7779TT41765gcJaJEUQ3mIqZCmH_zLrx85ln_3wLXTlXRlwpOY-RTG57nGhMcuUp0renq-sStIWMtPZ7HRMlGM-rwDS8OQw4qPhdkrjk0ikPq2revhV-2TwPPX9_v6d_xc7ZYZPR75xkH-HLznIp0eDwUB9N8MTigp-Uf_4-pYbVS0vikbkFu7SmAJyzWhXANMQCEsd3cL1ed2bOMofMQCynGeHYlCZND_cYYrQbpOSbjdOJVRun5i2K23SVohqZYiIQ6wEnwGi81t7_6LG1cf_ghgIa_MsWIeUn9yXZqRcyBaQVWoSIQ",
+      "summary": []
+    },
+    {
+      "id": "msg_0718072795ef5f02016ae71207548c87d2ae7a8f63759116e6",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik ocenia, że utrata kontaktu czujnika z mandrelem jest raczej powtarzalnym efektem.\",\"category\":\"asIs\",\"context\":\"Powtarzalność utraty kontaktu przy dokręcaniu V-Clampa.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

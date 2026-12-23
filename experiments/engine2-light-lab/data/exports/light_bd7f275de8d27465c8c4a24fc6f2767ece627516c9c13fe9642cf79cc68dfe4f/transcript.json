@@ -1,0 +1,162 @@
+[
+  {
+    "id": "1f0917ed-9af3-4354-bf89-060102593a3a",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "mamy od lat ustalona w dziale zasadę ze na następny rok przechodzi maksymalnie 5 dni urlopu, nie więcej. w tym roku jeden z pracownikow ma 7 i nie chce zaplanować i wybrać kolejnych 2.\n",
+    "seq": 1,
+    "createdAt": "2026-11-01T11:18:16.561Z"
+  },
+  {
+    "id": "fae7dce2-89bb-4fb2-84ce-0ab02a7011b4",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Wyodrębniłem trzy sensowne cele analizy dla tego przypadku.",
+    "seq": 2,
+    "createdAt": "2026-11-01T11:18:31.653Z"
+  },
+  {
+    "id": "2a3c4146-e040-495f-8b47-76d241aae470",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Zacznijmy od przyczyny odmowy.\n\nCo dokładnie stoi za tym, że pracownik nie chce zaplanować ani wykorzystać tych dodatkowych 2 dni urlopu?",
+    "seq": 3,
+    "createdAt": "2026-11-01T11:18:50.383Z"
+  },
+  {
+    "id": "257381f5-5d75-4e89-a942-fb784bc404e3",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "mówi ze nią ma potrzeby jeszcze dwóch dni w tym roku. ",
+    "seq": 4,
+    "createdAt": "2026-11-01T11:19:26.549Z"
+  },
+  {
+    "id": "3afe52ad-1731-4fc2-b20c-29bb03493bb2",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Rozumiem — to zawęża powód odmowy.\n\nCzy on chce te 2 dni po prostu przesunąć na później, czy w ogóle nie planuje ich wykorzystać?",
+    "seq": 5,
+    "createdAt": "2026-11-01T11:19:34.712Z"
+  },
+  {
+    "id": "90dadf22-7c4c-45d1-857f-693b42fa1460",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "zgodnie z kodeksem pracy cale 7 dni przejdzie na przyszły rok. chodzi o to ze wszyscy pozostali pracownicy w dziale tak planują urlopy żeby ten limit zachować.",
+    "seq": 6,
+    "createdAt": "2026-11-01T11:20:25.668Z"
+  },
+  {
+    "id": "e0ea0fbe-bfe5-4244-bcd8-c78e3c66c4de",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "To pomaga — wygląda na to, że istotne jest już nie samo wykorzystanie tych dni, tylko zgodność z zasadą działową.\n\nCo w tej sytuacji jest dla Ciebie nieakceptowalne: samo przekroczenie działowej zasady 5 dni, czy to, że ten pracownik nie planuje urlopu tak jak reszta zespołu?",
+    "seq": 7,
+    "createdAt": "2026-11-01T11:20:48.853Z"
+  },
+  {
+    "id": "d193b611-aa98-4bc9-8ad6-d3c8c062d6c5",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "problemem jest przekroczenie, bo wtedy usłany limit jest bezużyteczny",
+    "seq": 8,
+    "createdAt": "2026-11-01T11:21:26.216Z"
+  },
+  {
+    "id": "7c572dd0-01d7-4173-a4d4-fb172c557ad1",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Rozumiem — kluczowy problem to samo przekroczenie limitu, bo osłabia sens całej zasady.",
+    "seq": 9,
+    "createdAt": "2026-11-01T11:21:32.521Z"
+  },
+  {
+    "id": "72ecf8af-9ba6-474a-9500-e8ad5df7b7e7",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Rozumiem — przechodzimy do tego, jakie są dopuszczalne opcje działania w takiej sytuacji.\n\nKto u was ma realnie decydujący głos, jeśli pracownik nie chce zejść do limitu 5 dni: bezpośredni przełożony, HR czy sam pracownik?",
+    "seq": 10,
+    "createdAt": "2026-11-01T11:21:43.959Z"
+  },
+  {
+    "id": "a35c1f5e-16b2-48c4-b5db-feaf7aad1ebc",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "to jest gentlemen agreement, demokratyczna decyzja podjęta przez zespol na wniosek przełożonego. przez 7 lat nikt jej nie zakwestionował - to pierwszy przypadek. odpowiadając na pytanie: nie można pracownika zmusić do zachowania tego limitu - bo to nasza wewnętrznie ustalona zasada.",
+    "seq": 11,
+    "createdAt": "2026-11-01T11:23:25.792Z"
+  },
+  {
+    "id": "e6faed31-ab24-4ad5-a1c0-41d344a06724",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "To ważne ograniczenie — skoro nie da się go zmusić, warto doprecyzować, co uznacie za rozwiązanie w takim przypadku.\n\nPo czym poznasz, że ta sprawa została dla was rozwiązana, mimo że nie możecie zmusić pracownika do zejścia do limitu 5 dni?",
+    "seq": 12,
+    "createdAt": "2026-11-01T11:23:45.476Z"
+  },
+  {
+    "id": "bd027d48-1ad4-4fdd-bf04-12b9e1970b2a",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "albo po poznaniu powodu niechęci zaplanowania 2 dni urlopu albo po ich zaplanowaniu i osiągnięciu uzgodnionego limitu",
+    "seq": 13,
+    "createdAt": "2026-11-01T11:24:50.260Z"
+  },
+  {
+    "id": "35c52195-1b57-4117-9027-42441761e6ce",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Jasne — to daje już czytelne kryterium rozwiązania sprawy.",
+    "seq": 14,
+    "createdAt": "2026-11-01T11:24:57.295Z"
+  },
+  {
+    "id": "990f609f-ae63-421b-b518-f89ffb548b5f",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Skupiamy się na docelowym stanie tej sytuacji.\n\nCzy celem jest tylko domknięcie tego jednego przypadku, czy też ustalenie, jak postępować przy podobnych sytuacjach w przyszłości?",
+    "seq": 15,
+    "createdAt": "2026-11-01T11:25:11.368Z"
+  },
+  {
+    "id": "6a7ba6de-5dcf-434f-970b-c6b01f958aa2",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "to pierwszy przypadek ale może nie ostatni, wiec dobrze gdybym mial jasny plan na przyszłość co w tej sytuacji robić, jak działać.",
+    "seq": 16,
+    "createdAt": "2026-11-01T11:26:00.155Z"
+  },
+  {
+    "id": "47a3db06-dc9c-4766-884b-92be113c1614",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Rozumiem — dochodzi tu osobny cel: przygotować sposób postępowania na podobne przypadki w przyszłości.",
+    "seq": 17,
+    "createdAt": "2026-11-01T11:26:08.231Z"
+  },
+  {
+    "id": "2bebcb7b-b6f0-4ab8-ae45-4b38984a6960",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Rozumiem — teraz doprecyzujmy, jaki rezultat ma być celem w podobnych sytuacjach.\n\nJaki efekt w takiej sytuacji uznasz za właściwy docelowo: doprowadzenie do tego, żeby pracownik jednak zaplanował nadmiarowe dni, czy przede wszystkim wypracowanie stałej reakcji na przypadki, gdy nie da się go do tego zmusić?",
+    "seq": 18,
+    "createdAt": "2026-11-01T11:26:16.717Z"
+  },
+  {
+    "id": "9022f162-b1a1-4432-87c5-5113c94956e4",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "user",
+    "text": "pierwsze będzie trudne wiec raczej mam na myśli stała reakcje",
+    "seq": 19,
+    "createdAt": "2026-11-01T11:26:56.355Z"
+  },
+  {
+    "id": "111cf715-ef33-488f-8aeb-4b5935197ebb",
+    "sessionId": "light_bd7f275de8d27465c8c4a24fc6f2767ece627516c9c13fe9642cf79cc68dfe4f",
+    "role": "assistant",
+    "text": "Jasne — rozumiem, że priorytetem jest wypracowanie stałej reakcji na podobne sytuacje.",
+    "seq": 20,
+    "createdAt": "2026-11-01T11:27:02.789Z"
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-10-12T11:21:05.625Z",
+  "scopeHash": "ec9790c554f1f131745cb9c1582e70755905c46adf68db66576b97aedc089294",
+  "onlyManifestChanges": [
+    "runDirectory",
+    "rows[*].outDirectory"
+  ],
+  "calls": 33,
+  "newAstraCalls": 0,
+  "reservationSumUsd": 1.3356399999999997,
+  "maxUsd": 1.34,
+  "previousRun": {
+    "runDirectory": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-model-ab/runs/paired-first-live",
+    "status": "unknown",
+    "heldReservationUsd": 0.005056875,
+    "costKnown": false,
+    "calls": 1
+  },
+  "combinedReservationUsd": 1.3406968749999997,
+  "newLimitPlusPreviousReserveUsd": 1.345056875,
+  "falseApprovalRejected": true,
+  "oldApprovalRejected": true,
+  "liveStorageNotCreated": true,
+  "oldLedgerCopyStillBlocks": true,
+  "independentLedgerPermitsReservation": true,
+  "offlineReplay": {
+    "replayed": 33,
+    "planned": 33,
+    "incomplete": [],
+    "unsettled": [],
+    "complete": true,
+    "semanticVerdict": "Replay validates technical preservation, not semantic quality. Never makes API calls."
+  },
+  "previousReplay": {
+    "replayed": 1,
+    "planned": 33,
+    "incomplete": [
+      "vclamp-facilitator-1--gpt-6.1-sol",
+      "vclamp-facilitator-1--gpt-5.4-mini",
+      "vclamp-facilitator-1--gpt-6-luna",
+      "vclamp-classifier-2--gpt-6-luna",
+      "vclamp-facilitator-2--gpt-6.1-sol",
+      "vclamp-facilitator-2--gpt-5.4-mini",
+      "vclamp-facilitator-2--gpt-6-luna",
+      "vclamp-classifier-3--gpt-6-luna",
+      "vclamp-facilitator-3--gpt-6.1-sol",
+      "vclamp-facilitator-3--gpt-5.4-mini",
+      "vclamp-facilitator-3--gpt-6-luna",
+      "vclamp-classifier-4--gpt-6-luna",
+      "vclamp-facilitator-4--gpt-6.1-sol",
+      "vclamp-facilitator-4--gpt-5.4-mini",
+      "vclamp-facilitator-4--gpt-6-luna",
+      "vclamp-classifier-5--gpt-6-luna",
+      "vclamp-facilitator-5--gpt-6.1-sol",
+      "vclamp-facilitator-5--gpt-5.4-mini",
+      "vclamp-facilitator-5--gpt-6-luna",
+      "vclamp-classifier-6--gpt-6-luna",
+      "vclamp-facilitator-6--gpt-6.1-sol",
+      "vclamp-facilitator-6--gpt-5.4-mini",
+      "vclamp-facilitator-6--gpt-6-luna",
+      "vclamp-classifier-7--gpt-6-luna",
+      "vclamp-facilitator-7--gpt-6.1-sol",
+      "vclamp-facilitator-7--gpt-5.4-mini",
+      "vclamp-facilitator-7--gpt-6-luna",
+      "supplement-sensor-7--gpt-6-luna",
+      "supplement-multi-3--gpt-6-luna",
+      "supplement-v-clamp-1--gpt-6-luna",
+      "supplement-budget-4--gpt-6-luna",
+      "supplement-light-stable-2--gpt-6-luna"
+    ],
+    "unsettled": [
+      "vclamp-classifier-1--gpt-6-luna"
+    ],
+    "complete": false,
+    "semanticVerdict": "Replay validates technical preservation, not semantic quality. Never makes API calls."
+  },
+  "networkCalls": 0,
+  "approvedFileCreated": false
+}

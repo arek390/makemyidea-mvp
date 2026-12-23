@@ -1,0 +1,43 @@
+{
+  "id": "resp_096808657b25bc26016ae50d47a59887d2be2b3312d2cfb821",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9098,
+    "input_tokens_details": {
+      "cache_write_tokens": 5835,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 192,
+    "output_tokens_details": {
+      "reasoning_tokens": 96
+    },
+    "total_tokens": 9290
+  },
+  "output": [
+    {
+      "id": "rs_096808657b25bc26016ae50d4a118087d2aa0a3ce5adc5500b",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5Q1Mg3KrbcVo5v6VgNXapnrSA2r7xO0_8wfMqJAWpuDraZlHiUMAdQLbv2fjBJUDDNwRYl9pNkjetNnpQLkGeIT9cbfBZVGhSIvBEFbZtcOqqB99gYrB0GFqnHLyDDQGlQGip9Gho9lIXcagwBhW5hKEZwX8vOeR978z-ZtUsCmGvTS46xW9i8FEh7Fe77id7fZ21H47EcE3wV4OAtksNp5y3RI3-FQtqFvhfwJdkPnlRcO0XQfLPJ3SbjgUCyMdjZXijnwWWn9izRSbVK0nt144tJp92zwQQ2lcDs2K5_uLyKitydUO11FhyWVoBdTe9EEtZ7zJfNih8Bq4VjXJDXo-zoLdA2Z-ynD4nMk-HD80uOjRZr52siYy9giwM16CAS47QjWByHQijCyUqT0Pw2ggNO6L0za2_oyTspLIBVmlsNKiV3T5ns1S3meK-xJkSpxtafqjNyhps9nl9H45rricrp-UV2qYYZr8UE9oDYqbMhMdStnS_-bep_roUB3ZzEUjqqjn0gGcuB_rzfQ7Tflv9pnBe3z9tB9RhaJSQpUZW0KGmkTTnYSkZnaF1B7paGULB67vA_yb6f3Ut-s91Jex2LL4ApTGFqiqeybCZ1zdDPZRVHyWnC5qrwcvpLgNqTb7j6mXt5JFlmx1S4RGRboNVHJx9AVSIrIvesmbqgqIFHN6vsOsczCzkrx-OLnUVarIyWhW_ASPRKkKADepxY8U98CQRxtZsEhgJUcUJ4L176b-42-3Gch8y3V9tIeQeeQlgqviDxxuLNRBkeGLkcEKEVoAi_1XA5WRRdu8Ox60hsAYKY8TLNyN2_WKYMR8nsKzdxyRfKo4TEAud-na8XPAKxr4ZXLl4nGUvYEPzRCEzxH-7X-KFxtPXk8d8lGZLAubAvKSJb9JJvd_jdJDEcdnTtHun3UeXsaObkB72bEhBt-dhyIIoU2wqEbz-reffgNRBUiqYUGrbY0XpKao_0KnI2dqwJgjilgWDkaNUW8WyJfqYUYKQgDgnA5rVQltPhQqM3eRRSgHsqvyoM2GcGJZukyO4Jlnv5dssK7aYukW6POQjXTecP8CeP7BJf_pEOv5-DKQdX3DjLYhrK2iXXi41NrTFrJi2mS3npRJbCXRyfE4ND6iDzkc5lP_j5o48VAo1rBACoF9G3zm--rFWoGTjaF0m5Bi1IFx3bve80eyK81AONHUp8Y-jn-SaOcawAhPGOo7KDc_8m8jyS9w2x4qKpcv4h3M-3brZJkRS25-HQHpUiG0BbSUkPnyBWZuh2tmfp9bsNvMKzx3Ty5HlIMone6Czf3CxMQTjsdyyd2lA5IG2DqM5p-6Nf8VrzthEcL1p1Ili9tuu0eTzZXuDCw98wT6pseaZBguqQs467wESiUhb7Clh6t4WFuLf0D_m2rDFEC8-5dL_fwGuwHakVPF9Spsj_LfuHgLiGY6AzKpzXsa-A1UOZlsgZVdAI4t9FNk23V_zAjFaUSgYjpBPtGic95cZX4a6-_xY24K-0hxUQF__VcWA0mEmV5B6R5sbrJFkC2L5ORnMjygil57dXFsWtYjp4Xx5A3QwvPYJ1WKmNEdUU7wkxUDlD0fW8HbUh8xY4fvsZW_b_zebXkkn9PlQw74zLqmVsJeLejT-hPo0qGeVy1COr3wHuAfsuI6iGgDITqiHHO1wXmVGqzTmTjlSIsKrSaG_VMZNew1l3-kPTHQrYFZTNkzuo7kT3mwmrRcmdnhccC433fslpBB4sUtO5mtWlcJ-vp8I9Es5mvD1qD_EOSy5Omg3i2UN9_F32L-w3VE4czK6tTzsBit72-TAyMxkJnQ9uWa0sQdyyPDX5g3-70KCF3nYQ9Q-fh7XpytlIvyhdjoxS8A-a_2QWCMHoC6Dgqb6M9vY6Y9x8LahsWgtx5tapt3wI-5KPeG1ASHobUOJkvxxrOf2x0Je4NtvryKcCFtLh3sC-moxO7egL_FarBNODmCrgc93F2yzVLLgO9B77jJv_2vK3CBdO7DgeyuOVqxZG8SU3VlfX1TOx4wmMXr8GwPZXhQOt7nT9a8dfhbevohbOj0fJ0qdM3qQZG97BJms0neJvEG_tB6qUUKZO2wGF77xBsqUFOTsAZcKTSL-hFBkLxr_GUO4N7R8YnaefQUseIFlxupXA_MyctfsKmsp-F-3Anv6SjMxLbV2vT_6CHGNnL8z8-CZ9qJpeUUcSCgw4R3PN0ptwWdrg3Gv-WwVGnNRWCmcOSksvIg4S2CEjABIi2Jn6uygI8q8wDxOuhE7-6IlbRCuj-ydd3IUH6_UCWZUVh2SQtUXwwf8oLTItZCg-XoZap0SqS67HDaVwGZReJzLJGWbgOzB3qhvOA-yIyN7mhbyH0E9YxUPW5C2W9z8l_ILbnUef65LrNCwbepqvm9Qn3BuIb7Nslo4gqSdtBvU8PAfwThsUvQkshGp9ZafFHb_LMXxZutkQIXmmE6dFWFPknn33m7oXhgLiyx78clVenRpU_Zn1aMQVOoaxAuHjcl4iKXRb0kYgBFQ8dajjYdFlviqgf_XIuR1iojiudFcZ90yqgL5koSeciShS1Pn5L5miDeaI42tB3UJOLjLmfzBljHUaScg-sNcGk839wYIPITBffdFMqDjjDx485jwIxYlBRSBZ4Lm0MCjHSd2F1AZTCTPhq9zJdgMkVyppHJHFUpaZTFEKAlZE9t1GrF7GwOkgSRR-68cRH-CEqdKS_bXNfO5l4K09d5frSjWxtYxs2P9vsbYVQN",
+      "summary": []
+    },
+    {
+      "id": "msg_096808657b25bc26016ae50d4b67ac87d2ac4bbbf80328430a",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Przy tej samej orientacji śruby wartości momentu, przy których czujnik po przeciwnej stronie dochodzi do zera, są raczej podobne między próbami.\",\"category\":\"asIs\",\"context\":\"Powtarzalność momentu osiągania zera przez czujnik po przeciwnej stronie śruby.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

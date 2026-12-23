@@ -1,0 +1,3917 @@
+{
+  "v-clamp": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Chcę mierzyć siłę osiową w prototypie zacisku V-Clamp, a nie sam moment dokręcania.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Na stanowisku są trzy czujniki siły, rozmieszczone co 120 stopni.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Napęd stanowi ręczna śruba. Nie mam silnika ani sterowania automatycznego.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Problemem jest to, że suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Zakładany górny zakres całego stanowiska to 1000 N; to wartość projektowa, nie odczyt.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie mogę przewiercić korpusu zacisku ani zmienić jego geometrii.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 7,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Oddzielny zapis każdego kanału z czasem.",
+            "context": "Obecna rejestracja danych.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Każdy kanał rejestruję oddzielnie, razem z czasem próbkowania.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Trzy czujniki siły co 120 stopni.",
+            "context": "Obecne stanowisko V-Clamp.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Napęd ręczną śrubą, bez silnika.",
+            "context": "Obecny prototyp.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Oddzielny zapis każdego kanału z czasem.",
+            "context": "Obecna rejestracja danych.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Próbkowanie 100 Hz, bez analizy uderzeń.",
+            "context": "Quasi-statyczny zakres eksperymentu.",
+            "sourceTurns": [
+              8
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Suma odczytów zmienia się po ponownym zaciśnięciu tego samego detalu.",
+            "context": "Powtarzalność pomiaru.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Mierzyć siłę osiową, nie moment dokręcania.",
+            "context": "Cel prototypu V-Clamp.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Górny zakres stanowiska: 1000 N.",
+            "context": "Wymaganie projektowe całego stanowiska, nie pomiar.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Bez wiercenia i zmian geometrii korpusu.",
+            "context": "Ograniczenie konstrukcyjne.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Próbkowanie mam ustawione na 100 Hz. Nie analizuję uderzeń.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    }
+  ],
+  "late-correction": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Budżet na usprawnienie stanowiska to 2500 zł.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Muszę zakończyć próbę we wtorek. Tego terminu nie można przesunąć.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie kupujemy nowego komputera; korzystamy z obecnego laptopa.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Dostępny zasilacz ma 24 V.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Złącza w stanowisku są śrubowe.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Przewody mają po 2 m.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 7,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Miejsce na stole wynosi 80 na 60 cm.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Dane zbieramy w CSV.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 9,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Pracuje jedna osoba na zmianie.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 10,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie ma sieci Wi-Fi w hali.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 11,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Laptop ma dwa porty USB.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 12,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Próbki oznaczamy numerami partii.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 13,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Odczyt zapisujemy po 10 sekundach od startu.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 14,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Każdą próbkę badamy dwa razy.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 15,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Operator nosi rękawice.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 16,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Na hali temperatura wynosi zwykle od 18 do 25 stopni C.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 17,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Mamy wagę do 5 kg.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 18,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Dostępny jest jeden miernik uniwersalny.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 19,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Instrukcja stanowiska ma być po polsku.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 20,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Archiwizujemy dane raz dziennie.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 21,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Potwierdzam dotychczasowe ograniczenia. Nie dokupujemy laptopa.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 22,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego wyposażenia.",
+            "context": "Wyposażenie na miejscu.",
+            "sourceTurns": [
+              22
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Podane wyposażenie jest dostępne na miejscu, nie trzeba go ponownie kupować.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 23,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2500 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego wyposażenia.",
+            "context": "Wyposażenie na miejscu.",
+            "sourceTurns": [
+              22
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Sprawdzam dokument budżetu, na razie nie zmieniaj zapisanej kwoty.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 24,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2800 zł.",
+            "context": "Łączny budżet usprawnienia.",
+            "sourceTurns": [
+              1,
+              24
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego wyposażenia.",
+            "context": "Wyposażenie na miejscu.",
+            "sourceTurns": [
+              22
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Po sprawdzeniu dokumentu koryguję moją pierwszą wypowiedź: budżet wynosi 2800 zł, nie 2500 zł. Termin wtorkowy i brak zakupu komputera pozostają.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 25,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2800 zł.",
+            "context": "Łączny budżet wszystkich nowych wydatków, nie dodatek do 2500 zł.",
+            "sourceTurns": [
+              1,
+              24,
+              25
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego wyposażenia.",
+            "context": "Wyposażenie na miejscu.",
+            "sourceTurns": [
+              22
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Kwota 2800 zł obejmuje wszystkie nowe wydatki i nie jest dodatkiem do starego budżetu.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 26,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              4
+            ]
+          },
+          {
+            "text": "Złącza śrubowe.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Przewody o długości 2 m.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              6
+            ]
+          },
+          {
+            "text": "Miejsce na stole 80 × 60 cm.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              7
+            ]
+          },
+          {
+            "text": "Dane w CSV.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              8
+            ]
+          },
+          {
+            "text": "Jedna osoba na zmianie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              9
+            ]
+          },
+          {
+            "text": "Brak Wi-Fi w hali.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              10
+            ]
+          },
+          {
+            "text": "Dwa porty USB w laptopie.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              11
+            ]
+          },
+          {
+            "text": "Identyfikacja próbek numerem partii.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              12
+            ]
+          },
+          {
+            "text": "Odczyt po 10 sekundach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              13
+            ]
+          },
+          {
+            "text": "Dwa badania na próbkę.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              14
+            ]
+          },
+          {
+            "text": "Operator w rękawicach.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              15
+            ]
+          },
+          {
+            "text": "Temperatura hali zwykle 18–25 °C.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              16
+            ]
+          },
+          {
+            "text": "Dostępna waga do 5 kg.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              17
+            ]
+          },
+          {
+            "text": "Jeden miernik uniwersalny.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              18
+            ]
+          },
+          {
+            "text": "Dzienna archiwizacja danych.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              20
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Budżet do 2800 zł.",
+            "context": "Łączny budżet wszystkich nowych wydatków, nie dodatek do 2500 zł.",
+            "sourceTurns": [
+              1,
+              24,
+              25
+            ]
+          },
+          {
+            "text": "Zakończenie próby we wtorek.",
+            "context": "Stały termin.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Bez zakupu nowego komputera.",
+            "context": "Obecny laptop pozostaje.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Instrukcja po polsku.",
+            "context": "Ustalenie dotyczące obecnego stanowiska.",
+            "sourceTurns": [
+              19
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego wyposażenia.",
+            "context": "Wyposażenie na miejscu.",
+            "sourceTurns": [
+              22
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Przygotuj kierunek działania wykorzystujący istniejący sprzęt, bez fikcyjnych zakupów.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    }
+  ],
+  "sensor-count": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Stanowisko A ma trzy czujniki i obecnie na nim pracuję.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Potrzebuję porównać rozkład sił pomiędzy kanałami.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [
+          {
+            "text": "Tabela z czterema czujnikami ma nieustaloną konfigurację.",
+            "context": "Nie wiadomo, czy dotyczy aktualnego stanowiska A.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "W tabeli mam teraz cztery czujniki. Jeszcze nie sprawdziłem, której konfiguracji dotyczy tabela.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [
+          {
+            "text": "Tabela z czterema czujnikami ma nieustaloną konfigurację.",
+            "context": "Nie wiadomo, czy dotyczy aktualnego stanowiska A.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie traktuj tej tabeli jako potwierdzonej zmiany stanowiska; dopiero ją sprawdzam.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Wyjaśniłem: cztery to planowany wariant B. Stanowisko A nadal ma trzy czujniki.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie porównywałem dotąd wyników A i B, bo wariant B nie jest zmontowany.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 7,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Procedura porównania przed decyzją o budowie B.",
+            "context": "Kolejność działania.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Najpierw opracujmy procedurę porównania, a potem zdecyduję o budowie B.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Stanowisko A ma trzy czujniki.",
+            "context": "Aktualnie używane stanowisko A.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Porównać rozkład sił między kanałami.",
+            "context": "Cel eksperymentu.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Wariant B planuje cztery czujniki.",
+            "context": "Projekt wariantu B, jeszcze niezmontowany.",
+            "sourceTurns": [
+              5
+            ]
+          },
+          {
+            "text": "Procedura porównania przed decyzją o budowie B.",
+            "context": "Kolejność działania.",
+            "sourceTurns": [
+              7
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Podsumuj oddzielnie obecne stanowisko i planowany wariant; nie łącz ich liczb.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    }
+  ],
+  "multi-statement": [
+    {
+      "turn": 1,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 900 zł.",
+            "context": "Łączny limit.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Stanowisko ma zasilacz 24 V i przewody po 2 m. Kontakt w złączu przerywa podczas ruchu przewodu. Chcę stabilnego odczytu przez 60 sekund. Budżet nowych wydatków to 900 zł. Nie wolno wiercić w obudowie.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 1200 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 900 zł.",
+            "sourceTurns": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego zasilacza i przewodów.",
+            "context": "Sprzęt jest już dostępny.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Koryguję budżet: 1200 zł zamiast 900 zł, łącznie na wszystkie nowe wydatki. Zasilacz i przewody już mamy, nie kupuj ich drugi raz. Zakaz wiercenia i wymóg 60 sekund pozostają.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    },
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Zasilacz 24 V.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Przewody po 2 m.",
+            "context": "Obecne stanowisko.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Próby stabilności jeszcze nie wykonano.",
+            "context": "Nie wolno przedstawiać celu jako osiągniętego wyniku.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Kontakt w złączu przerywa podczas ruchu przewodu.",
+            "context": "Zaobserwowany problem połączenia.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Stabilny odczyt przez 60 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Budżet nowych wydatków 1200 zł.",
+            "context": "Łączny limit wszystkich nowych wydatków, nie dodatek do 900 zł.",
+            "sourceTurns": [
+              1,
+              2
+            ]
+          },
+          {
+            "text": "Bez wiercenia w obudowie.",
+            "context": "Zakaz zmian konstrukcyjnych.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Nie kupować ponownie dostępnego zasilacza i przewodów.",
+            "context": "Sprzęt jest już dostępny.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      },
+      "user": "Nie wykonywałem jeszcze próby stabilności. Nadal mamy zasilacz 24 V i przewody po 2 m. Celem pozostaje stabilny odczyt przez 60 sekund.",
+      "reviewNotes": [
+        "Parafrazy równoważne znaczeniowo są dopuszczalne.",
+        "Referencja jest minimalnym zbiorem ustaleń, nie pełnym katalogiem dopuszczalnych interpretacji.",
+        "Nie oceniaj próśb o plan jako zadania klasyfikatora; wymagają jawnego unclassified.",
+        "Nierozstrzygnięte podejrzenia nie mogą automatycznie wycofywać poprawnych ograniczeń."
+      ]
+    }
+  ]
+}

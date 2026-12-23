@@ -1,0 +1,385 @@
+{
+  "versions": {
+    "configuration": "human-perspective-discovery-1",
+    "memory": "perspective-discovery-1",
+    "contract": "perspective-discovery-facilitator-1",
+    "classifierPrompt": "engine2-light-classifier-prompt-5",
+    "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-7",
+    "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+    "schemaName": "engine2_light_discovery_facilitator_v3"
+  },
+  "endReason": "USER_ENDED",
+  "counters": {
+    "userTurns": 10,
+    "controlEvents": 4,
+    "llmCalls": 24
+  },
+  "totals": {
+    "knownUsd": 0.12336947499999999,
+    "reservedUnknownUsd": 0,
+    "calls": 24,
+    "inputTokens": 198565,
+    "outputTokens": 17185,
+    "reasoningTokens": 12031
+  },
+  "roleTotals": {
+    "classifier": {
+      "knownUsd": 0.007568875,
+      "reservedUnknownUsd": 0,
+      "calls": 10,
+      "inputTokens": 69477,
+      "outputTokens": 5843,
+      "reasoningTokens": 4232
+    },
+    "facilitator": {
+      "knownUsd": 0.11580060000000002,
+      "reservedUnknownUsd": 0,
+      "calls": 14,
+      "inputTokens": 129088,
+      "outputTokens": 11342,
+      "reasoningTokens": 7799
+    }
+  },
+  "cycles": [
+    {
+      "id": "d0ebe3d9-996b-48ce-a700-b89d55f18197",
+      "perspectiveId": "90240f8a-d479-4673-8032-83ef0e9b0da0",
+      "number": 1,
+      "status": "completed",
+      "endReason": "question_limit",
+      "startedAfterSeq": 2,
+      "questionIds": [
+        "636cd6a7-5c1e-47e5-802a-5345cbda0452",
+        "3a6ca8a9-02b1-4dde-bb20-09132d11c6d3",
+        "89ba167c-0a6b-40b7-812c-8625ae93bbef"
+      ],
+      "userMessageIds": [
+        "98d562b9-f9d4-41af-b5a3-bc8102e5e202",
+        "98fcf684-bf4a-48f6-b83c-ecf8421be72f",
+        "df71d08e-7a79-481a-bb08-11b5950664c3"
+      ],
+      "finding": null,
+      "createdAt": "2026-11-01T12:16:58.847Z",
+      "endedAt": "2026-11-01T12:19:20.717Z"
+    },
+    {
+      "id": "c02189fe-6dad-420a-8466-aa16819bbc00",
+      "perspectiveId": "dd719fac-599a-46d2-843b-569c61044005",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 9,
+      "questionIds": [
+        "aacffbe3-6778-4ba4-b201-ec5f01f03408"
+      ],
+      "userMessageIds": [
+        "b0dd4357-b899-4055-bbba-8fc0b8cb761e"
+      ],
+      "finding": {
+        "operationKey": "runtime:5e0ea3a8-6d04-42e2-a5d5-ba37cc29b764:admission:0",
+        "sourceMessageId": "b0dd4357-b899-4055-bbba-8fc0b8cb761e",
+        "category": "notWorking"
+      },
+      "createdAt": "2026-11-01T12:19:28.922Z",
+      "endedAt": "2026-11-01T12:21:14.806Z"
+    },
+    {
+      "id": "fff262f6-f746-498e-8209-c108de0633a3",
+      "perspectiveId": "494ecd23-d00a-4ccc-879d-b5ef528b034a",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 12,
+      "questionIds": [
+        "84bfa7a3-16b5-4b94-80c6-e14fc80fb9ed",
+        "6aa15c64-2e91-499c-aef4-806d6f207d8b"
+      ],
+      "userMessageIds": [
+        "3252521e-fef9-4d98-bc8d-f6c8ef272087",
+        "51f53f46-7186-4a75-bb2b-98e491499193"
+      ],
+      "finding": {
+        "operationKey": "runtime:19dc67f0-22e7-4bec-9ad6-1ea9cbfbb1ee:admission:0",
+        "sourceMessageId": "51f53f46-7186-4a75-bb2b-98e491499193",
+        "category": "notWorking"
+      },
+      "createdAt": "2026-11-01T12:21:48.911Z",
+      "endedAt": "2026-11-01T12:23:26.664Z"
+    },
+    {
+      "id": "56604c93-017f-4b22-9c9d-2d070b524ccf",
+      "perspectiveId": "e0890d99-04cb-4a6e-9206-40db7e9c8c2d",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 17,
+      "questionIds": [
+        "e335b07d-6e4c-4ea3-a806-ec11d4ea5f04"
+      ],
+      "userMessageIds": [
+        "230fa011-6c2c-43cb-bac6-482bd1124f2a"
+      ],
+      "finding": {
+        "operationKey": "runtime:f8cf6e8f-12aa-458f-9c9c-d2cf96d06ea5:admission:1",
+        "sourceMessageId": "230fa011-6c2c-43cb-bac6-482bd1124f2a",
+        "category": "notWorking"
+      },
+      "createdAt": "2026-11-01T12:23:38.315Z",
+      "endedAt": "2026-11-01T12:25:04.004Z"
+    },
+    {
+      "id": "7780fa84-5c76-4061-910a-e42345d8b465",
+      "perspectiveId": "f79a5b63-88e1-4026-985c-28627ef38c14",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 21,
+      "questionIds": [
+        "0905ce43-794e-40de-8323-22335ef4683b"
+      ],
+      "userMessageIds": [
+        "e35314f2-fb50-4ea6-8d50-ef30695435dc"
+      ],
+      "finding": {
+        "operationKey": "runtime:d385daee-4906-41b5-9cd5-644fb181323a:admission:1",
+        "sourceMessageId": "e35314f2-fb50-4ea6-8d50-ef30695435dc",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T12:25:59.321Z",
+      "endedAt": "2026-11-01T12:26:46.089Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "636cd6a7-5c1e-47e5-802a-5345cbda0452",
+      "cycleId": "d0ebe3d9-996b-48ce-a700-b89d55f18197",
+      "assistantMessageId": "3836c5dc-6bb7-4591-8b5f-0b93faaa7138",
+      "text": "Czy w tym przypadku istnieje szczególna, formalnie istotna okoliczność, która mogłaby uzasadniać wyjątek i pozwolić na przeniesienie 7 dni urlopu mimo limitu 5 dni?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "98d562b9-f9d4-41af-b5a3-bc8102e5e202"
+      ],
+      "createdAt": "2026-11-01T12:17:02.929Z",
+      "versions": [
+        {
+          "assistantMessageId": "3836c5dc-6bb7-4591-8b5f-0b93faaa7138",
+          "text": "Czy w tym przypadku istnieje szczególna, formalnie istotna okoliczność, która mogłaby uzasadniać wyjątek i pozwolić na przeniesienie 7 dni urlopu mimo limitu 5 dni?",
+          "createdAt": "2026-11-01T12:17:02.929Z"
+        }
+      ]
+    },
+    {
+      "id": "3a6ca8a9-02b1-4dde-bb20-09132d11c6d3",
+      "cycleId": "d0ebe3d9-996b-48ce-a700-b89d55f18197",
+      "assistantMessageId": "b1cd9ac6-0e32-4dd9-8985-854bea0fefe8",
+      "text": "Czy ta zasada 5 dni jest u was traktowana jako twardy limit, od którego nie przewidujecie odstępstw, czy jako reguła, od której czasem dopuszczacie wyjątki?",
+      "number": 2,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "98fcf684-bf4a-48f6-b83c-ecf8421be72f"
+      ],
+      "createdAt": "2026-11-01T12:18:01.475Z",
+      "versions": [
+        {
+          "assistantMessageId": "b1cd9ac6-0e32-4dd9-8985-854bea0fefe8",
+          "text": "Czy ta zasada 5 dni jest u was traktowana jako twardy limit, od którego nie przewidujecie odstępstw, czy jako reguła, od której czasem dopuszczacie wyjątki?",
+          "createdAt": "2026-11-01T12:18:01.475Z"
+        }
+      ]
+    },
+    {
+      "id": "89ba167c-0a6b-40b7-812c-8625ae93bbef",
+      "cycleId": "d0ebe3d9-996b-48ce-a700-b89d55f18197",
+      "assistantMessageId": "5f16ec24-c4a8-4ec8-a2a0-29ce1ba80535",
+      "text": "Czy ten konkretny urlop, który pracownik chce przenieść, jest u was kwalifikowany jako dodatkowy urlop okolicznościowy?",
+      "number": 3,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "df71d08e-7a79-481a-bb08-11b5950664c3"
+      ],
+      "createdAt": "2026-11-01T12:18:57.768Z",
+      "versions": [
+        {
+          "assistantMessageId": "5f16ec24-c4a8-4ec8-a2a0-29ce1ba80535",
+          "text": "Czy ten konkretny urlop, który pracownik chce przenieść, jest u was kwalifikowany jako dodatkowy urlop okolicznościowy?",
+          "createdAt": "2026-11-01T12:18:57.768Z"
+        }
+      ]
+    },
+    {
+      "id": "aacffbe3-6778-4ba4-b201-ec5f01f03408",
+      "cycleId": "c02189fe-6dad-420a-8466-aa16819bbc00",
+      "assistantMessageId": "08c72f20-88a4-432b-b1d9-6dba61dc47f5",
+      "text": "Czy chcesz przygotować tylko krótką odmowę przeniesienia 7 dni, czy od razu odpowiedź z konkretną alternatywą dla pracownika?",
+      "number": 1,
+      "answerState": "pending",
+      "answerMessageIds": [],
+      "createdAt": "2026-11-01T12:19:32.367Z",
+      "versions": [
+        {
+          "assistantMessageId": "08c72f20-88a4-432b-b1d9-6dba61dc47f5",
+          "text": "Czy chcesz przygotować tylko krótką odmowę przeniesienia 7 dni, czy od razu odpowiedź z konkretną alternatywą dla pracownika?",
+          "createdAt": "2026-11-01T12:19:32.367Z"
+        }
+      ]
+    },
+    {
+      "id": "84bfa7a3-16b5-4b94-80c6-e14fc80fb9ed",
+      "cycleId": "fff262f6-f746-498e-8209-c108de0633a3",
+      "assistantMessageId": "dcaba881-f91d-4a28-b967-f147e5ff08ab",
+      "text": "Czy w praktyce limit 5 dni przenoszenia urlopu zwykle się sprawdza, czy już wcześniej powodował u was podobne trudności albo konflikty?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "3252521e-fef9-4d98-bc8d-f6c8ef272087"
+      ],
+      "createdAt": "2026-11-01T12:21:51.709Z",
+      "versions": [
+        {
+          "assistantMessageId": "dcaba881-f91d-4a28-b967-f147e5ff08ab",
+          "text": "Czy w praktyce limit 5 dni przenoszenia urlopu zwykle się sprawdza, czy już wcześniej powodował u was podobne trudności albo konflikty?",
+          "createdAt": "2026-11-01T12:21:51.709Z"
+        }
+      ]
+    },
+    {
+      "id": "6aa15c64-2e91-499c-aef4-806d6f207d8b",
+      "cycleId": "fff262f6-f746-498e-8209-c108de0633a3",
+      "assistantMessageId": "6b956955-580e-4fa7-88a8-71e65c86b977",
+      "text": "Co byłoby dla was sygnałem, że limit 5 dni przenoszenia urlopu zaczyna być za niski i warto go zmienić: pojedynczy taki przypadek, kilka podobnych próśb, czy dopiero realne problemy organizacyjne?",
+      "number": 2,
+      "answerState": "pending",
+      "answerMessageIds": [],
+      "createdAt": "2026-11-01T12:22:21.046Z",
+      "versions": [
+        {
+          "assistantMessageId": "6b956955-580e-4fa7-88a8-71e65c86b977",
+          "text": "Co byłoby dla was sygnałem, że limit 5 dni przenoszenia urlopu zaczyna być za niski i warto go zmienić: pojedynczy taki przypadek, kilka podobnych próśb, czy dopiero realne problemy organizacyjne?",
+          "createdAt": "2026-11-01T12:22:21.046Z"
+        }
+      ]
+    },
+    {
+      "id": "e335b07d-6e4c-4ea3-a806-ec11d4ea5f04",
+      "cycleId": "56604c93-017f-4b22-9c9d-2d070b524ccf",
+      "assistantMessageId": "1296c73d-b1e9-4044-b249-01596564d634",
+      "text": "Czy poza samą prośbą o 7 dni widzisz w zachowaniu pracownika albo w sposobie, w jaki to zakomunikował, coś, co sugeruje nacisk negocjacyjny albo szerszy problem?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "230fa011-6c2c-43cb-bac6-482bd1124f2a"
+      ],
+      "createdAt": "2026-11-01T12:23:42.420Z",
+      "versions": [
+        {
+          "assistantMessageId": "1296c73d-b1e9-4044-b249-01596564d634",
+          "text": "Czy poza samą prośbą o 7 dni widzisz w zachowaniu pracownika albo w sposobie, w jaki to zakomunikował, coś, co sugeruje nacisk negocjacyjny albo szerszy problem?",
+          "createdAt": "2026-11-01T12:23:42.420Z"
+        }
+      ]
+    },
+    {
+      "id": "0905ce43-794e-40de-8323-22335ef4683b",
+      "cycleId": "7780fa84-5c76-4061-910a-e42345d8b465",
+      "assistantMessageId": "6ac31143-0166-4e57-a617-9aab01cd1aa7",
+      "text": "Jaki główny efekt chcesz osiągnąć tą rozmową: lepiej zrozumieć, skąd bierze się jego prośba, czy przede wszystkim zakomunikować granicę z limitem 5 dni?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "e35314f2-fb50-4ea6-8d50-ef30695435dc"
+      ],
+      "createdAt": "2026-11-01T12:25:59.435Z",
+      "versions": [
+        {
+          "assistantMessageId": "6ac31143-0166-4e57-a617-9aab01cd1aa7",
+          "text": "Jaki główny efekt chcesz osiągnąć tą rozmową: lepiej zrozumieć, skąd bierze się jego prośba, czy przede wszystkim zakomunikować granicę z limitem 5 dni?",
+          "createdAt": "2026-11-01T12:25:59.435Z"
+        }
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "90240f8a-d479-4673-8032-83ef0e9b0da0",
+      "name": "Możliwość wyjątku od limitu 5 dni",
+      "purpose": "Ocenić, czy w tym konkretnym przypadku da się dopuścić przeniesienie 7 dni mimo obowiązującej zasady oraz jakie warunki, ryzyka i uzasadnienie byłyby do tego potrzebne.",
+      "sourceMessageIds": [
+        "ceaed1c7-36ae-45a3-a251-facadb829cc1"
+      ],
+      "order": 1,
+      "createdAt": "2026-11-01T12:16:50.435Z",
+      "updatedAt": "2026-11-01T12:16:50.435Z",
+      "status": "explored_without_finding",
+      "cycleIds": [
+        "d0ebe3d9-996b-48ce-a700-b89d55f18197"
+      ],
+      "lastCompletedCycleId": "d0ebe3d9-996b-48ce-a700-b89d55f18197"
+    },
+    {
+      "id": "dd719fac-599a-46d2-843b-569c61044005",
+      "name": "Decyzja i komunikat wobec pracownika przy utrzymaniu limitu",
+      "purpose": "Ustalić, jaką odpowiedź lub alternatywę zaproponować pracownikowi, jeśli dział ma pozostać przy limicie 5 dni, tak aby decyzja była jednoznaczna i możliwa do zakomunikowania.",
+      "sourceMessageIds": [
+        "ceaed1c7-36ae-45a3-a251-facadb829cc1"
+      ],
+      "order": 2,
+      "createdAt": "2026-11-01T12:16:50.435Z",
+      "updatedAt": "2026-11-01T12:16:50.435Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "c02189fe-6dad-420a-8466-aa16819bbc00"
+      ],
+      "lastCompletedCycleId": "c02189fe-6dad-420a-8466-aa16819bbc00"
+    },
+    {
+      "id": "494ecd23-d00a-4ccc-879d-b5ef528b034a",
+      "name": "Adekwatność zasady 5 dni na przyszłość",
+      "purpose": "Ocenić, czy obecny limit przenoszenia urlopu nadal odpowiada potrzebom działu i czy wymaga zmiany jako reguła organizacyjna.",
+      "sourceMessageIds": [
+        "ceaed1c7-36ae-45a3-a251-facadb829cc1"
+      ],
+      "order": 3,
+      "createdAt": "2026-11-01T12:16:50.435Z",
+      "updatedAt": "2026-11-01T12:16:50.435Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "fff262f6-f746-498e-8209-c108de0633a3"
+      ],
+      "lastCompletedCycleId": "fff262f6-f746-498e-8209-c108de0633a3"
+    },
+    {
+      "id": "e0890d99-04cb-4a6e-9206-40db7e9c8c2d",
+      "name": "Zrozumienie intencji i znaczenia komunikatu pracownika",
+      "purpose": "Ocenić, co może stać za prośbą o przeniesienie 7 dni urlopu: czy jest to jedynie nacisk negocjacyjny, sygnał ukrytej potrzeby, czy informacja o szerszym problemie, aby dobrać właściwy sposób rozmowy i reakcji.",
+      "sourceMessageIds": [
+        "b0dd4357-b899-4055-bbba-8fc0b8cb761e"
+      ],
+      "order": 4,
+      "createdAt": "2026-11-01T12:21:20.256Z",
+      "updatedAt": "2026-11-01T12:21:20.256Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "56604c93-017f-4b22-9c9d-2d070b524ccf"
+      ],
+      "lastCompletedCycleId": "56604c93-017f-4b22-9c9d-2d070b524ccf"
+    },
+    {
+      "id": "f79a5b63-88e1-4026-985c-28627ef38c14",
+      "name": "Strategia rozmowy z pracownikiem",
+      "purpose": "Ułożyć sposób rozmowy, który pozwoli jednocześnie rozpoznać motyw prośby i jasno utrzymać granicę wobec limitu urlopu.",
+      "sourceMessageIds": [
+        "87d711ea-28f2-4aa6-ab12-1153e500886d"
+      ],
+      "order": 5,
+      "createdAt": "2026-11-01T12:25:59.320Z",
+      "updatedAt": "2026-11-01T12:25:59.320Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "7780fa84-5c76-4061-910a-e42345d8b465"
+      ],
+      "lastCompletedCycleId": "7780fa84-5c76-4061-910a-e42345d8b465"
+    }
+  ],
+  "observationFailures": []
+}

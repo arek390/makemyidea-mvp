@@ -1,0 +1,9 @@
+{
+  "version": "natural-e2e-browser-approval-1",
+  "approved": false,
+  "scopeHash": "9ccc1518066464b47819c1dd4e8c7f0cc2efa04466cd3d5fd37cf8d0ae499a8c",
+  "maxUsd": 1.08,
+  "maxCalls": 24,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e/data/live-perspectives-browser"
+}

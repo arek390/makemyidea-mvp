@@ -1,0 +1,43 @@
+{
+  "id": "resp_03fcedc68a8d5c02016ae728d6832c87d29e33466fd38cc576",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6974,
+    "input_tokens_details": {
+      "cache_write_tokens": 3461,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 180,
+    "output_tokens_details": {
+      "reasoning_tokens": 90
+    },
+    "total_tokens": 7154
+  },
+  "output": [
+    {
+      "id": "rs_03fcedc68a8d5c02016ae728d7229487d297a1575d1010ff8a",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yjYPKOl9ynLJ46AZ_xjK_z2uym4M63OzCXP3rru5Dg4bYbJBmlzXeQSFjDBcyRvF87zoeA3Z8_bi6kRBCVy49DFS8QPiir3uC4li0Rc6hGKsnzUF8xyLms_idKGdDS1K45v34aBzI7W3y3b38oZu8rnqzGTl_m6K068PHXnayTvM7WDsrIxMK_RZIfRr3MdfC144-zkyzfwO3KL3xZa0AuNWWN9dHo_0_utnCIsoN1d7jg0RRBatLRerV6Wzkl07qnS9LUP87TmhA1hXMg6pEJzON9UH2R10YujVjY-jtFF4APUHt8V3t01mi__hHhLVI6QXaNVOOaFx_gP_3GzFEpUAvzFahVpFBDQVk9JOEGBe55zJg6sFqMf97QJEmWP9OakIhN5an_Edk7XnMoQP_phRhdgd57qh6-lfLyJAAz761967kfYYek1q2lqNkYSLhYBUTTgUQesNk6gj5C9rtXCySIN-gN2DL9LS6Pn8zUrDpknM48MbFEtcSdPtZbpQivLkjrIDcDSWYv-qNfYmxSsMSlEQydfnkzgAuDmDuAwId0Te9Q9EMjdrsavwuQ0rmHNPJcWMdzsyadp8V-8508XPMekLv-TziuxrTSuC9n9jPpMgMnFPbzxQwq2nFlhxldaylGAQQaBPvK-iGlvvK43ifjcPVqpBfW_Ypav3XUxKMz-6MIPNiQxfjTI5K0gJgzaGxp5jO_CIDdDiY_fnlPeQYQqLKUXdiyvOpmvPSLc19yqSx8QGNOG7Fkjp31A5YwpjmnXRak3rZn0c1vvMq8VRT4RX4k91Fpqm-uMKdIPzSPKk4DbKk1GB7rZDPHuu6GQWtvbKNdDJpss6QtAz0G98s-P_fFqslvaMIpia9UFUTz6ZQPaWqZtu-lImdBOS6q7W8mPVHW8reaWCKUQakwBbDYnHP6auXTAZ-f7fgWMbG9bCAC7OuAjs9xJJbi1jg_ewr2_5rxN9tnu8nncqyjcwPr68MesPwFtsGg9nX8TxucqE0xOw4PpLd7LhwV2cj8oz8mcDFtoJZTcUubrXK5RMlHeCR1KtaY5Hy_Rf4GSyfiTkJNAbttmZHVNsV5fDrN3wHbpKWmP-jc1RC564L1wQEoEJj6MjKxqNTyyR8I8osE8wHFckc1K3JmqIBy_i_PXDyWdDbtPdRRcFF4pVdLc3yu-gNKmuShMrhXrXMV2ez5ffR-idxKGhdP9IQ8kuG2MwM7r4PL0WJaNJtYAZ48nYeRjYwj5sShr3lLzfjZgfb6XU-UzZkqYckOfhuIlyugm7sAKM0dGKBCnbEkWUq-u5crUI2D-CWHfTZWj073AZbkJMGTz0kgLhI6BKJwE11S2XMy_cBAQhrqVQ-SbqxRDcjLlj98UBPe0a3szZAnBOZrBseK5VaQ_IRQMo_jL3VsIH5sgTzlSrHU3t9_8UyiB5cyZabUpAay9ATdX4efSoKHUMM2rHE9vMqjskExCvCibrjqmUgMywfZbR4pnrTxhEjDRjMSs76FH2VI-a7aLpfhUdBxAFJaBSE9iHsAZooe6SfSxO-hiorjIpdLCPxzsZHzOh0Dn1baBJvD4LUyn-td3nwtq8WGCLqpwMMOP4UyMNd1FHdDX17e-pXZOa8eHoRNGkfmfLNRli2a5WrD979WFtg39M_uI9WkPzrvPE0Ut1f_8_w8Y5slFNnLl9MZ0IyJOXTLAf1C__rUY68UrFKxFy2UagGbt-O3QRJm88FE9_OPbjYL6cb6tuJpmMLt2a4aElrJXawRHvQfznh-t72dAcDxnra5bVwzUzzrLcQ1xAkl_IRHdcda81M9ZvVFVNW5qbcvtI4j2HVUlmEDk08PlpVogwWu-kVPwH0QZ27iI5D8l70PRNi6ZK2mgRZz_yoz4IOIzRRlsrUQsPqjOrhE0Gz2-mWaMayYW2T4gT8HMqVko-K2NamtxJYkKXLiijO5KTvOH38D5G2iqhn2HU7ni6wmVKgp_6jGeQTY5PjUc8TFA-Acp8CeFKIgsam_UACIBamVrphyCgStuhisvWjokjSsIKo6MzC3fmBvOW4BKwT2Aicwb3CxjCXcGih_eDPhH10HF4cHPfiZQ7S-JLEHefnq7MTSDV_XoXTdd1ajaSUmT3yqLjzC3-E4xtYTD1zbDM9yYkoh55MHvSx4ByYZhHJq6yiuR5YkFxrPuokdNbaSMIwNn3KJYslXS24AkjhUH_Okdhf9iXaqktYNWiyYp4j6nZXE7GbmAGJOE5K7EQCsols-9gA4J4GUXU6le44W1I53O7HPomuWITmNkjZll47m05A-SpsU-A42Jlhtbct90J7OfZO4fvmBzAPkua1cy7rOvKikI__lSl9DFpY45wvRZyMcWy9mye-z3loSZ5XRgwpfodHzpNU5Y_FgZRUfthMbqYRvbA8iSmG02Ybyyd7EF6vsztR3NGXnQQgUTchK7rTbczPUiIQGuFqxbAOVvH0Y9GHGmnaNmsHtPY0gPtdEC_2hYTHa1p77I1sQB1cnAMvNz0C-fh_bXPv-keQ==",
+      "summary": []
+    },
+    {
+      "id": "msg_03fcedc68a8d5c02016ae728d8245087d2b48fc8fba62f9eb6",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik preferuje najpierw samodzielną rozmowę 1:1 z pracownikiem.\",\"category\":\"shouldBe\",\"context\":\"Preferowany sposób rozmowy z pracownikiem w sprawie zastosowania wewnętrznej zasady przenoszenia urlopu.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

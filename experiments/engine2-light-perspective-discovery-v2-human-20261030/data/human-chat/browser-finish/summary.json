@@ -1,0 +1,47 @@
+{
+  "versions": {
+    "configuration": "human-perspective-discovery-1",
+    "memory": "perspective-discovery-1",
+    "contract": "perspective-discovery-facilitator-1",
+    "classifierPrompt": "engine2-light-classifier-prompt-4",
+    "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-2",
+    "facilitatorSchema": "engine2-light-facilitator-schema-discovery-2",
+    "schemaName": "engine2_light_discovery_facilitator_v2"
+  },
+  "endReason": "SERVER_STOPPED",
+  "counters": {
+    "userTurns": 1,
+    "controlEvents": 0,
+    "llmCalls": 2
+  },
+  "totals": {
+    "knownUsd": 0.0084894,
+    "reservedUnknownUsd": 0,
+    "calls": 2,
+    "inputTokens": 8453,
+    "outputTokens": 1702,
+    "reasoningTokens": 636
+  },
+  "roleTotals": {
+    "classifier": {
+      "knownUsd": 0.00043739999999999995,
+      "reservedUnknownUsd": 0,
+      "calls": 1,
+      "inputTokens": 3639,
+      "outputTokens": 715,
+      "reasoningTokens": 311
+    },
+    "facilitator": {
+      "knownUsd": 0.008052,
+      "reservedUnknownUsd": 0,
+      "calls": 1,
+      "inputTokens": 4814,
+      "outputTokens": 987,
+      "reasoningTokens": 325
+    }
+  },
+  "cycles": [],
+  "questions": [],
+  "perspectives": [],
+  "observationFailures": []
+}

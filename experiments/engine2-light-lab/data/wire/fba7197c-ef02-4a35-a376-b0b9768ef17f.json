@@ -1,0 +1,43 @@
+{
+  "id": "resp_0d5489072d26cefd016ae71890852887d2b76b93e86c328d7f",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 7272,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 182,
+    "output_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "total_tokens": 7454
+  },
+  "output": [
+    {
+      "id": "rs_0d5489072d26cefd016ae71891539487d29f0be18d0e5831c0",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xiS8zqF5kiXVLUddLZvpTMtHDGotQvsj3OHM6GWamIkySZKKO7sqRQIjnVHx3ByOLhv8PlTe_WQ7jEIgveIpZLqsvPMKQ__BzjX6I76KlKcWYxCBj9y2yvh0BTmpVU1pp9CEIMBhKqfL4sunLVPBl9qwTyKKenVL9FidiTMjHRxQgLx_xGzXQIwKuF959CqJ7WotJgQPXGmJzLOu-DbvjWiFNVUyBJ-Jt2IwiAtIa7KAg-vAcpAL25ZB9PTtfl0k6IDOT6Ip0DHMPBhqWpVzk01-JnxmEYfOSNNb1zM7ithmxa5Xfuzjgqao3n3Y5EcAC6CJD2TSnZ85z3_hMs3I1Cl7h3DIerYfyI-jrtpUFqVJ_5ngCnUP_Y0gxst1GhFRw0k4texkrLCkcE37wO45oRBceJygpxuPhcwhtczsDkPkfpWLEpQErvVDJB4DL8z_p4-8wDquIefXQFF3biCzZvpjHuAghybRnKT9txCPgRUJLFhzSMm2X18RqChgHSrM2pEnFUEDW8Q8X1z69bnkeWCFXsc6DOJN7Z84d1O7SRFIXWYq6s3U_FQUPqI8Ws0F2lteMpZX17IElT0AbIlAaKM-szzHrSk7g_3YfKaKFtvhD2cfRdCnX7L31lXDf1hYwpn_4JIJs-hW6pV3BIeaXTcswnpRqX7AtJOW1ZUkqFXk0JHT0kyNH5fXWmD8jHanualhYWDMmkynvqr5fUFODKfWU5WZJtDaN4imogKj3Acr9gMt8WBtG0ToefTHUk09cXrbRLiWzTzC-QmJ-_FpFKstq0ciyiy5aCkcyJL2mwkZPQHcKkIBDb85p9BUYbNZIjKwpbkvc4h9dEBCRf2TdiXLFFZWiPkb7qkh1cHxmhYnKByqBscyVQvC3KJDQpjFsibLPCCDrDKgqaeEXRAfJsBogw1HBKQKES_VN0PyYuDse3uuyD774dZjTE6q6bLcDggPZreiOR242v9uxQQ1RmgiRWNEcF1EmHX9KpBcqirODbdJJFPm35g7ZA8W_GU_hQpTW7SW3c_TszwRukP9T9YjTy7YsQiGY3kLfvPQAHxBR8YdsU7emOvDq218xJ3cd74CdVM49aYUuUhJJ8lCFWmKk-MxQFCYz_osTLianX74tCJKbNiWIysIJbnH-77SbcvCQ6PdsP2egHUijoYuz7NzGr6ATmilUhXXqG3A3waMW9GSd8xoHSLrxxKbM40DOaklz2SlevozGPnsB_N42k1Uc63Q3wCWxHsvmW7FAs9NPgiJMCkWt_-g_hhsFe5Z10nxQniHb93zzl0zvEkvCrq9LnQHQOkGqW4Fx3ow1qMMhW-yqbljL9cXbWnwucxd0ARQmqBXhj-3_FnYLZw26Cs-fr3NtCobkT5deFmMmNAmXvXnn29wsxKzx-YQYVZm2cfykGqxz-4IRcaA-kmzw2M0wXCrvn6XYWr4R9hhkZbGyfs_OV1AR_xFwWu4v0naWv_YAvLMdhn2qsKDpzq9XLe6pkQeG_cNRHZOIIat6svd7Ulrt_pS8zTBRFqHY4TM5O7WmHSlBoXg93MDB90hJTUfYz0jaFnbZKIZg-5aT8l_PKFWX6FhMspHrm3VO_H0R0BrAb_y3RnrtMuWhdBVBM744ZOgSyauwfATIE3mhcTTVeHSpoMHtf-X_8m7ZoTc6QVDRGXQQsVrvjxC4LE6qcPXm7iRnIBo_J0EU3yX1db_Ya00dqaLeP-KxtwaAhzpTu7xsVA0kxwXwcV9c1dDAL-fPfdHPdjUbHTNxGbYPEUJO-sJH2ec31FGCRxX4JgmjHoP7gusqM5nNFJ5lwz2IiVBNLH_PIdlUWTdQHsTHK4FSs_ynSp0R90f_pMIRg3EL-NWiKiR-4fe7A0t1GuQSOsiNP_czTQjM1iWUHs4MI3xpsL1tsm1_PNiqmZTr3GIyd9N1zD1AbLJSJT7R4OQFrPZh5PON9SPA8_69u80sUTAdl_joCS8Mc7PkgfDPOWQ55oqxfgZCMBySXR7HiovGBYXSTMARliOGRx_sN-8K1BwAT_YFb4-HTMaLpB4UAh3CPBwHOqJXlZ5l2e8cis-CwLvFfBok-i-bURgujJMr5jz02-uqazRr-KHA1CRr7bND4pJ3humJuy2cKrkOBCjixqtCUeDNnl9iZmkQ_7KpNdTYdGfj1I3phs3gzBV-Y_sQabgYlVV3zZJBwiB1Zy42YgtrPHVtAW2ijja5Eeer-465yJFp4Sj_NaGtEdnv4Oz24O5Oc8W20qeAHXDEyqzOMXfuAKPB0-xSCJEfGaPLCZSV7rAabk7LfGotbGtyWSdOrAyaOyX4EyDWYFiHEhFwLRu1Zr5UqJr9OTPOt5Q9haQYvMsoNxHJjTcJPOpHqvdjHrwxByEL6qB5dOOtk8tp36B1l6G-pLctLaB2lcS735PrbSuAxi-7za5Ofgd8ZKOqrAsRE6Axz2JGItdJcLNXOL-j_7aL-nC1dUcfkJJwgYKHWv9wHq3tSev1lrC9Wq1inCXWHCa0qGStTibTC1EvnFe7KYhWLYgf5VmldD41AtKzY=",
+      "summary": []
+    },
+    {
+      "id": "msg_0d5489072d26cefd016ae71891b1dc87d2b67730f494125e7b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Rozumiem — na ten moment masz tylko zgłoszenie mailowe, więc nie ma jeszcze materiału, który pozwalałby ocenić źródło wycieku. Ten cykl jest zamknięty; jeśli chcesz, możemy przejść do kolejnego kierunku analizy.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

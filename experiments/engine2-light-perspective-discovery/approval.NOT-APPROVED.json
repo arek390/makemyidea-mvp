@@ -1,0 +1,11 @@
+{
+  "version": "human-discovery-approval-1",
+  "approved": false,
+  "scopeHash": "2a1c7458605565872818ad1c63c99b6bfddfcebbd6959994a84c1b8fd040b089",
+  "maxUsd": 1.24,
+  "maxCalls": 26,
+  "maxTurns": 12,
+  "classifierUsd": 0.14,
+  "facilitatorUsd": 1.1,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-perspective-discovery/data/human-chat"
+}

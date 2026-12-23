@@ -1,0 +1,336 @@
+{
+  "versions": {
+    "configuration": "human-perspective-discovery-1",
+    "memory": "perspective-discovery-1",
+    "contract": "perspective-discovery-facilitator-1",
+    "classifierPrompt": "engine2-light-classifier-prompt-5",
+    "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-5",
+    "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+    "schemaName": "engine2_light_discovery_facilitator_v3"
+  },
+  "endReason": "USER_ENDED",
+  "counters": {
+    "userTurns": 8,
+    "controlEvents": 4,
+    "llmCalls": 20
+  },
+  "totals": {
+    "knownUsd": 0.09505224999999999,
+    "reservedUnknownUsd": 0,
+    "calls": 20,
+    "inputTokens": 134718,
+    "outputTokens": 14041,
+    "reasoningTokens": 10682
+  },
+  "roleTotals": {
+    "classifier": {
+      "knownUsd": 0.005297949999999999,
+      "reservedUnknownUsd": 0,
+      "calls": 8,
+      "inputTokens": 48246,
+      "outputTokens": 4994,
+      "reasoningTokens": 3959
+    },
+    "facilitator": {
+      "knownUsd": 0.08975430000000001,
+      "reservedUnknownUsd": 0,
+      "calls": 12,
+      "inputTokens": 86472,
+      "outputTokens": 9047,
+      "reasoningTokens": 6723
+    }
+  },
+  "cycles": [
+    {
+      "id": "e5ce653f-bb60-441b-af67-be285cd64d5b",
+      "perspectiveId": "0db26838-3eca-4b69-8fe2-7a39f5a8f549",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 2,
+      "questionIds": [
+        "68860b66-4155-4e1c-bc37-2d7240265ee5",
+        "53ca6074-9277-4a59-96e4-5d68fcf7c325",
+        "ff6de91c-7658-4be9-8cfb-2d6252a32b22"
+      ],
+      "userMessageIds": [
+        "257381f5-5d75-4e89-a942-fb784bc404e3",
+        "90dadf22-7c4c-45d1-857f-693b42fa1460",
+        "d193b611-aa98-4bc9-8ad6-d3c8c062d6c5"
+      ],
+      "finding": {
+        "operationKey": "runtime:cb316a01-0ba0-409f-9440-d224b18b5a36:admission:0",
+        "sourceMessageId": "d193b611-aa98-4bc9-8ad6-d3c8c062d6c5",
+        "category": "notWorking"
+      },
+      "createdAt": "2026-11-01T11:18:47.918Z",
+      "endedAt": "2026-11-01T11:21:29.626Z"
+    },
+    {
+      "id": "b99cb368-351e-4924-ac7e-5c070dade6f2",
+      "perspectiveId": "ddf6abc8-0cdb-4e02-b53e-e455491beb69",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 9,
+      "questionIds": [
+        "33a9d3c1-8cc2-48c3-b371-368b458d26b7",
+        "56e7d242-e7ca-4655-8cc1-a86343be1691"
+      ],
+      "userMessageIds": [
+        "a35c1f5e-16b2-48c4-b5db-feaf7aad1ebc",
+        "bd027d48-1ad4-4fdd-bf04-12b9e1970b2a"
+      ],
+      "finding": {
+        "operationKey": "runtime:e7717e15-ae38-4c82-a0bf-27ef4498299a:admission:0",
+        "sourceMessageId": "bd027d48-1ad4-4fdd-bf04-12b9e1970b2a",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T11:21:39.738Z",
+      "endedAt": "2026-11-01T11:24:54.728Z"
+    },
+    {
+      "id": "5a57d069-e20d-42b4-b416-ace93e5c0fa7",
+      "perspectiveId": "4bffb418-d2e5-444e-9f61-3ec946b70c67",
+      "number": 1,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 14,
+      "questionIds": [
+        "c85b05ae-b126-4d83-be1d-8f4d3f8df52a"
+      ],
+      "userMessageIds": [
+        "6a7ba6de-5dcf-434f-970b-c6b01f958aa2"
+      ],
+      "finding": {
+        "operationKey": "runtime:bdf3ea1a-99e4-4aff-97f7-0a66f550d069:admission:0",
+        "sourceMessageId": "6a7ba6de-5dcf-434f-970b-c6b01f958aa2",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T11:25:04.736Z",
+      "endedAt": "2026-11-01T11:26:03.574Z"
+    },
+    {
+      "id": "e483b49e-635a-472e-9526-b1426e985bce",
+      "perspectiveId": "4bffb418-d2e5-444e-9f61-3ec946b70c67",
+      "number": 2,
+      "status": "completed",
+      "endReason": "finding",
+      "startedAfterSeq": 17,
+      "questionIds": [
+        "45a88fb6-00cd-47c1-907b-4db538edfa40"
+      ],
+      "userMessageIds": [
+        "9022f162-b1a1-4432-87c5-5113c94956e4"
+      ],
+      "finding": {
+        "operationKey": "runtime:432e1eda-b032-4748-84d0-46b18a44e79b:admission:0",
+        "sourceMessageId": "9022f162-b1a1-4432-87c5-5113c94956e4",
+        "category": "shouldBe"
+      },
+      "createdAt": "2026-11-01T11:26:12.134Z",
+      "endedAt": "2026-11-01T11:26:59.965Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "68860b66-4155-4e1c-bc37-2d7240265ee5",
+      "cycleId": "e5ce653f-bb60-441b-af67-be285cd64d5b",
+      "assistantMessageId": "2a3c4146-e040-495f-8b47-76d241aae470",
+      "text": "Co dokładnie stoi za tym, że pracownik nie chce zaplanować ani wykorzystać tych dodatkowych 2 dni urlopu?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "257381f5-5d75-4e89-a942-fb784bc404e3"
+      ],
+      "createdAt": "2026-11-01T11:18:50.425Z",
+      "versions": [
+        {
+          "assistantMessageId": "2a3c4146-e040-495f-8b47-76d241aae470",
+          "text": "Co dokładnie stoi za tym, że pracownik nie chce zaplanować ani wykorzystać tych dodatkowych 2 dni urlopu?",
+          "createdAt": "2026-11-01T11:18:50.425Z"
+        }
+      ]
+    },
+    {
+      "id": "53ca6074-9277-4a59-96e4-5d68fcf7c325",
+      "cycleId": "e5ce653f-bb60-441b-af67-be285cd64d5b",
+      "assistantMessageId": "3afe52ad-1731-4fc2-b20c-29bb03493bb2",
+      "text": "Czy on chce te 2 dni po prostu przesunąć na później, czy w ogóle nie planuje ich wykorzystać?",
+      "number": 2,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "90dadf22-7c4c-45d1-857f-693b42fa1460"
+      ],
+      "createdAt": "2026-11-01T11:19:34.773Z",
+      "versions": [
+        {
+          "assistantMessageId": "3afe52ad-1731-4fc2-b20c-29bb03493bb2",
+          "text": "Czy on chce te 2 dni po prostu przesunąć na później, czy w ogóle nie planuje ich wykorzystać?",
+          "createdAt": "2026-11-01T11:19:34.773Z"
+        }
+      ]
+    },
+    {
+      "id": "ff6de91c-7658-4be9-8cfb-2d6252a32b22",
+      "cycleId": "e5ce653f-bb60-441b-af67-be285cd64d5b",
+      "assistantMessageId": "e0ea0fbe-bfe5-4244-bcd8-c78e3c66c4de",
+      "text": "Co w tej sytuacji jest dla Ciebie nieakceptowalne: samo przekroczenie działowej zasady 5 dni, czy to, że ten pracownik nie planuje urlopu tak jak reszta zespołu?",
+      "number": 3,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "d193b611-aa98-4bc9-8ad6-d3c8c062d6c5"
+      ],
+      "createdAt": "2026-11-01T11:20:48.894Z",
+      "versions": [
+        {
+          "assistantMessageId": "e0ea0fbe-bfe5-4244-bcd8-c78e3c66c4de",
+          "text": "Co w tej sytuacji jest dla Ciebie nieakceptowalne: samo przekroczenie działowej zasady 5 dni, czy to, że ten pracownik nie planuje urlopu tak jak reszta zespołu?",
+          "createdAt": "2026-11-01T11:20:48.894Z"
+        }
+      ]
+    },
+    {
+      "id": "33a9d3c1-8cc2-48c3-b371-368b458d26b7",
+      "cycleId": "b99cb368-351e-4924-ac7e-5c070dade6f2",
+      "assistantMessageId": "72ecf8af-9ba6-474a-9500-e8ad5df7b7e7",
+      "text": "Kto u was ma realnie decydujący głos, jeśli pracownik nie chce zejść do limitu 5 dni: bezpośredni przełożony, HR czy sam pracownik?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "a35c1f5e-16b2-48c4-b5db-feaf7aad1ebc"
+      ],
+      "createdAt": "2026-11-01T11:21:44.003Z",
+      "versions": [
+        {
+          "assistantMessageId": "72ecf8af-9ba6-474a-9500-e8ad5df7b7e7",
+          "text": "Kto u was ma realnie decydujący głos, jeśli pracownik nie chce zejść do limitu 5 dni: bezpośredni przełożony, HR czy sam pracownik?",
+          "createdAt": "2026-11-01T11:21:44.003Z"
+        }
+      ]
+    },
+    {
+      "id": "56e7d242-e7ca-4655-8cc1-a86343be1691",
+      "cycleId": "b99cb368-351e-4924-ac7e-5c070dade6f2",
+      "assistantMessageId": "e6faed31-ab24-4ad5-a1c0-41d344a06724",
+      "text": "Po czym poznasz, że ta sprawa została dla was rozwiązana, mimo że nie możecie zmusić pracownika do zejścia do limitu 5 dni?",
+      "number": 2,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "bd027d48-1ad4-4fdd-bf04-12b9e1970b2a"
+      ],
+      "createdAt": "2026-11-01T11:23:45.518Z",
+      "versions": [
+        {
+          "assistantMessageId": "e6faed31-ab24-4ad5-a1c0-41d344a06724",
+          "text": "Po czym poznasz, że ta sprawa została dla was rozwiązana, mimo że nie możecie zmusić pracownika do zejścia do limitu 5 dni?",
+          "createdAt": "2026-11-01T11:23:45.518Z"
+        }
+      ]
+    },
+    {
+      "id": "c85b05ae-b126-4d83-be1d-8f4d3f8df52a",
+      "cycleId": "5a57d069-e20d-42b4-b416-ace93e5c0fa7",
+      "assistantMessageId": "990f609f-ae63-421b-b518-f89ffb548b5f",
+      "text": "Czy celem jest tylko domknięcie tego jednego przypadku, czy też ustalenie, jak postępować przy podobnych sytuacjach w przyszłości?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "6a7ba6de-5dcf-434f-970b-c6b01f958aa2"
+      ],
+      "createdAt": "2026-11-01T11:25:11.412Z",
+      "versions": [
+        {
+          "assistantMessageId": "990f609f-ae63-421b-b518-f89ffb548b5f",
+          "text": "Czy celem jest tylko domknięcie tego jednego przypadku, czy też ustalenie, jak postępować przy podobnych sytuacjach w przyszłości?",
+          "createdAt": "2026-11-01T11:25:11.412Z"
+        }
+      ]
+    },
+    {
+      "id": "45a88fb6-00cd-47c1-907b-4db538edfa40",
+      "cycleId": "e483b49e-635a-472e-9526-b1426e985bce",
+      "assistantMessageId": "2bebcb7b-b6f0-4ab8-ae45-4b38984a6960",
+      "text": "Jaki efekt w takiej sytuacji uznasz za właściwy docelowo: doprowadzenie do tego, żeby pracownik jednak zaplanował nadmiarowe dni, czy przede wszystkim wypracowanie stałej reakcji na przypadki, gdy nie da się go do tego zmusić?",
+      "number": 1,
+      "answerState": "answered",
+      "answerMessageIds": [
+        "9022f162-b1a1-4432-87c5-5113c94956e4"
+      ],
+      "createdAt": "2026-11-01T11:26:16.761Z",
+      "versions": [
+        {
+          "assistantMessageId": "2bebcb7b-b6f0-4ab8-ae45-4b38984a6960",
+          "text": "Jaki efekt w takiej sytuacji uznasz za właściwy docelowo: doprowadzenie do tego, żeby pracownik jednak zaplanował nadmiarowe dni, czy przede wszystkim wypracowanie stałej reakcji na przypadki, gdy nie da się go do tego zmusić?",
+          "createdAt": "2026-11-01T11:26:16.761Z"
+        }
+      ]
+    }
+  ],
+  "perspectives": [
+    {
+      "id": "4bffb418-d2e5-444e-9f61-3ec946b70c67",
+      "name": "Oczekiwany stan dla nadmiarowych dni urlopu",
+      "purpose": "Ustalić, co ma się stać z dodatkowymi 2 dniami i czy docelowo trzeba zejść do limitu 5 dni przenoszonych na następny rok.",
+      "sourceMessageIds": [
+        "1f0917ed-9af3-4354-bf89-060102593a3a"
+      ],
+      "order": 1,
+      "createdAt": "2026-11-01T11:18:31.606Z",
+      "updatedAt": "2026-11-01T11:18:31.606Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "5a57d069-e20d-42b4-b416-ace93e5c0fa7",
+        "e483b49e-635a-472e-9526-b1426e985bce"
+      ],
+      "lastCompletedCycleId": "e483b49e-635a-472e-9526-b1426e985bce"
+    },
+    {
+      "id": "0db26838-3eca-4b69-8fe2-7a39f5a8f549",
+      "name": "Powód niechęci pracownika do zaplanowania dni",
+      "purpose": "Rozpoznać, co stoi za odmową zaplanowania lub wykorzystania kolejnych 2 dni, bo to wpływa na możliwość rozwiązania sytuacji.",
+      "sourceMessageIds": [
+        "1f0917ed-9af3-4354-bf89-060102593a3a"
+      ],
+      "order": 2,
+      "createdAt": "2026-11-01T11:18:31.606Z",
+      "updatedAt": "2026-11-01T11:18:31.606Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "e5ce653f-bb60-441b-af67-be285cd64d5b"
+      ],
+      "lastCompletedCycleId": "e5ce653f-bb60-441b-af67-be285cd64d5b"
+    },
+    {
+      "id": "ddf6abc8-0cdb-4e02-b53e-e455491beb69",
+      "name": "Dopuszczalne działania przy przekroczeniu limitu urlopu",
+      "purpose": "Sprawdzić, jakie opcje ma dział lub przełożony, jeśli pracownik nie zgodzi się na plan, oraz gdzie leżą granice odstępstwa od zasady.",
+      "sourceMessageIds": [
+        "1f0917ed-9af3-4354-bf89-060102593a3a"
+      ],
+      "order": 3,
+      "createdAt": "2026-11-01T11:18:31.607Z",
+      "updatedAt": "2026-11-01T11:18:31.607Z",
+      "status": "explored_with_finding",
+      "cycleIds": [
+        "b99cb368-351e-4924-ac7e-5c070dade6f2"
+      ],
+      "lastCompletedCycleId": "b99cb368-351e-4924-ac7e-5c070dade6f2"
+    },
+    {
+      "id": "93eba86e-aec6-4e3d-ac86-58ba0512199c",
+      "name": "Procedura na podobne przypadki w przyszłości",
+      "purpose": "Ustalić, jak dział lub przełożony ma reagować, gdy pojawi się kolejny pracownik przekraczający limit przenoszenia urlopu i niechętny do planowania dni.",
+      "sourceMessageIds": [
+        "6a7ba6de-5dcf-434f-970b-c6b01f958aa2"
+      ],
+      "order": 4,
+      "createdAt": "2026-11-01T11:26:08.186Z",
+      "updatedAt": "2026-11-01T11:26:08.186Z",
+      "status": "available",
+      "cycleIds": [],
+      "lastCompletedCycleId": null
+    }
+  ],
+  "observationFailures": []
+}

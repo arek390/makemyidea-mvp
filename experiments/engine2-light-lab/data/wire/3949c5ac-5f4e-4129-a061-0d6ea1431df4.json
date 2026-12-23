@@ -1,0 +1,43 @@
+{
+  "id": "resp_05e33cc5235d5d15016ae718c9213c87d2bee9b43e52774add",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6885,
+    "input_tokens_details": {
+      "cache_write_tokens": 3372,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 223,
+    "output_tokens_details": {
+      "reasoning_tokens": 134
+    },
+    "total_tokens": 7108
+  },
+  "output": [
+    {
+      "id": "rs_05e33cc5235d5d15016ae718c9b1d887d29691e12d53e8f35e",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xjLXMHNg6ScIK15GNSEF-aieeBwfL9443Mh2Z8nriRd2vqSheb6azsEVCp4Wnn4Y2gCFaT2oE5fzTTUYXBan7AQfUajkwzC3lH2NsKe1p-54lZVIlxsN_B6gSIFEpLBVtQP0ukYMqHIOpp08DkuGvb3zMR32ZmRjp5Lb9I8HUlHIlUUTNcANl2yLzS9X1VbGU2HiRQrNZEW47H2QW9YF36-2thFZPfkn21DyzGVBO_RYLjMOOuMt8OnQX51thDmHwgcme5zK7w6ZnNb-EEK_K_Hpm-BC8TEU3cb7qx_oTEBlmCh6aDWxun1pYcGDQQpXsiOv8aCU585efjkqdLp2wdsb5zP1XakUllquL1JFJmOilaEGl7oTFKpsIbxvLj3zNVchBYrjhx6fUsTQjy-EWZir0Vj4cqOwoULCa0MKuVYtkcIrg8abbJSC2wWP3j0pP9f7hS1FGXUp4PGaDDzjz3iGiaJd1yoqVcnn3ssm6UwcR51s1G-0eVtdRIggIUuWhG7WHKETT4hDxNfpPdEi5e4uLUVop3zC5oEA94zp-X9Ggm4l272cud_3lmwDnTnSL9uOR-hMBmHjMWv1zxPBxPBtrJBvbx6tcM1DHvQ9ZlBpow3D59VjFdzVkV1YixsIF7TnOnqYN0rM998gVC5IzKLsDMRdWZkdwOv9ihiiR-60Lu4gNkD0OLYQvgpfD74KYBi8RXz_uswFSvapgv4csrmbCRcbmUo3QYFuXunx5GJggu0cymG8Z4FZt8OVI5MhPjdJilfU_uUrd9b7zMvdt58SpihXkPldh9CUDRQgPG9ZOmu-tMLbUJk-Cd6_rktF6anphE44aov5my261JtmcpvKNmJndXZeuJjC8-F15lljhq_STP98MCpSZdN-vyHHYb9oNiLmHp6GVcjSadJqAzrWETLtqstI5ZRQj_0vAFdmJBnF9FQdzp27Z8ol0LXpkLX7Y74AmSCuoGRzNvMeOldnpLuRkqX9Y8-q5iR4q5ew4uaiNjoyhJfgYY-3Z1IDZyGkT8DYCO4WkHKxGwCbtWBn1kjb4rEFACVidAE6zK0dGa3GsbIXdyV7WJIpLHCFVw59w2JaY0-BHeVufMie8830IxE1npjGg8Tl844u5TVgx3M_a5mqwPhjWSFSZ70DV11gL-Ag9R2zj2Z-MBkhlK72Hm8imHSOPQPvdT-V8SRqg8CAjbXF7qOSWmQdzPmjjCaLtb3FFZIx8y_MMlEOBqSkem2W7tl_3_HuQr9gqFdGZbTGxWaBP7nDyofc5vvac32_WcGzFx2wkkiIaqp31Hxuo7ecZLc4VMsv_1dU5IExvT1Ud7mehsFF-bRBBMTXKn-7kmjH1IlbXPFeNYT3Z2gO4fOKbHBLy4LDZDnB363P15DQQgxp_KQW15DUfcrJbVInylkEtWdyw7bAbo7KE-GQIgA-T1SFqIIe2cSIld7LmwrXFQjOqa4KeVNIrgHc4M3_rCM6qQEjW_Zaa1HdcHC7IsCS0TKoR7fcCBlxUix9nxilAhRnpzUsj1-X1qtGeiCfsiFrjaJ0xLBIQY05K-WzQ5UDeWIJqxLYpNaLN4Q6TfN8WAvPOWolYgrMPLyK00bC5NRAHWan7NfwdWIu-kMPNiLBvrQCtw0sVD2VFi7-E3i6ngdkyfKLf1lJH-OUKCqZHBtN3LJfYCtxCFOiIufAwLIyFhdrOmkgKLYKzVasOoypIax8sqVILvmhKQ3xdmnVqRhhEaSG_55UmnJvGg7ULg6tLdG9P0pgWTbWkCp8--dQWubMBKs2UvbLpIV6wufmLaN2rZYOAgJr8391E0v3xtEP_UKMfIh757p5EE6v0fLR2SJMrKD-AEOg8kLrh5F-uJxSuKqwKqMgwjySHUTvyObfQpuXpJiJ-i6DAwK74494Vu9f5WHmSArzEUrVGgcQaODtkyGHpFbUlkG52M5GMamOPdEKRDTpwXPGNPmSLPcy_MsIBS9Vfcsnw7Skv1EvGRlvGalT8l9pDePtBGTLc-BDZ-RVu68BMuOaO1Id2Jc3ketUANJZAZyLRn0vZp2tnTVOR-RHreYARXNjdB8d8ZBtChVUEEmWQXUUyFUUFLel233o_hQ3NbXq89nQ7RN14z61BWXqel7bp8RqBVbG0o-77u4aGNF5zuoqRlGWRhq836NGZfSr8nmNEvc5cR545_s8FqQOVtdVhTbzJxbmySl-mBvfsM1zC19lYkmQWWC8vjbg8PVUkBdDXeIkTr6j8_2J8hDUi3d33d6TAu8V0Do8gPOwPtTft9IQU2IBN9LYwOBO3dpWw8m99u-5uAYyMihT_FpySQKxZZsDvUnIgZuyEh_4H_eavZaged1an2kqS8_Ar9WyLAgv30-9MxhPL2c1tbBTXmomJN6CMzIdRM38Rs9dB6xuCvTiN1-wpQMVuuN4MrsLq-6wgq8FZoFuK8XsEGnSJH4qsLrFSv2Q9u9V_5b2uUgnYWXPNZ_MVCRIYfjbjIc2wTFyQaqD4enwIQ1zVh6oL2h_2eJjxL46wfaBz4yoVQCAdc__ELEhVtYvQrsKOO9S7f_doGsAu-xbXNrpsvmmad3c6_cz3mVDbXS8CfXjFjWTpTV4zBDr8MoNWS-hTirNWBypK9MjXLTyxtIuW3w_J4G0iO33kYVqvB-s4d-AjFiJHWIW7QZyNDY7Bq_6ba7eXCX_bzBqNO5JyrFdTA5zuiZd8-xvC7vooNoAEA0CcGJGraptYdT32umrzoe6qUy9uzvLJ5YBaK2MieYyZC2Qrv6VYnpv8k6vVqB_aAdrhYNaMIyPYJ9oMVP_6Jw8eW9YAJPTiYvrCT8HbHG-Nm7aix4oBQFXWkNFX3qLue9k340R6ltJyM0EImYFDPW52GFlnw08ljq9rIwoiN_uIJq88cW8nE8XDfEMRhJ2P8pVPi6hMwpXxrQ1SxCYz7NMbcuyL682VdqSyWRqUtq58asH8s61ja1GNGCvYtrThx4l9tAtv-ur3IjOtGXferZaEf5e86-g_x-V9IQrCltdMW8VZry3DKPtKxzFnBPmsgH9iUyfkQcrniStqG1MW4qRBhRqd4M6Pf1y9qgGe_Pj4BleGtD7lYT1JfNk5fGsQdLwpsnxF_b3V6wYcSN_upFYg8OCaT1gguP8IuMKKqtuK1RNFYg2Beo-TRieLUGP4i9E2u0XNA7d9nwqV3XMoN8gXzRZdeYAGMkbkGVRg1q0bjfMOWGH2kqF2h4RQ==",
+      "summary": []
+    },
+    {
+      "id": "msg_05e33cc5235d5d15016ae718cb13bc87d29822ecb1b98b3f42",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Według e-maila klient określa sprawę wycieku jako pilną.\",\"category\":\"asIs\",\"context\":\"Informacja o pilności przekazana przez klienta; nie wskazuje sama w sobie na zagrożenie bezpieczeństwa, przestój ani dalsze szkody.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

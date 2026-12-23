@@ -1,0 +1,35 @@
+{
+  "rollbackReference": {
+    "scopeHash": "3ef77d99861dcf643593e24c4db37a618e6ead543b367973585473780d9ff0d6",
+    "facilitatorPromptHash": "7412621fca5379dbab1207dbd3e4c0436fb5ac78fff360490e28bdab404ed0d0",
+    "verifiedSourceSha256": {
+      "experiments/engine2-light-phase2b/engine.mjs": "96ec751301403d262c1355782d9c0e59c3d2a26a40ec57196300230647c2a826",
+      "experiments/engine2-light-phase2b/transport.mjs": "00768f310edf4a7298e7aa1e257d2e5e6c92e0214c2ec316076d00b82d9ae247",
+      "experiments/engine2-light-phase2b/config.mjs": "de8b68da208e1fcc7ee282bf3a9c451f637459126bdf1e9d7fb0ff1999f9927e",
+      "experiments/engine2-light-phase2b/problems.mjs": "0cebb3adcf7a5f9274a045d5e1330cb3112c210a639a8d0838ee9d13eafe6cc7",
+      "experiments/engine2-light-phase2b/perspectives.mjs": "8f56e897a960d11a5221b8cad1e8da7e18d35d0ff6f38cd156c416be7f76e639",
+      "experiments/engine2-light-phase2b/facilitator.mjs": "90190ce4c28bd3ef5672be22b475c4d35e94a02b081dfa0a6426b0364063a056"
+    }
+  },
+  "changedFiles": 26,
+  "protectedHistoricalAndClassifierFilesUnchanged": 528,
+  "syntax": "passed",
+  "perspectiveAdmissionAndCounters": "unchanged",
+  "matrixClassifier": "unchanged",
+  "v2Prompt": "unchanged",
+  "configuredModelsAndLiveLimits": "unchanged",
+  "normalTurnCalls": 2,
+  "controlTurnCalls": 1,
+  "max12NormalTurnsCalls": 24,
+  "conservative12NormalTurnsUsd": 1.075008,
+  "newPreflightCreated": false,
+  "approvalCreatedOrModified": false,
+  "liveStarted": false,
+  "apiCalls": 0,
+  "technicalTests": {
+    "newContract": 7,
+    "existingTechnical": 17,
+    "passed": 24,
+    "llmConversationTestsRun": false
+  }
+}

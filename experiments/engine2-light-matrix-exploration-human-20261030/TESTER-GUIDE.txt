@@ -1,0 +1,33 @@
+Matrix Exploration Human LIVE — przygotowanie nie jest zgodą na uruchomienie.
+
+Po osobnej autoryzacji scopeHash i 1,08 USD uruchom run-live.sh, otwórz Safari
+na http://127.0.0.1:5191/ i kliknij Rozpocznij LIVE. Pisz własne, naturalne
+wiadomości. Nie ma historycznego scenariusza ani wymaganej pierwszej wypowiedzi.
+Użytkownik wybiera, czy skorzystać z oferty perspektywy i kiedy zakończyć rozmowę.
+
+Modele: gpt-6-luna (classifier), gpt-5.4-mini (facilitator).
+Limit: 12 nowych wiadomości użytkownika; decyzje perspektywy liczymy osobno.
+Wspólny limit 24 wywołań LLM i budżet 1,08 USD obejmują także Explore/Continue.
+Z dwoma wyborami 12 wiadomości wymagałoby 26 wywołań; obecne limity tego nie gwarantują.
+Zwykła poprawna tura: classifier → facilitator. Decyzja perspektywy: facilitator.
+Start, odświeżenie, odczyt diagnostyki, eksport i zakończenie nie generują treści LLM.
+Nie ma readiness ani generatora Action Planu lub raportu.
+
+Cel: nowe, wartościowe i odrębne ustalenia w matrycy asIs, notWorking, shouldBe,
+ze szczególną uwagą na problemy, niespełnione oczekiwania, cele i ograniczenia.
+Nie trzeba zapełniać kolumn ani odpowiadać na określoną liczbę pytań.
+
+Pytanie znajduje się w question.text; backend zapisuje jedną wiadomość zawierającą
+reply i dokładny tekst pytania. question:null pozostawia samą reakcję asystenta.
+Oryginalny kontrakt pozostaje w admission/raw, a faktycznie pokazany tekst w messages.
+Oferty perspektyw i userDirectionQuote nie są deterministycznie wymuszane.
+
+Po zakończeniu zachowaj cały katalog danych: sessions, control, wire, turns,
+browser i browser-finish. Eksport JSON w UI jest dodatkową kopią diagnostyki.
+Umożliwi to ocenę dodanych/poprawionych/odrzuconych rekordów w każdej kolumnie,
+wartości nowych informacji, różnorodności i powtórzeń pytań, nowych aspektów,
+ofert perspektywy, porad wykonawczych, kosztów i latencji. Nie dodajemy oceniającego LLM.
+
+Błędy admission i obserwacji pozostają jawne. Nie zakładaj, że nieudany eksport
+został zapisany; autorytatywny status finalizacji jest w pliku cyklu życia browser.
+Nie uruchamiaj ponownie zakończonej sesji ani nie używaj zgody dla innego scopeHash.

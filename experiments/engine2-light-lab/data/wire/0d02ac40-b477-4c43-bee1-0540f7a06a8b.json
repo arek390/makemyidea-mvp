@@ -1,0 +1,43 @@
+{
+  "id": "resp_05b5919b9bde19cd016ae7220118c087d285c6a70f29e29756",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8250,
+    "input_tokens_details": {
+      "cache_write_tokens": 4737,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 264,
+    "output_tokens_details": {
+      "reasoning_tokens": 170
+    },
+    "total_tokens": 8514
+  },
+  "output": [
+    {
+      "id": "rs_05b5919b9bde19cd016ae72201963c87d2814410b3d2c4b42c",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yIDf67vziakuhtYnG8JTT2yUpccupYwG9iEQeXlxryOGQea3er3MBtHKFL0Vv8ofI_drerL20wBv9rwkmvUGdaf-6C5auzygujp7ER9NAaEYftqdgilJlNC9DSA364fIJ5lj2j-UBixLHzPgwCuvf93LCVQ3Tf863K3mjS1JS_nW7THk3xfJjTIJMnvJda5Mjbm_Eqap8GTmCAdK7xxnzGmMAdIog5BHDZ6PoMLIT8LhHKITeV-rm3yyln9UBjmc0WETQa4MX24RSaB9ecTt9aRBTityfkrnH-UOp0f5_olVEuyVDxfSVhxeQebLkWy1RiWukScQL4X3BUWDfkd97FW0_fwlWWxma1n9fcUUNakSzIRb4a_GKeZRjngWOaR4jZe3zylHtACYTId5juSmy9RgCeItrUWk9eDcTfnPBigQD7a_aLJ_fS0wHoLm69pVnv78MD4ZgJTzeOA_8m21xbWMFAXiX0tKppej-VWRICuNto8RT_hjUWZG_koTqOQYmo2TT6Dn_wbcGJLeeFA5tk9FhMM-lPghBWe4jSGjJwNq-seT_PBhmfHqwGWc-MN57IM4DAnJrc9O8elmB2Ek47HEvqSEmSeW4Jj_ciJ1XomalGFtUFxL1N85_N2YRTWZRuXSJ23jmvEKQMIkXglUJVmUqTanRsLfj4Cboroo4o05Y_DRGkiAT4_TtOhghb-Pz01ckSo7z_GL7sDi0uJmiCC6qNXDmie2J_8_K9T-K4IE0-tWm1eMNVVEe1PwNeIbXvjPIDFnV0b8MDU9iD20OUnK682H0uKExcfNA0k7pRatvFs2ivBnv0_l-G0N9zBXqRLLARWcNjVlAKcT-NlSO5EOv6GrE1gjBcS0GPwsy2VnfOORVnVV-17W7jFz7G4CyfCT997ywu2pvJE5uXsbSH1VsfRccyrChRu2t8XymdD-d2d2N7_CehDwH0zDya1ZTnguu2Q5mg6NM8owxFODhEzokA5nQhmLSylkrBBbCAuFYjsf7_9RZxlrsGGrqR7q2ovgT2IqRAdyQVWo56ApRtJEELC8-haQG6WWyApURQGQnZi93EuVelxCzsRdii7pmuSyF3eHSWisjd4XeF0VngOc83tmwXI-Kn7P4COadDFQ-JXkkO3AgRCVVmTJG1FOEufX7nesEr0NUfQQuCNHAZwuIeRu4jVXQE2wcNBWmlJw5TAC-_mqOYxelWMHxQ5A25aH9ezLgAcF1Mk4BzgAyC0AQ13YMRKRid8DuTtlr5IvwEiI2zqEV8GS54ZiSmILFiQv3BXw7uihzGz8pF_KElcxZW7iT3MMKgLsPQ670y5YhTU2J4qbzZNN1U1usiBe1Ls8JYco1YMGK8sbCymoGuFovejp2Y4zmpm16pj518TuUvsBfOwbS70BATOphg2Clw97H7pa1PoLZk3kdvWDB9kDy8IOCfhLRxrDU9sozAI7xekFt2ZdvrS73ol-8zWGfCBC3hZ_VCZMdxITQGDUUascfT1lJHG1ele-N3JWjvMtahDOdAVDtfvawEMbgjW34-29n99X6jy5Tf7RupsXxDo1_v_T3yuBP46-H5V3FsWmv-PTNm9sCDEDW4__v67ceXXT_RbcUy_dXW4KD0tTjcTNkbWb6mQ_UC8-8h6Zs5es75KN21ZbpxmSEoUGr3omLQbmVtT7iOmIDUzkVqVNmr8yGHTiA6n6gujMp6eix9iUIOYFjTLoJUQWhcU3pv2f5jlS9GsNSPd_mHkDxcQNxm6hIs8eY9PjLAIcWTS9rk81b3rCxxVNRCE_IyD7-c_OIhHEjoIKNHmB840Ob7a3SnrZLGuGD8PRkVrTlqOPVjP9K_Vco7mTRRB8M7Tt-s7uh1ZH1Z4sID3qYniQVIS739nk_ZLjeHyAVm92OOac__Bln7gimahxSFf24hdt-Mr4D6DF2GLNzQ08ApoYCBavvbJeKmxK2uYTCI6fdn3TGD1twZE2QZ4ZoR2RXCUBLz-pRYQMxUSFSF9SgLzo9j9uQzTzEc2IeHWZPQc0-RujWikm7ZRQSglRJE6W3NenoDvsoHOADLMcFLXPDwXIBA_Y0sYVm0j8-WQcR3cqhW3KmcCDBsGw4qUo69POyEm5AMBQ6rigIu2N1p10OcA5lP5B1R1WY2jov4jJ0eYAToJVPPtXH5m8zvxKT5iTlgjhn2brSKQbkrAmKI5xz1qmxbWmsSM0lrXbRc0ncRWmPxTmxCdbGF6Yei3tLEPasyKgSV7qWT313DAUazIPjpz3hKU4-zLscQBOHJvcr9S14q3jIPVxuCtlyPpq_oM5LBFbFZ24-RsiRKhOak-QZ3PtfN8Te_IrDb7EHBySPIAKYNaFF9_mWrF49--bF_f-79bq46guhQPd9ugbFZ2DfKjFE6zS1nnXw9crwLQkwMU4Gar7LvWRASJQPwog-TAsD80dbdKPErY0ILk-4dmJxDdFyK-B9PKQi16_pu6JqN4KBijgVaUk924nePnacskV6qg0L_CpHlvbJooisMdZDxlX1N0iR4OvC_Djjydx95fo7LZIPE1wrQ7UCddMDkizWME0gXkFJTrMX02KUR1BYCARg01JXViWGRwZqwL4HP-17uKikm3LX-GZ3nWc9j6U2rDIX0b5brBCR6XmtgxftmquwOu8-1993nNksYl6xj4DcHi2F2vxwlHcGke5suU_wb2DBP1mDnfYIEFE2ye7DWhozrLdLV3sgZq8ZUBkaqRz1VHGp6TRQBLhc2xI34AAg_Srlpnl_tU5T-zegVzNtQPOeNU6xd22mwtwFPfozQDD1GMF3KdKKxUNpaQPGxposNoFbkG8N-Y1oC9xYP-CRZQX4KdKtNtnyHh9PrIe7x3xfPtY4kXiv1QML8E5CyDMfeXvScDMMh61WxgHA0P-LMYZZBpfBlY4_MM21fULhRtpFx3Zy6dR-i8nhRqfe0WdeVZbL3MAA2kdbS_EnQpY5aGQ8ic1t-0UO38Qj8yQJHSwYu4XM7MUneHWXx935phBuWUBT_mdTnmh6LM2wWocFjPHuYTj8XJVzqlLmeVuCW7oWWSyqzVL98SQXN_zAEnMpC6rybiqRTKgGCq5G1Ix_1fPQmXqBBMXZMT8fOqqXJNil4jQLQjntoNkVa6a9cc1MiCJzCJEeneTP2RAB-7SYFjE3l4x_Ziz6b3yLd-CmjBXKZ2Q0LPoecsn-pHeCMkVG9pf8iLtaWwpEso2wdJdZgtmGu4wI4Iig7pJ07_wrRkd6KC6KqHh0EEFX3U8N9LJpCKlCPLpuCvfFpCMA25NoS8k4nXc-1Agcz2Vazs7v_jJsVFej_OJ1sgLB8PnsuPifWpsET1TfPIBV_9NPl1HU27tUxuoF6w35LSJ0qxEyipX4ayaMnYaCryFQNkh-WfNRhrtlmO9CAxFA9aQbuDher36abK-4TYQexhHpehALF0_AYsTcFCEIQsrFr2PiLdpASoP07BiuznvrXc74AsV8IQ7eTCw7Uj21zH_4FnkSdvT2ycOuhyVKM-Oa8Sa1-T2eMgtd3SiMmT-4DHN7dstSvlgMPoxShzegy5WeJRBpJ5acpMdueXrc-hdznua8XD7_u2t03A0ycPRnh9rbso8_xFDkoyoFkOKQ65aV5ob_kg98ZsgTsi96PcNAz_iz3ca78faTdaRqQTMw-mBT_xQ6gB-KChLki3GSAzyXQgifTVQRcBn0ec_hdcFjBolF07nStUVUeTBADM2ow0igVk3c3wUTFPCvwcDg==",
+      "summary": []
+    },
+    {
+      "id": "msg_05b5919b9bde19cd016ae72203022887d2ad07e792184737f4",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Użytkownik uważa, że skłonienie pracownika do zaplanowania dodatkowych dni będzie trudne i przede wszystkim chce wypracować stałą reakcję na podobne sytuacje.\",\"category\":\"shouldBe\",\"context\":\"Priorytet przy ustalaniu sposobu postępowania na przyszłość.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "resp_00f48caef36dcf44016ae5008e03c087d2bbc0f742ea9ee013",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5099,
+    "input_tokens_details": {
+      "cache_write_tokens": 1836,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 323,
+    "output_tokens_details": {
+      "reasoning_tokens": 246
+    },
+    "total_tokens": 5422
+  },
+  "output": [
+    {
+      "id": "rs_00f48caef36dcf44016ae5008fce5c87d29f5dd02b77755d5d",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5QCT9rzRxWBH1PlcjavMG8HOz342rrykGm3Li_1qFrXHYApMXUAEidQ_PBwnFA6T9Qjtmn7SIdqFPUQ6FaRZhoO7FEQtQ_MtpopgzSO5wyTHPq2CbqsPYAiItJN-u5bYlo5FLGx2IUyUCrrCNh8i5f46SqReqPkMpiMh6dXa30wiD6IcWJrIUYvulVS4Pccj9BNIo5XXNDRul7IXtdcKsqZMPY3LQTfJKut7EP4-2QxoVn8dQkNn7ct0KECFFfgnyog5ttjbi_DLYytEI0RHw_wLmpHDY-GQlT7YScLCx_VTKtcFO9xXrbi_31UDDdD7PylBvc1NC1txGmREJFLL3TyzIkWe2DINIzFRGSxYicJJtdKZKdFvNUvCbbdjvTfYFkFA8O0pXROSu9oo2gWdvEA9BBYbm3n1CSHYbFWNZ15UPi7J4CUg1yux52tIzk1dq6uAWLlfFjIyr_OyrAOyi-nUrDmSLD6YUJt1PtUw0x49yRGQLh5px_J8Mun6wpB5yXOVGJRdmfitHx72vs8yFFJbZbtFSo7R7b-7za9zn5QD5yNDzni4ru0BX1L3B3N78ItbCsov-4Sv3xJn7ZYCMLsEz12Q2bMOZQ3LSIZ-KPd95U7BR_jy331tr2cUMmxWcKARTzs_4t5muvjGvkEr_B1L8WeOARj9PgMLc73YK1VZfliMqb9JsdkW42eB3648pD4MQ49Yod4_ToL3S5_XUKzOQiqU4YP3pQHaQaYiw5Cj_h7xbjmpq_hcrszGSXe4vMvD6eeVDYWRp2OkdKYrPN6JCtc3-ysuAdnb0gSbxQzweVCOqLM6KhPCXz4Z-42d4Z-hvZAEuZihuUVz_-hOnfxT_WmclebcZHr_LQ75ifnfSHHwyo3ufPPKhDSmPuaVMUkHCNsU8auJD6-RQZqHpBqh-iRq9DK-kFKRkr5U8I0LYEDWPSq6kepU4Bbefxl5DgqS-t2bsHu9Et4SvTbcb3iFNFswpqX3MMfR-jQKg-8K5L7pzdQX0TC8KCgQCc4d5oGPnufMeRzRIQlau_vqaGmmo62ICyjOrRSO460FrWHVYl6jX51KoJ7H4IUk7LdswizJRCVAwk70Ll74FGiGa0ku1Yyhm3HJWuuaoFS5wxempv2zYBHcMmKZDqWNVxBp9Rjz122ABGXvmhgDv3C0BFR4fUnwnC3Le24FrhBwhHsLEt1GGj_OmGqfjpeRLsp4Q20uyicFUJ7JmD5M1948t6bxnXsShmOB4YRdDR5bAyBs3C9xwh819pW7Z_Xl-eNFFkpuW7SzfX167Qg7oVoO0HUOb0PqpSblQ5c0CHOf9pjZRLJr0Q2xeg0BPYwScfjoHuv07i-bqRzI5CtCDYJh7cLinLXUttubtUQec2li4LTMqmhqQR4pW629XBWompC36zOoBFqKmwSDvP8p0r5m8RviLhzhw7WHgr38kWlJQjNjyWbic2LaeHPcyBl-tIw3_RJxGtBoFWglfERj_XETnDeIkWZ92yownBj-6t6YLwddDev76rQWRwjvD5Vo9mFbgzScCsI76sRmPGy14B5VDHU5sQr7svymNDlP5MHeT6s3PaGMZix_kVk7-lQd0gsEI80UarerElK4pun2Eb4I3qkYB3YSH-nTJsmbniP-WbuT-CT-6V5xSGJKf1qg3KBhb-Mp5uvYxcHlAxDhYtQtZDkuD5zH_7e_PX8_grUoiW_1BjlyPpNL0-43YE1FK9-pVirQcpw1zPHzsZm6LOBUUe5aD_qIuoVauS3ILQsDMvJ650VwkcDOPk3Pn9x6B8Toppcnt-unTOLGay6bcH2vAeZ7ABNLclDi3JogczvRV6jTNFUdfWm9-XYugNua3MguERbJqfqxou3vcn5oR4bn45_FhjmATWyKaW1GAZTpR_SvAjTn9hr7kkHm1JV-rsvExu34o9RovigRi_WSC0_R_l6m5NA0pJVfIBhDt42P_VSB0eEMDtxoux7YU0bI0AEDSzS-JffT1DMtGlKTAd0-EIAtqXye5IixOGM85LIz4x0uDeFeNhTzLoB7KlB5f7Rfi4itIf85y9JcC9mf-MeEhuFj5ZGrNsvTUl_lI7GD4fNqShjcee9TpFToxDr2pJ8A-MuVbhNHpSi0bUdXusuTACDb5Jh0V12fdFISKoiMcPGtq1Up8OFEWmS9mZKZahcWNkucQGSzQ4Mkh3YXF2VqxZrYRGFaM2tSfcZJJv3nwbzA6frFMN3TSVA7mul6L2AwrCLGN_48n59RG_0uVFqQlyz54AOCpqwK0XyvA8VRdiAQjehG3LVprRM_TlA6jT0zNIW0WdLgxKN65JyOKr_lf3oegLUh-V5eqC2p-9AxG60a6lV-8D3zS_RbljyZwm_1Ej5XIhsVeQGCUaB0H92me0FW2czlKEncfhm3a8UfNpRAIfGjp4dUmANBFpHMVx84jPlMiWSD2jYqZQsdD6TjbA36rsqEU8UCfh50dZXcZHn-a0fucLxVKcSF7R1Sq0HfhQ2hqujWSymGEDoMhNmFX9HueUUV8r2G3NWzX-HKUbNUBf13qTiY9yEmeDOlHnNDi_ujRv2YRJPP7YsXBj8EhOzKd5yfHNfFHTkgc9u3HFPumXZVfToeUOWqt2UiSIjYVcFldhVKI7k71JHToSJYmt7-83ye6ODYMYGHVSfHeSgC7MQfB0vil6g6pKikf9UE0c3AtqqXwTDmCUkU0t8D8Funm_eG6-EQFaWcox-ZitW_fVKmyeo3C_UxorZ3lPoF0eJZGM3Cck7S7UGMcfrNeccHnzWnuD6ky2RjY299pxBz_ykdZFCpLMynZJkAgLCc9VCLPuZKG7x6QJUepLOLHcgyWg2n8W26xa3SVUh7zNDJ92rL2rOhSyCjzxSwLBvydls2hpjmwXoPl0InVIucsxDJ6oD7WlobnSD2JocjwQx-tpKeeXXArYagrb_oKBeoMrW6JjxSBNbGFaJamjQiad1scfwuA_S0B6i-Qwsto7UI1_Ipixw6mLBWpvqsSESAYHbP4xGw78HV_e30ftOyJkXrDubC1KfG6x_P4ABVqlJnrdTT60L9iDtJt9Ro7cIk-7AsPWCkg0ElcN7O1fcw3ElR2c5Yuk_KIpm34ugynDdUQDeioiXSneQ-1Z0AYUmDeEP_HyGqDytkSQzmJvwms79EhQgBdqWpZFOdTqNJhK-9FlqiR2w0LxCy4-BVCzColwwl-cT9AmvudQppCteBmu435LRprky2NQMYgz2UjCENOOs42kzq1XaMXgIdgPSWv-Hhbd-wNMIvMWJVC9Y7SiDyfur4texlxO2asGUsKcoyvM6eG9GOVhJuZpeZ8pCyGQcWw4mq4KVBUuJY_kFy1r3fMe0rk2ESkKotq18LubEXKyfh6MPKOalrlahx-XJPYVhuRcMOfMZ4zSo9zXNW-jQPMVdcpH8CZ2P59FgP6DhS_3Mq8jwNg6BHdcCAh-zLAXk-ITmqBWTeNP-gHMiZ1WnrSaW_NE2BA3NXRl5vBkaSPB6hNMnrtBndQHEZC8F5oJ0BHgw_-NDThP_og1GDAaLhklxW60jA7KB7ow5uCR8Msjv0CCHbeOl-jojB3wPlSiiYTbcZvmA0fKXgABVXvay-_tiad5OctcqMSlnNl6Vzyp1N9lf61q0hMU1XGblWBFVOAJu2b0yeqjeyb9aj2l0lvzKB1v3aBMrrUY79ugTR3HZG2EstCoCicHLZbaNDYwAAdOadFEZ7HKSB8L2qPKHK-W5cYjXF9dsvKrBt1XRJqzfOmBHdIKJ0BSnRFRiuFGuOHVZt7GwTlJPSSiRfIEfE9AJtvQfnI-r97WUyZbLeLIoTGIj0ivd2o-ST6vvJr3w1ubPCxboI8HLw9gsp236v4hKunMCF7N5_X0_uKQC-f334WB0uWyObyRzHL0-58WwVdQRdjJmsYgSlGQcmqn-p3zjQcDKBJ55GRtdAynfCLgcOZ6MOeA7MKoreen_50Q_w-ot9tFIUNeCMojT1dBr7BZAjePiSMs5tLLGkaGAzXR4_EOMVUuGwshL09YZnt3PQ-ocur73xThaa2HFSzRMknqyzhHnAlkMOB-nOAaJOIZd-R1qxVl-a7O7oM-pOKlCoO23caTD3H5OgMk1_H7b2F77C6MPXlk-_UqHhqraNE-tFSUQZpKyYZTAxiOZYnpxPAoHZckI6MsRjIEfhx4s2J_NBhsBJ3HRaCoHFPVQ2EAf2Wa07ttt3WW7cVVMdIe6_4SPsZoGDomU_RqNCW2kjAJmJPdnQ497Hzkf8-kISU6owwVZoJrNhalGpZCxbgX4a983suR0OxXr6Wq9BJ7ot_9oEODmJ6_x3RjHvObnUHgKsx7od4sknuczAozwikW8Bblgr6dsmKGwCydRMzBpsu1Ut93z22M--xas8EUDYeoWL3nfNP3N5_H2HxC9UlvsXyCMKJ8V9ANdFhLeGUnnLLClmkykwHy9CvCMcCdDtukLsT8_SbvkQuMKh35eB4pjgG8NHEW9_ooTlfnGau8jnX5KRQDjbxEBog2NX1rv1FRvVz2K4mtRTmj2UdCm7PdHAM0kqDdtuJaYSTCjfW2wGMzXQPhz-LrCBTXq07d3A7Z_WVn5pQz1DP56amhlRzynPSS14ncgFZU92lp7mXo1qfTEV7mHFbT_tAbbEU0lluiJKrwuVUIVrVJtmj_ke6WaCLKlEe9Soj3NHwG1Z026g8TjiFH_xNmBVYwOfesr1Bfc=",
+      "summary": []
+    },
+    {
+      "id": "msg_00f48caef36dcf44016ae50092babc87d292e508545ed534c6",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Wskazanie zależy od położenia czujnika, a nie od konkretnego czujnika.\",\"category\":\"asIs\",\"context\":\"Wpływ położenia czujnika na wskazania podczas pomiaru\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

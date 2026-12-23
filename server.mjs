@@ -43,6 +43,7 @@ import billingHandler from './api/billing.js'
 import reportHandler from './api/report.js'
 import sessionHandler from './api/session.js'
 import engine2Handler from './api/engine_2.js'
+import problemV2Handler from './api/problem_v2.js'
 import { createSupabaseServerClient } from './src/lib/server/supabaseServer.js'
 import { chargeUserBalance, normalizeBillingError } from './src/lib/server/billing.js'
 import {
@@ -433,6 +434,11 @@ const server = http.createServer(async (req, res) => {
       })
       sendJson(res, 500, { ok: false, error: 'SERVER_ERROR', message: 'Server error.' })
     }
+    return
+  }
+
+  if (url.pathname === '/api/problem_v2') {
+    await problemV2Handler(req, createResShim(res))
     return
   }
 

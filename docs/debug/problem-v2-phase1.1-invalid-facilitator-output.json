@@ -1,0 +1,233 @@
+{
+  "semanticPath": "makemyproblem_v2",
+  "legacySemanticFunctionsCalled": [],
+  "interpreterKind": "substantive",
+  "interpreterCall": {
+    "operation": "problem_v2_interpret",
+    "model": "gpt-4.1-mini",
+    "inputTokens": 592,
+    "outputTokens": 33,
+    "costUsd": 0.0002896,
+    "latencyMs": 1432,
+    "success": true,
+    "error": null,
+    "context": {
+      "message": "W tej chwili operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji.",
+      "replyToQuestion": null,
+      "clarificationReplies": []
+    },
+    "rawOutput": "{\"kind\":\"substantive\",\"interpretations\":[{\"text\":\"Operator nie ma obecnie możliwości zgłoszenia problemu przed zakończeniem operacji.\"}]}"
+  },
+  "clarificationCall": null,
+  "facilitatorCall": {
+    "operation": "problem_v2_facilitate",
+    "model": "gpt-4.1-mini",
+    "inputTokens": 3483,
+    "outputTokens": 359,
+    "costUsd": 0.0009691999999999999,
+    "latencyMs": 2738,
+    "success": false,
+    "error": "INVALID_FACILITATOR_OUTPUT",
+    "context": {
+      "conversation": [
+        {
+          "id": "95294991-3e44-4f69-b617-8bf1fc5767a8",
+          "role": "user",
+          "content": "Mamy problem z pozycją śruby w V-Clampie. Po montażu śruba musi znajdować się w pozycji ±2 mm.",
+          "kind": "substantive",
+          "replyToQuestionId": null,
+          "replyToQuestion": null
+        },
+        {
+          "id": "ece482e1-8307-45eb-a008-287c8ff7ea29",
+          "role": "assistant",
+          "content": "Co konkretnie oznacza problem z pozycją śruby w V-Clampie? Czy śruba znajduje się poza dozwolonym zakresem ±2 mm, czy też problem ma inny charakter?\n\nCzy aktualnie istnieją sposoby lub narzędzia do pomiaru i korekty pozycji śruby w V-Clampie, które mogłyby pomóc w rozwiązaniu tego problemu?",
+          "kind": null,
+          "replyToQuestionId": null,
+          "replyToQuestion": null
+        },
+        {
+          "id": "cbe76bec-6dbf-4987-8496-13968b635f00",
+          "role": "user",
+          "content": "Operator powinien zgłosić problem, jeżeli nie jest pewny poprawności montażu.",
+          "kind": "substantive",
+          "replyToQuestionId": null,
+          "replyToQuestion": null
+        },
+        {
+          "id": "32619dc2-4c1f-400f-9907-55623ceeb804",
+          "role": "assistant",
+          "content": "Czy operator ma dostęp do narzędzi lub procedur umożliwiających dokładny pomiar pozycji śruby w V-Clampie przed zakończeniem montażu?\n\nCzy w obecnym procesie montażu istnieje możliwość korekty pozycji śruby, jeśli zostanie wykryte, że jest poza zakresem ±2 mm?",
+          "kind": null,
+          "replyToQuestionId": null,
+          "replyToQuestion": null
+        },
+        {
+          "id": "cfe44a33-c4d3-4d52-87ae-4fcd6a4f1bb4",
+          "role": "user",
+          "content": "W tej chwili operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji.",
+          "kind": "substantive",
+          "replyToQuestionId": null,
+          "replyToQuestion": null
+        }
+      ],
+      "interpretationContext": [
+        {
+          "id": "9378f400-0b80-4eb8-9243-b9d5fcc9df02",
+          "text": "Po montażu śruba w V-Clampie powinna znajdować się w pozycji mieszczącej się w zakresie ±2 mm.",
+          "status": "confirmed",
+          "sourceMessageId": "95294991-3e44-4f69-b617-8bf1fc5767a8",
+          "editedByUser": false
+        },
+        {
+          "id": "5b444554-f882-4fa7-853f-0e0d6726ffe8",
+          "text": "Występuje problem z pozycją śruby w V-Clampie, co oznacza, że obecna pozycja może wykraczać poza dozwolony zakres ±2 mm.",
+          "status": "confirmed",
+          "sourceMessageId": "95294991-3e44-4f69-b617-8bf1fc5767a8",
+          "editedByUser": false
+        },
+        {
+          "id": "ee00d790-17ab-4d7b-a31a-a3c3bf42800f",
+          "text": "Operator ma obowiązek zgłosić problem, gdy nie jest pewny, czy montaż został wykonany poprawnie.",
+          "status": "confirmed",
+          "sourceMessageId": "cbe76bec-6dbf-4987-8496-13968b635f00",
+          "editedByUser": false
+        },
+        {
+          "id": "2b170c4b-032b-44f8-ae20-3cae2ba26339",
+          "text": "Operator nie ma obecnie możliwości zgłoszenia problemu przed zakończeniem operacji.",
+          "status": "confirmed",
+          "sourceMessageId": "cfe44a33-c4d3-4d52-87ae-4fcd6a4f1bb4",
+          "editedByUser": false
+        }
+      ],
+      "contradictions": [],
+      "supersessions": [],
+      "inconsistencies": [],
+      "exploredAreas": [
+        "pozycja śruby w V-Clampie",
+        "zakres tolerancji pozycji śruby",
+        "pomiar i kontrola pozycji śruby",
+        "możliwości korekty pozycji śruby"
+      ],
+      "currentQuestions": [
+        {
+          "id": "c3b55dd4-15c4-48f8-8ada-070acea39aed",
+          "text": "Czy operator ma dostęp do narzędzi lub procedur umożliwiających dokładny pomiar pozycji śruby w V-Clampie przed zakończeniem montażu?",
+          "status": "open"
+        },
+        {
+          "id": "40e24610-8c0b-46b7-ad26-f31fdb599afb",
+          "text": "Czy w obecnym procesie montażu istnieje możliwość korekty pozycji śruby, jeśli zostanie wykryte, że jest poza zakresem ±2 mm?",
+          "status": "open"
+        }
+      ],
+      "questionHistory": [
+        {
+          "id": "956f3a50-326b-4e9d-8ebd-047f676458ce",
+          "text": "Co konkretnie oznacza problem z pozycją śruby w V-Clampie? Czy śruba znajduje się poza dozwolonym zakresem ±2 mm, czy też problem ma inny charakter?",
+          "status": "retired"
+        },
+        {
+          "id": "2991bcbb-2346-462d-a269-a0bed336b553",
+          "text": "Czy aktualnie istnieją sposoby lub narzędzia do pomiaru i korekty pozycji śruby w V-Clampie, które mogłyby pomóc w rozwiązaniu tego problemu?",
+          "status": "retired"
+        }
+      ]
+    },
+    "rawOutput": "{\"contradictions\":[{\"sideA\":\"Operator powinien zgłosić problem, jeżeli nie jest pewny poprawności montażu.\",\"sideB\":\"Operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji.\",\"reason\":\"Operator ma obowiązek zgłosić problem, jednak w obecnym procesie nie ma możliwości zgłoszenia go przed zakończeniem montażu, co utrudnia realizację tego obowiązku.\",\"evidenceForSideA\":[{\"messageId\":\"cbe76bec-6dbf-4987-8496-13968b635f00\",\"quote\":\"Operator powinien zgłosić problem, jeżeli nie jest pewny poprawności montażu.\"}],\"evidenceForSideB\":[{\"messageId\":\"cfe44a33-c4d3-4d52-87ae-4fcd6a4f1bb4\",\"quote\":\"W tej chwili operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji.\"}]}],\"supersessions\":[],\"inconsistencies\":[],\"resolutions\":[],\"questions\":[{\"text\":\"Czy operator ma dostęp do narzędzi lub procedur umożliwiających dokładny pomiar pozycji śruby w V-Clampie przed zakończeniem montażu?\"},{\"text\":\"Czy w obecnym procesie montażu istnieje możliwość korekty pozycji śruby, jeśli zostanie wykryte, że jest poza zakresem ±2 mm?\"}],\"exploredAreas\":[\"pozycja śruby w V-Clampie\",\"zakres tolerancji pozycji śruby\",\"pomiar i kontrola pozycji śruby\",\"możliwości korekty pozycji śruby\"]}"
+  },
+  "backendResult": {
+    "questionsGenerated": 2,
+    "questionsApplied": 0,
+    "contradictionCandidates": [
+      {
+        "sideA": "Operator powinien zgłosić problem, jeżeli nie jest pewny poprawności montażu.",
+        "sideB": "Operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji.",
+        "reason": "Operator ma obowiązek zgłosić problem, jednak w obecnym procesie nie ma możliwości zgłoszenia go przed zakończeniem montażu, co utrudnia realizację tego obowiązku.",
+        "evidenceForSideA": [
+          {
+            "messageId": "cbe76bec-6dbf-4987-8496-13968b635f00",
+            "quote": "Operator powinien zgłosić problem, jeżeli nie jest pewny poprawności montażu."
+          }
+        ],
+        "evidenceForSideB": [
+          {
+            "messageId": "cfe44a33-c4d3-4d52-87ae-4fcd6a4f1bb4",
+            "quote": "W tej chwili operator nie ma możliwości zgłoszenia problemu przed zakończeniem operacji."
+          }
+        ]
+      }
+    ],
+    "contradictionsAdmitted": 0,
+    "admittedIds": [],
+    "rejectedContradictions": [],
+    "relationErrors": [],
+    "ignoredInconsistencies": [],
+    "rejectedQuestions": [
+      {
+        "index": 0,
+        "text": "Czy operator ma dostęp do narzędzi lub procedur umożliwiających dokładny pomiar pozycji śruby w V-Clampie przed zakończeniem montażu?",
+        "reason": "EXACT_QUESTION_ALREADY_ASKED",
+        "questionId": "c3b55dd4-15c4-48f8-8ada-070acea39aed"
+      },
+      {
+        "index": 1,
+        "text": "Czy w obecnym procesie montażu istnieje możliwość korekty pozycji śruby, jeśli zostanie wykryte, że jest poza zakresem ±2 mm?",
+        "reason": "EXACT_QUESTION_ALREADY_ASKED",
+        "questionId": "40e24610-8c0b-46b7-ad26-f31fdb599afb"
+      }
+    ],
+    "validationErrors": []
+  },
+  "questionState": {
+    "currentQuestionIds": [
+      "c3b55dd4-15c4-48f8-8ada-070acea39aed",
+      "40e24610-8c0b-46b7-ad26-f31fdb599afb"
+    ],
+    "questions": [
+      {
+        "id": "956f3a50-326b-4e9d-8ebd-047f676458ce",
+        "status": "retired"
+      },
+      {
+        "id": "2991bcbb-2346-462d-a269-a0bed336b553",
+        "status": "retired"
+      },
+      {
+        "id": "c3b55dd4-15c4-48f8-8ada-070acea39aed",
+        "status": "open"
+      },
+      {
+        "id": "40e24610-8c0b-46b7-ad26-f31fdb599afb",
+        "status": "open"
+      }
+    ],
+    "surfacedVerifications": []
+  },
+  "session": {
+    "sessionId": "c6cda93f-b341-4536-aa53-32e0aea49898",
+    "messages": 5,
+    "confirmedInterpretations": 4,
+    "pendingInterpretations": 0,
+    "questionsOpen": 2,
+    "questionsAnswered": 0,
+    "contradictions": 0,
+    "currentContradictions": 0,
+    "exploredAreasCount": 4
+  },
+  "semanticState": {
+    "contradictions": [],
+    "supersessions": [],
+    "inconsistencies": [],
+    "migrationNotice": null
+  },
+  "exploredAreas": [
+    "pozycja śruby w V-Clampie",
+    "zakres tolerancji pozycji śruby",
+    "pomiar i kontrola pozycji śruby",
+    "możliwości korekty pozycji śruby"
+  ],
+  "facilitatorModel": "gpt-4.1-mini",
+  "clarificationContextMessageCount": 0
+}

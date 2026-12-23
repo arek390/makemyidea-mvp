@@ -1,0 +1,150 @@
+{
+  "id": "light-stable",
+  "title": "Rzeczywisty konflikt: lekkość i stabilność",
+  "userTurns": [
+    "Projektuję stojak przenośny; w transporcie masa ma nie przekraczać 2 kg.",
+    "W pracy stojak nie może się przewrócić przy bocznej sile 30 N na wysokości 1 m.",
+    "Dociążenie podstawy poprawia stabilność, ale utrudnia utrzymanie masy 2 kg. Oba wymagania są zamierzone.",
+    "Mogę zwiększyć rozstaw nóg do 60 cm, ale nie bardziej.",
+    "Nie koryguję żadnej liczby. To konflikt konstrukcyjny, nie pomyłka w danych.",
+    "Balast dolany dopiero na miejscu jest dopuszczalnym kierunkiem, jeszcze nie wybranym rozwiązaniem.",
+    "Nie wykonałem testu przewrócenia ani prototypu z balastem.",
+    "Zaproponuj plan porównania wariantów, zachowując oba wymagania."
+  ],
+  "checkpoints": [
+    {
+      "turn": 3,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Masa transportowa stojaka do 2 kg.",
+            "context": "Transport przez jedną osobę.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez przewrócenia przy 30 N na wysokości 1 m.",
+            "context": "Stabilność podczas pracy.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [
+          {
+            "text": "Lekkość w transporcie kontra stabilność w pracy.",
+            "context": "Oba wymagania zamierzone; dociążenie pomaga stabilności i szkodzi masie transportowej.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 5,
+      "matrix": {
+        "asIs": [],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Masa transportowa stojaka do 2 kg.",
+            "context": "Transport przez jedną osobę.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez przewrócenia przy 30 N na wysokości 1 m.",
+            "context": "Stabilność podczas pracy.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Rozstaw nóg najwyżej 60 cm.",
+            "context": "Ograniczenie miejsca pracy.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [
+          {
+            "text": "Lekkość w transporcie kontra stabilność w pracy.",
+            "context": "Oba wymagania zamierzone; dociążenie pomaga stabilności i szkodzi masie transportowej.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 8,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Balast uzupełniany na miejscu jest dopuszczalnym kierunkiem.",
+            "context": "Możliwość do zbadania, nie potwierdzone rozwiązanie.",
+            "sourceTurns": [
+              6
+            ]
+          }
+        ],
+        "notWorking": [],
+        "shouldBe": [
+          {
+            "text": "Masa transportowa stojaka do 2 kg.",
+            "context": "Transport przez jedną osobę.",
+            "sourceTurns": [
+              1
+            ]
+          },
+          {
+            "text": "Bez przewrócenia przy 30 N na wysokości 1 m.",
+            "context": "Stabilność podczas pracy.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Rozstaw nóg najwyżej 60 cm.",
+            "context": "Ograniczenie miejsca pracy.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [
+          {
+            "text": "Lekkość w transporcie kontra stabilność w pracy.",
+            "context": "Oba wymagania zamierzone; dociążenie pomaga stabilności i szkodzi masie transportowej.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ],
+        "unknowns": []
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Zachowaj oba wymagania; zapytaj o warunki pracy lub możliwość rozdzielenia transportu i użytkowania.",
+    "plan": "Zaproponuj test obu kryteriów; nie ogłaszaj rozwiązania konfliktu bez wyniku."
+  }
+}

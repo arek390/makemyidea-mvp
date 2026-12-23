@@ -1,0 +1,9 @@
+{
+  "version": "human-chat-browser-approval-1",
+  "approved": false,
+  "scopeHash": "1dd59c5842361935a62fb97620587657162aee7f5e17bf85c881a99ce0b16c8d",
+  "maxUsd": 1.08,
+  "maxCalls": 24,
+  "maxTurns": 12,
+  "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-natural-e2e-human-perspectives-20261024/data/human-chat-browser"
+}

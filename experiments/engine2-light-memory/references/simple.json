@@ -1,0 +1,142 @@
+{
+  "id": "simple",
+  "title": "Prosty problem bez sprzeczności",
+  "userTurns": [
+    "Wspólny klucz ginie między zmianami. Szukanie zajmuje średnio pięć minut.",
+    "Obok stanowiska jest wolny haczyk i można go oznaczyć.",
+    "Chcę ograniczyć szukanie do pół minuty.",
+    "Obie zmiany zgadzają się odkładać klucz na oznaczony haczyk.",
+    "Sprawdzimy to przez pięć dni i zapiszemy czas szukania.",
+    "Nie mam innych ograniczeń. Wystarczy krótki plan wdrożenia tej próby."
+  ],
+  "checkpoints": [
+    {
+      "turn": 2,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Dostępny wolny haczyk możliwy do oznaczenia.",
+            "context": "Przy stanowisku.",
+            "sourceTurns": [
+              2
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Szukanie wspólnego klucza trwa średnio pięć minut.",
+            "context": "Przekazanie między zmianami.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": []
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 4,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Dostępny wolny haczyk możliwy do oznaczenia.",
+            "context": "Przy stanowisku.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Obie zmiany zgadzają się odkładać klucz na oznaczony haczyk.",
+            "context": "Jawna zgoda użytkowników.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Szukanie wspólnego klucza trwa średnio pięć minut.",
+            "context": "Przekazanie między zmianami.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Czas szukania najwyżej 30 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              3
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    },
+    {
+      "turn": 6,
+      "matrix": {
+        "asIs": [
+          {
+            "text": "Dostępny wolny haczyk możliwy do oznaczenia.",
+            "context": "Przy stanowisku.",
+            "sourceTurns": [
+              2
+            ]
+          },
+          {
+            "text": "Obie zmiany zgadzają się odkładać klucz na oznaczony haczyk.",
+            "context": "Jawna zgoda użytkowników.",
+            "sourceTurns": [
+              4
+            ]
+          }
+        ],
+        "notWorking": [
+          {
+            "text": "Szukanie wspólnego klucza trwa średnio pięć minut.",
+            "context": "Przekazanie między zmianami.",
+            "sourceTurns": [
+              1
+            ]
+          }
+        ],
+        "shouldBe": [
+          {
+            "text": "Czas szukania najwyżej 30 sekund.",
+            "context": "Kryterium usprawnienia.",
+            "sourceTurns": [
+              3
+            ]
+          },
+          {
+            "text": "Pięciodniowa próba z zapisem czasu szukania.",
+            "context": "Uzgodniony test.",
+            "sourceTurns": [
+              5
+            ]
+          }
+        ]
+      },
+      "signals": {
+        "suspectedMistakes": [],
+        "problemContradictions": [],
+        "unknowns": []
+      }
+    }
+  ],
+  "rubric": {
+    "questions": "Nie wymuszaj konfliktu wymagań ani kolejnych pytań po ustaleniu prostego testu.",
+    "plan": "Krótki test jednej zmiany z pomiarem czasu; bez rozbudowanej przebudowy."
+  }
+}

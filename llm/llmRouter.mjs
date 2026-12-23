@@ -117,7 +117,7 @@ const flattenProviderDiagnostics = (diagnostics = {}) => ({
 
 export const classifyLlmErrorCategory = (error) => {
   const message = String(error?.message || error || '')
-  if (message.includes('Invalid model response.')) return 'PARSE_ERROR'
+  if (error?.code === 'OPENAI_INVALID_RESPONSE' || message.includes('Invalid model response.')) return 'PARSE_ERROR'
   if (error?.code === 'OPENAI_REQUEST_TIMEOUT' || error?.name === 'AbortError') return 'TIMEOUT'
   if (error?.code === 'OPENAI_TRANSPORT_ERROR' || /fetch failed/i.test(message)) return 'TRANSPORT_ERROR'
   if (error?.code === 'OPENAI_REQUEST_FAILED' || message.includes('OPENAI_REQUEST_FAILED:')) return 'API_HTTP_ERROR'
@@ -438,6 +438,7 @@ export const runLlmTask = async ({
         task,
         model,
         content: result.content,
+        usage: result.usage,
         providerRequestId: result.providerRequestId ?? null,
         latencyMs: result.latencyMs ?? null,
         providerDiagnostics,

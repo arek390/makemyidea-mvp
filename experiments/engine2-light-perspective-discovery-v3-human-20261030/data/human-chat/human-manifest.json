@@ -1,0 +1,114 @@
+{
+  "manifest": {
+    "versions": {
+      "configuration": "human-perspective-discovery-1",
+      "memory": "perspective-discovery-1",
+      "contract": "perspective-discovery-facilitator-1",
+      "classifierPrompt": "engine2-light-classifier-prompt-4",
+      "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-3",
+      "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+      "schemaName": "engine2_light_discovery_facilitator_v3"
+    },
+    "config": {
+      "version": "human-perspective-discovery-1",
+      "mode": "live",
+      "facilitatorContract": "perspective-discovery-facilitator-1",
+      "models": {
+        "classifier": "gpt-6-luna",
+        "facilitator": "gpt-5.4-mini"
+      },
+      "maxTurns": 12,
+      "limits": {
+        "totalUsd": 1.24,
+        "sessionUsd": 1.24,
+        "classifierUsd": 0.14,
+        "facilitatorUsd": 1.1,
+        "totalCalls": 26,
+        "sessionCalls": 26,
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 64000,
+        "maxResponseBytes": 250000,
+        "timeoutMs": 180000,
+        "messageBytes": 16000
+      }
+    },
+    "dataRoot": "/Users/arkadiuszlupierz/dev/makemyideawork/experiments/engine2-light-perspective-discovery-v3-human-20261030/data/human-chat",
+    "pricing": {
+      "gpt-6-astra": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 10,
+          "cached": 1,
+          "write": 12.5,
+          "output": 50
+        }
+      },
+      "gpt-6.1-sol": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 2,
+          "cached": 0.1,
+          "write": 2.5,
+          "output": 10
+        }
+      },
+      "gpt-6-luna": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.1,
+          "cached": 0.01,
+          "write": 0.125,
+          "output": 0.5
+        }
+      },
+      "gpt-5.4-mini": {
+        "reasoning": "medium",
+        "pricing": {
+          "input": 0.75,
+          "cached": 0.075,
+          "write": 0.75,
+          "output": 4.5
+        }
+      }
+    },
+    "policy": {
+      "interaction": "human",
+      "sessions": 1,
+      "explicitStart": true,
+      "automaticMessages": false,
+      "retryModels": false,
+      "readiness": false,
+      "credits": "not implemented",
+      "maxTurnsAppliesTo": "user messages only"
+    },
+    "sources": {
+      "experiments/engine2-light-model-ab/config.mjs": "79b1caa709c660264c1265bdc61d0830901116b82c6fee13d309696188c1f6ec",
+      "experiments/engine2-light-model-ab/transport.mjs": "3844cd8476e10a842ba18a3eaf2b1aea75993b889ab6f4c7679536273368bcc7",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/browser.mjs": "9875040f320caea5dfefaac124db22780945ea6b0fdf0c09030b61b9dd642ec0",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/config.mjs": "39d0f74762bfe711f2b1307907d065f2757a8a5255146d9b8f9c09a4323dd6aa",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/human.mjs": "2f0a9df0f5599e76e1ae53433b77aecd3211281693752cc184a25e7d364cf765",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/public/app.js": "00e01e93372f16588c0b96aa0c8bf7c5af98bb894ac1e66128bc8c0cb85b441e",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/public/index.html": "de64f32b3e65ecb558f11c40d7a5f29df29422a934195ef9b0cd5734e8803534",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/public/style.css": "ecfb5e8d7dd66e57847a366a1d98ea5904e267fcaf8ceba2eb4c3afb8a16fccb",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/public/ui-state.mjs": "2dc0bb7c9f458777d5d6b9c95801904ac718c438ca4ffa3ab54bc281968d96a3",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/public/ui.mjs": "cb998e16ed31d0e4ab18499e41b914b74eab6b10655038a2dab4d6c35847b6a1",
+      "experiments/engine2-light-perspective-discovery-v3-human-20261030/server.mjs": "cfc6f95e361ab81b6bb634dcc60c7b6100a7197cad4a96a7be72f4a51d818433",
+      "experiments/engine2-light-phase2b/accounting.mjs": "fcc6ab0c4bea365c755727f025148c5ced42c28f4080a0d0672d1a7b3527eed1",
+      "experiments/engine2-light-phase2b/config.mjs": "796d86783d66e4604cc5f0f735e4ae5bc7601bed5d4f5f5f2043024972269e92",
+      "experiments/engine2-light-phase2b/discovery-facilitator.mjs": "4330945ed50935128953c77b8d8e0c5df50bb528be066ad24b4da0786ab9dd31",
+      "experiments/engine2-light-phase2b/discovery-runtime.mjs": "11a292bdd88a40a0c4d2a4a7ed0dd9701b3ea89d01ea46568827a9873de84672",
+      "experiments/engine2-light-phase2b/discovery.mjs": "244271bf7d7bce388524babd806d8f1e6e695646b2baf8a51560c41b50a3b4cd",
+      "experiments/engine2-light-phase2b/engine.mjs": "fe8227a6d05f087ef65d49b443d09c9b071dccd39ac3f87de78c8dda3fe308c1",
+      "experiments/engine2-light-phase2b/facilitator.mjs": "9d1599542525e8c4d262af732b3f2a39164db1c0ea5660a599386fa09bf88512",
+      "experiments/engine2-light-phase2b/perspectives.mjs": "d1b0e74a9d75e96db2f815a034ae6e861d94f53eee88c1cf12b63e65e843fc36",
+      "experiments/engine2-light-phase2b/problems.mjs": "33d90d8d37603585e0c18c74825d3dbb4ef04b5ac014cbfa18af308f5d874837",
+      "experiments/engine2-light-phase2b/transport.mjs": "e5abc8fc6aabd07a326e5d98b7f990bc8e13579de48ba0c50ed5fe093900355c",
+      "src/engine2-light/classifier.mjs": "1d188012add1cfb0942ffb0f63134ecd550a2f8ba462e8fb59358bc13e9f597f",
+      "src/engine2-light/contract.mjs": "3a7bfa42729017f242d76c69b11b39fc025e087b6505a1a629b0b5c8231e2f7c",
+      "src/engine2-light/memory.mjs": "690ad71e1cc7212dda3b1159ed3e74910a35c0d2f6dad8d650f6e4d6d0525800",
+      "src/engine2-light/service.mjs": "74324cfa941600ce2708c6cf13c0af3adaf991ce8b51468f6f8c29e60da1f901",
+      "src/engine2-light/store.mjs": "6933d57728e717876e7d89c1cb883b75d8449a27f1e9068d04d7d2e6a69dcedb"
+    }
+  },
+  "scopeHash": "330823c80332e84286d86ea6d045aa0d6cc1bb8e03337424557842f7391904e2"
+}

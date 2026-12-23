@@ -1,0 +1,81 @@
+{
+  "id": "light_581d761831a7e9f01649b4ceee62e0db25e4cabc63c634195d82a01741258782",
+  "ownerId": "phase2b-local",
+  "version": "engine2-light-classifier-2",
+  "createdAt": "2026-11-01T11:46:57.881Z",
+  "messages": [],
+  "records": [],
+  "changes": [],
+  "tensions": [],
+  "classifications": {},
+  "messageKeys": {},
+  "phase2b": {
+    "version": "engine2-light-natural-chat-2",
+    "config": {
+      "version": "human-perspective-discovery-1",
+      "mode": "live",
+      "facilitatorContract": "perspective-discovery-facilitator-1",
+      "models": {
+        "classifier": "gpt-6-luna",
+        "facilitator": "gpt-5.4-mini"
+      },
+      "maxTurns": 12,
+      "limits": {
+        "totalUsd": 1.24,
+        "sessionUsd": 1.24,
+        "classifierUsd": 0.14,
+        "facilitatorUsd": 1.1,
+        "totalCalls": 9007199254740991,
+        "sessionCalls": 26,
+        "maxOutputTokens": 6000,
+        "maxRequestBytes": 64000,
+        "maxResponseBytes": 250000,
+        "timeoutMs": 180000,
+        "messageBytes": 16000
+      }
+    },
+    "turns": [],
+    "problems": {
+      "version": "engine2-light-problems-1",
+      "items": [],
+      "history": [],
+      "admissions": {}
+    },
+    "facilitatorContract": "perspective-discovery-facilitator-1",
+    "discovery": {
+      "version": "perspective-discovery-1",
+      "phase": "awaiting_selection",
+      "activeId": null,
+      "currentCycleId": null,
+      "items": [],
+      "cycles": [],
+      "questions": [],
+      "history": [],
+      "stop": null
+    },
+    "discoveryAdmissions": {}
+  },
+  "lab": {
+    "createdWith": {
+      "scopeHash": "195edd8c71eed1827c2f66693d8691f6b03e9aec0f925c83fe2ce5dd3979243c",
+      "versions": {
+        "configuration": "human-perspective-discovery-1",
+        "memory": "perspective-discovery-1",
+        "contract": "perspective-discovery-facilitator-1",
+        "classifierPrompt": "engine2-light-classifier-prompt-5",
+        "facilitatorPrompt": "engine2-light-facilitator-prompt-discovery-6",
+        "facilitatorSchema": "engine2-light-facilitator-schema-discovery-3",
+        "schemaName": "engine2_light_discovery_facilitator_v3"
+      }
+    }
+  },
+  "memoryDiagnostics": {
+    "latestUserMessageId": null,
+    "latestUserSeq": 0,
+    "lastProcessedUserSeq": 0,
+    "current": true,
+    "outstanding": [],
+    "needsClarification": 0,
+    "completenessVerified": false
+  }
+}

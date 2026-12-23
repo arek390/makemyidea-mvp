@@ -1,0 +1,43 @@
+{
+  "id": "resp_0b26b549496f86ac016ae4d6bdd83887d292e4f77dc04b0795",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 9044,
+    "input_tokens_details": {
+      "cache_write_tokens": 5781,
+      "cached_tokens": 3260
+    },
+    "output_tokens": 483,
+    "output_tokens_details": {
+      "reasoning_tokens": 291
+    },
+    "total_tokens": 9527
+  },
+  "output": [
+    {
+      "id": "rs_0b26b549496f86ac016ae4d6bea7a087d2a98a4ffe0b2d4ba7",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5NbDtPD_FzTPa62IAmBngofmKXsvAimcaZQK1A6zG3U8OxHBKk7OBAAdYRlm3AHg4gQDD23n7zV1L3-1bE04RZyiHD5jjDvvNFbC0bPxEDPghytk3rU3e7RVfBxIRsv02Lbcqkggs3TZaeYDXI4nnHyV45pdYU1oASPJse7pC7Sqqwa0-0IcpZj6joVBV2ydtixOkYZWcZ34lJkIS5AjzGpm0yKnWbsvp0VS6HLsNBNDYi8u7dSPbgOh_zxpG41EKItScYj52tRhdo2Clk3A9i5CWoPcvg7qnvS6v3Di_yayFw37zeor3ihlWNkF8KJJTNfD3E2lbv9ZZOVbhlOdroNlo2JU4zbR_47stV2hs8zZZhNRksjq2yFpqnh_TRI4oYXfJCeSatF8gzJjaHiK6dJb0YhV9wGfDeMKZGIDC-t1ZiC6b_ACKYu8Nd-Meq64cEh9jSkISehdaT2hnI6mw3L4Fxmooeg1NO0f4qziNbYh0zefeBOfwyf3qZ9ByMoUo8wCEmbtyR6_p3vga2mcy6hhqOkcSNmGgubBrNwiVZUnsMfeknhO5G3WP9LkBkuZDSsE-MMBPfH8-cofeswlzyBVEUud_zHTl6Uhyrcv6BnCoQhkjoP_n-_7kPpqQHkyu6iEQr9DDchcrBtf0zFWx0vrTS2WChrqTaH196w83ysE7BqJ6AVIrtI1vuwVQevgzX1_lNL5YMcEvGeluSe8Nre37NH4vifKsYXP4phG4IkbzF7KGXmR7AurmQEAZw6sTRRZyLbsfxmVm34rjWntHNdfjSC4AcneuiGoZHiRX4ENmJTvEIq2E7m29POqz4SYIRjm66gLi94WROqpfRbvnzn4uvKMm_btFO6rrVigrY1OvLXicYNzNBfp5eyy9kKVYVDMi6Wt8Ulfk--nNttHgXnkHLxpv3xG8Avhz3C8hDvAgh-KVD59RmPxN4qGIBuH_DFdVbz29jQvU4N6tKlcQRINNWq6aRsb59OFjLH0S6gVXwmHbOQo9y9Xy3rRSywe5smSjnhNUJwYHrCqQ4pxCtvPD0dAp5sBeAPDci9c2LQGbSOBtx8zT2MWAC3UWyZHMwXckOcqrlzKTJr8KOi7uGktTiZCy_T3e3RO3LQaZbNQN11kP8rGBAvOhDSQWfzP6mq5QV7oEMfr1mDyw9dUNlLWWIN1XLGYC_AEnMbwAecZBcD2JS4s2eC7yuGNVW2FA_ZxTWRdsTogRn2p-v4nD4oyzqJPiAjDSPKUpIXKzM2US0KkRyvlflCbwA4yddQcHZ-78S6Df3ICKOIdkGJNgFydeKpwa4KghYIWwNyzj4SVDeBBKFEhYPCWynstn3f6gH0vfw76yhXGMQCt2u1QdwKLts4cI5e5DfTxMlgJyCyJOfK840UZBKPjwbBk1WFjF7eL9CNaPptqjML-zk1tg3pEh2UQXk_6hySm3-T7f6EtzI2zz9iRFV827hsMrGBTNu-ioug4IwpNE64gtL--Y7Rwc_J4d0o04rN6Cy5zVyoi8k_BTc10SdTzxOK2vLE04CUjhpRTAv1s8GOyKdWjZnKsDK_vPAAFpNNbLo5XErj3g_aEtj0-7c7aYyuqYSNiN-g7HoColEcjkYKh69ncqVJaheRT3vT8sDOn2rZXRRmN4V-hEyxP03q9NQxXNuxabFu-XJTSZW5fUThGi8iEWHmBhZJlvnrcI3V10iXqLJ6IWO7DHkbFfaPQ5Ky92MLHqKBbdaj5QF5_0GKP2euM1VP-M23-ArkPgkPOlkSRqTqkgJRSnNjTzXnWDiXoJdwaopJheaDWwoTCBt4mJsyKX1K3BHr8Rz5ovR45PRkzx-i3GrsOMrcZw2jIxrEe3AQiGkMsrvDzylE_huFaoJvg9qIL5pgCCV3q_RVTTtKYzLacvXu4slr57u9JekBFaju8pnWRRDf3QPKeMHLMK3AwAF-59PsNho3Y5EtyONVriCM52uOHCr5hHWhwZb6bl_mM7Kp3G5SFR_K6VcSf1qhcSmsdogYbPI9y1Im05a6lumbhdklq9G9Rk3MN1iNBkMugGDx9JgS6MfBBVwn-DbMysMnVMEEF_i1zkhY5kPqwHeOjHEACh52KqXYhmeJiwYdSYAYg-_AfrzhPG1C5k52AifOZh6QLlS5Pfpxrwdf2vM0H1feckjW6ZkjqVzvECgU6GBW09io6Ru4adCtC5yv7gtdZ1KD2Ep2AV3KLIFZ-XVhHfo7wT7Sla_em8GilgtE4L4-WiQ89OE27YVdzos0fcXBSd-TDG8p7vXQFakJrp1LOBEixtf1_BbrmdIgfZLtWM3boARsw3jZ8d32q9dJFGpoVhIOtCI8-qhK8saSIhJcPRrWCRqB3wGYdiIzzjA7D_eDERVhGfiHzQW7RJEcp0k6oDvW1YSxra_PLgQ_248rpB0DUeRAgYiUFutUdpV_ne5BvmFogVBpteG97FLxV0vtlzUOT_LENqMto9a-Lad_GzVgZ0Np4yoPzWNtjRMLypOct_uk2PDmgMvD8eyDbhAr-aI7jRMK4NPPac2InWqklNcFQsUUWT3_3OIU17qxdAjv_i3nUWxsGS1xOD5HNXLN51ecau4Kn5UjFGn_2VdBBk_AiS8tNHVTrTU48ouvhWDvzDFzYvUppRwXL1IgbSyp4G97Zx3GVLZ2kt_c7pI3rNScmOrTlxIKQ4K2ZNyhZ9iU_1cfAluQaui0i-8ZimMY7DiN9XECUTHxP2lsxsUQK9zMSfUXblA9xbqD1FAzIp6SfGUqAsn0KZUzzMsTMx-HGXkBr978gI9vIHM-bDBCIJ2TelnySBpUleX7nAmg6JlHzUkrOXaQ22fVzWW0KrwmH1Jh8lwRsRfwULlGD_GxX5HpfBMAWEdlogdl5q83qsmjK8A_8lfUAtjH_ry6Uom_tMGyDqQlqGi9fR_UnJ09MoLLCFnoFjWJlTq2WsLhH45YMVmGMeRa4lJTOgNFCfTPCxNpQ6NjxeH6EfC3Zim1tjZpIl-N5VzBbKAMeSIJ38kN2xMa0q9vzz1ukyAza2rUmSwJjctgapSkNPpde8kpQjcRd95QcLaM1g4xnIeiKL-hAKi0imFbSgKpAYyNqd-JgTsv4OkAJG8jq4Mv5xS1EgfumUBKUKTFtIvKB2QGfDJgQaHBIYHF5TBZ7IF0JS_66dO285ysXcViwkdFoqVLX6LbKtTgHmI5WODB0SzK5mq-VBRD8lchh7Nceb7_HG6Jum1qb3S-G7HMLPYwAXrTqfP_eN4-98wb08T4E9qVAFRWv3Hljr3Bd2IzlvEWYfigofJHRXyqKH-D9QPSCXaWlrMQtqjLSOtIWt8eX8KOefBEf_K2dzI3JliJpdN6c9fsFNQrP50gY8KKHUfHeJI6fOyI4D2Z1eeXdsi4dwF3eDscuEyOS46q_ndW0sFTeQnZLj_Xz1tRCPbiap-vRsLzZbnlAIMdHoBCgqLgONxJQIl2i2cR9Xiu5RCEYd8b_BEiSghqnSx5n8oZR7NxSpQR94oZWkvxR3KI-CEYWWclRZjFBKMfUUM6tISjvrkvk873bilIfdMtsFZ43ZHV9sweomXVAWBG4g6TxUKv_G60AGU-RCURba4R-EiYNXpZ0BSrASe_09SiQ0Nrgb9dOBRCpJ6uF1N2fM_Ss0Z4uWy4KI1LOu6SKQO0IxcS72mSPHRCZm3oS6YZnQukAYZGimjefyR2xY3UKkfJLnMJV5WDBLwzlJi7Tp97-BACaSvHFgEY7SAEPA0o-QQN85Q81Vqa26EInTbnRLVSTgGXzIcscSSxJpHTwdh2r8HoqqVmBcS0ompd6SSRrCN_I-q1c4bGZBwPQETc72K-7O8wWK4c7pY-FSlRdvVit1miWpeNAkRRTqtu0vB0neLqEPlM6NnoxBY5KGGM-9IgToGqhzd4Ou-kKgF0VQ-gCLIfyjFNdj3JF1YOzcAh0KIa1KsS24A8FsgeVGU--DVTeR6Rq6QLpwIbk91tGDJN2oqTTYLlYxwX3YbWpfWuGq2gP2Pb_GHeQW0_Sbs_YJ55jz79UyEPWCdJoSXGdYbBrp5WMhsRwClf3QUAOXumuwdS48NOC3DKxkdYs4Hr5bKi9Jz5bBkJU6iYqBeTcWuhUrqGHIC0778eIpkFqrFQZ0uh_hd3caAecNRkq1g1lF7vKMN5eV2WSupH55WkbE8bTNc-Nzpr0Hu46Vi0gBtGm8zN5D4QeqZRVO3Qy65iCBgFlpvhPCQnTXSLud5nGKH9cg00tJr--O3Xe6muEJ10VdMW0SE3p-EOXNwQgh5N4HZ8R6jPxEAmeLBRbkSDVIjcHOo44Qt-D_7V9D5zYpisVELbP5yAacCtIx9W5UQnnJFZuyM83qFCrRKnWKxGl-B6iYaVGyazemlXVHRUAF9U6OcGD1FCIG_e2loan1IBGyRq0mSyvsD1Mg5qPHTyK_wR6dLIKnaaxoImMqN1_MrHdCEXpB6SIJMLULkKC5cKWDhiqDw0Dr5HV16G0pvYnxEx_V9Kavxg2aBlU9fxG2d65iBW23nuZAf5gjxs3VT3wNaosuvWY5OQEfFfzETKR-40OfNuiA0rO6xf_utCsvYMQ9Bv8B4GHpey93bj9OnNuMVmR-yhKViOTni_HtYXiRikE-NXUL2UNIbA8y1lxBekSGBOhx13eGlMMl7fTh-fXTGcJgnF0VRF7TUjLaBSnIhsqDiqNGOWZOiLX5wbiHPpN29GsxGxy-26LjRcsMhBE-K1Gav9MLoNIvoOzXhMez6oPYkGcBM0fsONs-j7a_gHVIpPVG4lzv3fU3k-E6M607_jlcee4DoqlbNqa49w8nNMzpnYik7UYgrJDEo5ZZeunzBK90H4newQBPbdDSk3GyDKz0ZVNEhIlU-78cZT8xtnOMfUGmjXLgdBGIOC1jqoVo7xzAAtqJd4pahf36F6JHhd7hMt94AOtt1hvpOTuBXH0ZdbnMpFmEj7TSRJkS0hixFPUVqj2iDoRSgxK5Fsu_YDTX0SA5qu5V6woJBPi6UEL-uzOcdnTvtpa8xrfDk6qp5r7EYHg1mz2_GFejxzx1tYxxRILy7qgFZTjKozhc1eWwCacXGmTjdiXCgDAavn4OB255HpXf9VAHS-Gh6xLxEJt48itTWPRsHM3C3Bc7pJHxQEJF-dQQoDbpMKputikEDhKYKBS50HTPO012P-LImc9ZIY-PKne4OhAfMDXVQv9gz4xbmbTynoIRF6WOnW61NhMOPBMYXpd18Ox7_JlCcq2Gz6MVuifNvmvQDxap-lb_VLrZdmsepq46atHg-kwcMOKmv3hRVouKvK9KxBLs4KRw01WYa4wU7zse4xGxfmYfHQPruVh5l8fEHumkm6gShtym-27sFX5Z8Z21mo5B1Bo0bufOYUXdMk8df2-xB-5qCqG82d-vXBi7A==",
+      "summary": []
+    },
+    {
+      "id": "msg_0b26b549496f86ac016ae4d6c20a6487d29bf21413f0c9871b",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"correct\",\"targetId\":\"80e217bd-7df1-442c-932d-79689c3d5453\",\"text\":\"Podczas dokręcania wskazanie czujnika początkowo jest dodatnie, następnie maleje i po osiągnięciu pewnego momentu dokręcania spada do zera; czujniki są zerowane przed testem.\",\"category\":\"notWorking\",\"context\":\"Zmiana wskazania czujnika najdalej odsuniętego od śruby V-Clampa podczas dokręcania; czujniki zeruje się przed testem, a dokładna wartość momentu nie została podana.\",\"reason\":\"Użytkownik wyjaśnił, że czujniki są zerowane przed testem.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

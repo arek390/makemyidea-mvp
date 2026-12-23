@@ -1,0 +1,43 @@
+{
+  "id": "resp_030fd412c944b322016ae71849901887d28ba3ecbf29f75d47",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 5447,
+    "input_tokens_details": {
+      "cache_write_tokens": 1934,
+      "cached_tokens": 3510
+    },
+    "output_tokens": 256,
+    "output_tokens_details": {
+      "reasoning_tokens": 158
+    },
+    "total_tokens": 5703
+  },
+  "output": [
+    {
+      "id": "rs_030fd412c944b322016ae71849f5e487d2b145ce6d583e2101",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5xhMNKVEr1CfcCQI8aa-L6mY4vCAYV5w9WIocjBNBx0UNREN4YUQm0ypEA9GQJH8dikQDWjgt1eq1thgRLQYq9cS8cz6aJFUhtIOyVriEIUwf0Aj8wu93T8lPXgKasf2WSgUvZFLA8U4PyBQ2XQ_bqBPseyIXgckTZQZxgRIeO348Tgyo8XmGh5NbPe4-VX4cPufGG2AZclwEHPotJnrGb6_hc-HB4dPC3DWDqD7td1yb6k4NFMkhIO3U7co8mE41UbcGQ6c_UU0oKhnF0ZFyi9CpOpo8l0TuhKEUSXgYMe9DZIWZN4Fb4tCznRw5H8Bc1qQ9jBD1fPtcEHhHaYp1ZaFqauAo9r2NV4P2VDJJQ6qY6GmuW79QQNKuDKOp1aRNxjLIkSxDwtAFjhLO8wyIGXXAJT0NxPps8zZHMV8XQZ-YQ79_yzV5WiY_gTZS8dZKOPuuVwWuyXwkFtYcPEOVaGsvLPkL3aT6-fFJfrzDMQCd9yGr9Kn2Feos4S9ASClNT482kae4_CYGfvu9GxjXXOCiilVWtOdaoKJSoWz_OZIctxsglLXwPL2FiEFXziXCoTdcwEQzMYTyes20W483jSDzQIGadMts-Vwjyvbk7dg7YypJk7iaC3yrQu2JaUVWofNDhIbfUik0psvtW5bSGENKcC1Gle6DGhkByXOMI7YiC499XSArshWTMrYgRlYZLJvm58hou5vsVguqrQNxz0SRKXdzwZohnKy6dLr_UpJh99bAIpuxM8SaoSJQsAP8TiDEgOIIcDy-B_WTMs4iKPlt5XtaqEGTsQK0WLCecpFoir0ZKqYChVM_vYUBgf5Aw26hMcgT2-YWr_cwUh1mxsaa9FxnjUfvvVcMYOVVI9a0JS7PzSr8dlWmKyiIjlBRHQ5ugtDSJ76Q6T-9D6dhyH54G6TGZnd_qIYRnIYngR0WRU1dYOFaDU7Zfa2shlugePIyGIqMsCIttvHzy87I8AQK1xQDMjUrL7onLDeAPxwP0XgSUPFoKWjIdUOYJtzh36iOn0sKXYc7BPBNB0V5DXQ5fMyaZyRR_TOySa8ropu-wrmzoxTZcnTz4sliWe3AOtFRtEJtJ8kbCMLo930_O9XpUJhqJrH7W7leoWQQKRod4QDj3fBXp-KJCO4RXyFkTxBOHjiL-I4pAozEvSXipm5s0n4WvOfnjI7MgJF5G_dwIed_nT72bPywWBXauxha1wZDJoqc8tqJaRSdky7m5D0hENG4DPY-yP2c8b06Oo3dp2X0PbjdbW15HjpOHkL5rTgET-66Br6APYI90cLeI_r06pz-TWh1QUsQMxsBsAJlobHxXkO_tOQBvzvssUgSMkzZ5AHR6sZxuzlWC6wpafUHG8r8x_ussiZksSp-VyGsP6js5mbw811596Ev8itSJ-Pt7z2KKMNdj2KXYu17Jivwb_dC5T9-iQrs9695Rssjb9oRnAXEQCsERbgXK7pqryOr5g1p6EHk2zP-dNfZHkXUdrvfnD7M-6kx-sUAcRfAE0Eo4HQntl-xattY23_aKjbKFn27jA7zVwoc0oDF7UtsX1YqEiU6saEofPGYwx0XAkwO_-RodWmVKoSxT5TkbYdjsQsEmlsOfxGsUeBbSnQAgM94lLyObW--ngJzZpf9Mt7j6f1_mtDdqkywUKpCmouBl05F9Qz6QtTl0UWBTlvNE8qLT4e3NFWWhBgKDrap4YXpLsmzXQiRF8sQo7mgG-SDogFqOTCLU_PdVFBbrWolKd5B1ky2g85lOr7CUm1eqcwb7tT15rsrp9e2m3Wo3HEDe3V5zvjcuAfMscsd1LrFl9Fc11TttDCn7Wnwfu8n5yoQ1j6wztR90kd6U6GJTiCtmRPjR4OIvkh8TKlE-VuSc3L6ZftTUG2nGKeXOPBCx6m_rHxMn5IdaSR9lwCAx2Vq_UM-YUUz5XVWWEfj49CNtTCFogk93ixQqGYkYsm6xclgLxfsbyYQXVpWeZdE9MydkW5DDxAMEhgKWhEPjBKek6GMoUJKif-9yQKgxop7f-HqP-lbKcllFtCXFX2RDgYkibZigTqhcyDTK07M8OALOdcy4OUeD-puzf2ZJST-wAYKon3x6o0B2qJYHjaW6buGWOKQ2UkQmEHChnPCYKNe_GzB1AHKHgmir3ojBgdiGW0-I-C8yxu0nmr6wKK2SSnpbRgsROv39IesKXw76nr4nC9NCyAf14uSacZrcP7KyAEd9XfL1lDrEqO_OIkAyuI67Q0WaIIyL_Fk3NfhQmGXkK1oKAbyY1DPbvFeSWUF081A2lHga8i446N5ewnJJoQK7P2vkVfQhzX0B2RCFUdsmkNT01GS3dOKAEGdbma7SPkZL_ShRqvcdB7gfaS_8vYqoG14oR-dxBXVqURpZV5B4u37bCpt_OxsPjn_zIbe2J-Hlw2MviBIYuJ__jiG0pYM5lQZ7Wte34dbrIRWoCX1zzTp-wxF3eMQeEXYxJ2Z71LzSCIIXIKQuPei-aEnKWiaJ7SM23_ED0Eq5eoRYGbT_GeXtskvqbo844BpBLYsnyqCR5DCxB0hwd6Z841p3pS6uvoN6m4DAh4JoVhiMW5aEumx2VLojG0RnPgYfa9ZTJzLiwFKLoOWYqnJBVWmPzYDmK7HCp0egJOYYBVbX9eujrLZ4R2-0-F0QzDLLdFcXqpnx7gdPPRXeLRIBPGYqS7sjRuGFiWRcvY_2sqVF8jdPbeElykgLfXIB2cZHeaUzl9qBZZSeYVcsYfy1QQ61RCK3blrNoT8XG_avvxDCFJwrZKZtw8ZmITYexpZqa7PA7ChBs7IdS1serivXYEi21naenN-Ux16yopFaWbkcp-7Avkp5ib0-bPmC9WJRRlcylEHjcfCmvuLpMxRJJWIo_y3Ur5dyZ4BignEnZWadWflrz1y3JMmCTiHKSt3WBy6ZSpg4Db_-d30fmE6irGyYhmyNI0761E3bVu1ADwBX0buoUT4OYJXy12K8aGp10xxgDEquADUKorzoBj6MFRSGjTF1MsCZhIUmaJ001R-Tm9kyRfICqKwufTXjTdaez5CKTf9zeWncyX6Lr6-V4TpzBBXMO3MFSKs4rE4SShYgTd07bAB4_mba7kwviFh_8rPNdaTHcP8fe_NO6LlVjVOwD57Gn60NiuC76S3AYGUh4KAuYQfFN1poB4wSY22htFZ1gHOogi_MdMQ109PD_R30-u3yBXP9ICf-M-orpXz_e7XvLkMciEWJbzAsKetG7AWfWFjGV4zG9QYxUTwTrxsrimHMdologjD7nU4HxpBdYtt0HAuc5t2sEUHAr9U9m0sDzE2KzB0IXHD0ZjWsGuxqhxAcsOGJrPA6ReU7vfcNDAsg3lmyxelIOmevAIyFPuOwyf9hhu3wCEdHt7VcVM2i5ZtL6z--A0fKRq09sQLVFMbMf0WX6N4hgP_Mr-fX49oGN8itya0nMIP9iFHaDR0RrVC-3Bp0neyu2X7bKByROgIsWtnFpErlpzeoiDNeoYB6QISq521I9ZAUvOs3iqhNNMlhIdXaOijqDYmUqVZP1uf9DjFGbL2k4xAoRgPDEjmSfV7ZkkEtj28ZK8ct13Fqs3",
+      "summary": []
+    },
+    {
+      "id": "msg_030fd412c944b322016ae7184bcf1c87d281433abe5d9c707e",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"add\",\"text\":\"Według zgłoszenia wyciek jest stały i występuje również tuż po uruchomieniu instalacji.\",\"category\":\"asIs\",\"context\":\"Doprecyzowanie czasu występowania reklamowanego wycieku; nie ogranicza się on do późniejszej fazy testu końcowego.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

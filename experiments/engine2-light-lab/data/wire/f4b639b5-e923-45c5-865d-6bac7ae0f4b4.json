@@ -1,0 +1,43 @@
+{
+  "id": "resp_0649f9fe199849b9016ae728d9634887d2ba0531e4310846a1",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 8963,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cached_tokens": 2304
+    },
+    "output_tokens": 351,
+    "output_tokens_details": {
+      "reasoning_tokens": 229
+    },
+    "total_tokens": 9314
+  },
+  "output": [
+    {
+      "id": "rs_0649f9fe199849b9016ae728d9dcd087d2b41aba83e741ad02",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5yjbzEUhIgjoLPq5uhdHvlHG7S28b-AqqRlbXK3BzR22nIAxhUYCJ6jBJoC6N6N_Qs-YpVvZfe5vAny7pW1iomJraPyFTR_Obod82ew5VKqQM6gEjdcCwRzxXYPnazM6OtFyzsjQ2jnQm-80mWMPBiFjWSAEi2p9OhRQRtLn9DPPwaZzCH8xnQFlhg9GFnYH0ldu_-b54V2DwXGmZEGtejLS3BP6PPt_07QgMSZXi9iVYPZjNFhyhjMzPx97nwkzmYkFfsH3AxuIzI8s8Q6zLNMrylBvBYN1MeM1VTPgqeNM9If8y7xiSdOTWWKg0P_VNw6Uh-pD6YHSceutKzu-A8LijMKhGchRcrmqgfZhVNXVxSe1xfUDM18b2_1rxh_AEUKl4q4187IGI5lXq3Iy3hEbxuohzATwJQ0BawSJLZv8RmT3UFZDCXpxMdXSLv3RCLcsQ_fc_X3kbIHspocMg7iCImKH3YnA0yBwjR3Vg1mTL2d_XRse2Hv2o3_dV-7csiS7oSgGuJ-4p1rmfnpBoSW3TC-MqcUY4GLyslhA2QugkT3sCdviYMI6JzUh3k9u5NThPVYLyYrrohHvWv0vMfP8qsRIvqlJ2RMpb770r1NkKiS2oGjlgwluUgGN068w8blvgt4lCINruEI13k_ulCd33GOa45HJVqgBCWnZDIft9QWyhdk3NS_4wD4DK7eOBXRyQAEaBPSMYd2lhyOGRueuQCYPgl4OWnroJ98nxp0Ntl8njQUrOZTyg8Are7exX3IMDvl3JPwzbS0krPjUsw968G-wTCMQJpj7CTmBB0fIqvPEGgkBlhHMa2w8BFYt-YwLFbzPAvBAHYitj1ulqr2wcLN04gDD5NQHK513SINGKWbFz-5rdkajCC_ay7iD6hnJquCjeza7TW7rPkAKhXwxRdvSFcgi5DhlyY2E6xLdqxPmjEBByEIQRr-5SASTIU6O5rPNvCdbrKNB9Jnq1z1AmS1VaYNYzrQDN8DEOKu7IIZiv7zhTviKGBo-EkCod0obSaISGUUxD3B9GK3WcrQko7LGlSZKPKdb2xl7yW2yVcXWt6_0O24kPs-68RXz3DduVBn8UmkFQDaHt1OGRwB57t7MX_u7zTQFBkF_HVSIvcoVNoRK7YwwEIFuaqhKbbTN5DGYzRlXysp2nWzXWOmAIARrja_oT7LBNpOQdDULrk26IXoebOoJtNHzX1Gsvtrc_-Ohned7doDBOb97dXmitWQ2CPy8K1KH3OBmTveUMBqQwKcxI9ryyKCR4hoS6mRfHxWMRHxOZuB1LC1aWQIgyHdeECwDPvzK4txqAEHhyGCay2l8lVzioQJ3MNnqk4_2mtLItmamDG3pMw6Xy8-7kPZL9mY1yzD2WCGujNtVZ3dp5KXAad0qjVksdsNuGN49wZwzSyeUT8Aosf2O58Trlp7EjBEU4dQH3uAjVtnxd__rsrJdnWCqg4l6jWTioULmIurULh4CfRGfCVqalwSG-9DmkJXXeIiW-gJb4y64DPbqWICBypMdTe9IhaqnIsB68G34OcRrQoa7mepyGCIgXHWAGJ9u613fFwmR_fneZg6RNIkaQF9iW-bSkX8TQaKl8N95EfiN7FKMqjWaj5RVa0xEu_JyFYpyCfswUHjAIJpk4hHJ1c26UBDOIqJZBlZqpqgTE5Req_nqshh-EQvZY6UexDUjuM7C3o8rwELYxi2dlFFvTlZsmAJLzJfNDy7OC-SwerGULcU-g-cn8cZhzJi3MviARQOWbsElu1plRJSgFl3qtdClowC9T4gUJpBPm-QATApWv-uXisDsaGfVzIUGsY6Cpj-b5QsPURquoOy1XLHQ4BK3tLe6l7x85jLzOtm98xBZaQPMp1jIY7jEvMwWDF-rRd_gB2pHuUDnwaBLnbZiiQwSNhAcAmtEo2qh45_4NFcDpPgJVOoKdiNenkQUhrWIElREFulsF7truzX_VLou2geAnb517KhkTKciw0VLlxUs36CVx-13QWaL00HkV0l6BpDDGPfvdA_vUdbiJ8RZqb9Rj6NW1ayMDat2t5e32DrH_XmcEnELbOAEu74W_MvQRThXy333ODFfpVSDDuL9qifpfceRd6fbrB2hKw1kDc75tEFfhm3bVsplWtaWbAIuB4suJUzF9D1084BtxtxaGC6uikRT0mNjKxmXgA4_OuGODe7wp_W11z-cduA4AW1a172HrpAm7MbqQm5NmsW0z8gqSeq1RPZ7I-JqQKJbKhbREbT2pFWRDTjcJ_wMuFRlss91bgcHA8XnTzzNz4in1k-zMb6Y_6dFlfIv2hG0Tuo49eYrXYZEbAHC9unMrGnDOD2BoxLofdTySWaaO7jTPUfzeZ0WugnrmyLbUScDfwlKOiBTvp1jtwpmkZT8G1txNX3SLPteoor_3lwgzWfotd8Mc2PELBc6IJBFH9D5MK_e_gqBrvhm1hqkHBFejpzdjYEf2xdIpm0d3z7jiAOeHGii94zouEy1MZRgn7Z66gMBuA9G3EkKmpnSEDKKtCjD_Scb0HJ8pwZNknjZnKG6NnbQV4853HS_7lwx5UfNC1DT4mQKa6Evx1y5CBV2KwRwf3P6qF8Btn9lc5mMfJnKf2Qj11EugZZxlxqkMRPmdc9IdrnOSZHQguUKKp8Jme9A5yCQhp-bSJmSgcMZcc-IP5rkStg-2iO_x_HY5QrRi_Fk6XoRR88ByetIV1iOs99H0ykFjl1arzuJv6su4H6tCB_lPctmS7FW2Ve_N79dpwP8QBrb3alVRobLDKUyGVV5hZC25HOrwsEvZQmOK4vybeAfynBwX0z6sq1DbwyCjnBdgnJCEt6OsVyWU8uPmlTmKcPQinDP_18fFiPODxbA7ATl6RzQRVmU0bV9DMc3OrVf5-mS7VGbM6P6-Cp2cRFuvW4ItFhvrWbUk5-b5tfs6evWX19okzwhOww-SLlJ-JBKOxal79g1EJ6Cw9cGbBxMgJPBkNeBbkkDTecpy79gQDGLOtRbee41zg82_cyLRqQcS1IDcBq48EKuC1v18Fdk0UVs4-GqzYtHHcn_1oNm-ZsO6zWntpi7hjCNdoj4kzPz9b5dkn9aPVFP3BakzcDfzB6kguxj0bO5PSsva-sTamLOqpU9ZdOOQ2GosjULlFEirTuR9Y-qOIxnHsyVxun-zBvR5XEz7MUIhl9CH5NOcnq1Z9Nx_sXerUCu1Dio95Scr1veGP728opPu2MfMhd8kO93HGo9Gp7QYBS0Ap6_-uyP5hJntm5ssbf37Y8Z8bd_LCvONGFnfXpWC9K31MyZu5zAlFq0Q82k6h-ehR64t1ltCGebLLhRr89qxrO7gfjQ0lIxTHMa6QgmVSIa3HDPjGwPpkLCa50ImjPlgpX83J6ARP6BN5Hh1xDcCuzDClFTlXTMuTAJf7xyL91xTNHuRZ1RZhMPR4yePgfj0nyKNaH17AIhN7K400Z1MPzvWwOFbSVZdMVqIQ24HAY-a-hq7ZsdQIBZz6GE-r97am33wnkDXCSkYgIxBlUQw3Q6V22XJIkiFjXIJnrxzpd_HWgZB43gmtKaphexP1pBcChSgFJMwjXKv0oszsD9sCU3IiSvG29EB8Aaerr6Pp8dp6U132d-wQXKz0UcJlTAC4BEJIl6dhe-GdD8lJifunmNhFCI7XOHY6Aff5iP8ujqpJ9jXiG5V-6xvLTPikvEhexUsEbF2sk6G9dmjBQYsQcQtYHLH5yqM6fgWRt3jxqq1yI5jDUHA6024nZHX0eqhvFRp3_vb6dTrsqouCeQxzag-Ex7pDWkcxFMySflrlC_GMHaomrpkehTmJv0WXk9qvbJfSLaIW67YUm427fTD8b6RQmfboVm6IW6L3AcLlXVygRTOInTbj-uEicPQUOuruNHVE_lXAxvyT4RCWe3GlPCotynQ24sPGwR71LhkH03D-nRA6zU2JNaaKDBs3EntMNDjUCU-VYYssyzcVxlNZkOmtIlZDEnsL_icnmzVHsw_FHn5OF4xHtDlnA5Hud7OLjPoNoC0ZnR1gWtKcyaBcuCA8QYPXijoxYQqcp40SOkKJdKZ3WrhQQN46K8jpMGFTbDSN0pkkbV9paRGWUntA3BIT1iQhqS1Bpsw0BH2IDPo_ySDpSAra2R7ZtJEP1o7ezgbptruDyGEvdd8jm30YLdOsn0ueTUfQGOM3X_z5TrEwG-pWKWSKfphmnuf3oqwpou1hT0Qz7MBzkycKJ_fE-70aO4pjn-IxprUENJ7eotoDv9geAnyka3XEk30eGwS57R8DyoXu_hsN0-tE3bL2-YBOsiavT_jcsvkHXcAXGVXVrec9Fh7MU_luyv-RNN_AsrXr2oWGm14RbkqmRdFMg_Obpso-iBPYAW5ej-mNG2rH1bJD_5o-1j4veE8z31tvWJ8x5LffXhE4PT1Y5h4E969WWSuiu5-05O6GS_Uw==",
+      "summary": []
+    },
+    {
+      "id": "msg_0649f9fe199849b9016ae728dad62087d29fd9783616b3e8e5",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"reply\":\"Rozumiem — kierunek jest już jasny: najpierw rozmowa 1:1 z pracownikiem. To dobry wybór, jeśli chcesz utrzymać zasadę bez otwierania od razu ścieżki eskalacji. W następnym kroku można przejść do przygotowania krótkiej, stanowczej formuły rozmowy.\",\"perspectiveChanges\":[],\"answeredQuestionId\":null,\"userDirection\":null,\"question\":null}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}

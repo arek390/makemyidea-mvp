@@ -1,0 +1,43 @@
+{
+  "id": "resp_097df7eace3e4ab8016ae48d0a99c087d2b30693ec2c9edf88",
+  "model": "gpt-6-luna",
+  "service_tier": "default",
+  "status": "completed",
+  "incomplete_details": null,
+  "usage": {
+    "input_tokens": 6904,
+    "input_tokens_details": {
+      "cache_write_tokens": 4078,
+      "cached_tokens": 2823
+    },
+    "output_tokens": 227,
+    "output_tokens_details": {
+      "reasoning_tokens": 129
+    },
+    "total_tokens": 7131
+  },
+  "output": [
+    {
+      "id": "rs_097df7eace3e4ab8016ae48d0bb26487d2a963134d5550a761",
+      "type": "reasoning",
+      "content": [],
+      "encrypted_content": "gAAAAABq5I0Ozxmj2ZKQl5u-EeARuRfLb5RzbvesfL1mROxqVRCPe7VW54j8N_bq3BFKF1KVFe6qDOjqgKrqYfI3rjnSXHGxwJzlgMx7KEHUMBH0_7zSBlQxvMD5PnwRmKnBtH-Ixxy_TBTp60xvcOZOFQ845hV4QVN4LTy9itXcPbSApYm7H7djLLdlzgU0ANhyxN6ZFRp6wMYvNWdPKASFeSYAPGPwISrSDvPl_0C206sWPCp4ItUNXZ2r2L_QJr9jIZ_5Yx2-y8CJAzrYJOGoHlQ_1-xs56VD6vPGwUsh__SaDEFGbEjDkkthkXPHjyKhUMRlnWhxwOf7LAVWRNHBhkxGPOBeh-HLlurvgNv3JRNo2_K1jva_62KQ_9U_go9i8OP6cBKRr-FYyajHEbCQfXGuSWi-sKlbUxd-rtuucn68qVOjLMN6tslGiKTpDf_z2vCdEyQhnvexbOwlms_-mevJW1t7Q4sl3668qF0nOKpzMjo4vHtiGXX3sz_8c1qraF2N0Yc8YIEuCie0PH7lTFkGnLWytlnpSTUSLvPY8NeAaa_WvbtWrCg9oOz7PoSpEpBx2LWoFaH7fpNUraIB_TfsLrFyUNUIO508JS3XVa6vrZ86sl39S5XoJ_OGzvdc6EHV9aYDn3px8s53bn8lXrdGkIzUpwFPSkuRU8ZuxsJ9n9J9LlPtRTj-0g6oEL7DmaPwW00UpH6J1jm4Vvp67wAxgiQ5Zjl-i8d44y1qdHP_1Y3cGRmLMB_uxLC2148BJ3RoopyTSXyC0SGrI6LCjSofgDMMxMeAxv2jEYNe_veAstWfdx5tpCksivIJrFGx69Gr0y6Uw2Hu6ETv81eQzuD47oCF9iaVW6W8fgmyceYMCqprGiCCeCMZYRj8K3cXtiDGTOrnsB-Tfgt-bnM2_E2UF5dVHZw7dnPgg0HWqbe15J27YO-mv2tf8RVlft8AO2uR5zKFtHp6688_7M_r2tFF85gY1iXWc8HcknmjxED6Vc0nTKGlYgQMSMh7ofJ5eqjOPfDUN7XtPU9EOwWoxixSzGfSinQaikONOlWnA-bTopThFLTmhXysQmNvyIpMN0aMapxPsbkbpLFP7JteOz4ydtDA11IDX0CJThm410s0hadtl_qyIlZ-Pgn0HJLPXPz1bYYwMpGR-pCCpH_D-j___VuZ2oYHkMg-QQR7bJ5nKKUh31r4F6F3eyxvbTR8U7ULzdLsjzmtxmhVCmk_IjGcqU8J3TX7dAO1WQh9g0L9OajY8MD2wRJIoYqI1E6sgi2uEVf9TrG5BEBgn5NNbher-3RVIKAVlFJrXClPcU70yvdv1dwmXDhe1AZTiLinlqHVSuHaJrq49yaV_L1ubZ-628QIorK4MjiE6Di1Skq9x9PKk0-oqr51ZTiM4dCqFfsdMo5pSsVi4w5maPceJoTskVY3SUPmPeiP7UxUkn0bgF4YYXU4a8_sd-PyN-BC-SEkiAaslpC_q0_JUkgrM62K2iDngHQxCs-rgWMzApCWOzwALqkrUGsINimmNgMWXONWAxbLGqu5HuiPU51hKEzg29H5H-7FY97cUh66tgDE8cVWRrQcflNehhjA2Hz3w3vHyg7uBSlV5Qp74NR548k3ri0M2Y0aZFVT8LTSNGmTxgnGTvN9ofB5cVfxoAmod0NcvAtdOKZOYnPQJ470sf0SduGw3ZGy4pzldSufOqPw9RZW5_7j3rjC6Yo9iRaB2F2D7pekqMt0Ax46ztIv4inRrx0MBWJRITnxfnHqG-q6xMXd7F93LD6NR4kme-yTDg3NcmrnC_h4ozebzf558xCNbQNz1mQidH4r78yXo38r59kLR0MQ8iSJpP-RijpZEqKaYExAEvJIiw3C3gQm25NjNmDsJw4S4Rlc05y7wV3RuALSOIDaquhxSFMsnNjFO3Bg0MOaJTOs6vofaBn5xgtluL3cAxqnXljz6y_-dK4_QguFCJyFiRuK2mifNLsFUUQxGlkA4HxB0t4_9JfxG1oMSF8RgPW-jtotIUdCCDJanw_c5V7ruiKOJttULdqF4R6cxzLYMM1g32Q3FLL957vawdzY2_SzbX-CbOxPhqBtD0EJ5Og35eSgp4tJSpHdFlluLrE09uIuRRe49jFeZ5gjkWNQQ4b8t1rV54E79NnfW9t3oYf37PLSVAYaWnMaHiZnq7P9ZegJNnDFoW_QGVQ_LmgBu3AeZIjVOJ6_ptGNyILjnK7XPHqjjR5qDLclMaETOC7Ub5No3_ANPSUDFIA67VMkCT7OchfM3jp8BjM_jsgVOQmL6cFUv4TyKkcL6bpojg6Fab9d_yzweusBr3VQwbvO0jCS12LmnzZ8gb1nfrfldZaYD7nsZLQ0dyfgHXXIUpak_6fWufYNgnpYe1TFjF754j1Bmg2GlyxeSmRG16CdOjFlbecuNqwdOesTkx6GOHr31v4Vj93y3FoYwxhoX_Qvl8UPIEtQCbYkFkrYg3diFQnF85AFSeVYWOfvB9SN_Y29SW6AIO8EPWSSxIiYEwn1Dm3uirdZT1ZWaGgOVMiDW75IL3AsAlKobZhHXnNcq5tuIhyfJnrOBhRy81MaQgDmCVG5wzfLuwEIL0bcRJ8ysh6bYCo2XXOMztMR8vcEoHTKdsKdrqu5X6s0Z9YQq4BwzQOpF35KtA0GGC3OLgDPQEYvJvmHHu6h1CZNQqae97-HhVaGUlNkWYsstLrB7S2w680-hyb15Wccz7NSf0ZSsQTm2wV2VeEOJOf_vmK_JAQdgv6QhLYxrwcilOs1M-Gvg1Xfq0HvDziSZ4RMvlPaNBVhhUjkCoKpmKtyzxX1WBWVA1uYQV1aRxVnf_p1zwHHwdJ28yecJIz4LifAtDO8zeR7AEw7690VBG3FrLiXjJU-XukE63TBTIVyaJD5n5ZZpUMfR8QQrlNwFYJicjDEH43gcTfWx3UDaJ8OSssXaOt7q3ABzwhR3x8zp8p2-sVYUn5bEMQfrhh7rIiXMXi5MvFGKpp1jZJwZBnl9fk9LJOjouSNRrMM-Ff26Ts0oFMmvYmqDX1j3ZgX654d0Wc1h2icy61ilQltjLDxjxX2AyYY6Z63sOMVDUjjLs14CxjC1QIx90SeTxcrZz2XRHYSI8CLCMfqs1vK69RXcBchiwuinIUst2MItk9j1vb_N1zxTX8tfGNyjXAgp4NZ7sXpWVw=",
+      "summary": []
+    },
+    {
+      "id": "msg_097df7eace3e4ab8016ae48d0d823487d28f85dd7d47bfb8c8",
+      "type": "message",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "annotations": [],
+          "logprobs": [],
+          "text": "{\"items\":[{\"kind\":\"unclassified\",\"text\":\"czy rozkład siły osiowej w V-Clampie powinien być równomierny na całym obwodzie? Takie powinno być moje oczekiwanie?\",\"reason\":\"Pytanie o oczekiwany rozkład siły, bez ustanowienia nowego wymagania lub ustalenia.\"}],\"tensions\":[]}"
+        }
+      ],
+      "phase": "final_answer",
+      "role": "assistant"
+    }
+  ]
+}
